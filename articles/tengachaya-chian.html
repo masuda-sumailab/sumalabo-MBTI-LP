@@ -249,6 +249,19 @@ details.col[open] summary{margin-bottom:6px}
 .fr-dl dt{font-weight:700;color:var(--ink)}
 .fr-dl dd{margin:0;color:var(--ink-soft)}
 .fr-dl dd b{color:var(--ink)}
+.fr-mw{display:flex;flex-direction:column;gap:9px;flex:1 1 auto}
+.fr-side{min-width:0}
+.fr-map{position:relative;flex:1 1 142px;min-height:142px;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:#EEF1EC}
+.fr-map:before{content:"地図を読みこんでいます";position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-soft)}
+.fr-map iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;display:block}
+.fr-map-link{display:none}
+.fr:not(.js) .fr-map{flex:none;min-height:0;border:none;background:none;border-radius:0;overflow:visible}
+.fr:not(.js) .fr-map:before,.fr:not(.js) .fr-map iframe{display:none}
+.fr:not(.js) .fr-map-link{display:inline-block;font-size:13px;font-weight:700;color:var(--orange);text-decoration:underline;text-underline-offset:3px}
+#fr-2 .fr-dl div{padding:6px 0;font-size:13px}
+#fr-2 .fr-dl div:first-child{padding-top:0}
+#fr-2 .fr-dl div:last-child{padding-bottom:0}
+#fr-2 .fr-neko{display:none}
 .fr-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fr-tile{background:#FFF8F0;border:1.5px solid #F3D9BE;border-radius:12px;padding:12px 6px 11px;text-align:center;display:flex;flex-direction:column;min-width:0}
 .fr-tile .k{font-size:12px;font-weight:700;color:#7A6752;line-height:1.4}
@@ -284,10 +297,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 .cta-band.tools2#fr-tools{margin:14px 0 8px;scroll-margin-top:76px}
 .article-body p.fr-sep{display:flex;align-items:center;gap:10px;margin:28px 0 16px;font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--ink-soft)}
 .fr-sep:before,.fr-sep:after{content:"";flex:1;height:1.5px;background:var(--line)}
-@media(max-width:359px){.fr-p{padding:12px 10px 4px}.fr-tabs{padding:6px 6px 0;gap:3px}.fr-btn.fr-next{min-width:104px;padding:0 10px}.fr-cnt{display:none}.fr-chip{padding:0 10px;font-size:12.5px}.fr-p .fr-neko p{font-size:12px}.fr-dl div{grid-template-columns:7.2em minmax(0,1fr);font-size:12.5px;padding:8px 0}.fr-t{font-size:12px}.fr-t b{font-size:12.5px}.fr-t td.mn b{font-size:13.5px}.fr-t .sm{font-size:10px}.fr-t td,.fr-t thead th{padding-left:2px;padding-right:2px}.fr-tile{padding:9px 4px 8px}.fr-tile .v{font-size:26px}.fr-ol{gap:10px}.fr-ol b{font-size:14px}.fr-ol .t{font-size:12.5px}}
+@media(max-width:359px){.fr-p{padding:12px 10px 4px}.fr-tabs{padding:6px 6px 0;gap:3px}.fr-btn.fr-next{min-width:104px;padding:0 10px}.fr-cnt{display:none}.fr-chip{padding:0 10px;font-size:12.5px}.fr-p .fr-neko p{font-size:12px}.fr-dl div{grid-template-columns:7.2em minmax(0,1fr);font-size:12.5px;padding:8px 0}.fr-t{font-size:12px}.fr-t b{font-size:12.5px}.fr-t td.mn b{font-size:13.5px}.fr-t .sm{font-size:10px}.fr-t td,.fr-t thead th{padding-left:2px;padding-right:2px}.fr-tile{padding:9px 4px 8px}.fr-tile .v{font-size:26px}.fr-ol{gap:10px}.fr-ol b{font-size:14px}.fr-ol .t{font-size:12.5px}#fr-2 .fr-dl div{font-size:12px;grid-template-columns:7.1em minmax(0,1fr);gap:6px;padding:6px 0}}
 @media(max-width:374px){#fr-4 .fr-chips-l{font-size:14px}.fr-chip{padding:0 10px}}
 @media(max-width:339px){#fr-4 .fr-chips-l{font-size:13px;margin-right:0}.fr-chip{font-size:12px;padding:0 8px}.fr-chips{gap:5px}}
 @media(min-width:680px){.fr-p{padding:20px 24px 6px}.fr .fr-h{font-size:18px}.fr-ol b{font-size:16.5px}.fr-ol .t{font-size:14.5px}.fr-dl div{font-size:15px;grid-template-columns:9em minmax(0,1fr)}.fr-tiles{grid-template-columns:repeat(4,1fr)}.fr-t{font-size:14.5px}.fr-t b{font-size:15px}.fr-t td.mn b{font-size:16px}.fr-t .sm{font-size:12px}.fr-t thead th{font-size:12.5px}.fr-t td{padding:8px 4px}.fr-nav{padding:10px 16px 14px}.fr .fr-cap{font-size:12px}}
+@media(min-width:768px){.fr-mw{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}.fr-mw .fr-map{order:2;height:auto;min-height:230px}.fr-side{order:1;display:flex;flex-direction:column}.fr-side .fr-dl{flex:1 1 auto;display:grid;grid-auto-rows:1fr}#fr-2 .fr-dl div,#fr-2 .fr-dl div:first-child,#fr-2 .fr-dl div:last-child{padding:7px 0;font-size:14.5px;align-items:center;grid-template-columns:7.3em minmax(0,1fr)}#fr-2 .fr-neko{display:flex;margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.fr-dot{transition:none}}
 </style>
 </head>
@@ -328,14 +342,22 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       </div>
       <div class="fr-p" id="fr-2" aria-label="駅まわり(2枚目/5枚)">
         <p class="fr-h">天下茶屋駅のまわりにあるもの</p>
-        <dl class="fr-dl">
-          <div><dt>駅を使う人</dt><dd>1日に<b>約14万人</b>(乗り換えの人を含む)</dd></div>
-          <div><dt>まわりに住む人</dt><dd>歩いて約10分の範囲に<b>約4.9万人</b></dd></div>
-          <div><dt>夜まで開く店</dt><dd>駅のそばに<b>24時まで</b>のスーパー</dd></div>
-          <div><dt>区役所・交番</dt><dd>区役所は約400m。交番も近く</dd></div>
-          <div><dt>これから</dt><dd>区が駅前のまちづくり方針を作った(2024年)</dd></div>
-        </dl>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>歩く前に、地図で場所を見ておきましょう!</p></div>
+        <div class="fr-mw">
+          <div class="fr-map">
+            <iframe title="天下茶屋駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3282!2d135.4962!3d34.6366!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E4%B8%8B%E8%8C%B6%E5%B1%8B%E9%A7%85" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+          </div>
+          <div class="fr-side">
+          <dl class="fr-dl">
+            <div><dt>駅を使う人</dt><dd>1日に<b>約14万人</b>(乗り換え含む)</dd></div>
+            <div><dt>まわりに住む人</dt><dd>歩いて約10分以内に<b>約4.9万人</b></dd></div>
+            <div><dt>夜まで開く店</dt><dd>駅のそばに<b>24時まで</b>のスーパー</dd></div>
+            <div><dt>区役所・交番</dt><dd>区役所は約400m。交番も近く</dd></div>
+            <div><dt>これから</dt><dd>駅前のまちづくり方針(2024年)</dd></div>
+          </dl>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>歩く前に、地図で場所を見ておきましょう!</p></div>
+          </div>
+        </div>
         <p class="fr-more"><a href="#mawari">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="便利さ(3枚目/5枚)">
@@ -560,8 +582,13 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       names=tabs.map(function(t){ return t.textContent; }),
       chips=[].slice.call(fr.querySelectorAll('.fr-chip')),
       byDest=[].slice.call(fr.querySelectorAll('tbody[data-dest],span[data-dest]')), dest='nb',
-      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      map=fr.querySelector('.fr-map iframe[data-src]'), mapAt=-1, aim=-1, idle=0;
   fr.classList.add('js');
+  /* 地図(Googleマップ)は、ページを開いただけでは読みこまない。地図のある1枚へ向かったときに読みこむ。
+     aim=ボタンで飛んでいる先。ほかの1枚へ飛ぶ途中で地図の1枚を通りすぎるだけなら、読みこまない */
+  if(map){ ps.forEach(function(p,k){ if(p.contains(map)) mapAt=k; }); }
+  function loadMap(){ if(map&&!map.getAttribute('src')) map.setAttribute('src',map.getAttribute('data-src')); }
   function show(i){
     if(!(i>=0&&i<ps.length)||i===cur) return; cur=i;   /* 数にならない値は相手にしない */
     tabs.forEach(function(t,k){ if(k===i) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current'); });
@@ -572,15 +599,20 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   }
   function go(i){
     i=Math.max(0,Math.min(ps.length-1,i));
+    if(i===mapAt){ aim=-1; loadMap(); } else aim=i;
     track.scrollTo({left:i*track.clientWidth,behavior:calm?'auto':'smooth'});
     if(calm) show(i);
   }
   var waiting=0, hold=0;
   track.addEventListener('scroll',function(){
+    clearTimeout(idle);
+    idle=setTimeout(function(){ aim=-1; if(cur===mapAt) loadMap(); },180);      /* 動きが止まったとき、地図の1枚にいれば読みこむ */
     if(waiting||hold) return;
     waiting=requestAnimationFrame(function(){
       waiting=0; var w=track.clientWidth; if(!w||hold) return;
-      show(Math.max(0,Math.min(ps.length-1,Math.round(track.scrollLeft/w))));
+      var x=track.scrollLeft/w;
+      show(Math.max(0,Math.min(ps.length-1,Math.round(x))));
+      if(aim<0&&mapAt>=0&&Math.abs(x-mapAt)<0.97) loadMap();      /* 指でめくりはじめて、地図の1枚が見えてきたとき */
     });
   },{passive:true});
   tabs.forEach(function(t,k){ t.addEventListener('click',function(e){ e.preventDefault(); go(k); }); });

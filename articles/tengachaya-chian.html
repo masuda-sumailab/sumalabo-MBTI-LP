@@ -583,7 +583,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       chips=[].slice.call(fr.querySelectorAll('.fr-chip')),
       byDest=[].slice.call(fr.querySelectorAll('tbody[data-dest],span[data-dest]')), dest='nb',
       calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-      map=fr.querySelector('.fr-map iframe[data-src]'), mapAt=-1, aim=-1, idle=0;
+      map=fr.querySelector('.fr-map iframe[data-src]'), mapAt=-1, aim=-1, idle=0, goal=-1;
   fr.classList.add('js');
   /* 地図(Googleマップ)は、ページを開いただけでは読みこまない。地図のある1枚へ向かったときに読みこむ。
      aim=ボタンで飛んでいる先。ほかの1枚へ飛ぶ途中で地図の1枚を通りすぎるだけなら、読みこまない */
@@ -600,13 +600,22 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   function go(i){
     i=Math.max(0,Math.min(ps.length-1,i));
     if(i===mapAt){ aim=-1; loadMap(); } else aim=i;
+    goal=i; clearTimeout(idle); idle=setTimeout(settle,180);
     track.scrollTo({left:i*track.clientWidth,behavior:calm?'auto':'smooth'});
     if(calm) show(i);
+  }
+  /* 動きが止まったとき(180ミリ秒 動きが無いとき)にすること。
+     goal=名前や「次へ」で向かっている先。途中で動きを止められて、そこに着いていなければ、そこへ送る(押した1枚に必ず着く)。
+     地図の1枚にいれば、地図を読みこむ */
+  function settle(){
+    var w=track.clientWidth, g=goal; aim=-1; goal=-1;
+    if(g>=0&&w&&Math.abs(track.scrollLeft-g*w)>2){ track.scrollLeft=g*w; return; }   /* 送ったあと、止まったら もう一度ここへ来る */
+    if(cur===mapAt) loadMap();
   }
   var waiting=0, hold=0;
   track.addEventListener('scroll',function(){
     clearTimeout(idle);
-    idle=setTimeout(function(){ aim=-1; if(cur===mapAt) loadMap(); },180);      /* 動きが止まったとき、地図の1枚にいれば読みこむ */
+    idle=setTimeout(settle,180);
     if(waiting||hold) return;
     waiting=requestAnimationFrame(function(){
       waiting=0; var w=track.clientWidth; if(!w||hold) return;
@@ -615,13 +624,13 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       if(aim<0&&mapAt>=0&&Math.abs(x-mapAt)<0.97) loadMap();      /* 指でめくりはじめて、地図の1枚が見えてきたとき */
     });
   },{passive:true});
+  ['touchstart','wheel'].forEach(function(n){ track.addEventListener(n,function(){ goal=-1; },{passive:true}); });   /* 指やマウスの輪で動かしはじめたら、向かっていた先は忘れる */
   tabs.forEach(function(t,k){ t.addEventListener('click',function(e){ e.preventDefault(); go(k); }); });
   prev.addEventListener('click',function(){ go(cur-1); });
   next.addEventListener('click',function(){
     if(cur===ps.length-1&&tools){ tools.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}); }
     else go(cur+1);
   });
-  /* 画面の向きや幅が変わっても、見ていた1枚のままにする */
   /* 通勤先のボタン:押すと「比べる駅」(4枚目)が、その通勤先に近い順になる。1枚目のボタンは、選んでそのまま4枚目へ行く入口 */
   function pick(k){
     dest=k;
@@ -634,9 +643,14 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       if(c.closest&&c.closest('#fr-1')) go(3);
     });
   });
+  /* 画面の向きや幅が変わっても、見ていた1枚(切りかえの途中なら、向かっていた1枚)のままにする。
+     幅が同じときは何もしない(スマホで上下に動かすと、アドレスバーの出入りでも この合図が来る。
+     そこで元の1枚に戻すと、名前を押して切りかえている途中の動きを止めてしまう) */
+  var lastW=track.clientWidth;
   window.addEventListener('resize',function(){
-    if(!(cur>=0)) return; hold=1;
-    requestAnimationFrame(function(){ var w=track.clientWidth; if(w) track.scrollLeft=cur*w; requestAnimationFrame(function(){ hold=0; }); });
+    var w0=track.clientWidth; if(!(cur>=0)||!w0||w0===lastW) return;
+    lastW=w0; var t=(goal>=0?goal:cur); goal=-1; hold=1;
+    requestAnimationFrame(function(){ var w=track.clientWidth; if(w) track.scrollLeft=t*w; requestAnimationFrame(function(){ hold=0; show(t); }); });
   });
   show(0);
 })();

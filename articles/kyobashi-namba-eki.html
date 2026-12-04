@@ -162,6 +162,171 @@ h1,h2,h3,.cat-note .say,.cta-band .t,.series{word-break:auto-phrase}
 .detour span{color:var(--ink-soft);display:block;font-size:.82rem;margin-top:2px}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* ===== 枠の中で切りかえる形 ===== */
+.fr [hidden]{display:none!important}
+.fr-neko{display:flex;gap:8px;align-items:center;margin-top:10px}
+.fr-neko i{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff url("data:image/png;base64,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") center/cover no-repeat}
+.fr-p .fr-neko p{position:relative;background:#FBF3F7;border-radius:12px;padding:6px 11px;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink);min-width:0}
+.fr-neko p:before{content:"";position:absolute;left:-4px;top:50%;width:9px;height:9px;margin-top:-4.5px;background:#FBF3F7;transform:rotate(45deg)}
+.fr-chips{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.fr:not(.js) .fr-chips{display:none}
+.fr-chips-l{font-size:12px;font-weight:700;color:var(--ink-soft);margin-right:2px;white-space:nowrap}
+.fr-chip{font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1;color:var(--apricot);background:#fff;border:1.5px solid #F0C9A8;border-radius:99px;padding:0 13px;min-height:36px;cursor:pointer;white-space:nowrap}
+.fr-chip[aria-pressed="true"]{background:var(--apricot);border-color:var(--apricot);color:#fff}
+#fr-4 .fr-chips{margin:0 0 10px}
+#fr-4 .fr-chips-l{font-family:var(--font-display);font-weight:900;font-size:16px;color:var(--ink);margin-right:4px}
+.fr-t tr.dim td{opacity:.5}
+.crumb{margin-top:14px}
+.article-head.fr-head{padding:10px 0 2px}
+.article-body p.fr-cat{margin:0 0 10px}
+.fr-cat .cat{margin-bottom:0}
+.fr-head h1{margin-bottom:10px;line-height:1.4}
+.fr-head h1 .fr-sub{display:block;font-size:.58em;line-height:1.55;color:var(--ink-soft);font-weight:700;margin-top:6px}
+.article-body h2{scroll-margin-top:80px}
+.fr{background:#fff;border:2px solid var(--marker);border-radius:18px;box-shadow:0 5px 0 rgba(74,52,85,.07);margin:4px 0 8px;overflow:hidden;scroll-margin-top:76px}
+.fr-tabs{display:flex;gap:4px;padding:8px 8px 0}
+.fr-tab{flex:1 1 auto;text-align:center;white-space:nowrap;font-family:var(--font-display);font-weight:700;font-size:clamp(11px,3.35vw,13.5px);line-height:1;padding:11px 4px 10px;border-radius:10px 10px 0 0;color:var(--ink-soft);background:#F7EEF3;text-decoration:none}
+.fr-tab[aria-current="true"]{background:var(--orange);color:#fff}
+.fr-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-top:2px solid var(--orange);outline-offset:-3px}
+.fr-track::-webkit-scrollbar{display:none}
+.fr-p{scroll-snap-align:start;scroll-snap-stop:always;min-width:0;padding:14px 14px 4px;display:flex;flex-direction:column;word-break:auto-phrase;text-wrap:pretty}
+.fr-p p{margin:0}
+.fr .fr-h{font-family:var(--font-display);font-weight:900;font-size:16px;line-height:1.45;margin:0 0 10px;color:var(--ink)}
+.fr .fr-more{margin-top:auto;padding-top:10px;text-align:right;font-size:12.5px}
+.fr .fr-more a{color:var(--orange);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.fr .fr-foot{font-size:14px;font-weight:700;color:var(--ink);margin-top:13px}
+.fr .fr-cap{font-size:10.5px;line-height:1.5;color:var(--ink-soft);margin-top:6px}
+.fr-ol{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.fr-ol li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;align-items:start;line-height:1.55}
+.fr-ol .n{width:24px;height:24px;border-radius:50%;background:var(--apricot);color:#fff;font-family:var(--font-display);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.fr-ol b{display:block;font-size:15.5px;color:var(--ink)}
+.fr-ol .t{display:block;font-size:13.5px;color:var(--ink-soft)}
+.fr-dl{margin:0}
+.fr-dl div{display:grid;grid-template-columns:7.3em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.5}
+.fr-dl div:first-child{padding-top:0}
+.fr-dl div:last-child{border-bottom:none;padding-bottom:0}
+.fr-dl dt{font-weight:700;color:var(--ink)}
+.fr-dl dd{margin:0;color:var(--ink-soft)}
+.fr-dl dd b{color:var(--ink)}
+.fr-mw{display:flex;flex-direction:column;gap:9px;flex:1 1 auto}
+.fr-side{min-width:0}
+.fr-map{position:relative;flex:1 1 142px;min-height:142px;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:#EEF1EC}
+.fr-map:before{content:"地図を読みこんでいます";position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-soft)}
+.fr-map iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;display:block}
+.fr-map-link{display:none}
+.fr:not(.js) .fr-map{flex:none;min-height:0;border:none;background:none;border-radius:0;overflow:visible}
+.fr:not(.js) .fr-map:before,.fr:not(.js) .fr-map iframe{display:none}
+.fr:not(.js) .fr-map-link{display:inline-block;font-size:13px;font-weight:700;color:var(--orange);text-decoration:underline;text-underline-offset:3px}
+#fr-2 .fr-dl div{padding:6px 0;font-size:13px}
+#fr-2 .fr-dl div:first-child{padding-top:0}
+#fr-2 .fr-dl div:last-child{padding-bottom:0}
+#fr-2 .fr-neko{display:none}
+.fr-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fr-tile{background:#FFF8F0;border:1.5px solid #F3D9BE;border-radius:12px;padding:12px 6px 11px;text-align:center;display:flex;flex-direction:column;min-width:0}
+.fr-tile .k{font-size:12px;font-weight:700;color:#7A6752;line-height:1.4}
+.fr-tile .v{font-family:var(--font-display);font-weight:900;font-size:32px;line-height:1.25;color:var(--apricot);white-space:nowrap}
+.fr-tile .v small{font-size:.48em;margin:0 1px}
+.fr-tile .d{font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-radius:0;font-size:13px;margin:0;overflow:visible}
+.fr-t thead th{background:transparent;color:var(--ink-soft);font-size:11px;font-weight:700;line-height:1.3;padding:0 4px 4px;border-bottom:1.5px solid var(--line);text-align:center;white-space:nowrap}
+.fr-t thead th:first-child{text-align:left;padding-left:8px}
+.fr-t td{padding:6px 4px;border-bottom:1px dashed var(--line);line-height:1.3;vertical-align:middle;text-align:center;white-space:nowrap;color:var(--ink)}
+.fr-t td:first-child{text-align:left;padding-left:8px}
+.fr-t tbody tr:last-child td{border-bottom:none}
+.fr-t tbody td{height:32px}
+.fr-t tbody tr.me td{height:45px}   /* 通勤先を変えても、枠の高さが動かないように行の高さをそろえる */
+.fr-t tr,.fr-t tr:nth-child(even){background:transparent}
+.fr-t tr.me,.fr-t tr.me:nth-child(even){background:#FDF3EA}
+.fr-t b{font-size:13.5px;color:var(--ink)}
+.fr-t td.mn b{color:var(--apricot);font-family:var(--font-display);font-size:14.5px}
+.fr-t .sm{display:block;font-size:10.5px;color:#7A6752}
+.fr-t .sm.in{display:inline;margin-left:1px}
+.fr-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 10px}
+.fr:not(.js) .fr-nav{display:none}
+.fr-btn{font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:0 14px;min-height:40px;min-width:84px;cursor:pointer;white-space:nowrap}
+.fr-btn.fr-next{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 3px 0 #8E4397;min-width:118px}
+.fr-btn.fr-prev{min-width:40px;width:40px;padding:0;font-size:18px}
+.fr-btn:disabled{opacity:.35;box-shadow:none;cursor:default}
+.fr-pos{display:flex;align-items:center;gap:8px;min-width:0}
+.fr-dots{display:flex;gap:5px;align-items:center}
+.fr-dot{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .2s}
+.fr-dot.on{background:var(--orange);width:18px}
+.fr-cnt{font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
+.article-body p.fr-hint{font-size:12px;color:var(--ink-soft);text-align:center;margin:0 0 4px}
+.cta-band.tools2#fr-tools{margin:14px 0 8px;scroll-margin-top:76px}
+.article-body p.fr-sep{display:flex;align-items:center;gap:10px;margin:28px 0 16px;font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--ink-soft)}
+.fr-sep:before,.fr-sep:after{content:"";flex:1;height:1.5px;background:var(--line)}
+@media(max-width:359px){.fr-p{padding:12px 10px 4px}.fr-tabs{padding:6px 6px 0;gap:3px}.fr-btn.fr-next{min-width:104px;padding:0 10px}.fr-cnt{display:none}.fr-chip{padding:0 10px;font-size:12.5px}.fr-p .fr-neko p{font-size:12px}.fr-dl div{grid-template-columns:7.2em minmax(0,1fr);font-size:12.5px;padding:8px 0}.fr-t{font-size:12px}.fr-t b{font-size:12.5px}.fr-t td.mn b{font-size:13.5px}.fr-t .sm{font-size:10px}.fr-t td,.fr-t thead th{padding-left:2px;padding-right:2px}.fr-tile{padding:9px 4px 8px}.fr-tile .v{font-size:26px}.fr-ol{gap:10px}.fr-ol b{font-size:14px}.fr-ol .t{font-size:12.5px}#fr-2 .fr-dl div{font-size:12px;grid-template-columns:7.1em minmax(0,1fr);gap:6px;padding:6px 0}}
+@media(max-width:374px){#fr-4 .fr-chips-l{font-size:14px}.fr-chip{padding:0 10px}}
+@media(max-width:339px){#fr-4 .fr-chips-l{font-size:13px;margin-right:0}.fr-chip{font-size:12px;padding:0 8px}.fr-chips{gap:5px}}
+@media(min-width:680px){.fr-p{padding:20px 24px 6px}.fr .fr-h{font-size:18px}.fr-ol b{font-size:16.5px}.fr-ol .t{font-size:14.5px}.fr-dl div{font-size:15px;grid-template-columns:9em minmax(0,1fr)}.fr-tiles{grid-template-columns:repeat(4,1fr)}.fr-t{font-size:14.5px}.fr-t b{font-size:15px}.fr-t td.mn b{font-size:16px}.fr-t .sm{font-size:12px}.fr-t thead th{font-size:12.5px}.fr-t td{padding:8px 4px}.fr-nav{padding:10px 16px 14px}.fr .fr-cap{font-size:12px}}
+@media(min-width:768px){.fr-mw{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}.fr-mw .fr-map{order:2;height:auto;min-height:230px}.fr-side{order:1;display:flex;flex-direction:column}.fr-side .fr-dl{flex:1 1 auto;display:grid;grid-auto-rows:1fr}#fr-2 .fr-dl div,#fr-2 .fr-dl div:first-child,#fr-2 .fr-dl div:last-child{padding:7px 0;font-size:14.5px;align-items:center;grid-template-columns:7.3em minmax(0,1fr)}#fr-2 .fr-neko{display:flex;margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.fr-dot{transition:none}}
+</style>
+<style>
+/* ===== 枠の中:駅で一人暮らしの記事 ===== */
+.fr-head h1 .fr-sub .kp{display:inline}
+.fr-side .fr-ol{gap:8px}
+.fr-side .fr-ol li{line-height:1.45}
+.fr-side .fr-ol b{font-size:14px}
+.fr-side .fr-ol .t{font-size:12.5px}
+#fr-2 .fr-neko{display:none}
+.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fr-tiles.n3 .fr-tile{padding:10px 4px 9px}
+.fr-tiles.n3 .fr-tile .v{font-size:26px}
+.fr-tiles.n3 .fr-tile .d{font-size:11px}
+.fr-bud{min-height:182px}
+.fr-t.bud{table-layout:fixed}
+.fr-t.bud thead th:nth-child(1){width:34%}
+.fr-t.bud thead th:nth-child(2){width:30%;text-align:left}
+.fr-t.bud thead th:last-child{text-align:right;padding-right:6px}
+.fr-t.bud tbody td{height:32px;overflow:hidden}
+.fr-t.bud td.y{text-align:left;white-space:normal;word-break:normal;line-height:1.15;padding-top:1px;padding-bottom:1px}
+.fr-t.bud td.y .up{display:inline-block;font-size:10.5px;color:var(--apricot);font-weight:700;margin-left:3px}
+.fr-t.bud td.to{font-size:11.5px;color:var(--ink-soft);text-align:right;padding-right:6px;text-overflow:ellipsis}
+.fr-t.bud td.lg{white-space:normal;padding-top:1px;padding-bottom:1px;font-size:11px;line-height:1.2}
+.fr-t.bud td.nm.lg b,.fr-t.bud td.to.lg span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:11px;line-height:1.2;word-break:normal;line-break:anywhere}
+.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:10.5px}
+.fr-t.bud tr.own,.fr-t.bud tr.own:nth-child(even){background:#FDF3EA}
+.fr-t.bud td.none{text-align:left;white-space:normal;font-size:12.5px;color:var(--ink-soft);height:auto;padding:10px 8px}
+#fr-3 .fr-neko{min-height:49px}
+#fr-3 .fr-chips{margin:0 0 8px}
+#fr-1 .fr-chips,#fr-3 .fr-chips{flex-wrap:nowrap;gap:5px}
+#fr-1 .fr-chip,#fr-3 .fr-chip{flex:1 1 0;min-width:0;max-width:96px;padding:0 2px}
+@media(max-width:374px){.fr-t.bud td.y .up{font-size:10px;margin-left:1px}}
+@media(max-width:359px){.fr-t.bud td.to{font-size:10.5px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:10.5px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:10px}.fr-side .fr-ol b{font-size:13px}.fr-side .fr-ol .t{font-size:12px}.fr-tiles.n3 .fr-tile .v{font-size:22px}}
+@media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
+@media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
+</style>
+<style>
+/* 安い駅の記事の枠。選んだ結果が出るのは2枚目(鉄道会社で選ぶ) */
+#fr-2 .fr-neko{display:flex;margin-top:8px;min-height:49px}
+#fr-2 .fr-chips{margin:0 0 8px;flex-wrap:nowrap;gap:5px}
+#fr-2 .fr-chip{flex:1 1 0;min-width:0;max-width:96px;padding:0 2px}
+#fr-2 .fr-cap{margin-top:5px}
+.fr-t.bud td.to{font-size:12px;color:var(--ink)}
+.fr-t.bud.an thead th:nth-child(1){width:27%}
+.fr-t.bud.an thead th:nth-child(2){width:18%}
+.fr-t.bud.an thead th:nth-child(3){width:29%;text-align:right;padding-right:6px}   /* 「阿部野橋10分」が入る幅 */
+.fr-t.bud.an thead th:nth-child(4){width:26%}
+.fr-t.bud.an td.to{overflow:visible;text-overflow:clip}
+.fr-t.bud.an td.st{text-align:right;padding:1px 6px 1px 2px;font-size:11px;color:var(--ink-soft);white-space:normal;line-height:1.2}
+.fr-t.bud.an td.st.hl{color:var(--apricot);font-weight:700}
+#fr-3 .fr-neko{min-height:0}
+.fr-t.sk{table-layout:fixed}
+.fr-t.sk thead th:nth-child(1){width:36%}
+.fr-t.sk thead th:nth-child(2){width:38%}
+.fr-t.sk thead th:nth-child(3){text-align:right;padding-right:8px}
+.fr-t.sk tbody td{height:38px;white-space:normal;line-height:1.25}
+.fr-t.sk td.s2{font-size:11.5px;color:var(--ink-soft)}
+.fr-t.sk td.y2{text-align:right;padding-right:8px;font-family:var(--font-display);font-weight:900;font-size:15px;color:var(--apricot);white-space:nowrap}
+.fr-t.sk tr.lo,.fr-t.sk tr.lo:nth-child(even){background:#FDF3EA}
+#fr-3 .fr-foot{font-size:13px;margin-top:10px}
+@media(max-width:374px){.fr-t.bud.an td.nm{padding-left:4px;padding-right:2px}.fr-t.bud.an td.nm.n4 b{font-size:11px}.fr-t.bud.an thead th:first-child{padding-left:4px}}
+@media(max-width:359px){.fr-t.bud.an thead th:nth-child(1){width:29%}.fr-t.bud.an thead th:nth-child(2){width:17%}.fr-t.bud.an thead th:nth-child(3){width:27%}.fr-t.bud.an thead th:nth-child(4){width:27%}.fr-t.bud.an td.st{font-size:10px;padding-right:4px}.fr-t.bud.an td.to{font-size:10.5px;padding-left:0;padding-right:4px}.fr-t.bud.an td.y{font-size:11px;padding-left:2px;padding-right:2px}.fr-t.sk td.y2{font-size:14px}}
+@media(min-width:680px){.fr-t.bud td.to{font-size:14px}.fr-t.bud.an td.st{font-size:13px}.fr-t.sk tbody td{height:44px}.fr-t.sk td.s2{font-size:13.5px}.fr-t.sk td.y2{font-size:17px}#fr-3 .fr-foot{font-size:14.5px}}
+</style>
 </head>
 <body>
 
@@ -179,12 +344,85 @@ h1,h2,h3,.cat-note .say,.cta-band .t,.series{word-break:auto-phrase}
 <div class="wrap">
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 京橋・なんばで安い駅(第3弾)</p>
 
-  <div class="article-head">
-    <span class="cat">レポート No.009|シリーズ第3弾</span>
-    <h1><span class="kp">京橋・なんばまで10分で</span><span class="kp">家賃が安い駅9選</span><br><span class="kp">準急が止まらない</span><span class="kp">駅の探し方</span></h1>
+  <div class="article-head fr-head">
+    <h1><span class="kp">京橋・なんばまで10分で</span><span class="kp">家賃が安い駅9選</span><span class="fr-sub"><span class="kp">準急が止まらない</span><span class="kp">駅の探し方</span></span></h1>
   </div>
 
   <div class="article-body">
+    <section class="fr" id="hayawakari" aria-label="この記事の早わかり(5枚)">
+      <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">ランキング</a><a class="fr-tab" href="#fr-3">しくみ</a><a class="fr-tab" href="#fr-4">路線別</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
+      <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
+      <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
+        <p class="fr-h">この記事の結論</p>
+        <ol class="fr-ol">
+          <li><span class="n">1</span><span><b>京橋・なんばの2〜4駅先に、安い駅がある</b><span class="t">京橋8.0万円・なんば7.1万円に対して、約5.3万円から</span></span></li>
+          <li><span class="n">2</span><span><b>最安は河内小阪(約5.3万円)</b><span class="t">準急が停まるのに安い。学生街だから家賃の天井が低い</span></span></li>
+          <li><span class="n">3</span><span><b>京橋から千林へ4駅で、月1.8万円の差</b><span class="t">年にすると約22万円</span></span></li>
+        </ol>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>鉄道会社を選ぶと、安い順に並びます!</p></div>
+        <div class="fr-chips" role="group" aria-label="鉄道会社をえらぶ"><button type="button" class="fr-chip" data-dest="g0">すべて</button><button type="button" class="fr-chip" data-dest="g1">京阪</button><button type="button" class="fr-chip" data-dest="g2">近鉄</button></div>
+        <p class="fr-more"><a href="#checker">9駅ぜんぶを見る ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-2" aria-label="ランキング(2枚目/5枚)">
+        <p class="fr-h">京橋・なんばに近いのに、優等列車が通過する駅</p>
+        <div class="fr-chips" role="group" aria-label="鉄道会社をえらぶ"><button type="button" class="fr-chip" data-dest="g0" aria-pressed="true">すべて</button><button type="button" class="fr-chip" data-dest="g1" aria-pressed="false">京阪</button><button type="button" class="fr-chip" data-dest="g2" aria-pressed="false">近鉄</button></div>
+        <div class="fr-bud"><table class="fr-t bud an">
+          <thead><tr><th>駅</th><th>相場</th><th>通勤</th><th>停まる電車</th></tr></thead>
+          <tbody data-dest="g0"><tr><td class="nm n4"><b>1. 河内小阪</b></td><td class="y">約5.3万</td><td class="to">なんば10分</td><td class="st hl">準急は停車</td></tr><tr><td class="nm n4"><b>2. 河内永和</b></td><td class="y">約6.0万</td><td class="to">なんば10分</td><td class="st">各停のみ</td></tr><tr><td class="nm"><b>3. 今里</b></td><td class="y">6.1万</td><td class="to">なんば6分</td><td class="st">各停のみ</td></tr><tr><td class="nm"><b>4. 千林</b></td><td class="y">6.2万</td><td class="to">京橋7分</td><td class="st">各停のみ</td></tr><tr><td class="nm"><b>5. 森小路</b></td><td class="y">6.4万</td><td class="to">京橋6分</td><td class="st">各停のみ</td></tr></tbody><tbody data-dest="g1" hidden><tr><td class="nm"><b>1. 千林</b></td><td class="y">6.2万</td><td class="to">京橋7分</td><td class="st">各停のみ</td></tr><tr><td class="nm"><b>2. 森小路</b></td><td class="y">6.4万</td><td class="to">京橋6分</td><td class="st">各停のみ</td></tr><tr><td class="nm"><b>3. 守口市</b></td><td class="y">6.5万</td><td class="to">京橋6分</td><td class="st hl">準急は停車</td></tr><tr><td class="nm"><b>4. 関目</b></td><td class="y">約6.8万</td><td class="to">京橋4分</td><td class="st">各停のみ</td></tr><tr><td class="nm"><b>5. 野江</b></td><td class="y">7.3万</td><td class="to">京橋2分</td><td class="st">各停のみ</td></tr></tbody><tbody data-dest="g2" hidden><tr><td class="nm n4"><b>1. 河内小阪</b></td><td class="y">約5.3万</td><td class="to">なんば10分</td><td class="st hl">準急は停車</td></tr><tr><td class="nm n4"><b>2. 河内永和</b></td><td class="y">約6.0万</td><td class="to">なんば10分</td><td class="st">各停のみ</td></tr><tr><td class="nm"><b>3. 今里</b></td><td class="y">6.1万</td><td class="to">なんば6分</td><td class="st">各停のみ</td></tr><tr><td class="nm n4"><b>4. 八戸ノ里</b></td><td class="y">6.5万</td><td class="to">なんば12分</td><td class="st">各停のみ</td></tr></tbody></table></div>
+        <p class="fr-cap">相場はSUUMOの1K(新築・駅チカ基準)。「約」は掲載物件の中心帯</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="g0">1K相場の安い順に、まず5駅です</span><span data-dest="g1" hidden>京阪の本命は千林。家賃も物価も安いダブル効果です</span><span data-dest="g2" hidden>最安の河内小阪は、準急が停まるのに約5.3万円です</span></p></div>
+        <p class="fr-more"><a href="#checker">9駅ぜんぶを見る ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-3" aria-label="しくみ(3枚目/5枚)">
+        <p class="fr-h">準急が止まらないと、なぜ安い?</p>
+        <table class="fr-t sk">
+          <thead><tr><th>駅</th><th>停まる電車</th><th>1K相場の目安</th></tr></thead>
+          <tbody><tr><td><b>京橋</b></td><td class="s2">全種別が停車</td><td class="y2">8.0万円</td></tr><tr class="lo"><td><b>千林</b></td><td class="s2">各停のみ</td><td class="y2">6.2万円</td></tr><tr><td><b>なんば</b></td><td class="s2">全種別が停車</td><td class="y2">7.1万円</td></tr><tr class="lo"><td><b>河内小阪</b></td><td class="s2">準急が停車</td><td class="y2">約5.3万円</td></tr></tbody></table>
+        <p class="fr-foot">京橋から千林へ4駅で月1.8万円、年約22万円の差</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>ターミナルの2〜4駅先。そこが家賃の底です!</p></div>
+        <p class="fr-more"><a href="#shikumi">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-4" aria-label="路線別(4枚目/5枚)">
+        <p class="fr-h">路線別の狙いどころ</p>
+        <ol class="fr-ol">
+          <li><span class="n">1</span><span><b>京阪本線:本命は千林</b><span class="t">準急は、京橋を出ると守口市まで停まらない</span></span></li>
+          <li><span class="n">2</span><span><b>近鉄奈良線:最安は河内小阪</b><span class="t">準急が停まるのに約5.3万円。速さと安さのいいとこ取り</span></span></li>
+          <li><span class="n">3</span><span><b>京阪の隠し玉は野江</b><span class="t">京橋2分で、JRおおさか東線なら新大阪へ直通</span></span></li>
+        </ol>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>速さ優先なら守口市・河内小阪、家賃優先なら手前の各停駅です!</p></div>
+        <p class="fr-more"><a href="#rosen">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
+        <p class="fr-h">失敗しない3つのコツ</p>
+        <ol class="fr-ol">
+          <li><span class="n">1</span><span><b>各停の「本数」を確認する</b><span class="t">京阪・近鉄とも、各停は日中1時間に6本前後</span></span></li>
+          <li><span class="n">2</span><span><b>「準急が停まる駅」は使い分ける</b><span class="t">守口市と河内小阪は、準急停車なのに相場が控えめ</span></span></li>
+          <li><span class="n">3</span><span><b>相場の数字は「高めの目安」と割り切る</b><span class="t">新築・駅チカ寄りの表示。数千円〜1万円下で決まることも</span></span></li>
+        </ol>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃は「どの駅を選ぶか」でほぼ決まります!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+      </div>
+      </div>
+      <div class="fr-nav">
+        <button type="button" class="fr-btn fr-prev" aria-label="前の1枚へ" disabled>‹</button>
+        <span class="fr-pos"><span class="fr-dots" aria-hidden="true"><i class="fr-dot on"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i></span><span class="fr-cnt">1 / 5</span></span>
+        <button type="button" class="fr-btn fr-next">次:ランキング ›</button>
+      </div>
+    </section>
+    <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
+
+    <div class="cta-band tools2" id="fr-tools">
+      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
+      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <div class="t2">
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+      </div>
+    </div>
+
+    <p class="fr-sep"><span>ここから下は、くわしい説明です</span></p>
+    <p class="fr-cat"><span class="cat">レポート No.009|シリーズ第3弾</span></p>
+
     <p>京橋・なんばの1K相場は、<strong>8.0万円と7.1万円</strong>。そのわずか2〜4駅先に、<strong>約5.3万円</strong>で住める駅が隠れています。理由は、<strong>準急・急行が素通りする駅</strong>だから。第3弾は京阪本線・近鉄奈良線の狙い目9駅を、データで種明かしします。</p>
 
     <div class="cat-note">
@@ -199,13 +437,6 @@ h1,h2,h3,.cat-note .say,.cta-band .t,.series{word-break:auto-phrase}
       <span class="soon"><a href="shin-osaka-hokusetsu-eki.html" style="color:var(--orange);font-weight:700">第2弾:新大阪・北摂編</a></span><br>
       <span class="now">第3弾:京橋・なんば編(この記事)</span><br>
       <span class="soon"><a href="tennoji-abeno-eki.html" style="color:var(--orange);font-weight:700">第4弾:天王寺・あべの編</a></span>
-    </div>
-
-    <div class="toc">
-      <p>この記事でわかること</p>
-      <div class="toc-grid">
-        <a href="#shikumi">安くなる仕組み</a><a href="#checker">穴場駅チェッカー</a><a href="#rosen">路線別の狙いどころ</a><a href="#kotsu">3つのコツ</a><a href="#faq">よくある質問</a>
-      </div>
     </div>
 
     <h2 id="shikumi"><span class="kp">準急が止まらないと、</span><span class="kp">なぜ安い?</span></h2>
@@ -384,6 +615,85 @@ function render(){
   }).join("")+(all.length>LIM?'<button type="button" class="chip morebtn" onclick="more=!more;render()">'+(more?"▲ 閉じる":"▼ 残り"+(all.length-LIM)+"駅を見る")+'</button>':"");
 }
 chips();render();
+</script>
+<script>
+/* 枠の中の切りかえ。ここが動かなくても、上の名前を押せば その1枚に行ける作り */
+(function(){
+  var fr=document.querySelector('.fr'); if(!fr||!fr.querySelector) return;
+  var track=fr.querySelector('.fr-track'),
+      tabs=[].slice.call(fr.querySelectorAll('.fr-tab')),
+      ps=[].slice.call(fr.querySelectorAll('.fr-p')),
+      dots=[].slice.call(fr.querySelectorAll('.fr-dot')),
+      prev=fr.querySelector('.fr-prev'), next=fr.querySelector('.fr-next'), cnt=fr.querySelector('.fr-cnt'),
+      tools=document.getElementById('fr-tools'), cur=-1,
+      names=tabs.map(function(t){ return t.textContent; }),
+      chips=[].slice.call(fr.querySelectorAll('.fr-chip')),
+      byDest=[].slice.call(fr.querySelectorAll('[data-dest]:not(.fr-chip)')), dest='', home=-1,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      map=fr.querySelector('.fr-map iframe[data-src]'), mapAt=-1, aim=-1, idle=0;
+  fr.classList.add('js');
+  ps.forEach(function(p,k){ if(home<0&&p.querySelector('.fr-chip[aria-pressed]')) home=k; });   /* 選んだ結果が出る1枚 */
+  /* 地図(Googleマップ)は、ページを開いただけでは読みこまない。地図のある1枚へ向かったときに読みこむ。
+     aim=ボタンで飛んでいる先。ほかの1枚へ飛ぶ途中で地図の1枚を通りすぎるだけなら、読みこまない */
+  if(map){ ps.forEach(function(p,k){ if(p.contains(map)) mapAt=k; }); }
+  function loadMap(){ if(map&&!map.getAttribute('src')) map.setAttribute('src',map.getAttribute('data-src')); }
+  function show(i){
+    if(!(i>=0&&i<ps.length)||i===cur) return; cur=i;   /* 数にならない値は相手にしない */
+    tabs.forEach(function(t,k){ if(k===i) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current'); });
+    dots.forEach(function(d,k){ d.classList.toggle('on',k===i); });
+    cnt.textContent=(i+1)+' / '+ps.length;
+    prev.disabled=(i===0);
+    next.textContent=(i===ps.length-1&&tools)?'2つのツールへ ↓':'次:'+names[i+1]+' ›';
+  }
+  function go(i){
+    i=Math.max(0,Math.min(ps.length-1,i));
+    if(i===mapAt){ aim=-1; loadMap(); } else aim=i;
+    track.scrollTo({left:i*track.clientWidth,behavior:calm?'auto':'smooth'});
+    if(calm) show(i);
+  }
+  var waiting=0, hold=0;
+  track.addEventListener('scroll',function(){
+    clearTimeout(idle);
+    idle=setTimeout(function(){ aim=-1; if(cur===mapAt) loadMap(); },180);      /* 動きが止まったとき、地図の1枚にいれば読みこむ */
+    if(waiting||hold) return;
+    waiting=requestAnimationFrame(function(){
+      waiting=0; var w=track.clientWidth; if(!w||hold) return;
+      var x=track.scrollLeft/w;
+      show(Math.max(0,Math.min(ps.length-1,Math.round(x))));
+      if(aim<0&&mapAt>=0&&Math.abs(x-mapAt)<0.97) loadMap();      /* 指でめくりはじめて、地図の1枚が見えてきたとき */
+    });
+  },{passive:true});
+  tabs.forEach(function(t,k){ t.addEventListener('click',function(e){ e.preventDefault(); go(k); }); });
+  prev.addEventListener('click',function(){ go(cur-1); });
+  next.addEventListener('click',function(){
+    if(cur===ps.length-1&&tools){ tools.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}); }
+    else go(cur+1);
+  });
+  /* 選ぶボタン:押すと、data-dest が同じ部品だけを見せる。結果の1枚の外で押したときは、選んでそのまま結果の1枚へ行く */
+  function pick(k){
+    dest=k;
+    chips.forEach(function(c){ if(c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed',c.getAttribute('data-dest')===dest?'true':'false'); });
+    byDest.forEach(function(e){ e.hidden=(e.getAttribute('data-dest')!==dest); });
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      var k=c.getAttribute('data-dest'), f=fr.getAttribute('data-sync');
+      pick(k);
+      if(f&&typeof window[f]==='function'){ try{ window[f](parseFloat(k)); }catch(e){} }   /* 本文のチェッカーも同じにする */
+      if(home>=0&&!ps[home].contains(c)) go(home);
+    });
+  });
+  /* 画面の向きや幅が変わっても、見ていた1枚のままにする。
+     幅が同じときは何もしない(スマホで上下に動かすと、アドレスバーの出入りでも この合図が来る。
+     そこで元の1枚に戻すと、名前を押して切りかえている途中の動きを止めてしまう) */
+  var lastW=track.clientWidth;
+  window.addEventListener('resize',function(){
+    var w0=track.clientWidth; if(!(cur>=0)||!w0||w0===lastW) return;
+    lastW=w0; hold=1;
+    requestAnimationFrame(function(){ var w=track.clientWidth; if(w) track.scrollLeft=cur*w; requestAnimationFrame(function(){ hold=0; }); });
+  });
+  show(0);
+})();
 </script>
 </body>
 </html>

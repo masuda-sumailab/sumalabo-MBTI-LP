@@ -371,6 +371,10 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(max-width:359px){.fr-t.ik td.y{font-size:13px}.fr-t.ik tr.sum td.y{font-size:14px}.fr-t.ik tr.sum td.s{font-size:13px}.fr-t.ik td.r b{font-size:13px}}
 @media(min-width:680px){.fr-t.ik tbody td{height:54px}.fr-t.ik td.y{font-size:16px}.fr-t.ik tr.sum td.y{font-size:18px}.fr-t.ik tr.sum td.s{font-size:16px}.fr-t.ik td.r b{font-size:16px}}
 </style>
+<style>
+/* 本文のねこの吹き出し:長い言葉があっても、せまい画面で右にはみ出さない(入りきらないときだけ、言葉の途中で折り返す) */
+.cat-note .say{overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 
@@ -685,34 +689,6 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談</a>
 </div>
 
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "家賃は手取りの何割が目安?|「3割」はもう古い——大阪の相場で考える現実的な割合と、手取り別の家賃上限早見表【2026年版】", "datePublished": "2026-10-08", "dateModified": "2026-10-08", "author": {"@type": "Organization", "name": "住まらぼ 大阪福島店"}, "publisher": {"@type": "Organization", "name": "AS-PARTNERS株式会社"}, "mainEntityOfPage": "https://sumalabo-mbti-lp.vercel.app/articles/yachin-tedori-nanwari.html"}
-</script>
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "家賃は手取りの「3分の1」でもいいですか?", "acceptedAnswer": {"@type": "Answer", "text": "3分の1は約33%で、3.5割とほぼ同じ。大阪の相場なら現実的な上限です。ただし「手取り−家賃−生活費9万円」で貯金が2万円以上残るか、を必ず確かめてください。手取り18万円なら家賃6万円で残り3万円——成り立ちます。手取り15万円で5万円だと残り1万円——かなり苦しくなります。"}}, {"@type": "Question", "name": "家賃が手取りの半分になってしまいます。無理ですか?", "acceptedAnswer": {"@type": "Answer", "text": "そのままだと貯金が残りにくいですが、引っ越し自体をやめる必要はありません。手取り18万円で家賃9万円なら、残り9万円がそのまま生活費で消える計算——そこで、住みたい街の1〜2駅外側へずらす(同じ通勤時間で1〜2万円下がる駅が大阪にはあります)か、家賃補助・借上げ社宅など会社の制度で実質の負担を下げる。この2つで「半分」は「4割以下」に戻せます。"}}, {"@type": "Question", "name": "東京と大阪で、目安の割合は違いますか?二人暮らしは?", "acceptedAnswer": {"@type": "Answer", "text": "考え方は同じ(手取り−家賃−生活費=貯金の余力)ですが、東京は相場が高いため同じ3割で選べる駅が限られ、4割近くなる人も珍しくありません。大阪は3〜3.5割で主要駅の圏内に届くのが強みです。二人暮らしは世帯の手取りの2.5〜3割が目安——家賃以外の生活費が一人暮らしの1.6倍ほどかかるためです。"}}]}
-</script>
-<script>
-var T=18,MODE="tedori",G=20;
-function tedoriOf(g){return Math.round(g*0.8*10)/10;}
-function chips(){
-  var modeBtns='<span class="ln" style="margin-right:6px">基準:</span>'+[["tedori","手取りで選ぶ"],["gross","総支給(額面)で選ぶ"]].map(function(m){return '<button type="button" class="chip'+(m[0]===MODE?" on":"")+'" onclick="pm(\''+m[0]+'\')">'+m[1]+'</button>';}).join("");
-  var vals=MODE==="tedori"?[14,16,18,20,23,26,30]:[18,20,22,24,26,28,30,35];
-  var cur=MODE==="tedori"?T:G;
-  var lab=MODE==="tedori"?"手取り:":"総支給:";
-  document.getElementById("chips").innerHTML=modeBtns+'<div style="margin-top:8px"><span class="ln" style="margin-right:6px">'+lab+'</span>'+vals.map(function(v){return '<button type="button" class="chip'+(v===cur?" on":"")+'" onclick="pv('+v+')">'+v+'万</button>';}).join("")+'</div>';
-}
-function pm(m){MODE=m;if(MODE==="gross"){T=tedoriOf(G);}chips();render();}
-function pv(v){if(MODE==="tedori"){T=v;}else{G=v;T=tedoriOf(G);}chips();render();}
-function f(x){return (Math.round(x*10)/10).toLocaleString();}
-function render(){
-  var r30=T*0.3,r35=T*0.35,r40=T*0.4,r50=T*0.5;
-  function card(label,rent,badge,hi){var left=T-rent-9;var j=left>=2?"◎ 貯金"+f(left)+"万円が残る。この家賃で行ける":(left>=0?"○ 貯金"+f(left)+"万円。1駅ずらすと余裕が出る":"△ "+f(-left)+"万円足りない。1〜2駅ずらすか、会社の家賃補助で届く");return '<div class="eki"'+(hi?' style="border-color:var(--orange)"':'')+'><div class="top"><span class="name">'+label+'</span><span class="badge">'+badge+'</span></div><div class="row2"><span class="yen">家賃の上限 <b>'+f(rent)+'万円</b></span></div><div class="say2">'+j+'(手取り'+f(T)+'万−家賃'+f(rent)+'万−生活費9万)</div></div>';}
-  var head=MODE==="tedori"?("手取り"+T+"万円(総支給なら約"+f(T/0.8)+"万円)の目安"):("総支給"+G+"万円 → 手取り約"+f(T)+"万円(約8割)の目安");
-  document.getElementById("cnt").textContent=head;
-  document.getElementById("list").innerHTML=(MODE==="gross"?'<div class="eki" style="background:#FDF3EA"><div class="top"><span class="name">総支給'+G+'万円の手取り</span><span class="badge">換算</span></div><div class="row2"><span class="yen"><b>約'+f(T)+'万円</b></span></div><div class="say2">社会保険料と税で約2割引かれる目安。手取りは給与明細の「差引支給額」で確認を</div></div>':'')+card("3割",r30,"堅実",false)+card("3.5割",r35,"現実的な上限",true)+card("4割(背伸び)",r40,"背伸びは5,000円まで",false)+card("5割(半分)",r50,"工夫次第",false);
-}
-chips();render();
-</script>
 <script>
 /* 枠の中の切りかえ。ここが動かなくても、上の名前を押せば その1枚に行ける作り */
 (function(){

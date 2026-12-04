@@ -179,6 +179,198 @@ details.col[open] summary{margin-bottom:6px}
 <style>.toc ol{margin:0;padding:0 0 0 1.6em;list-style:decimal}.toc ol li{margin:7px 0;line-height:1.55;padding-left:2px}.toc ol a{color:var(--text,#4A392C);text-decoration:underline;text-underline-offset:3px}.toc .toc-title{font-weight:700;margin-bottom:8px;font-size:14px}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "手取り22万円の家賃はいくらまで?|大阪の一人暮らしなら上限7.7万・貯金5.3万。市内のど真ん中に住むか、貯金を取るか——生活レベル別の住み方【2026年版】", "datePublished": "2026-10-25", "dateModified": "2026-10-25", "author": {"@type": "Organization", "name": "住まらぼ 大阪福島店"}, "publisher": {"@type": "Organization", "name": "AS-PARTNERS株式会社"}, "mainEntityOfPage": "https://sumalabo-mbti-lp.vercel.app/articles/tedori-22man-hitorigurashi.html"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "手取り22万円の家賃はいくらまでが目安ですか?", "acceptedAnswer": {"@type": "Answer", "text": "大阪なら、上限は手取りの3.5割で7.7万円、背伸びは5,000円までの8.2万円です。生活費9万円(食費4.0・水道光熱1.0・通信0.8・日用品0.5・交際2.7)を引いても貯金5.3万円が残ります。3割の6.6万円にすると貯金6.4万円。4割の8.8万円でも数字の上では貯金4.2万円が残りますが、家賃は一度上げると下げにくい固定費なので、店頭では3.5割を上限にしています。"}}, {"@type": "Question", "name": "手取り22万円の一人暮らし、生活レベルはどのくらいですか?", "acceptedAnswer": {"@type": "Answer", "text": "大阪なら3つの暮らし方から選べます。①市内中心派:家賃7.7万円で淀屋橋・本町・心斎橋・北浜あたりの1Kに住み、貯金5.3万円。②遊び派:家賃6.6万円(3割)で主要駅の隣に住み、外食中心でも貯金4.9万円。③貯金派:家賃5.5万円で1駅外側に住み、自炊中心で貯金8.5万円(年約102万円)。どれを選んでも貯金2万円以上の◎になる——それが手取り22万円の生活レベルです。"}}, {"@type": "Question", "name": "手取り22万円で一人暮らしはきついですか?", "acceptedAnswer": {"@type": "Answer", "text": "大阪なら、ほとんどの場合きつくありません。きつくなるのは2つ以上が重なったときで、例えば家賃4割(8.8万円)・外食派・交際費4万円なら貯金1.4万円、家賃3.5割でも外食派で車を持つと-0.2万円でマイナスになります。車を持つなら家賃7.0万円以下(半々で貯金2万円)が目安です。手取り21万円なら上限7.3万円・貯金4.7万円、23万円なら8.0万円・6.0万円です。"}}]}</script>
+<style>
+/* ===== 枠の中で切りかえる形 ===== */
+.fr [hidden]{display:none!important}
+.fr-neko{display:flex;gap:8px;align-items:center;margin-top:10px}
+.fr-neko i{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff url("data:image/png;base64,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") center/cover no-repeat}
+.fr-p .fr-neko p{position:relative;background:#FBF3F7;border-radius:12px;padding:6px 11px;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink);min-width:0}
+.fr-neko p:before{content:"";position:absolute;left:-4px;top:50%;width:9px;height:9px;margin-top:-4.5px;background:#FBF3F7;transform:rotate(45deg)}
+.fr-chips{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.fr:not(.js) .fr-chips{display:none}
+.fr-chips-l{font-size:12px;font-weight:700;color:var(--ink-soft);margin-right:2px;white-space:nowrap}
+.fr-chip{font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1;color:var(--apricot);background:#fff;border:1.5px solid #F0C9A8;border-radius:99px;padding:0 13px;min-height:36px;cursor:pointer;white-space:nowrap}
+.fr-chip[aria-pressed="true"]{background:var(--apricot);border-color:var(--apricot);color:#fff}
+#fr-4 .fr-chips{margin:0 0 10px}
+#fr-4 .fr-chips-l{font-family:var(--font-display);font-weight:900;font-size:16px;color:var(--ink);margin-right:4px}
+.fr-t tr.dim td{opacity:.5}
+.crumb{margin-top:14px}
+.article-head.fr-head{padding:10px 0 2px}
+.article-body p.fr-cat{margin:0 0 10px}
+.fr-cat .cat{margin-bottom:0}
+.fr-head h1{margin-bottom:10px;line-height:1.4}
+.fr-head h1 .fr-sub{display:block;font-size:.58em;line-height:1.55;color:var(--ink-soft);font-weight:700;margin-top:6px}
+.article-body h2{scroll-margin-top:80px}
+.fr{background:#fff;border:2px solid var(--marker);border-radius:18px;box-shadow:0 5px 0 rgba(74,52,85,.07);margin:4px 0 8px;overflow:hidden;scroll-margin-top:76px}
+.fr-tabs{display:flex;gap:4px;padding:8px 8px 0}
+.fr-tab{flex:1 1 auto;text-align:center;white-space:nowrap;font-family:var(--font-display);font-weight:700;font-size:clamp(11px,3.35vw,13.5px);line-height:1;padding:11px 4px 10px;border-radius:10px 10px 0 0;color:var(--ink-soft);background:#F7EEF3;text-decoration:none}
+.fr-tab[aria-current="true"]{background:var(--orange);color:#fff}
+.fr-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-top:2px solid var(--orange);outline-offset:-3px}
+.fr-track::-webkit-scrollbar{display:none}
+.fr-p{scroll-snap-align:start;scroll-snap-stop:always;min-width:0;padding:14px 14px 4px;display:flex;flex-direction:column;word-break:auto-phrase;text-wrap:pretty}
+.fr-p p{margin:0}
+.fr .fr-h{font-family:var(--font-display);font-weight:900;font-size:16px;line-height:1.45;margin:0 0 10px;color:var(--ink)}
+.fr .fr-more{margin-top:auto;padding-top:10px;text-align:right;font-size:12.5px}
+.fr .fr-more a{color:var(--orange);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.fr .fr-foot{font-size:14px;font-weight:700;color:var(--ink);margin-top:13px}
+.fr .fr-cap{font-size:10.5px;line-height:1.5;color:var(--ink-soft);margin-top:6px}
+.fr-ol{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.fr-ol li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;align-items:start;line-height:1.55}
+.fr-ol .n{width:24px;height:24px;border-radius:50%;background:var(--apricot);color:#fff;font-family:var(--font-display);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.fr-ol b{display:block;font-size:15.5px;color:var(--ink)}
+.fr-ol .t{display:block;font-size:13.5px;color:var(--ink-soft)}
+.fr-dl{margin:0}
+.fr-dl div{display:grid;grid-template-columns:7.3em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.5}
+.fr-dl div:first-child{padding-top:0}
+.fr-dl div:last-child{border-bottom:none;padding-bottom:0}
+.fr-dl dt{font-weight:700;color:var(--ink)}
+.fr-dl dd{margin:0;color:var(--ink-soft)}
+.fr-dl dd b{color:var(--ink)}
+.fr-mw{display:flex;flex-direction:column;gap:9px;flex:1 1 auto}
+.fr-side{min-width:0}
+.fr-map{position:relative;flex:1 1 142px;min-height:142px;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:#EEF1EC}
+.fr-map:before{content:"地図を読みこんでいます";position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-soft)}
+.fr-map iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;display:block}
+.fr-map-link{display:none}
+.fr:not(.js) .fr-map{flex:none;min-height:0;border:none;background:none;border-radius:0;overflow:visible}
+.fr:not(.js) .fr-map:before,.fr:not(.js) .fr-map iframe{display:none}
+.fr:not(.js) .fr-map-link{display:inline-block;font-size:13px;font-weight:700;color:var(--orange);text-decoration:underline;text-underline-offset:3px}
+#fr-2 .fr-dl div{padding:6px 0;font-size:13px}
+#fr-2 .fr-dl div:first-child{padding-top:0}
+#fr-2 .fr-dl div:last-child{padding-bottom:0}
+#fr-2 .fr-neko{display:none}
+.fr-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fr-tile{background:#FFF8F0;border:1.5px solid #F3D9BE;border-radius:12px;padding:12px 6px 11px;text-align:center;display:flex;flex-direction:column;min-width:0}
+.fr-tile .k{font-size:12px;font-weight:700;color:#7A6752;line-height:1.4}
+.fr-tile .v{font-family:var(--font-display);font-weight:900;font-size:32px;line-height:1.25;color:var(--apricot);white-space:nowrap}
+.fr-tile .v small{font-size:.48em;margin:0 1px}
+.fr-tile .d{font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-radius:0;font-size:13px;margin:0;overflow:visible}
+.fr-t thead th{background:transparent;color:var(--ink-soft);font-size:11px;font-weight:700;line-height:1.3;padding:0 4px 4px;border-bottom:1.5px solid var(--line);text-align:center;white-space:nowrap}
+.fr-t thead th:first-child{text-align:left;padding-left:8px}
+.fr-t td{padding:6px 4px;border-bottom:1px dashed var(--line);line-height:1.3;vertical-align:middle;text-align:center;white-space:nowrap;color:var(--ink)}
+.fr-t td:first-child{text-align:left;padding-left:8px}
+.fr-t tbody tr:last-child td{border-bottom:none}
+.fr-t tbody td{height:32px}
+.fr-t tbody tr.me td{height:45px}   /* 通勤先を変えても、枠の高さが動かないように行の高さをそろえる */
+.fr-t tr,.fr-t tr:nth-child(even){background:transparent}
+.fr-t tr.me,.fr-t tr.me:nth-child(even){background:#FDF3EA}
+.fr-t b{font-size:13.5px;color:var(--ink)}
+.fr-t td.mn b{color:var(--apricot);font-family:var(--font-display);font-size:14.5px}
+.fr-t .sm{display:block;font-size:10.5px;color:#7A6752}
+.fr-t .sm.in{display:inline;margin-left:1px}
+.fr-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 10px}
+.fr:not(.js) .fr-nav{display:none}
+.fr-btn{font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:0 14px;min-height:40px;min-width:84px;cursor:pointer;white-space:nowrap}
+.fr-btn.fr-next{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 3px 0 #8E4397;min-width:118px}
+.fr-btn.fr-prev{min-width:40px;width:40px;padding:0;font-size:18px}
+.fr-btn:disabled{opacity:.35;box-shadow:none;cursor:default}
+.fr-pos{display:flex;align-items:center;gap:8px;min-width:0}
+.fr-dots{display:flex;gap:5px;align-items:center}
+.fr-dot{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .2s}
+.fr-dot.on{background:var(--orange);width:18px}
+.fr-cnt{font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
+.article-body p.fr-hint{font-size:12px;color:var(--ink-soft);text-align:center;margin:0 0 4px}
+.cta-band.tools2#fr-tools{margin:14px 0 8px;scroll-margin-top:76px}
+.article-body p.fr-sep{display:flex;align-items:center;gap:10px;margin:28px 0 16px;font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--ink-soft)}
+.fr-sep:before,.fr-sep:after{content:"";flex:1;height:1.5px;background:var(--line)}
+@media(max-width:359px){.fr-p{padding:12px 10px 4px}.fr-tabs{padding:6px 6px 0;gap:3px}.fr-btn.fr-next{min-width:104px;padding:0 10px}.fr-cnt{display:none}.fr-chip{padding:0 10px;font-size:12.5px}.fr-p .fr-neko p{font-size:12px}.fr-dl div{grid-template-columns:7.2em minmax(0,1fr);font-size:12.5px;padding:8px 0}.fr-t{font-size:12px}.fr-t b{font-size:12.5px}.fr-t td.mn b{font-size:13.5px}.fr-t .sm{font-size:10px}.fr-t td,.fr-t thead th{padding-left:2px;padding-right:2px}.fr-tile{padding:9px 4px 8px}.fr-tile .v{font-size:26px}.fr-ol{gap:10px}.fr-ol b{font-size:14px}.fr-ol .t{font-size:12.5px}#fr-2 .fr-dl div{font-size:12px;grid-template-columns:7.1em minmax(0,1fr);gap:6px;padding:6px 0}}
+@media(max-width:374px){#fr-4 .fr-chips-l{font-size:14px}.fr-chip{padding:0 10px}}
+@media(max-width:339px){#fr-4 .fr-chips-l{font-size:13px;margin-right:0}.fr-chip{font-size:12px;padding:0 8px}.fr-chips{gap:5px}}
+@media(min-width:680px){.fr-p{padding:20px 24px 6px}.fr .fr-h{font-size:18px}.fr-ol b{font-size:16.5px}.fr-ol .t{font-size:14.5px}.fr-dl div{font-size:15px;grid-template-columns:9em minmax(0,1fr)}.fr-tiles{grid-template-columns:repeat(4,1fr)}.fr-t{font-size:14.5px}.fr-t b{font-size:15px}.fr-t td.mn b{font-size:16px}.fr-t .sm{font-size:12px}.fr-t thead th{font-size:12.5px}.fr-t td{padding:8px 4px}.fr-nav{padding:10px 16px 14px}.fr .fr-cap{font-size:12px}}
+@media(min-width:768px){.fr-mw{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}.fr-mw .fr-map{order:2;height:auto;min-height:230px}.fr-side{order:1;display:flex;flex-direction:column}.fr-side .fr-dl{flex:1 1 auto;display:grid;grid-auto-rows:1fr}#fr-2 .fr-dl div,#fr-2 .fr-dl div:first-child,#fr-2 .fr-dl div:last-child{padding:7px 0;font-size:14.5px;align-items:center;grid-template-columns:7.3em minmax(0,1fr)}#fr-2 .fr-neko{display:flex;margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.fr-dot{transition:none}}
+</style>
+<style>
+/* 「2つのツール」の部品(駅の記事と同じ) */
+.cta-band.tools2{padding:30px 16px 26px}
+.cta-band.tools2 p.t{word-break:auto-phrase;text-wrap:balance;padding:0 4px}
+.cta-band.tools2 p.s{word-break:auto-phrase;margin-bottom:16px;padding:0 4px}
+.t2{display:grid;gap:10px;margin:0 0 16px;text-align:left;word-break:auto-phrase}
+.t2:last-child{margin-bottom:0}
+.t2 a{display:grid;grid-template-columns:42px minmax(0,1fr) auto;column-gap:8px;align-items:center;background:#fff;border-radius:14px;padding:12px 10px;text-decoration:none;color:#4A392C;transition:transform .15s ease}
+.t2 a:hover{transform:translateY(-2px)}
+.t2 img{grid-row:1 / span 3;width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #F3D9BE;background:#fff}
+.t2 .q{grid-column:2;font-size:11px;font-weight:700;color:#C9611A;line-height:1.4;white-space:nowrap}
+.t2 b{grid-column:2;font-family:var(--font-display);font-weight:900;font-size:clamp(12.5px,4vw,16px);line-height:1.35;white-space:nowrap}
+.t2 .d{grid-column:2;font-size:11.5px;color:#7A6752;line-height:1.5;margin-top:1px}
+.t2 .tm{grid-column:3;grid-row:1 / span 3;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,#DE6E3C,#D96820);border-radius:99px;padding:7px 9px;white-space:nowrap}
+.t2 .tm i{font-style:normal}
+@media(max-width:374px){.t2 a{grid-template-columns:36px minmax(0,1fr) auto;column-gap:6px;padding:12px 8px}.t2 img{width:36px;height:36px}.t2 .tm i{display:none}.cta-band.tools2{padding-left:12px;padding-right:12px}}
+.ph{display:inline-block}
+</style>
+<style>
+/* ===== 枠の中:駅で一人暮らしの記事 ===== */
+.fr-head h1 .fr-sub .kp{display:inline}
+.fr-side .fr-ol{gap:8px}
+.fr-side .fr-ol li{line-height:1.45}
+.fr-side .fr-ol b{font-size:14px}
+.fr-side .fr-ol .t{font-size:12.5px}
+#fr-2 .fr-neko{display:none}
+.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fr-tiles.n3 .fr-tile{padding:10px 4px 9px}
+.fr-tiles.n3 .fr-tile .v{font-size:26px}
+.fr-tiles.n3 .fr-tile .d{font-size:11px}
+.fr-bud{min-height:182px}
+.fr-t.bud{table-layout:fixed}
+.fr-t.bud thead th:nth-child(1){width:34%}
+.fr-t.bud thead th:nth-child(2){width:30%;text-align:left}
+.fr-t.bud thead th:last-child{text-align:right;padding-right:6px}
+.fr-t.bud tbody td{height:32px;overflow:hidden}
+.fr-t.bud td.y{text-align:left;white-space:normal;word-break:normal;line-height:1.15;padding-top:1px;padding-bottom:1px}
+.fr-t.bud td.y .up{display:inline-block;font-size:10.5px;color:var(--apricot);font-weight:700;margin-left:3px}
+.fr-t.bud td.to{font-size:11.5px;color:var(--ink-soft);text-align:right;padding-right:6px;text-overflow:ellipsis}
+.fr-t.bud td.lg{white-space:normal;padding-top:1px;padding-bottom:1px;font-size:11px;line-height:1.2}
+.fr-t.bud td.nm.lg b,.fr-t.bud td.to.lg span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:11px;line-height:1.2;word-break:normal;line-break:anywhere}
+.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:10.5px}
+.fr-t.bud tr.own,.fr-t.bud tr.own:nth-child(even){background:#FDF3EA}
+.fr-t.bud td.none{text-align:left;white-space:normal;font-size:12.5px;color:var(--ink-soft);height:auto;padding:10px 8px}
+#fr-3 .fr-neko{min-height:49px}
+#fr-3 .fr-chips{margin:0 0 8px}
+#fr-1 .fr-chips,#fr-3 .fr-chips{flex-wrap:nowrap;gap:5px}
+#fr-1 .fr-chip,#fr-3 .fr-chip{flex:1 1 0;min-width:0;max-width:96px;padding:0 2px}
+@media(max-width:374px){.fr-t.bud td.y .up{font-size:10px;margin-left:1px}}
+@media(max-width:359px){.fr-t.bud td.to{font-size:10.5px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:10.5px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:10px}.fr-side .fr-ol b{font-size:13px}.fr-side .fr-ol .t{font-size:12px}.fr-tiles.n3 .fr-tile .v{font-size:22px}}
+@media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
+@media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
+</style>
+<style>
+/* 手取り別の記事の枠(駅の記事の枠の見た目に、足す分) */
+#fr-2 .fr-neko{display:flex;margin-top:10px}
+.fr-t.uc{table-layout:fixed}
+.fr-t.uc thead th{text-align:right;padding-right:10px}
+.fr-t.uc thead th:first-child{width:36%;text-align:left}
+.fr-t.uc tbody td{height:29px;text-align:right;padding:0 10px 0 2px}
+.fr-t.uc tbody td:first-child{text-align:left;padding-left:8px;font-weight:700}
+.fr-t.uc tr.sum,.fr-t.uc tr.sum:nth-child(even){background:#FDF3EA}
+.fr-t.uc tr.sum td{font-family:var(--font-display);font-weight:900;color:var(--apricot);font-size:14px}
+.fr-t.uc tr.sum td:first-child{font-family:inherit;color:var(--ink);font-size:inherit;font-weight:700}
+.fr-t.uc .ok{font-size:10.5px;margin-left:1px}
+.fr-t.bud td.to{font-size:12.5px;color:var(--ink)}
+#fr-5 .fr-tiles.n3 .fr-tile .d{margin-top:2px}
+@media(max-width:359px){.fr-t.uc thead th,.fr-t.uc tbody td{padding-right:5px}.fr-t.uc tr.sum td{font-size:13px}}
+@media(min-width:680px){.fr-t.uc tbody td{height:34px}.fr-t.uc tr.sum td{font-size:16px}.fr-t.bud td.to{font-size:14px}}
+</style>
+<style>
+/* 2枚目:家賃はいくらまで(3割・3.5割・4割) */
+.fr-t.ik{table-layout:fixed}
+.fr-t.ik thead th{vertical-align:bottom;padding:0 2px 4px}
+.fr-t.ik thead th:nth-child(1){width:24%;text-align:left;padding-left:8px}
+.fr-t.ik thead th:nth-child(2){width:19%}
+.fr-t.ik thead th.g{border-bottom:1px dashed var(--line);padding-bottom:3px}
+.fr-t.ik thead tr:nth-child(2) th,.fr-t.ik thead tr:nth-child(2) th:first-child{width:19%;text-align:center;padding:3px 2px 4px}
+.fr-t.ik tbody td{height:46px;padding:0 2px}
+.fr-t.ik tbody td:first-child{padding-left:8px}
+.fr-t.ik td.r b{font-size:14px}
+.fr-t.ik td.y{font-family:var(--font-display);font-weight:700;font-size:14px}
+.fr-t.ik .ok{font-size:10.5px;margin-left:1px}
+.fr-t.ik tr.sum,.fr-t.ik tr.sum:nth-child(even){background:#FDF3EA}
+.fr-t.ik tr.sum td.y{font-weight:900;font-size:15.5px;color:var(--apricot)}
+.fr-t.ik tr.sum td.s{font-family:var(--font-display);font-weight:900;color:var(--apricot);font-size:14px}
+.fr-t.ik .sm{color:var(--apricot);font-weight:700}
+@media(max-width:359px){.fr-t.ik td.y{font-size:13px}.fr-t.ik tr.sum td.y{font-size:14px}.fr-t.ik tr.sum td.s{font-size:13px}.fr-t.ik td.r b{font-size:13px}}
+@media(min-width:680px){.fr-t.ik tbody td{height:54px}.fr-t.ik td.y{font-size:16px}.fr-t.ik tr.sum td.y{font-size:18px}.fr-t.ik tr.sum td.s{font-size:16px}.fr-t.ik td.r b{font-size:16px}}
+</style>
 </head>
 <body>
 
@@ -196,12 +388,85 @@ details.col[open] summary{margin-bottom:6px}
 <div class="wrap">
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 手取り22万円の家賃はいくらまで?</p>
 
-  <div class="article-head">
-    <span class="cat">レポート No.056|お金のレポート(手取り別⑤)</span>
-    <h1><span class="kp">手取り22万円の家賃はいくらまで?</span><br><span class="kp">大阪の一人暮らしなら上限7.7万・貯金5.3万。</span><span class="kp">市内のど真ん中に住むか、貯金を取るか——生活レベル別の住み方</span></h1>
+  <div class="article-head fr-head">
+    <h1><span class="kp">手取り22万円の家賃はいくらまで?</span><span class="fr-sub"><span class="kp">大阪の一人暮らしなら上限7.7万・貯金5.3万。</span><span class="kp">市内のど真ん中に住むか、貯金を取るか——生活レベル別の住み方</span></span></h1>
   </div>
 
   <div class="article-body">
+    <section class="fr" id="hayawakari" aria-label="この記事の早わかり(5枚)">
+      <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">家賃</a><a class="fr-tab" href="#fr-3">住める駅</a><a class="fr-tab" href="#fr-4">住み方</a><a class="fr-tab" href="#fr-5">場合別</a></nav>
+      <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
+      <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
+        <p class="fr-h">この記事の結論</p>
+        <ol class="fr-ol">
+          <li><span class="n">1</span><span><b>家賃の上限は7.7万円</b><span class="t">手取りの3.5割。背伸びしても8.2万円まで</span></span></li>
+          <li><span class="n">2</span><span><b>どの暮らし方でも、貯金が残る</b><span class="t">半々で月5.3万円。外食派でも3.8万円</span></span></li>
+          <li><span class="n">3</span><span><b>市内のど真ん中が、射程に入る</b><span class="t">淀屋橋・本町・心斎橋・北浜など</span></span></li>
+        </ol>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>通勤先を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-chips" role="group" aria-label="通勤先をえらぶ"><button type="button" class="fr-chip" data-dest="d1">梅田</button><button type="button" class="fr-chip" data-dest="d2">なんば</button><button type="button" class="fr-chip" data-dest="d3">天王寺</button><button type="button" class="fr-chip" data-dest="d4">新大阪</button><button type="button" class="fr-chip" data-dest="d5">京橋</button></div>
+        <p class="fr-more"><a href="#ikura">家賃の目安を表で見る ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-2" aria-label="家賃(2枚目/5枚)">
+        <p class="fr-h">手取り22万円の家賃はいくらまで?</p>
+        <table class="fr-t ik">
+          <thead><tr><th rowspan="2">家賃の割合</th><th rowspan="2">家賃</th><th colspan="3" class="g">貯金の余力</th></tr>
+          <tr><th>自炊派</th><th>半々</th><th>外食派</th></tr></thead>
+          <tbody><tr><td class="r"><b>3割</b></td><td class="y">6.6万</td><td class="s">7.4万<span class="ok">◎</span></td><td class="s">6.4万<span class="ok">◎</span></td><td class="s">4.9万<span class="ok">◎</span></td></tr><tr class="sum"><td class="r"><b>3.5割</b><span class="sm">上限</span></td><td class="y">7.7万</td><td class="s">6.3万<span class="ok">◎</span></td><td class="s">5.3万<span class="ok">◎</span></td><td class="s">3.8万<span class="ok">◎</span></td></tr><tr><td class="r"><b>4割</b></td><td class="y">8.8万</td><td class="s">5.2万<span class="ok">◎</span></td><td class="s">4.2万<span class="ok">◎</span></td><td class="s">2.7万<span class="ok">◎</span></td></tr></tbody></table>
+        <p class="fr-cap">貯金の余力=手取り−家賃−生活費。2万円以上で◎</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃は、一度上げると下げにくい固定費。上限は3.5割に!</p></div>
+        <p class="fr-more"><a href="#ikura">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-3" aria-label="住める駅(3枚目/5枚)">
+        <p class="fr-h">家賃7.7万円で住める駅</p>
+        <div class="fr-chips" role="group" aria-label="通勤先をえらぶ"><button type="button" class="fr-chip" data-dest="d1" aria-pressed="true">梅田</button><button type="button" class="fr-chip" data-dest="d2" aria-pressed="false">なんば</button><button type="button" class="fr-chip" data-dest="d3" aria-pressed="false">天王寺</button><button type="button" class="fr-chip" data-dest="d4" aria-pressed="false">新大阪</button><button type="button" class="fr-chip" data-dest="d5" aria-pressed="false">京橋</button></div>
+        <div class="fr-bud"><table class="fr-t bud">
+          <thead><tr><th>駅</th><th>家賃</th><th><span data-dest="d1">梅田まで</span><span data-dest="d2" hidden>なんば・本町まで</span><span data-dest="d3" hidden>天王寺まで</span><span data-dest="d4" hidden>新大阪・江坂まで</span><span data-dest="d5" hidden>京橋まで</span></th></tr></thead>
+          <tbody data-dest="d1"><tr><td class="nm"><b>1. 福島</b></td><td class="y">6.5万</td><td class="to">2分</td></tr><tr><td class="nm"><b>2. 南森町</b></td><td class="y">6.7万</td><td class="to">2分</td></tr><tr><td class="nm"><b>3. 十三</b></td><td class="y">6.0万</td><td class="to">3分</td></tr><tr><td class="nm lg"><b>4. 野田・野田阪神</b></td><td class="y">6.5万</td><td class="to">3分</td></tr><tr><td class="nm"><b>5. 塚本</b></td><td class="y">5.9万</td><td class="to">4分</td></tr></tbody><tbody data-dest="d2" hidden><tr><td class="nm"><b>1. 本町</b></td><td class="y">7.3万</td><td class="to">この駅</td></tr><tr><td class="nm"><b>2. 阿波座</b></td><td class="y">6.6万</td><td class="to">2分</td></tr><tr><td class="nm"><b>3. 北浜</b></td><td class="y">7.0万</td><td class="to">2分</td></tr><tr><td class="nm"><b>4. 九条</b></td><td class="y">6.1万</td><td class="to">4分</td></tr><tr><td class="nm"><b>5. 弁天町</b></td><td class="y">6.0万</td><td class="to">5分</td></tr></tbody><tbody data-dest="d3" hidden><tr><td class="nm"><b>1. 天王寺</b></td><td class="y">6.1万</td><td class="to">この駅</td></tr><tr><td class="nm"><b>2. 昭和町</b></td><td class="y">5.8万</td><td class="to">2分</td></tr><tr><td class="nm"><b>3. 桃谷</b></td><td class="y">5.8万</td><td class="to">3分</td></tr><tr><td class="nm"><b>4. 西田辺</b></td><td class="y">5.4万</td><td class="to">4分</td></tr><tr><td class="nm"><b>5. 平野</b></td><td class="y">4.5万</td><td class="to">5分</td></tr></tbody><tbody data-dest="d4" hidden><tr><td class="nm"><b>1. 新大阪</b></td><td class="y">6.4万</td><td class="to">この駅</td></tr><tr><td class="nm"><b>2. 西中島南方</b></td><td class="y">6.2万</td><td class="to">2分</td></tr><tr><td class="nm"><b>3. 東三国</b></td><td class="y">6.4万</td><td class="to">2分</td></tr><tr><td class="nm"><b>4. 江坂</b></td><td class="y">6.8万</td><td class="to">4分</td></tr><tr><td class="nm"><b>5. 緑地公園</b></td><td class="y">6.0万</td><td class="to">6分</td></tr></tbody><tbody data-dest="d5" hidden><tr><td class="nm"><b>1. 京橋</b></td><td class="y">6.2万</td><td class="to">この駅</td></tr><tr><td class="nm"><b>2. 蒲生四丁目</b></td><td class="y">6.0万</td><td class="to">1分</td></tr><tr><td class="nm"><b>3. 鴫野</b></td><td class="y">6.0万</td><td class="to">2分</td></tr><tr><td class="nm"><b>4. 桜ノ宮</b></td><td class="y">6.3万</td><td class="to">2分</td></tr><tr><td class="nm"><b>5. 今福鶴見</b></td><td class="y">5.9万</td><td class="to">3分</td></tr></tbody></table></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>通勤先に近い順に、5駅です!</p></div>
+        <p class="fr-more"><a href="#eki">ぜんぶの駅を見る ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-4" aria-label="住み方(4枚目/5枚)">
+        <p class="fr-h">生活レベル別の3つの住み方</p>
+        <ol class="fr-ol">
+          <li><span class="n">1</span><span><b>市内中心派(家賃7.7万円)</b><span class="t">淀屋橋・本町・心斎橋・北浜に住み、歩いて通勤。貯金5.3万円</span></span></li>
+          <li><span class="n">2</span><span><b>遊び派(家賃6.6万円・外食派)</b><span class="t">主要駅とその隣に住み、外食と趣味に使う。貯金4.9万円</span></span></li>
+          <li><span class="n">3</span><span><b>貯金派(家賃5.5万円・自炊派)</b><span class="t">吹田・豊中・布施など1駅外に住む。貯金8.5万円</span></span></li>
+        </ol>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>市内のど真ん中も、外食も、貯金も。22万円は「選べる」手取りです!</p></div>
+        <p class="fr-more"><a href="#level">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-5" aria-label="場合別(5枚目/5枚)">
+        <p class="fr-h">女性・車・奨学金がある場合</p>
+        <ol class="fr-ol">
+          <li><span class="n">1</span><span><b>女性:トラブルが少ない区の6万円台</b><span class="t">築浅・オートロック・2階以上を選ぶ</span></span></li>
+          <li><span class="n">2</span><span><b>車がある:家賃7.0万円以下に</b><span class="t">半々で貯金2万円を残す目安。外食派は5.5万円以下</span></span></li>
+          <li><span class="n">3</span><span><b>奨学金あり:月3万円まで上限のまま</b><span class="t">月5万円なら、家賃6.6万円(3割)に</span></span></li>
+        </ol>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃に余白があるので、帰り道の明るさで駅を選べます!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+      </div>
+      </div>
+      <div class="fr-nav">
+        <button type="button" class="fr-btn fr-prev" aria-label="前の1枚へ" disabled>‹</button>
+        <span class="fr-pos"><span class="fr-dots" aria-hidden="true"><i class="fr-dot on"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i></span><span class="fr-cnt">1 / 5</span></span>
+        <button type="button" class="fr-btn fr-next">次:家賃 ›</button>
+      </div>
+    </section>
+    <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
+
+    <div class="cta-band tools2" id="fr-tools">
+      <p class="t">🔎 自分の数字で確かめる</p>
+      <p class="s">外食派・奨学金・通勤先・女性の条件を押すだけ。手取り22万円をセット済みで開きます。どちらも無料、登録なしで使えます。</p>
+      <div class="t2">
+        <a href="../seikatsuhi.html#t22"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+      </div>
+    </div>
+
+    <p class="fr-sep"><span>ここから下は、くわしい説明です</span></p>
+    <p class="fr-cat"><span class="cat">レポート No.056|お金のレポート(手取り別⑤)</span></p>
+
     <p>手取り22万円(額面27〜28万円前後)になると、悩みは「一人暮らしできるか」から<strong>「家賃はいくらまで出していいか」</strong>に変わります。答えは、大阪なら<strong>上限7.7万円</strong>(手取りの3.5割)。生活費9万円を引いても<strong>貯金5.3万円</strong>が残り、自炊派なら6.3万円、外食派でも3.8万円——どの暮らし方でも◎です。しかも7.7万円は、<strong>淀屋橋・本町・心斎橋・北浜など、大阪市内のど真ん中が射程に入る</strong>家賃。手取り22万円は、<strong>「市内のど真ん中に住む」「外食や趣味に使う」「貯金を取る」を選べる手取り</strong>です。この記事は、大阪の賃貸店の家計簿モデルで、家賃の目安・生活レベル別の住み方・住める駅の順に数字で見ていきます。</p>
 
     <div class="cat-note">
@@ -217,20 +482,6 @@ details.col[open] summary{margin-bottom:6px}
       <p style="margin:0 0 8px">貯金の余力は半々5.3万・自炊派6.3万・外食派3.8万で<strong>すべて◎</strong>。3割の6.6万円にすれば貯金6.4万円。</p>
       <a class="btn btn-primary" href="../seikatsuhi.html#t22" style="display:inline-block">あなたの条件で確かめる(生活費シミュレーション)→</a>
       <p class="note" style="margin:8px 0 0">奨学金・外食・女性・通勤先を入れると、住める駅まで出ます。手取り22万円をセット済みで開きます。</p>
-    </div>
-
-    <div class="toc">
-      <p class="toc-title">目次</p>
-      <ol>
-        <li><a href="#ikura">手取り22万円の家賃はいくらまで?(3割・3.5割・4割)</a></li>
-        <li><a href="#level">生活レベル別の3つの住み方</a></li>
-        <li><a href="#toshin">家賃7.7万円で住める「大阪市内のど真ん中」</a></li>
-        <li><a href="#eki">家賃7.7万円で住める駅:通勤先別</a></li>
-        <li><a href="#kitsui">「きつい」と感じるのは、2つ以上が重なったとき</a></li>
-        <li><a href="#hikaku">手取り21万・23万だとどう変わる?</a></li>
-        <li><a href="#josei">女性・車持ち・奨学金ありの場合</a></li>
-        <li><a href="#faq">よくある質問</a></li>
-      </ol>
     </div>
 
     <h2 id="ikura"><span class="kp">手取り22万円の家賃は</span><span class="kp">いくらまで?(3割・3.5割・4割)</span></h2>
@@ -464,6 +715,85 @@ function render(){
   document.getElementById("list").innerHTML=(MODE==="gross"?'<div class="eki" style="background:#FDF3EA"><div class="top"><span class="name">総支給'+G+'万円の手取り</span><span class="badge">換算</span></div><div class="row2"><span class="yen"><b>約'+f(T)+'万円</b></span></div><div class="say2">社会保険料と税で約2割引かれる目安。手取りは給与明細の「差引支給額」で確認を</div></div>':'')+card("3割",r30,"堅実",false)+card("3.5割",r35,"現実的な上限",true)+card("4割(背伸び)",r40,"背伸びは5,000円まで",false)+card("5割(半分)",r50,"工夫次第",false);
 }
 chips();render();
+</script>
+<script>
+/* 枠の中の切りかえ。ここが動かなくても、上の名前を押せば その1枚に行ける作り */
+(function(){
+  var fr=document.querySelector('.fr'); if(!fr||!fr.querySelector) return;
+  var track=fr.querySelector('.fr-track'),
+      tabs=[].slice.call(fr.querySelectorAll('.fr-tab')),
+      ps=[].slice.call(fr.querySelectorAll('.fr-p')),
+      dots=[].slice.call(fr.querySelectorAll('.fr-dot')),
+      prev=fr.querySelector('.fr-prev'), next=fr.querySelector('.fr-next'), cnt=fr.querySelector('.fr-cnt'),
+      tools=document.getElementById('fr-tools'), cur=-1,
+      names=tabs.map(function(t){ return t.textContent; }),
+      chips=[].slice.call(fr.querySelectorAll('.fr-chip')),
+      byDest=[].slice.call(fr.querySelectorAll('[data-dest]:not(.fr-chip)')), dest='', home=-1,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      map=fr.querySelector('.fr-map iframe[data-src]'), mapAt=-1, aim=-1, idle=0;
+  fr.classList.add('js');
+  ps.forEach(function(p,k){ if(home<0&&p.querySelector('.fr-chip[aria-pressed]')) home=k; });   /* 選んだ結果が出る1枚 */
+  /* 地図(Googleマップ)は、ページを開いただけでは読みこまない。地図のある1枚へ向かったときに読みこむ。
+     aim=ボタンで飛んでいる先。ほかの1枚へ飛ぶ途中で地図の1枚を通りすぎるだけなら、読みこまない */
+  if(map){ ps.forEach(function(p,k){ if(p.contains(map)) mapAt=k; }); }
+  function loadMap(){ if(map&&!map.getAttribute('src')) map.setAttribute('src',map.getAttribute('data-src')); }
+  function show(i){
+    if(!(i>=0&&i<ps.length)||i===cur) return; cur=i;   /* 数にならない値は相手にしない */
+    tabs.forEach(function(t,k){ if(k===i) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current'); });
+    dots.forEach(function(d,k){ d.classList.toggle('on',k===i); });
+    cnt.textContent=(i+1)+' / '+ps.length;
+    prev.disabled=(i===0);
+    next.textContent=(i===ps.length-1&&tools)?'2つのツールへ ↓':'次:'+names[i+1]+' ›';
+  }
+  function go(i){
+    i=Math.max(0,Math.min(ps.length-1,i));
+    if(i===mapAt){ aim=-1; loadMap(); } else aim=i;
+    track.scrollTo({left:i*track.clientWidth,behavior:calm?'auto':'smooth'});
+    if(calm) show(i);
+  }
+  var waiting=0, hold=0;
+  track.addEventListener('scroll',function(){
+    clearTimeout(idle);
+    idle=setTimeout(function(){ aim=-1; if(cur===mapAt) loadMap(); },180);      /* 動きが止まったとき、地図の1枚にいれば読みこむ */
+    if(waiting||hold) return;
+    waiting=requestAnimationFrame(function(){
+      waiting=0; var w=track.clientWidth; if(!w||hold) return;
+      var x=track.scrollLeft/w;
+      show(Math.max(0,Math.min(ps.length-1,Math.round(x))));
+      if(aim<0&&mapAt>=0&&Math.abs(x-mapAt)<0.97) loadMap();      /* 指でめくりはじめて、地図の1枚が見えてきたとき */
+    });
+  },{passive:true});
+  tabs.forEach(function(t,k){ t.addEventListener('click',function(e){ e.preventDefault(); go(k); }); });
+  prev.addEventListener('click',function(){ go(cur-1); });
+  next.addEventListener('click',function(){
+    if(cur===ps.length-1&&tools){ tools.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}); }
+    else go(cur+1);
+  });
+  /* 選ぶボタン:押すと、data-dest が同じ部品だけを見せる。結果の1枚の外で押したときは、選んでそのまま結果の1枚へ行く */
+  function pick(k){
+    dest=k;
+    chips.forEach(function(c){ if(c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed',c.getAttribute('data-dest')===dest?'true':'false'); });
+    byDest.forEach(function(e){ e.hidden=(e.getAttribute('data-dest')!==dest); });
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      var k=c.getAttribute('data-dest'), f=fr.getAttribute('data-sync');
+      pick(k);
+      if(f&&typeof window[f]==='function'){ try{ window[f](parseFloat(k)); }catch(e){} }   /* 本文のチェッカーも同じにする */
+      if(home>=0&&!ps[home].contains(c)) go(home);
+    });
+  });
+  /* 画面の向きや幅が変わっても、見ていた1枚のままにする。
+     幅が同じときは何もしない(スマホで上下に動かすと、アドレスバーの出入りでも この合図が来る。
+     そこで元の1枚に戻すと、名前を押して切りかえている途中の動きを止めてしまう) */
+  var lastW=track.clientWidth;
+  window.addEventListener('resize',function(){
+    var w0=track.clientWidth; if(!(cur>=0)||!w0||w0===lastW) return;
+    lastW=w0; hold=1;
+    requestAnimationFrame(function(){ var w=track.clientWidth; if(w) track.scrollLeft=cur*w; requestAnimationFrame(function(){ hold=0; }); });
+  });
+  show(0);
+})();
 </script>
 </body>
 </html>

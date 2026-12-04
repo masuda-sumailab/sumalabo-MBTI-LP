@@ -202,6 +202,143 @@ details.col[open] summary{margin-bottom:6px}
 .detour span{color:var(--ink-soft);display:block;font-size:.82rem;margin-top:2px}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* ===== 枠の中で切りかえる形 ===== */
+.fr [hidden]{display:none!important}
+.fr-neko{display:flex;gap:8px;align-items:center;margin-top:10px}
+.fr-neko i{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff url("data:image/png;base64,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") center/cover no-repeat}
+.fr-p .fr-neko p{position:relative;background:#FBF3F7;border-radius:12px;padding:6px 11px;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink);min-width:0}
+.fr-neko p:before{content:"";position:absolute;left:-4px;top:50%;width:9px;height:9px;margin-top:-4.5px;background:#FBF3F7;transform:rotate(45deg)}
+.fr-chips{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.fr:not(.js) .fr-chips{display:none}
+.fr-chips-l{font-size:12px;font-weight:700;color:var(--ink-soft);margin-right:2px;white-space:nowrap}
+.fr-chip{font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1;color:var(--apricot);background:#fff;border:1.5px solid #F0C9A8;border-radius:99px;padding:0 13px;min-height:36px;cursor:pointer;white-space:nowrap}
+.fr-chip[aria-pressed="true"]{background:var(--apricot);border-color:var(--apricot);color:#fff}
+#fr-4 .fr-chips{margin:0 0 10px}
+#fr-4 .fr-chips-l{font-family:var(--font-display);font-weight:900;font-size:16px;color:var(--ink);margin-right:4px}
+.fr-t tr.dim td{opacity:.5}
+.crumb{margin-top:14px}
+.article-head.fr-head{padding:10px 0 2px}
+.article-body p.fr-cat{margin:0 0 10px}
+.fr-cat .cat{margin-bottom:0}
+.fr-head h1{margin-bottom:10px;line-height:1.4}
+.fr-head h1 .fr-sub{display:block;font-size:.58em;line-height:1.55;color:var(--ink-soft);font-weight:700;margin-top:6px}
+.article-body h2{scroll-margin-top:80px}
+.fr{background:#fff;border:2px solid var(--marker);border-radius:18px;box-shadow:0 5px 0 rgba(74,52,85,.07);margin:4px 0 8px;overflow:hidden;scroll-margin-top:76px}
+.fr-tabs{display:flex;gap:4px;padding:8px 8px 0}
+.fr-tab{flex:1 1 auto;text-align:center;white-space:nowrap;font-family:var(--font-display);font-weight:700;font-size:clamp(11px,3.35vw,13.5px);line-height:1;padding:11px 4px 10px;border-radius:10px 10px 0 0;color:var(--ink-soft);background:#F7EEF3;text-decoration:none}
+.fr-tab[aria-current="true"]{background:var(--orange);color:#fff}
+.fr-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-top:2px solid var(--orange);outline-offset:-3px}
+.fr-track::-webkit-scrollbar{display:none}
+.fr-p{scroll-snap-align:start;scroll-snap-stop:always;min-width:0;padding:14px 14px 4px;display:flex;flex-direction:column;word-break:auto-phrase;text-wrap:pretty}
+.fr-p p{margin:0}
+.fr .fr-h{font-family:var(--font-display);font-weight:900;font-size:16px;line-height:1.45;margin:0 0 10px;color:var(--ink)}
+.fr .fr-more{margin-top:auto;padding-top:10px;text-align:right;font-size:12.5px}
+.fr .fr-more a{color:var(--orange);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.fr .fr-foot{font-size:14px;font-weight:700;color:var(--ink);margin-top:13px}
+.fr .fr-cap{font-size:10.5px;line-height:1.5;color:var(--ink-soft);margin-top:6px}
+.fr-ol{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.fr-ol li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;align-items:start;line-height:1.55}
+.fr-ol .n{width:24px;height:24px;border-radius:50%;background:var(--apricot);color:#fff;font-family:var(--font-display);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.fr-ol b{display:block;font-size:15.5px;color:var(--ink)}
+.fr-ol .t{display:block;font-size:13.5px;color:var(--ink-soft)}
+.fr-dl{margin:0}
+.fr-dl div{display:grid;grid-template-columns:7.3em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.5}
+.fr-dl div:first-child{padding-top:0}
+.fr-dl div:last-child{border-bottom:none;padding-bottom:0}
+.fr-dl dt{font-weight:700;color:var(--ink)}
+.fr-dl dd{margin:0;color:var(--ink-soft)}
+.fr-dl dd b{color:var(--ink)}
+.fr-mw{display:flex;flex-direction:column;gap:9px;flex:1 1 auto}
+.fr-side{min-width:0}
+.fr-map{position:relative;flex:1 1 142px;min-height:142px;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:#EEF1EC}
+.fr-map:before{content:"地図を読みこんでいます";position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-soft)}
+.fr-map iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;display:block}
+.fr-map-link{display:none}
+.fr:not(.js) .fr-map{flex:none;min-height:0;border:none;background:none;border-radius:0;overflow:visible}
+.fr:not(.js) .fr-map:before,.fr:not(.js) .fr-map iframe{display:none}
+.fr:not(.js) .fr-map-link{display:inline-block;font-size:13px;font-weight:700;color:var(--orange);text-decoration:underline;text-underline-offset:3px}
+#fr-2 .fr-dl div{padding:6px 0;font-size:13px}
+#fr-2 .fr-dl div:first-child{padding-top:0}
+#fr-2 .fr-dl div:last-child{padding-bottom:0}
+#fr-2 .fr-neko{display:none}
+.fr-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fr-tile{background:#FFF8F0;border:1.5px solid #F3D9BE;border-radius:12px;padding:12px 6px 11px;text-align:center;display:flex;flex-direction:column;min-width:0}
+.fr-tile .k{font-size:12px;font-weight:700;color:#7A6752;line-height:1.4}
+.fr-tile .v{font-family:var(--font-display);font-weight:900;font-size:32px;line-height:1.25;color:var(--apricot);white-space:nowrap}
+.fr-tile .v small{font-size:.48em;margin:0 1px}
+.fr-tile .d{font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-radius:0;font-size:13px;margin:0;overflow:visible}
+.fr-t thead th{background:transparent;color:var(--ink-soft);font-size:11px;font-weight:700;line-height:1.3;padding:0 4px 4px;border-bottom:1.5px solid var(--line);text-align:center;white-space:nowrap}
+.fr-t thead th:first-child{text-align:left;padding-left:8px}
+.fr-t td{padding:6px 4px;border-bottom:1px dashed var(--line);line-height:1.3;vertical-align:middle;text-align:center;white-space:nowrap;color:var(--ink)}
+.fr-t td:first-child{text-align:left;padding-left:8px}
+.fr-t tbody tr:last-child td{border-bottom:none}
+.fr-t tbody td{height:32px}
+.fr-t tbody tr.me td{height:45px}   /* 通勤先を変えても、枠の高さが動かないように行の高さをそろえる */
+.fr-t tr,.fr-t tr:nth-child(even){background:transparent}
+.fr-t tr.me,.fr-t tr.me:nth-child(even){background:#FDF3EA}
+.fr-t b{font-size:13.5px;color:var(--ink)}
+.fr-t td.mn b{color:var(--apricot);font-family:var(--font-display);font-size:14.5px}
+.fr-t .sm{display:block;font-size:10.5px;color:#7A6752}
+.fr-t .sm.in{display:inline;margin-left:1px}
+.fr-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 10px}
+.fr:not(.js) .fr-nav{display:none}
+.fr-btn{font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:0 14px;min-height:40px;min-width:84px;cursor:pointer;white-space:nowrap}
+.fr-btn.fr-next{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 3px 0 #8E4397;min-width:118px}
+.fr-btn.fr-prev{min-width:40px;width:40px;padding:0;font-size:18px}
+.fr-btn:disabled{opacity:.35;box-shadow:none;cursor:default}
+.fr-pos{display:flex;align-items:center;gap:8px;min-width:0}
+.fr-dots{display:flex;gap:5px;align-items:center}
+.fr-dot{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .2s}
+.fr-dot.on{background:var(--orange);width:18px}
+.fr-cnt{font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
+.article-body p.fr-hint{font-size:12px;color:var(--ink-soft);text-align:center;margin:0 0 4px}
+.cta-band.tools2#fr-tools{margin:14px 0 8px;scroll-margin-top:76px}
+.article-body p.fr-sep{display:flex;align-items:center;gap:10px;margin:28px 0 16px;font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--ink-soft)}
+.fr-sep:before,.fr-sep:after{content:"";flex:1;height:1.5px;background:var(--line)}
+@media(max-width:359px){.fr-p{padding:12px 10px 4px}.fr-tabs{padding:6px 6px 0;gap:3px}.fr-btn.fr-next{min-width:104px;padding:0 10px}.fr-cnt{display:none}.fr-chip{padding:0 10px;font-size:12.5px}.fr-p .fr-neko p{font-size:12px}.fr-dl div{grid-template-columns:7.2em minmax(0,1fr);font-size:12.5px;padding:8px 0}.fr-t{font-size:12px}.fr-t b{font-size:12.5px}.fr-t td.mn b{font-size:13.5px}.fr-t .sm{font-size:10px}.fr-t td,.fr-t thead th{padding-left:2px;padding-right:2px}.fr-tile{padding:9px 4px 8px}.fr-tile .v{font-size:26px}.fr-ol{gap:10px}.fr-ol b{font-size:14px}.fr-ol .t{font-size:12.5px}#fr-2 .fr-dl div{font-size:12px;grid-template-columns:7.1em minmax(0,1fr);gap:6px;padding:6px 0}}
+@media(max-width:374px){#fr-4 .fr-chips-l{font-size:14px}.fr-chip{padding:0 10px}}
+@media(max-width:339px){#fr-4 .fr-chips-l{font-size:13px;margin-right:0}.fr-chip{font-size:12px;padding:0 8px}.fr-chips{gap:5px}}
+@media(min-width:680px){.fr-p{padding:20px 24px 6px}.fr .fr-h{font-size:18px}.fr-ol b{font-size:16.5px}.fr-ol .t{font-size:14.5px}.fr-dl div{font-size:15px;grid-template-columns:9em minmax(0,1fr)}.fr-tiles{grid-template-columns:repeat(4,1fr)}.fr-t{font-size:14.5px}.fr-t b{font-size:15px}.fr-t td.mn b{font-size:16px}.fr-t .sm{font-size:12px}.fr-t thead th{font-size:12.5px}.fr-t td{padding:8px 4px}.fr-nav{padding:10px 16px 14px}.fr .fr-cap{font-size:12px}}
+@media(min-width:768px){.fr-mw{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}.fr-mw .fr-map{order:2;height:auto;min-height:230px}.fr-side{order:1;display:flex;flex-direction:column}.fr-side .fr-dl{flex:1 1 auto;display:grid;grid-auto-rows:1fr}#fr-2 .fr-dl div,#fr-2 .fr-dl div:first-child,#fr-2 .fr-dl div:last-child{padding:7px 0;font-size:14.5px;align-items:center;grid-template-columns:7.3em minmax(0,1fr)}#fr-2 .fr-neko{display:flex;margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.fr-dot{transition:none}}
+</style>
+<style>
+/* ===== 枠の中:駅で一人暮らしの記事 ===== */
+.fr-head h1 .fr-sub .kp{display:inline}
+.fr-side .fr-ol{gap:8px}
+.fr-side .fr-ol li{line-height:1.45}
+.fr-side .fr-ol b{font-size:14px}
+.fr-side .fr-ol .t{font-size:12.5px}
+#fr-2 .fr-neko{display:none}
+.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fr-tiles.n3 .fr-tile{padding:10px 4px 9px}
+.fr-tiles.n3 .fr-tile .v{font-size:26px}
+.fr-tiles.n3 .fr-tile .d{font-size:11px}
+.fr-bud{min-height:182px}
+.fr-t.bud{table-layout:fixed}
+.fr-t.bud thead th:nth-child(1){width:34%}
+.fr-t.bud thead th:nth-child(2){width:30%;text-align:left}
+.fr-t.bud thead th:last-child{text-align:right;padding-right:6px}
+.fr-t.bud tbody td{height:32px;overflow:hidden}
+.fr-t.bud td.y{text-align:left;white-space:normal;word-break:normal;line-height:1.15;padding-top:1px;padding-bottom:1px}
+.fr-t.bud td.y .up{display:inline-block;font-size:10.5px;color:var(--apricot);font-weight:700;margin-left:3px}
+.fr-t.bud td.to{font-size:11.5px;color:var(--ink-soft);text-align:right;padding-right:6px;text-overflow:ellipsis}
+.fr-t.bud td.lg{white-space:normal;padding-top:1px;padding-bottom:1px;font-size:11px;line-height:1.2}
+.fr-t.bud td.nm.lg b,.fr-t.bud td.to.lg span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:11px;line-height:1.2;word-break:normal;line-break:anywhere}
+.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:10.5px}
+.fr-t.bud tr.own,.fr-t.bud tr.own:nth-child(even){background:#FDF3EA}
+.fr-t.bud td.none{text-align:left;white-space:normal;font-size:12.5px;color:var(--ink-soft);height:auto;padding:10px 8px}
+#fr-3 .fr-neko{min-height:49px}
+#fr-3 .fr-chips{margin:0 0 8px}
+#fr-1 .fr-chips,#fr-3 .fr-chips{flex-wrap:nowrap;gap:5px}
+#fr-1 .fr-chip,#fr-3 .fr-chip{flex:1 1 0;min-width:0;max-width:96px;padding:0 2px}
+@media(max-width:374px){.fr-t.bud td.y .up{font-size:10px;margin-left:1px}}
+@media(max-width:359px){.fr-t.bud td.to{font-size:10.5px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:10.5px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:10px}.fr-side .fr-ol b{font-size:13px}.fr-side .fr-ol .t{font-size:12px}.fr-tiles.n3 .fr-tile .v{font-size:22px}}
+@media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
+@media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
+</style>
 </head>
 <body>
 
@@ -219,12 +356,96 @@ details.col[open] summary{margin-bottom:6px}
 <div class="wrap">
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 尼崎で一人暮らし</p>
 
-  <div class="article-head">
-    <span class="cat">レポート No.044|駅で一人暮らし⑲(尼崎)</span>
-    <h1><span class="kp">尼崎で一人暮らし</span><br><span class="kp">家賃5.7万円、</span><span class="kp">JRで大阪6分・阪神で梅田10分。2つの尼崎の使い分けと、刑法犯の数字で見た「大阪の隣町」の実力</span></h1>
+  <div class="article-head fr-head">
+    <h1><span class="kp">尼崎で一人暮らし</span><span class="fr-sub"><span class="kp">家賃5.7万円、</span><span class="kp">JRで大阪6分・阪神で梅田10分。2つの尼崎の使い分けと、刑法犯の数字で見た「大阪の隣町」の実力</span></span></h1>
   </div>
 
   <div class="article-body">
+    <section class="fr" id="hayawakari" aria-label="この記事の早わかり(5枚)" data-sync="pick">
+      <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
+      <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
+      <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
+        <p class="fr-h">この記事の結論</p>
+        <ol class="fr-ol">
+          <li><span class="n">1</span><span><b>JRで大阪6分、阪神で梅田10分</b><span class="t">1K/1DKの相場は5.7万円。梅田(6.6万)より9,000円安い</span></span></li>
+          <li><span class="n">2</span><span><b>駅は2つ。JR尼崎と阪神尼崎</b><span class="t">歩いて20分ほど離れている。通勤先の路線で決める</span></span></li>
+          <li><span class="n">3</span><span><b>刑法犯は、大阪市の平均より少ない</b><span class="t">人口1,000人あたり10.5件(大阪市の平均は14.4件)</span></span></li>
+        </ol>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.5">4.5万</button><button type="button" class="fr-chip" data-dest="5.0">5.0万</button><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button><button type="button" class="fr-chip" data-dest="6.5">6.5万</button></div>
+        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
+        <p class="fr-h">尼崎のどこに住む?</p>
+        <div class="fr-mw">
+          <div class="fr-map">
+            <iframe title="JR尼崎駅・阪神尼崎駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d13128!2d135.4247!3d34.726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%BC%E5%B4%8E%E9%A7%85%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%B0%BC%E5%B4%8E%E5%B8%82" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+          </div>
+          <div class="fr-side">
+          <ol class="fr-ol">
+          <li><span class="n">1</span><span><b>JR尼崎側(北・潮江)</b><span class="t">新快速で大阪6分、再開発の新しい街</span></span></li>
+          <li><span class="n">2</span><span><b>阪神尼崎側(南・中央商店街)</b><span class="t">梅田10分・なんば17分、商店街の街</span></span></li>
+          <li><span class="n">3</span><span><b>阪急沿線の尼崎市</b><span class="t">園田・塚口・武庫之荘(4.9〜5.7万)</span></span></li>
+        </ol>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>勤務先はJRの駅? 阪神の駅? 阪急? それで尼崎の駅が決まります!</p></div>
+          </div>
+        </div>
+        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
+        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.5" aria-pressed="false">4.5万</button><button type="button" class="fr-chip" data-dest="5.0" aria-pressed="false">5.0万</button><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="true">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="false">6.0万</button><button type="button" class="fr-chip" data-dest="6.5" aria-pressed="false">6.5万</button></div>
+        <div class="fr-bud"><table class="fr-t bud">
+          <thead><tr><th>駅</th><th>家賃</th><th>大阪/梅田へ</th></tr></thead>
+          <tbody data-dest="4.5" hidden><tr><td class="nm"><b>1. 園田</b></td><td class="y">4.9万<span class="up">+4千円</span></td><td class="to">大阪・梅田9分</td></tr></tbody><tbody data-dest="5.0" hidden><tr><td class="nm"><b>1. 園田</b></td><td class="y">4.9万</td><td class="to">大阪・梅田9分</td></tr><tr><td class="nm"><b>2. 武庫之荘</b></td><td class="y">5.5万<span class="up">+5千円</span></td><td class="to">大阪・梅田13分</td></tr><tr><td class="nm"><b>3. 出来島</b></td><td class="y">5.3万<span class="up">+3千円</span></td><td class="to">なんば14分</td></tr></tbody><tbody data-dest="5.5"><tr><td class="nm"><b>1. 塚本</b></td><td class="y">5.9万<span class="up">+4千円</span></td><td class="to">大阪・梅田4分</td></tr><tr class="own"><td class="nm"><b>2. 尼崎(JR)</b></td><td class="y">5.7万<span class="up">+2千円</span></td><td class="to">大阪・梅田6分</td></tr><tr><td class="nm"><b>3. 御幣島</b></td><td class="y">5.9万<span class="up">+4千円</span></td><td class="to">大阪・梅田6分</td></tr><tr><td class="nm"><b>4. 園田</b></td><td class="y">4.9万</td><td class="to">大阪・梅田9分</td></tr><tr><td class="nm"><b>5. 杭瀬</b></td><td class="y">5.6万<span class="up">+1千円</span></td><td class="to">大阪・梅田9分</td></tr></tbody><tbody data-dest="6.0" hidden><tr><td class="nm"><b>1. 塚本</b></td><td class="y">5.9万</td><td class="to">大阪・梅田4分</td></tr><tr class="own"><td class="nm"><b>2. 尼崎(JR)</b></td><td class="y">5.7万</td><td class="to">大阪・梅田6分</td></tr><tr><td class="nm"><b>3. 御幣島</b></td><td class="y">5.9万</td><td class="to">大阪・梅田6分</td></tr><tr><td class="nm"><b>4. 園田</b></td><td class="y">4.9万</td><td class="to">大阪・梅田9分</td></tr><tr><td class="nm"><b>5. 杭瀬</b></td><td class="y">5.6万</td><td class="to">大阪・梅田9分</td></tr></tbody><tbody data-dest="6.5" hidden><tr><td class="nm"><b>1. 塚本</b></td><td class="y">5.9万</td><td class="to">大阪・梅田4分</td></tr><tr class="own"><td class="nm"><b>2. 尼崎(JR)</b></td><td class="y">5.7万</td><td class="to">大阪・梅田6分</td></tr><tr><td class="nm"><b>3. 御幣島</b></td><td class="y">5.9万</td><td class="to">大阪・梅田6分</td></tr><tr><td class="nm"><b>4. 園田</b></td><td class="y">4.9万</td><td class="to">大阪・梅田9分</td></tr><tr><td class="nm"><b>5. 杭瀬</b></td><td class="y">5.6万</td><td class="to">大阪・梅田9分</td></tr></tbody>
+        </table></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="4.5" hidden>住める駅は1駅です!</span><span data-dest="5.0" hidden>住める駅は3駅です!</span><span data-dest="5.5">住める駅は10駅。近い順に、まず5駅です!</span><span data-dest="6.0" hidden>住める駅は11駅。近い順に、まず5駅です!</span><span data-dest="6.5" hidden>住める駅は11駅。近い順に、まず5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
+        <p class="fr-h">女性の一人暮らしと、尼崎の治安</p>
+        <div class="fr-tiles n3">
+          <div class="fr-tile"><span class="k">尼崎市</span><span class="v">10.5<small>件</small></span><span class="d">大阪市の平均より少ない</span></div>
+          <div class="fr-tile"><span class="k">西宮市(西隣)</span><span class="v">7.3<small>件</small></span><span class="d">尼崎市より少ない</span></div>
+          <div class="fr-tile"><span class="k">大阪市の平均</span><span class="v">14.4<small>件</small></span><span class="d">大阪市全体</span></div>
+        </div>
+        <p class="fr-foot">大阪市の区で言えば、福島区(10.1件)と東淀川区(10.5件)の間です</p>
+        <p class="fr-cap">刑法犯の総数を、人口1,000人あたりに直した数(兵庫県警・大阪府警 令和7年)</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>駅から部屋までが、再開発エリアか商店街の中で終わる部屋を選びましょう!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
+        <p class="fr-h">失敗しない3つのコツ</p>
+        <ol class="fr-ol">
+          <li><span class="n">1</span><span><b>「JRか阪神か阪急か」を先に決める</b><span class="t">大阪駅・北新地・神戸ならJR尼崎、阪神梅田・なんばなら阪神尼崎</span></span></li>
+          <li><span class="n">2</span><span><b>5.7万円は手取り16万円から射程</b><span class="t">余力は、築浅と2階以上に</span></span></li>
+          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">再開発エリアの外も歩く</span></span></li>
+        </ol>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>尼崎は「大阪の隣町」。大阪駅まで6分で5.7万円です!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+      </div>
+      </div>
+      <div class="fr-nav">
+        <button type="button" class="fr-btn fr-prev" aria-label="前の1枚へ" disabled>‹</button>
+        <span class="fr-pos"><span class="fr-dots" aria-hidden="true"><i class="fr-dot on"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i></span><span class="fr-cnt">1 / 5</span></span>
+        <button type="button" class="fr-btn fr-next">次:住む場所 ›</button>
+      </div>
+    </section>
+    <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
+
+    <div class="cta-band tools2" id="fr-tools">
+      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
+      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <div class="t2">
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+      </div>
+    </div>
+
+    <p class="fr-sep"><span>ここから下は、くわしい説明です</span></p>
+    <p class="fr-cat"><span class="cat">レポート No.044|駅で一人暮らし⑲(尼崎)</span></p>
+
     <p>尼崎には、<strong>JR尼崎(新快速停車・大阪6分・北新地7分・三ノ宮20分)と阪神尼崎(梅田10分・なんば17分)</strong>の2駅があり、歩いて20分ほど離れています。1K/1DKの相場はどちらも<strong>5.7万円</strong>で、梅田(6.6万)より9,000円安い。兵庫県ですが、大阪駅まで1駅——店頭では「大阪の隣町」として大阪市内の駅と同じ棚に並べています。気になるのは数字でしょう。<strong>尼崎市の刑法犯は人口1,000人あたり10.5件で、大阪市平均(14.4)より少なく、東淀川区・港区と同じ水準</strong>。イメージより、数字は落ち着いています。</p>
 
     <div class="cat-note">
@@ -233,13 +454,6 @@ details.col[open] summary{margin-bottom:6px}
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計(市区町村別)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
-
-    <div class="toc">
-      <p>この記事でわかること</p>
-      <div class="toc-grid">
-        <a href="#shikumi">結論の1枚</a><a href="#checker">予算チェッカー</a><a href="#eki">尼崎のどこに住む?</a><a href="#josei">女性と治安</a><a href="#faq">よくある質問</a>
-      </div>
-    </div>
 
     <h2 id="shikumi"><span class="kp">尼崎は「大阪の隣町で5.7万」。</span><span class="kp">数字は大阪市平均より少ない</span></h2>
     <div class="cat-note">
@@ -454,6 +668,95 @@ function render(){
   }).join(""):'<p class="note">この上限で住める駅はありません。上限を上げてください。</p>')+(all.length>LIM?'<button type="button" class="chip morebtn" onclick="more=!more;render()">'+(more?"▲ 閉じる":"▼ 残り"+(all.length-LIM)+"駅を見る")+'</button>':"");
 }
 chips();render();
+</script>
+<script>
+/* 枠の中の切りかえ。ここが動かなくても、上の名前を押せば その1枚に行ける作り */
+(function(){
+  var fr=document.querySelector('.fr'); if(!fr||!fr.querySelector) return;
+  var track=fr.querySelector('.fr-track'),
+      tabs=[].slice.call(fr.querySelectorAll('.fr-tab')),
+      ps=[].slice.call(fr.querySelectorAll('.fr-p')),
+      dots=[].slice.call(fr.querySelectorAll('.fr-dot')),
+      prev=fr.querySelector('.fr-prev'), next=fr.querySelector('.fr-next'), cnt=fr.querySelector('.fr-cnt'),
+      tools=document.getElementById('fr-tools'), cur=-1,
+      names=tabs.map(function(t){ return t.textContent; }),
+      chips=[].slice.call(fr.querySelectorAll('.fr-chip')),
+      byDest=[].slice.call(fr.querySelectorAll('[data-dest]:not(.fr-chip)')), dest='', home=-1,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      map=fr.querySelector('.fr-map iframe[data-src]'), mapAt=-1, aim=-1, idle=0, goal=-1;
+  fr.classList.add('js');
+  ps.forEach(function(p,k){ if(home<0&&p.querySelector('.fr-chip[aria-pressed]')) home=k; });   /* 選んだ結果が出る1枚 */
+  /* 地図(Googleマップ)は、ページを開いただけでは読みこまない。地図のある1枚へ向かったときに読みこむ。
+     aim=ボタンで飛んでいる先。ほかの1枚へ飛ぶ途中で地図の1枚を通りすぎるだけなら、読みこまない */
+  if(map){ ps.forEach(function(p,k){ if(p.contains(map)) mapAt=k; }); }
+  function loadMap(){ if(map&&!map.getAttribute('src')) map.setAttribute('src',map.getAttribute('data-src')); }
+  function show(i){
+    if(!(i>=0&&i<ps.length)||i===cur) return; cur=i;   /* 数にならない値は相手にしない */
+    tabs.forEach(function(t,k){ if(k===i) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current'); });
+    dots.forEach(function(d,k){ d.classList.toggle('on',k===i); });
+    cnt.textContent=(i+1)+' / '+ps.length;
+    prev.disabled=(i===0);
+    next.textContent=(i===ps.length-1&&tools)?'2つのツールへ ↓':'次:'+names[i+1]+' ›';
+  }
+  function go(i){
+    i=Math.max(0,Math.min(ps.length-1,i));
+    if(i===mapAt){ aim=-1; loadMap(); } else aim=i;
+    goal=i; clearTimeout(idle); idle=setTimeout(settle,180);
+    track.scrollTo({left:i*track.clientWidth,behavior:calm?'auto':'smooth'});
+    if(calm) show(i);
+  }
+  /* 動きが止まったとき(180ミリ秒 動きが無いとき)にすること。
+     goal=名前や「次へ」で向かっている先。途中で動きを止められて、そこに着いていなければ、そこへ送る(押した1枚に必ず着く)。
+     地図の1枚にいれば、地図を読みこむ */
+  function settle(){
+    var w=track.clientWidth, g=goal; aim=-1; goal=-1;
+    if(g>=0&&w&&Math.abs(track.scrollLeft-g*w)>2){ track.scrollLeft=g*w; return; }   /* 送ったあと、止まったら もう一度ここへ来る */
+    if(cur===mapAt) loadMap();
+  }
+  var waiting=0, hold=0;
+  track.addEventListener('scroll',function(){
+    clearTimeout(idle);
+    idle=setTimeout(settle,180);
+    if(waiting||hold) return;
+    waiting=requestAnimationFrame(function(){
+      waiting=0; var w=track.clientWidth; if(!w||hold) return;
+      var x=track.scrollLeft/w;
+      show(Math.max(0,Math.min(ps.length-1,Math.round(x))));
+      if(aim<0&&mapAt>=0&&Math.abs(x-mapAt)<0.97) loadMap();      /* 指でめくりはじめて、地図の1枚が見えてきたとき */
+    });
+  },{passive:true});
+  ['touchstart','wheel'].forEach(function(n){ track.addEventListener(n,function(){ goal=-1; },{passive:true}); });   /* 指やマウスの輪で動かしはじめたら、向かっていた先は忘れる */
+  tabs.forEach(function(t,k){ t.addEventListener('click',function(e){ e.preventDefault(); go(k); }); });
+  prev.addEventListener('click',function(){ go(cur-1); });
+  next.addEventListener('click',function(){
+    if(cur===ps.length-1&&tools){ tools.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}); }
+    else go(cur+1);
+  });
+  /* 選ぶボタン:押すと、data-dest が同じ部品だけを見せる。結果の1枚の外で押したときは、選んでそのまま結果の1枚へ行く */
+  function pick(k){
+    dest=k;
+    chips.forEach(function(c){ if(c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed',c.getAttribute('data-dest')===dest?'true':'false'); });
+    byDest.forEach(function(e){ e.hidden=(e.getAttribute('data-dest')!==dest); });
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      var k=c.getAttribute('data-dest'), f=fr.getAttribute('data-sync');
+      pick(k);
+      if(f&&typeof window[f]==='function'){ try{ window[f](parseFloat(k)); }catch(e){} }   /* 本文のチェッカーも同じにする */
+      if(home>=0&&!ps[home].contains(c)) go(home);
+    });
+  });
+  /* 画面の向きや幅が変わっても、見ていた1枚(切りかえの途中なら、向かっていた1枚)のままにする。
+     幅が同じときは何もしない(スマホで上下に動かすと、アドレスバーの出入りでも この合図が来る。
+     そこで元の1枚に戻すと、名前を押して切りかえている途中の動きを止めてしまう) */
+  var lastW=track.clientWidth;
+  window.addEventListener('resize',function(){
+    var w0=track.clientWidth; if(!(cur>=0)||!w0||w0===lastW) return;
+    lastW=w0; var t=(goal>=0?goal:cur); goal=-1; hold=1;
+    requestAnimationFrame(function(){ var w=track.clientWidth; if(w) track.scrollLeft=t*w; requestAnimationFrame(function(){ hold=0; show(t); }); });
+  });
+  show(0);
+})();
 </script>
 </body>
 </html>

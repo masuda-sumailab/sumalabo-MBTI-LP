@@ -304,6 +304,15 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:768px){.fr-mw{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}.fr-mw .fr-map{order:2;height:auto;min-height:230px}.fr-side{order:1;display:flex;flex-direction:column}.fr-side .fr-dl{flex:1 1 auto;display:grid;grid-auto-rows:1fr}#fr-2 .fr-dl div,#fr-2 .fr-dl div:first-child,#fr-2 .fr-dl div:last-child{padding:7px 0;font-size:14.5px;align-items:center;grid-template-columns:7.3em minmax(0,1fr)}#fr-2 .fr-neko{display:flex;margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.fr-dot{transition:none}}
 </style>
+<style>
+/* 4枚目「比べる駅」のひとこと:通勤先ごとの文の長さがちがうので、幅360〜375pxあたりでは 2行になったり3行になったりして、
+   通勤先を変えると枠の高さが1行ぶん動いていた。3つの文を同じ場所に重ねて置き、選んだものだけ見せる=どの幅でも高さが同じ */
+#fr-4 .fr-neko p{display:grid;align-items:center}
+#fr-4 .fr-neko p>span[data-dest]{grid-area:1/1;min-width:0}
+.fr.js #fr-4 .fr-neko p>span[data-dest][hidden]{display:block!important;visibility:hidden}
+/* パソコンの幅:表の行の高さが、通勤先によって少しずつちがっていた(天下茶屋の行が2行になる・「乗換あり」の行が1pxほど低い)。行の高さをそろえる */
+@media(min-width:680px){#fr-4 .fr-t tbody td{height:38px}#fr-4 .fr-t tbody tr.me td{height:54px}}
+</style>
 </head>
 <body>
 

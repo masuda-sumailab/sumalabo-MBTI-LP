@@ -193,6 +193,196 @@ details.col[open] summary{margin-bottom:6px}
 .detour span{color:var(--ink-soft);display:block;font-size:.82rem;margin-top:2px}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* ===== 枠の中で切りかえる形 ===== */
+.fr [hidden]{display:none!important}
+.fr-neko{display:flex;gap:8px;align-items:center;margin-top:10px}
+.fr-neko i{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff url("data:image/png;base64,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") center/cover no-repeat}
+.fr-p .fr-neko p{position:relative;background:#FBF3F7;border-radius:12px;padding:6px 11px;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink);min-width:0}
+.fr-neko p:before{content:"";position:absolute;left:-4px;top:50%;width:9px;height:9px;margin-top:-4.5px;background:#FBF3F7;transform:rotate(45deg)}
+.fr-chips{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.fr:not(.js) .fr-chips{display:none}
+.fr-chips-l{font-size:12px;font-weight:700;color:var(--ink-soft);margin-right:2px;white-space:nowrap}
+.fr-chip{font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1;color:var(--apricot);background:#fff;border:1.5px solid #F0C9A8;border-radius:99px;padding:0 13px;min-height:36px;cursor:pointer;white-space:nowrap}
+.fr-chip[aria-pressed="true"]{background:var(--apricot);border-color:var(--apricot);color:#fff}
+#fr-4 .fr-chips{margin:0 0 10px}
+#fr-4 .fr-chips-l{font-family:var(--font-display);font-weight:900;font-size:16px;color:var(--ink);margin-right:4px}
+.fr-t tr.dim td{opacity:.5}
+.crumb{margin-top:14px}
+.article-head.fr-head{padding:10px 0 2px}
+.article-body p.fr-cat{margin:0 0 10px}
+.fr-cat .cat{margin-bottom:0}
+.fr-head h1{margin-bottom:10px;line-height:1.4}
+.fr-head h1 .fr-sub{display:block;font-size:.58em;line-height:1.55;color:var(--ink-soft);font-weight:700;margin-top:6px}
+.article-body h2{scroll-margin-top:80px}
+.fr{background:#fff;border:2px solid var(--marker);border-radius:18px;box-shadow:0 5px 0 rgba(74,52,85,.07);margin:4px 0 8px;overflow:hidden;scroll-margin-top:76px}
+.fr-tabs{display:flex;gap:4px;padding:8px 8px 0}
+.fr-tab{flex:1 1 auto;text-align:center;white-space:nowrap;font-family:var(--font-display);font-weight:700;font-size:clamp(11px,3.35vw,13.5px);line-height:1;padding:11px 4px 10px;border-radius:10px 10px 0 0;color:var(--ink-soft);background:#F7EEF3;text-decoration:none}
+.fr-tab[aria-current="true"]{background:var(--orange);color:#fff}
+.fr-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-top:2px solid var(--orange);outline-offset:-3px}
+.fr-track::-webkit-scrollbar{display:none}
+.fr-p{scroll-snap-align:start;scroll-snap-stop:always;min-width:0;padding:14px 14px 4px;display:flex;flex-direction:column;word-break:auto-phrase;text-wrap:pretty}
+.fr-p p{margin:0}
+.fr .fr-h{font-family:var(--font-display);font-weight:900;font-size:16px;line-height:1.45;margin:0 0 10px;color:var(--ink)}
+.fr .fr-more{margin-top:auto;padding-top:10px;text-align:right;font-size:12.5px}
+.fr .fr-more a{color:var(--orange);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.fr .fr-foot{font-size:14px;font-weight:700;color:var(--ink);margin-top:13px}
+.fr .fr-cap{font-size:10.5px;line-height:1.5;color:var(--ink-soft);margin-top:6px}
+.fr-ol{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.fr-ol li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;align-items:start;line-height:1.55}
+.fr-ol .n{width:24px;height:24px;border-radius:50%;background:var(--apricot);color:#fff;font-family:var(--font-display);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.fr-ol b{display:block;font-size:15.5px;color:var(--ink)}
+.fr-ol .t{display:block;font-size:13.5px;color:var(--ink-soft)}
+.fr-dl{margin:0}
+.fr-dl div{display:grid;grid-template-columns:7.3em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.5}
+.fr-dl div:first-child{padding-top:0}
+.fr-dl div:last-child{border-bottom:none;padding-bottom:0}
+.fr-dl dt{font-weight:700;color:var(--ink)}
+.fr-dl dd{margin:0;color:var(--ink-soft)}
+.fr-dl dd b{color:var(--ink)}
+.fr-mw{display:flex;flex-direction:column;gap:9px;flex:1 1 auto}
+.fr-side{min-width:0}
+.fr-map{position:relative;flex:1 1 142px;min-height:142px;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:#EEF1EC}
+.fr-map:before{content:"地図を読みこんでいます";position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-soft)}
+.fr-map iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;display:block}
+.fr-map-link{display:none}
+.fr:not(.js) .fr-map{flex:none;min-height:0;border:none;background:none;border-radius:0;overflow:visible}
+.fr:not(.js) .fr-map:before,.fr:not(.js) .fr-map iframe{display:none}
+.fr:not(.js) .fr-map-link{display:inline-block;font-size:13px;font-weight:700;color:var(--orange);text-decoration:underline;text-underline-offset:3px}
+#fr-2 .fr-dl div{padding:6px 0;font-size:13px}
+#fr-2 .fr-dl div:first-child{padding-top:0}
+#fr-2 .fr-dl div:last-child{padding-bottom:0}
+#fr-2 .fr-neko{display:none}
+.fr-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fr-tile{background:#FFF8F0;border:1.5px solid #F3D9BE;border-radius:12px;padding:12px 6px 11px;text-align:center;display:flex;flex-direction:column;min-width:0}
+.fr-tile .k{font-size:12px;font-weight:700;color:#7A6752;line-height:1.4}
+.fr-tile .v{font-family:var(--font-display);font-weight:900;font-size:32px;line-height:1.25;color:var(--apricot);white-space:nowrap}
+.fr-tile .v small{font-size:.48em;margin:0 1px}
+.fr-tile .d{font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-radius:0;font-size:13px;margin:0;overflow:visible}
+.fr-t thead th{background:transparent;color:var(--ink-soft);font-size:11px;font-weight:700;line-height:1.3;padding:0 4px 4px;border-bottom:1.5px solid var(--line);text-align:center;white-space:nowrap}
+.fr-t thead th:first-child{text-align:left;padding-left:8px}
+.fr-t td{padding:6px 4px;border-bottom:1px dashed var(--line);line-height:1.3;vertical-align:middle;text-align:center;white-space:nowrap;color:var(--ink)}
+.fr-t td:first-child{text-align:left;padding-left:8px}
+.fr-t tbody tr:last-child td{border-bottom:none}
+.fr-t tbody td{height:32px}
+.fr-t tbody tr.me td{height:45px}   /* 通勤先を変えても、枠の高さが動かないように行の高さをそろえる */
+.fr-t tr,.fr-t tr:nth-child(even){background:transparent}
+.fr-t tr.me,.fr-t tr.me:nth-child(even){background:#FDF3EA}
+.fr-t b{font-size:13.5px;color:var(--ink)}
+.fr-t td.mn b{color:var(--apricot);font-family:var(--font-display);font-size:14.5px}
+.fr-t .sm{display:block;font-size:10.5px;color:#7A6752}
+.fr-t .sm.in{display:inline;margin-left:1px}
+.fr-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 10px}
+.fr:not(.js) .fr-nav{display:none}
+.fr-btn{font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:0 14px;min-height:40px;min-width:84px;cursor:pointer;white-space:nowrap}
+.fr-btn.fr-next{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 3px 0 #8E4397;min-width:118px}
+.fr-btn.fr-prev{min-width:40px;width:40px;padding:0;font-size:18px}
+.fr-btn:disabled{opacity:.35;box-shadow:none;cursor:default}
+.fr-pos{display:flex;align-items:center;gap:8px;min-width:0}
+.fr-dots{display:flex;gap:5px;align-items:center}
+.fr-dot{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .2s}
+.fr-dot.on{background:var(--orange);width:18px}
+.fr-cnt{font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
+.article-body p.fr-hint{font-size:12px;color:var(--ink-soft);text-align:center;margin:0 0 4px}
+.cta-band.tools2#fr-tools{margin:14px 0 8px;scroll-margin-top:76px}
+.article-body p.fr-sep{display:flex;align-items:center;gap:10px;margin:28px 0 16px;font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--ink-soft)}
+.fr-sep:before,.fr-sep:after{content:"";flex:1;height:1.5px;background:var(--line)}
+@media(max-width:359px){.fr-p{padding:12px 10px 4px}.fr-tabs{padding:6px 6px 0;gap:3px}.fr-btn.fr-next{min-width:104px;padding:0 10px}.fr-cnt{display:none}.fr-chip{padding:0 10px;font-size:12.5px}.fr-p .fr-neko p{font-size:12px}.fr-dl div{grid-template-columns:7.2em minmax(0,1fr);font-size:12.5px;padding:8px 0}.fr-t{font-size:12px}.fr-t b{font-size:12.5px}.fr-t td.mn b{font-size:13.5px}.fr-t .sm{font-size:10px}.fr-t td,.fr-t thead th{padding-left:2px;padding-right:2px}.fr-tile{padding:9px 4px 8px}.fr-tile .v{font-size:26px}.fr-ol{gap:10px}.fr-ol b{font-size:14px}.fr-ol .t{font-size:12.5px}#fr-2 .fr-dl div{font-size:12px;grid-template-columns:7.1em minmax(0,1fr);gap:6px;padding:6px 0}}
+@media(max-width:374px){#fr-4 .fr-chips-l{font-size:14px}.fr-chip{padding:0 10px}}
+@media(max-width:339px){#fr-4 .fr-chips-l{font-size:13px;margin-right:0}.fr-chip{font-size:12px;padding:0 8px}.fr-chips{gap:5px}}
+@media(min-width:680px){.fr-p{padding:20px 24px 6px}.fr .fr-h{font-size:18px}.fr-ol b{font-size:16.5px}.fr-ol .t{font-size:14.5px}.fr-dl div{font-size:15px;grid-template-columns:9em minmax(0,1fr)}.fr-tiles{grid-template-columns:repeat(4,1fr)}.fr-t{font-size:14.5px}.fr-t b{font-size:15px}.fr-t td.mn b{font-size:16px}.fr-t .sm{font-size:12px}.fr-t thead th{font-size:12.5px}.fr-t td{padding:8px 4px}.fr-nav{padding:10px 16px 14px}.fr .fr-cap{font-size:12px}}
+@media(min-width:768px){.fr-mw{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}.fr-mw .fr-map{order:2;height:auto;min-height:230px}.fr-side{order:1;display:flex;flex-direction:column}.fr-side .fr-dl{flex:1 1 auto;display:grid;grid-auto-rows:1fr}#fr-2 .fr-dl div,#fr-2 .fr-dl div:first-child,#fr-2 .fr-dl div:last-child{padding:7px 0;font-size:14.5px;align-items:center;grid-template-columns:7.3em minmax(0,1fr)}#fr-2 .fr-neko{display:flex;margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.fr-dot{transition:none}}
+</style>
+<style>
+/* 形のちがう3本(No.003・011・020)の枠で足す分 */
+.fr-head h1 .fr-sub .kp{display:inline}
+#fr-2 .fr-neko{display:flex}
+.fr-dl.yk div{grid-template-columns:5.5em minmax(0,1fr);gap:8px;padding:7px 0;font-size:13px;line-height:1.45}
+.fr-dl.yk div:first-child{padding-top:0}
+.fr-dl.yk div:last-child{padding-bottom:0}
+.fr-dl.yk dt{font-size:13.5px}
+/* 選ぶボタンと、選んだ結果(No.011・020)。結果は、ぜんぶ同じ場所に重ねて置き、選んだものだけ見せる=どれを選んでも高さが同じ */
+#fr-1 .fr-chips,#fr-2 .fr-chips{flex-wrap:nowrap;gap:6px}
+#fr-1 .fr-chip,#fr-2 .fr-chip{flex:1 1 auto;min-width:0;padding:0 8px}
+#fr-2 .fr-chips{margin:0 0 9px}
+.fr-st{display:grid}
+.fr-st>div{grid-area:1/1;min-width:0}
+.fr.js .fr-st>div[hidden]{display:block!important;visibility:hidden}
+@media(max-width:374px){#fr-1 .fr-chips,#fr-2 .fr-chips{gap:5px}#fr-1 .fr-chip,#fr-2 .fr-chip{padding:0 6px;font-size:12.5px}}
+@media(max-width:339px){#fr-1 .fr-chips,#fr-2 .fr-chips{gap:4px}#fr-1 .fr-chip,#fr-2 .fr-chip{padding:0 4px;font-size:11.5px}}
+@media(max-width:359px){.fr-dl.yk div{grid-template-columns:5.3em minmax(0,1fr);gap:6px;font-size:12px}.fr-dl.yk dt{font-size:12.5px}}
+@media(min-width:680px){.fr-dl.yk div{grid-template-columns:7em minmax(0,1fr);padding:9px 0;font-size:14.5px}.fr-dl.yk dt{font-size:15px}}
+</style>
+<style>
+.fr .fr-more a+a{margin-left:14px}
+</style>
+<style>
+/* お金の記事の枠で足す分(No.019 の見本から) */
+.fr-chips-l{font-family:var(--font-display);font-weight:900;font-size:14.5px;color:var(--ink);margin-right:2px;white-space:nowrap;align-self:center}
+#fr-1 .fr-chips{margin-top:10px}
+.fr-tiles.g2{grid-template-columns:1fr 1fr;gap:8px}
+.fr-tiles.g2 .fr-tile{padding:8px 4px 8px}
+.fr-tiles.g2 .fr-tile .v{font-size:22px}
+.fr-tiles.g2 .fr-tile .d{min-height:2.8em;margin-top:2px}
+.fr-tiles.g2 .fr-tile .d span{display:inline-block}
+#fr-1 .fr-foot{font-size:11.5px;font-weight:500;color:#7A6752;margin:6px 0 0;text-align:center}
+/* 1枚目=2つの箱の下に「1年目の合計」(本文の表のいちばん小さい数字〜いちばん大きい数字) */
+.fr-sum{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:8px;margin-top:8px;padding:7px 12px 8px;background:#fff;border:1.5px solid #F3D9BE;border-radius:12px}
+.fr-sum .k{font-family:var(--font-display);font-weight:900;font-size:13.5px;color:var(--ink);white-space:nowrap}
+.fr-sum .v{font-family:var(--font-display);font-weight:900;font-size:20px;line-height:1.25;color:var(--apricot);text-align:right;white-space:nowrap}
+.fr-sum .v small{font-size:.55em;margin-left:1px}
+.fr-sum .d{grid-column:1/-1;font-size:11.5px;color:var(--ink-soft);line-height:1.4;text-align:right}
+.fr .ib{display:inline-block}      /* ここでは折り返さない、というまとまり */
+.fr .nw{white-space:nowrap}      /* 数字の幅(6.5〜7.5万円 など)を途中で折らない */
+.fr .fr-more a{white-space:nowrap}      /* 「くわしく読む」を途中で折らない(入りきらない幅では、まるごと次の行へ) */
+/* 2枚目=内訳の表(家賃を選ぶ。記事の表の「敷礼ゼロ〜礼金1か月」の幅を、2列に分けて見せる) */
+.fr-t.hi{table-layout:fixed}
+.fr-t.hi thead th:nth-child(1){width:46%}
+.fr-t.hi thead th:nth-child(2),.fr-t.hi thead th:nth-child(3){width:27%;text-align:right;padding-right:8px}
+.fr-t.hi tbody td{height:28px;padding:3px 4px}
+.fr-t.hi td.k{text-align:left;padding-left:6px;font-size:12.5px;white-space:normal;line-height:1.3}
+.fr-t.hi td.n{text-align:right;padding-right:8px;font-size:13px}
+.fr-t.hi td.n.c{text-align:center;padding-right:4px}
+.fr-t.hi tr.sum td{background:#FFF3E6;font-weight:700}
+.fr-t.hi tr.sum td.n{font-family:var(--font-display);font-weight:900;font-size:14.5px;color:var(--apricot)}
+.fr-t.hi tbody tr:last-child td{border-bottom:none}
+#fr-2 .fr-neko{margin-top:8px}
+/* 5枚目=よくある質問(短い答え) */
+.fr-qa{margin:0}
+.fr-qa div{padding:8px 0;border-bottom:1px dashed var(--line)}
+.fr-qa div:first-child{padding-top:0}
+.fr-qa div:last-child{border-bottom:none;padding-bottom:2px}
+.fr-qa dt{position:relative;padding-left:22px;font-weight:700;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.fr-qa dt:before{content:"Q";position:absolute;left:1px;top:-1px;font-family:var(--font-display);font-weight:900;font-size:15px;color:var(--apricot)}
+.fr-qa dd{margin:3px 0 0;padding-left:22px;font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+@media(max-width:359px){.fr-sum{padding:6px 9px 7px}.fr-sum .k{font-size:12.5px}.fr-sum .v{font-size:18px}.fr-sum .d{font-size:11px}.fr-chips-l{font-size:13px}.fr-tiles.g2 .fr-tile .v{font-size:19px}.fr-t.hi td.k{font-size:11.5px}.fr-t.hi td.n{font-size:12px}.fr-t.hi tr.sum td.n{font-size:13px}.fr-qa dt{font-size:12.5px}.fr-qa dd{font-size:12px}}
+@media(min-width:680px){.fr-sum{padding:10px 18px 11px;margin-top:10px}.fr-sum .k{font-size:16px}.fr-sum .v{font-size:26px}.fr-sum .d{font-size:13px}.fr-chips-l{font-size:16px}.fr-tiles.g2 .fr-tile .v{font-size:30px}#fr-1 .fr-foot{font-size:13px}.fr-t.hi tbody td{height:34px}.fr-t.hi td.k{font-size:14.5px}.fr-t.hi td.n{font-size:15px}.fr-t.hi tr.sum td.n{font-size:17px}.fr-qa dt{font-size:15.5px}.fr-qa dd{font-size:14.5px}.fr-qa div{padding:10px 0}}
+</style>
+<style>
+/* 列の多い表(本文):幅のせまい画面では、1行を1枚のカードに組みかえる(見出しや数字が1〜2字ずつ折れて読みにくいのをやめる。2026-12-10 増田さん「ここの表示がダサいです」)。広い画面は、もとの表のまま */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre)}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+/* 列が3つくらいの表:見出しと短い列を、言葉の途中で折らない */
+table.t-fit th,table.t-fit td{padding:9px 8px}
+table.t-fit th{word-break:keep-all;line-height:1.5;text-wrap:balance}
+table.t-fit.nw1 td:nth-child(1),table.t-fit.nw2 td:nth-child(2),table.t-fit.nw3 td:nth-child(3){white-space:nowrap}
+table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」の所でだけ折り返す(水道・/光熱費) */
+}
+</style>
 </head>
 <body>
 
@@ -210,16 +400,90 @@ details.col[open] summary{margin-bottom:6px}
 <div class="wrap">
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 大阪で一人暮らし、費用は全部でいくら?</p>
 
-  <div class="article-head">
-    <span class="cat">レポート No.019|お金のレポート</span>
-    <h1><span class="kp">大阪で一人暮らし、</span><span class="kp">費用は全部でいくら?</span><br><span class="kp">初期費用から1年目の</span><span class="kp">家賃・光熱費まで</span></h1>
+  <div class="article-head fr-head">
+    <h1><span class="kp">大阪で一人暮らし、</span><span class="kp">費用は全部でいくら?</span><span class="fr-sub"><span class="kp">初期費用から1年目の</span><span class="kp">家賃・光熱費まで</span></span></h1>
   </div>
 
   <div class="article-body">
+    <section class="fr" id="hayawakari" aria-label="この記事の早わかり(5枚)">
+      <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">内訳</a><a class="fr-tab" href="#fr-3">下げ方</a><a class="fr-tab" href="#fr-4">注意点</a><a class="fr-tab" href="#fr-5">よくある質問</a></nav>
+      <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
+      <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
+        <p class="fr-h">この記事の結論</p>
+        <div class="fr-tiles g2">
+          <div class="fr-tile"><span class="k">最初に用意するお金</span><span class="v">38〜50<small>万円</small></span><span class="d"><span>初期費用+</span><span>引っ越し代+</span><span>家具家電</span></span></div>
+          <div class="fr-tile"><span class="k">毎月の支出(家賃込み)</span><span class="v">15.5〜16.5<small>万円</small></span><span class="d"><span>家賃7万円前後+</span><span>生活費9万円</span></span></div>
+        </div>
+        <div class="fr-sum"><span class="k">1年目の合計</span><span class="v">約225〜248<small>万円</small></span><span class="d">最初に用意するお金+毎月の支出×12か月</span></div>
+        <p class="fr-foot">家賃6.5〜7.5万円の場合の目安です</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃を選ぶと、内訳が出ます!</p></div>
+        <div class="fr-chips" role="group" aria-label="家賃をえらぶ"><span class="fr-chips-l">家賃は?</span><button type="button" class="fr-chip" data-dest="r65">6.5万</button><button type="button" class="fr-chip" data-dest="r7">7万</button><button type="button" class="fr-chip" data-dest="r75">7.5万</button></div>
+        <p class="fr-more"><a href="#shikumi">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-2" aria-label="内訳(2枚目/5枚)">
+        <p class="fr-h">家賃べつの内訳</p>
+        <div class="fr-chips" role="group" aria-label="家賃をえらぶ"><span class="fr-chips-l">家賃は?</span><button type="button" class="fr-chip" data-dest="r65" aria-pressed="false">6.5万</button><button type="button" class="fr-chip" data-dest="r7" aria-pressed="true">7万</button><button type="button" class="fr-chip" data-dest="r75" aria-pressed="false">7.5万</button></div>
+        <table class="fr-t hi">
+          <thead><tr><th></th><th>敷金礼金ゼロ</th><th>礼金1か月</th></tr></thead>
+          <tbody data-dest="r65" hidden><tr><td class="k">契約の初期費用</td><td class="n">26万</td><td class="n">32.5万</td></tr><tr><td class="k">引っ越し代</td><td class="n">4万</td><td class="n">4万</td></tr><tr><td class="k">家具家電</td><td class="n">8.5万</td><td class="n">8.5万</td></tr><tr class="sum"><td class="k">最初に用意するお金</td><td class="n">38.5万</td><td class="n">45.0万</td></tr><tr><td class="k">毎月の支出(家賃込み)</td><td class="n c" colspan="2">15.5万</td></tr><tr><td class="k">1年目の合計</td><td class="n">約225万</td><td class="n">約231万</td></tr></tbody><tbody data-dest="r7"><tr><td class="k">契約の初期費用</td><td class="n">28万</td><td class="n">35万</td></tr><tr><td class="k">引っ越し代</td><td class="n">4万</td><td class="n">4万</td></tr><tr><td class="k">家具家電</td><td class="n">8.5万</td><td class="n">8.5万</td></tr><tr class="sum"><td class="k">最初に用意するお金</td><td class="n">40.5万</td><td class="n">47.5万</td></tr><tr><td class="k">毎月の支出(家賃込み)</td><td class="n c" colspan="2">16.0万</td></tr><tr><td class="k">1年目の合計</td><td class="n">約233万</td><td class="n">約240万</td></tr></tbody><tbody data-dest="r75" hidden><tr><td class="k">契約の初期費用</td><td class="n">30万</td><td class="n">37.5万</td></tr><tr><td class="k">引っ越し代</td><td class="n">4万</td><td class="n">4万</td></tr><tr><td class="k">家具家電</td><td class="n">8.5万</td><td class="n">8.5万</td></tr><tr class="sum"><td class="k">最初に用意するお金</td><td class="n">42.5万</td><td class="n">50.0万</td></tr><tr><td class="k">毎月の支出(家賃込み)</td><td class="n c" colspan="2">16.5万</td></tr><tr><td class="k">1年目の合計</td><td class="n">約241万</td><td class="n">約248万</td></tr></tbody></table>
+        <p class="fr-cap">初期費用は家賃×4か月(礼金1か月なら×5か月)が目安</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃が5,000円変わると、<span class="ib">1年目の総額は約8万円変わります</span></p></div>
+        <p class="fr-more"><a href="#checker">費用チェッカーへ ↓</a><a href="#shikumi">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-3" aria-label="下げ方(3枚目/5枚)">
+        <p class="fr-h">費用の下げ方</p>
+        <ol class="fr-ol">
+          <li><span class="n">1</span><span><b>家賃を1万円下げる(駅を選ぶ)</b><span class="t">年12万円+初期費用4〜5万円=<span class="ib">16〜17万円動く。</span>初期費用を1万円削るより、<span class="ib">12倍以上効きます</span></span></span></li>
+          <li><span class="n">2</span><span><b>敷金礼金ゼロ+総額の見積りで比べる</b><span class="t">礼金1か月の有無で、家賃1か月分(<span class="nw">6.5〜7.5万円</span>)の差。付帯費用もあるので、必ず総額で</span></span></li>
+          <li><span class="n">3</span><span><b>特典で、引っ越し代か家電を浮かせる</b><span class="t"><span class="ib">お引越し無料か、家電3点プレゼント。</span><span class="ib">お引越し無料は近畿圏内から。</span><span class="ib">他のエリアは割引・ご相談。</span><span class="ib">適用条件あり</span></span></span></li>
+        </ol>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>費用の勝負は「駅選び」です!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-4" aria-label="注意点(4枚目/5枚)">
+        <p class="fr-h">先に知っておきたい注意点</p>
+        <ol class="fr-ol">
+          <li><span class="n">1</span><span><b>冬は、光熱費が+5,000円</b><span class="t">ふだんは月9,000〜1万円。<span class="ib">冬(1〜3月)は</span>暖房で+5,000円、夏は+2,000円を見込む</span></span></li>
+          <li><span class="n">2</span><span><b>繁忙期(3〜4月)の引っ越しは5〜7万円</b><span class="t">近距離の単身は、通常期3〜5万円。単身パックなら2〜3万円</span></span></li>
+          <li><span class="n">3</span><span><b>最初の1か月は、予備費を厚めに</b><span class="t">日用品の買いそろえで<span class="ib">出費がふくらむ。</span><span class="ib">スタート費用に+3〜5万円を見込む</span></span></span></li>
+        </ol>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>光熱費は「部屋を決めた日」に半分決まります</p></div>
+        <p class="fr-more"><a href="#kounetsu">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-5" aria-label="よくある質問(5枚目/5枚)">
+        <p class="fr-h">よくある質問</p>
+        <dl class="fr-qa">
+          <div><dt>月給20万円(手取り約16万円)で足りますか?</dt><dd>足ります。家賃5万円なら、月々の支出は家賃込みで約14万円。貯金2万円を入れて16万円で組めます</dd></div>
+          <div><dt>引っ越す前に、いくら用意すればいい?</dt><dd>家賃7万円・敷金礼金ゼロなら約40万円(28万+4万+8.5万)。礼金1か月の物件なら48万円前後</dd></div>
+          <div><dt>光熱費は、夏と冬でどれくらい変わる?</dt><dd>冬は夏より約6,000円高くなります(家計調査)。「冬だけ+5,000円」と見込めば慌てません</dd></div>
+        </dl>
+        <p class="fr-more"><a href="#faq">よくある質問を読む ↓</a></p>
+      </div>
+      </div>
+      <div class="fr-nav">
+        <button type="button" class="fr-btn fr-prev" aria-label="前の1枚へ" disabled>‹</button>
+        <span class="fr-pos"><span class="fr-dots" aria-hidden="true"><i class="fr-dot on"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i></span><span class="fr-cnt">1 / 5</span></span>
+        <button type="button" class="fr-btn fr-next">次:内訳 ›</button>
+      </div>
+    </section>
+    <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
+
+    <div class="cta-band tools2" id="fr-tools">
+      <p class="t">🔎 自分の数字で確かめる</p>
+      <p class="s">手取りを入れると、家賃の上限・月の内訳・住める駅が出ます。どちらも無料、登録なしで使えます。</p>
+      <div class="t2">
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+      </div>
+    </div>
+
+    <p class="fr-sep"><span>ここから下は、くわしい説明です</span></p>
+    <p class="fr-cat"><span class="cat">レポート No.019|お金のレポート</span></p>
+
     <p>大阪で一人暮らしを始めるときのお金は、<strong>2つに分けると迷いません</strong>。</p>
     <ul class="st-list">
       <li><b>① 最初にまとめて用意するお金</b><span class="y">38〜50万円</span><span class="m">契約の初期費用+引っ越し代+家具家電(家賃6.5〜7.5万円の場合)</span></li>
-      <li><b>② 毎月かかるお金</b><span class="y">15.5〜16.5万円</span><span class="m">家賃7万円前後+生活費9万円</span></li>
+      <li><b>② 毎月の支出(家賃込み)</b><span class="y">15.5〜16.5万円</span><span class="m">家賃7万円前後+生活費9万円</span></li>
     </ul>
     <p>この記事は、この2つを1枚にまとめた"費用の総まとめ"です(1年分を足した総額は本文で)。</p>
 
@@ -229,13 +493,6 @@ details.col[open] summary{margin-bottom:6px}
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。初期費用・家具家電・生活費の目安は当店のレポートNo.002・005と同じ数字、光熱費は総務省「家計調査」(2025年・単身世帯)、引っ越し費用は各社の公開相場。金額は目安で、物件・暮らし方で変わります。</p>
-
-    <div class="toc">
-      <p>この記事でわかること</p>
-      <div class="toc-grid">
-        <a href="#shikumi">1年目の4つの箱</a><a href="#checker">費用チェッカー</a><a href="#kounetsu">光熱費の実際</a><a href="#hikkoshi">引っ越し代</a><a href="#faq">よくある質問</a>
-      </div>
-    </div>
 
     <h2 id="shikumi"><span class="kp">1年目にかかるお金は、</span><span class="kp">4つの箱で読む</span></h2>
     <div class="cat-note">
@@ -250,7 +507,7 @@ details.col[open] summary{margin-bottom:6px}
 <g><rect x="18" y="186" width="344" height="52" rx="14" fill="#FFFFFF" stroke="#D96820" stroke-width="2"/><text x="34" y="210" font-size="12.5" font-weight="bold" fill="#4A392C">③ 家具・家電</text><text x="34" y="228" font-size="10.5" fill="#7A6752">冷蔵庫・洗濯機・レンジなど一式で7〜10万</text><text x="290" y="220" font-size="16" font-weight="bold" fill="#C9611A">8.5万</text></g>
 <text x="18" y="262" font-size="11" font-weight="bold" fill="#4A392C">小計(スタート費用)</text><text x="290" y="262" font-size="14" font-weight="bold" fill="#C9611A">40.5万</text>
 <line x1="18" y1="276" x2="362" y2="276" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/>
-<text x="18" y="298" font-size="10.5" font-weight="bold" fill="#C9611A">▼ 毎月かかるお金 × 12か月</text>
+<text x="18" y="298" font-size="10.5" font-weight="bold" fill="#C9611A">▼ 毎月の支出(家賃込み)× 12か月</text>
 <g><rect x="18" y="308" width="344" height="86" rx="14" fill="#FDF3EA" stroke="#D96820" stroke-width="2.5"/><text x="34" y="332" font-size="12.5" font-weight="bold" fill="#4A392C">④ 家賃7万 + 生活費9万 = 月16万</text><text x="34" y="352" font-size="10.5" fill="#7A6752">食費4.0・光熱費1.0・通信0.8・日用品0.5・交際2.7(貯金2.0は別)</text><text x="34" y="372" font-size="10.5" fill="#7A6752">12か月で</text><text x="290" y="372" font-size="16" font-weight="bold" fill="#C9611A">192万</text></g>
 <line x1="18" y1="410" x2="362" y2="410" stroke="#C9A27A" stroke-width="2"/>
 <text x="18" y="438" font-size="13" font-weight="bold" fill="#4A392C">1年目の合計</text><text x="236" y="440" font-size="20" font-weight="bold" fill="#C9611A">約233万円</text>
@@ -260,11 +517,11 @@ details.col[open] summary{margin-bottom:6px}
     <p class="pt">最初の1か月に38〜50万円、あとは毎月15.5〜16.5万円。</p>
     <p>初期費用(家賃の4〜6か月分)・引っ越し代・家具家電の3つは、入居までに一度に出ていくお金。そこから先は家賃+生活費9万円が毎月。店頭で相談が多い6.5万・7万・7.5万円で置くと、1年目の総額はこう変わります。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>家賃</th><th>初期費用<br><span style="font-weight:400;font-size:.8em">敷礼ゼロ〜礼金1か月</span></th><th>スタート費用<br><span style="font-weight:400;font-size:.8em">初期+引越+家電</span></th><th>毎月<br><span style="font-weight:400;font-size:.8em">家賃込み</span></th><th>1年目合計</th></tr>
-      <tr><td><strong>家賃6.5万円</strong></td><td>26〜32.5万円</td><td>38.5〜45.0万円</td><td>15.5万円</td><td><strong>約224〜231万円</strong></td></tr>
-      <tr style="background:#FDF3EA"><td><strong>家賃7万円</strong></td><td>28〜35万円</td><td>40.5〜47.5万円</td><td>16.0万円</td><td><strong>約232〜240万円</strong></td></tr>
-      <tr><td><strong>家賃7.5万円</strong></td><td>30〜37.5万円</td><td>42.5〜50.0万円</td><td>16.5万円</td><td><strong>約240〜248万円</strong></td></tr>
+    <table class="t-cards">
+      <tr class="hd"><th>家賃</th><th>初期費用<br><span style="font-weight:400;font-size:.8em">敷礼ゼロ〜礼金1か月</span></th><th>スタート費用<br><span style="font-weight:400;font-size:.8em">初期+引越+家電</span></th><th>毎月<br><span style="font-weight:400;font-size:.8em">家賃込み</span></th><th>1年目合計</th></tr>
+      <tr><td class="ttl"><strong>家賃6.5万円</strong></td><td data-th="初期費用(敷礼ゼロ〜礼金1か月)">26〜32.5万円</td><td data-th="スタート費用(初期+引越+家電)">38.5〜45.0万円</td><td data-th="毎月(家賃込み)">15.5万円</td><td data-th="1年目合計" class="sum"><strong>約225〜231万円</strong></td></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>家賃7万円</strong></td><td data-th="初期費用(敷礼ゼロ〜礼金1か月)">28〜35万円</td><td data-th="スタート費用(初期+引越+家電)">40.5〜47.5万円</td><td data-th="毎月(家賃込み)">16.0万円</td><td data-th="1年目合計" class="sum"><strong>約233〜240万円</strong></td></tr>
+      <tr><td class="ttl"><strong>家賃7.5万円</strong></td><td data-th="初期費用(敷礼ゼロ〜礼金1か月)">30〜37.5万円</td><td data-th="スタート費用(初期+引越+家電)">42.5〜50.0万円</td><td data-th="毎月(家賃込み)">16.5万円</td><td data-th="1年目合計" class="sum"><strong>約241〜248万円</strong></td></tr>
       <tr><td colspan="5" style="font-size:.85em;color:var(--ink-soft)">家賃が<strong>5,000円</strong>変わると、1年目の総額は<strong>約8万円</strong>変わる(年6万円+初期費用2〜2.5万円)</td></tr>
     </table>
     </div>
@@ -432,6 +689,85 @@ function render(){
   '<div class="eki" style="border-color:var(--orange)"><div class="top"><span class="name">1年目の合計</span><span class="badge">12か月</span></div><div class="row2"><span class="yen"><b>約'+f(c.year)+'万円</b></span></div><div class="say2">スタート費用+月々×12。家賃を1万円下げると年'+f(12+(TY==="zero"?4:5))+'万円変わる</div></div>';
 }
 chips();render();
+</script>
+<script>
+/* 枠の中の切りかえ。ここが動かなくても、上の名前を押せば その1枚に行ける作り */
+(function(){
+  var fr=document.querySelector('.fr'); if(!fr||!fr.querySelector) return;
+  var track=fr.querySelector('.fr-track'),
+      tabs=[].slice.call(fr.querySelectorAll('.fr-tab')),
+      ps=[].slice.call(fr.querySelectorAll('.fr-p')),
+      dots=[].slice.call(fr.querySelectorAll('.fr-dot')),
+      prev=fr.querySelector('.fr-prev'), next=fr.querySelector('.fr-next'), cnt=fr.querySelector('.fr-cnt'),
+      tools=document.getElementById('fr-tools'), cur=-1,
+      names=tabs.map(function(t){ return t.textContent; }),
+      chips=[].slice.call(fr.querySelectorAll('.fr-chip')),
+      byDest=[].slice.call(fr.querySelectorAll('[data-dest]:not(.fr-chip)')), dest='', home=-1,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      map=fr.querySelector('.fr-map iframe[data-src]'), mapAt=-1, aim=-1, idle=0;
+  fr.classList.add('js');
+  ps.forEach(function(p,k){ if(home<0&&p.querySelector('.fr-chip[aria-pressed]')) home=k; });   /* 選んだ結果が出る1枚 */
+  /* 地図(Googleマップ)は、ページを開いただけでは読みこまない。地図のある1枚へ向かったときに読みこむ。
+     aim=ボタンで飛んでいる先。ほかの1枚へ飛ぶ途中で地図の1枚を通りすぎるだけなら、読みこまない */
+  if(map){ ps.forEach(function(p,k){ if(p.contains(map)) mapAt=k; }); }
+  function loadMap(){ if(map&&!map.getAttribute('src')) map.setAttribute('src',map.getAttribute('data-src')); }
+  function show(i){
+    if(!(i>=0&&i<ps.length)||i===cur) return; cur=i;   /* 数にならない値は相手にしない */
+    tabs.forEach(function(t,k){ if(k===i) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current'); });
+    dots.forEach(function(d,k){ d.classList.toggle('on',k===i); });
+    cnt.textContent=(i+1)+' / '+ps.length;
+    prev.disabled=(i===0);
+    next.textContent=(i===ps.length-1&&tools)?'2つのツールへ ↓':'次:'+names[i+1]+' ›';
+  }
+  function go(i){
+    i=Math.max(0,Math.min(ps.length-1,i));
+    if(i===mapAt){ aim=-1; loadMap(); } else aim=i;
+    track.scrollTo({left:i*track.clientWidth,behavior:calm?'auto':'smooth'});
+    if(calm) show(i);
+  }
+  var waiting=0, hold=0;
+  track.addEventListener('scroll',function(){
+    clearTimeout(idle);
+    idle=setTimeout(function(){ aim=-1; if(cur===mapAt) loadMap(); },180);      /* 動きが止まったとき、地図の1枚にいれば読みこむ */
+    if(waiting||hold) return;
+    waiting=requestAnimationFrame(function(){
+      waiting=0; var w=track.clientWidth; if(!w||hold) return;
+      var x=track.scrollLeft/w;
+      show(Math.max(0,Math.min(ps.length-1,Math.round(x))));
+      if(aim<0&&mapAt>=0&&Math.abs(x-mapAt)<0.97) loadMap();      /* 指でめくりはじめて、地図の1枚が見えてきたとき */
+    });
+  },{passive:true});
+  tabs.forEach(function(t,k){ t.addEventListener('click',function(e){ e.preventDefault(); go(k); }); });
+  prev.addEventListener('click',function(){ go(cur-1); });
+  next.addEventListener('click',function(){
+    if(cur===ps.length-1&&tools){ tools.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}); }
+    else go(cur+1);
+  });
+  /* 選ぶボタン:押すと、data-dest が同じ部品だけを見せる。結果の1枚の外で押したときは、選んでそのまま結果の1枚へ行く */
+  function pick(k){
+    dest=k;
+    chips.forEach(function(c){ if(c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed',c.getAttribute('data-dest')===dest?'true':'false'); });
+    byDest.forEach(function(e){ e.hidden=(e.getAttribute('data-dest')!==dest); });
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      var k=c.getAttribute('data-dest'), f=fr.getAttribute('data-sync');
+      pick(k);
+      if(f&&typeof window[f]==='function'){ try{ window[f](parseFloat(k)); }catch(e){} }   /* 本文のチェッカーも同じにする */
+      if(home>=0&&!ps[home].contains(c)) go(home);
+    });
+  });
+  /* 画面の向きや幅が変わっても、見ていた1枚のままにする。
+     幅が同じときは何もしない(スマホで上下に動かすと、アドレスバーの出入りでも この合図が来る。
+     そこで元の1枚に戻すと、名前を押して切りかえている途中の動きを止めてしまう) */
+  var lastW=track.clientWidth;
+  window.addEventListener('resize',function(){
+    var w0=track.clientWidth; if(!(cur>=0)||!w0||w0===lastW) return;
+    lastW=w0; hold=1;
+    requestAnimationFrame(function(){ var w=track.clientWidth; if(w) track.scrollLeft=cur*w; requestAnimationFrame(function(){ hold=0; }); });
+  });
+  show(0);
+})();
 </script>
 </body>
 </html>

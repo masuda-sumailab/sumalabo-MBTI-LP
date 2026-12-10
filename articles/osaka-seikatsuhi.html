@@ -370,7 +370,7 @@ table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items
 table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
 table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
 table.t-cards td.sum::before{color:var(--ink);font-weight:700}
-table.t-cards td.ttl[data-pre]::before{content:attr(data-pre)}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}      /* 題の頭に足す言葉(「手取り」)も、数字と同じ太さに */
 table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
 table.t-cards td.long::before{display:block;margin-bottom:1px}
 /* 列が3つくらいの表:見出しと短い列を、言葉の途中で折らない */

@@ -384,9 +384,17 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 }
 </style>
 <style>
-#fr-1 .fr-tile .v{font-size:21px;white-space:normal;word-break:auto-phrase}
-#fr-1 .fr-tile .v small{font-size:.7em}
-@media(max-width:374px){#fr-1 .fr-tile .v{font-size:18px}}
+/* No.064だけの調整(スマホで文字が重なる・はみ出すのを直す 2026-12-17) */
+#fr-1 .fr-tiles.g2 .fr-tile .v{font-size:17px;white-space:normal;line-height:1.3;margin:2px 0 3px}
+#fr-1 .fr-tiles.g2 .fr-tile .v small{display:block;font-size:.72em;margin:0}
+@media(max-width:359px){#fr-1 .fr-tiles.g2 .fr-tile .v{font-size:15.5px}}
+@media(min-width:680px){#fr-1 .fr-tiles.g2 .fr-tile .v{font-size:24px}}
+.checker .chips{gap:6px;margin-bottom:8px}
+.checker .lb{flex:0 0 100%;font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.checker .chip{padding:7px 11px}
+.eki .top .name{min-width:0}
+@media(max-width:599px){table.t-cards.tx td[data-th]{display:block;white-space:normal;text-align:left;padding:4px 0}
+table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:1px}}
 </style>
 </head>
 <body>
@@ -416,7 +424,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
         <p class="fr-h">この記事の結論</p>
         <div class="fr-tiles g2">
-          <div class="fr-tile"><span class="k">1年より短く住む</span><span class="v">家具家電付き</span><span class="d"><span>家賃の上乗せより、</span><span>そろえる費用が大きい</span></span></div>
+          <div class="fr-tile"><span class="k">1年より短く住む</span><span class="v">家具家電付き<small>の部屋</small></span><span class="d"><span>家賃の上乗せより、</span><span>そろえる費用が大きい</span></span></div>
           <div class="fr-tile"><span class="k">1年以上住む</span><span class="v">自分でそろえる<small>+特典</small></span><span class="d"><span>上乗せの合計が、</span><span>そろえる費用を追いこす</span></span></div>
         </div>
         <div class="fr-sum"><span class="k">逆転するのは</span><span class="v">約9か月〜1年5か月</span><span class="d">ここから先は、自分でそろえるほうが安い。上乗せ月1万円なら9か月、月5,000円なら1年5か月</span></div>
@@ -508,39 +516,37 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <h2 id="ketsuron"><span class="kp">結論:短く住むなら「付き」、</span><span class="kp">長く住むなら「自分でそろえる+特典」</span></h2>
     <p class="pt">目安は1年。それより短く住むなら家具家電付き、1年以上住むなら自分でそろえて、家電は特典を使うのがお得です。</p>
-    <div style="text-align:center"><svg viewBox="0 0 380 330" role="img" aria-label="住む期間ごとの、家具家電付きの上乗せの合計と、自分でそろえる費用のくらべ" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>家具家電付きは1年が分かれ目(上乗せ月5,000〜10,000円、家具家電一式8.5万円の場合)</title>
-<text x="18" y="24" font-size="11" font-weight="bold" fill="#7A6752">住んだ月数と、かかったお金の合計(万円)</text>
-<rect x="40" y="56" width="75.6" height="200" fill="#FDF3EA"/>
-<rect x="115.6" y="56" width="75.5" height="200" fill="#FEF9F3"/>
-<text x="78" y="72" font-size="9.5" font-weight="bold" fill="#C9611A" text-anchor="middle">付きが安い</text>
-<text x="153" y="72" font-size="9.5" font-weight="bold" fill="#7A6752" text-anchor="middle">上乗せしだい</text>
-<line x1="40" y1="256" x2="362" y2="256" stroke="#C9A27A" stroke-width="1.5"/>
-<line x1="40" y1="56" x2="40" y2="256" stroke="#C9A27A" stroke-width="1.5"/>
-<text x="34" y="260" font-size="9.5" fill="#7A6752" text-anchor="end">0</text>
-<text x="34" y="160" font-size="9.5" fill="#7A6752" text-anchor="end">18</text>
-<text x="34" y="60" font-size="9.5" fill="#7A6752" text-anchor="end">36</text>
-<text x="40" y="272" font-size="9.5" fill="#7A6752" text-anchor="middle">0</text>
-<text x="147" y="272" font-size="9.5" fill="#7A6752" text-anchor="middle">1年</text>
-<text x="254" y="272" font-size="9.5" fill="#7A6752" text-anchor="middle">2年</text>
-<text x="356" y="272" font-size="9.5" fill="#7A6752" text-anchor="middle">3年</text>
-<line x1="147" y1="256" x2="147" y2="260" stroke="#C9A27A"/><line x1="254" y1="256" x2="254" y2="260" stroke="#C9A27A"/>
-<line x1="40" y1="208.8" x2="362" y2="208.8" stroke="#4A392C" stroke-width="2.5"/>
-<text x="222" y="226" font-size="10" font-weight="bold" fill="#4A392C">自分でそろえる 約8.5万</text>
-<text x="222" y="240" font-size="9.5" fill="#7A6752">(最初に一度だけ)</text>
-<line x1="40" y1="256" x2="360" y2="56" stroke="#D96820" stroke-width="2.5"/>
-<text x="268" y="100" font-size="10" font-weight="bold" fill="#C9611A" text-anchor="end">付き:上乗せ月1万円</text>
-<line x1="40" y1="256" x2="360" y2="156" stroke="#D96820" stroke-width="2.5" stroke-dasharray="6 4"/>
-<text x="356" y="146" font-size="10" font-weight="bold" fill="#C9611A" text-anchor="end">付き:上乗せ月5,000円</text>
-<circle cx="115.6" cy="208.8" r="4.5" fill="#FFFFFF" stroke="#D96820" stroke-width="2.5"/>
-<circle cx="191.1" cy="208.8" r="4.5" fill="#FFFFFF" stroke="#D96820" stroke-width="2.5"/>
-<text x="112" y="196" font-size="10" font-weight="bold" fill="#C9611A" text-anchor="middle">9か月</text>
-<text x="168" y="236" font-size="10" font-weight="bold" fill="#C9611A" text-anchor="middle">1年5か月</text>
-<text x="18" y="296" font-size="10.5" fill="#4A392C">線が交わった月から先は、自分でそろえたほうが安い。</text>
-<text x="18" y="314" font-size="10.5" fill="#4A392C">特典で家電3点をもらうと、交わる月はもっと早くなる。</text>
+    <div style="text-align:center"><svg viewBox="0 0 340 276" role="img" aria-label="住む期間ごとの、家具家電付きの上乗せの合計と、自分でそろえる費用のくらべ" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>家具家電付きは1年が分かれ目(上乗せ月5,000〜10,000円、家具家電一式8.5万円の場合)</title>
+<text x="4" y="20" font-size="13" font-weight="bold" fill="#7A6752">かかったお金の合計(万円)</text>
+<rect x="36" y="50" width="72.5" height="200" fill="#FDF3EA"/>
+<rect x="108.5" y="50" width="64.4" height="200" fill="#FEF9F3"/>
+<text x="72.2" y="68" font-size="12" font-weight="bold" fill="#C9611A" text-anchor="middle">付きが安い</text>
+<text x="140.7" y="66" font-size="11" font-weight="bold" fill="#7A6752" text-anchor="middle">上乗せ</text><text x="140.7" y="79" font-size="11" font-weight="bold" fill="#7A6752" text-anchor="middle">しだい</text>
+<line x1="36" y1="250" x2="330" y2="250" stroke="#C9A27A" stroke-width="1.5"/>
+<line x1="36" y1="50" x2="36" y2="250" stroke="#C9A27A" stroke-width="1.5"/>
+<text x="30" y="254" font-size="12" fill="#7A6752" text-anchor="end">0</text>
+<text x="30" y="154" font-size="12" fill="#7A6752" text-anchor="end">18</text>
+<text x="30" y="54" font-size="12" fill="#7A6752" text-anchor="end">36</text>
+<text x="132.7" y="268" font-size="12" fill="#7A6752" text-anchor="middle">1年</text>
+<text x="229.3" y="268" font-size="12" fill="#7A6752" text-anchor="middle">2年</text>
+<text x="330" y="268" font-size="12" fill="#7A6752" text-anchor="end">3年</text>
+<line x1="132.7" y1="250" x2="132.7" y2="255" stroke="#C9A27A"/><line x1="229.3" y1="250" x2="229.3" y2="255" stroke="#C9A27A"/>
+<line x1="36" y1="202.8" x2="326" y2="202.8" stroke="#4A392C" stroke-width="2.5"/>
+<text x="326" y="222.8" font-size="13" font-weight="bold" fill="#4A392C" text-anchor="end">自分でそろえる</text>
+<text x="326" y="238.8" font-size="11.5" fill="#7A6752" text-anchor="end">約8.5万・最初に一度だけ</text>
+<line x1="36" y1="250" x2="326" y2="50" stroke="#D96820" stroke-width="2.5"/>
+<text x="236" y="104" font-size="13" font-weight="bold" fill="#C9611A" text-anchor="end">付き・月1万円</text>
+<line x1="36" y1="250" x2="326" y2="150" stroke="#D96820" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="326" y="140" font-size="13" font-weight="bold" fill="#C9611A" text-anchor="end">付き・月5,000円</text>
+<circle cx="108.5" cy="202.8" r="5" fill="#FFFFFF" stroke="#D96820" stroke-width="2.5"/>
+<circle cx="172.9" cy="202.8" r="5" fill="#FFFFFF" stroke="#D96820" stroke-width="2.5"/>
+<text x="96.5" y="190.8" font-size="13" font-weight="bold" fill="#C9611A" text-anchor="middle">9か月</text>
+<text x="182" y="222.8" font-size="13" font-weight="bold" fill="#C9611A" text-anchor="middle">1年5か月</text>
 </svg></div>
+<p style="font-size:.9rem;line-height:1.7;margin:6px 0 14px">線が交わった月から先は、自分でそろえたほうが安くなります。特典で家電3点をもらうと、交わる月はもっと早くなります。</p>
     <p class="note">図: 家具家電付きの「上乗せの合計」と、自分でそろえる約8.5万円(一度だけ)をくらべたもの。上乗せが月1万円なら約9か月、月5,000円なら約1年5か月で逆転します。</p>
     <div class="table-scroll">
-    <table class="t-cards">
+    <table class="t-cards tx">
       <tr class="hd"><th>住む期間</th><th>おすすめ</th><th>理由</th></tr>
       <tr><td class="ttl"><strong>1年より短い</strong></td><td data-th="おすすめ">家具家電付き</td><td data-th="理由">家賃の上乗せより、そろえる費用のほうが大きい</td></tr>
       <tr style="background:#FDF3EA"><td class="ttl"><strong>1年以上</strong></td><td data-th="おすすめ">自分でそろえる+特典(家電3点またはお引越し無料)</td><td data-th="理由">上乗せの合計が、そろえる費用を追いこす</td></tr>
@@ -613,7 +619,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     <h2 id="checker"><span class="kp">家具家電チェッカー</span><span class="kp">(住む年数×上乗せ)</span></h2>
     <p>住む予定の年数と、家賃の上乗せ額を選ぶと、3つの選び方が並んで出ます。</p>
     <div class="checker">
-      <div class="chips" id="chips"></div>
+      <div id="chips"></div>
       <div class="count" id="cnt"></div>
       <div id="list"></div>
       <p class="note">目安の計算。上乗せ額やついている家具家電は物件ごとに違うので、候補が決まったら一緒に確かめましょう。特典は適用条件ありです。</p>
@@ -629,7 +635,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     <h2 id="tokuten"><span class="kp">3つ目の選び方:</span><span class="kp">住まらぼの特典を使う</span></h2>
     <p>住まらぼでお部屋を決めると、次の2つの特典からどちらかを選べます。自分でそろえる人の、最初の出費をぐっと小さくできます。</p>
     <div class="table-scroll">
-    <table class="t-cards">
+    <table class="t-cards tx">
       <tr class="hd"><th></th><th>家電3点プレゼント</th><th>お引越し無料</th></tr>
       <tr><td class="ttl"><strong>中身</strong></td><td data-th="家電3点プレゼント">冷蔵庫・洗濯機・電子レンジ(中古の美品)</td><td data-th="お引越し無料">お引越しの費用が無料</td></tr>
       <tr><td class="ttl"><strong>うれしいところ</strong></td><td data-th="家電3点プレゼント">大きな家電の出費がなくなる。送料無料、2年以内なら撤去代も無料</td><td data-th="お引越し無料">今使っている家具家電を、そのまま新しい部屋へ運べる</td></tr>
@@ -733,7 +739,7 @@ var Y=2,U=1;
 var YS=[[0.5,"半年"],[1,"1年"],[1.5,"1年半"],[2,"2年"],[3,"3年"]],US=[[0.5,"月5,000円"],[0.75,"月7,500円"],[1,"月1万円"]];
 function ylabel(y){for(var i=0;i<YS.length;i++){if(YS[i][0]===y)return YS[i][1];}return y+"年";}
 function chips(){
-  document.getElementById("chips").innerHTML='<span class="ln" style="margin-right:6px">住む予定:</span>'+YS.map(function(y){return '<button type="button" class="chip'+(y[0]===Y?" on":"")+'" onclick="py('+y[0]+')">'+y[1]+'</button>';}).join("")+'<span class="ln" style="margin:0 6px 0 10px">上乗せ:</span>'+US.map(function(u){return '<button type="button" class="chip'+(u[0]===U?" on":"")+'" onclick="pu('+u[0]+')">'+u[1]+'</button>';}).join("");
+  document.getElementById("chips").innerHTML='<div class="chips"><span class="lb">住む予定</span>'+YS.map(function(y){return '<button type="button" class="chip'+(y[0]===Y?" on":"")+'" aria-pressed="'+(y[0]===Y)+'" onclick="py('+y[0]+')">'+y[1]+'</button>';}).join("")+'</div><div class="chips"><span class="lb">家賃の上乗せ</span>'+US.map(function(u){return '<button type="button" class="chip'+(u[0]===U?" on":"")+'" aria-pressed="'+(u[0]===U)+'" onclick="pu('+u[0]+')">'+u[1]+'</button>';}).join("")+'</div>';
 }
 function py(y){Y=y;chips();render();} function pu(u){U=u;chips();render();}
 function syncUp(u){if(u===0.5||u===1){U=u;chips();render();}}

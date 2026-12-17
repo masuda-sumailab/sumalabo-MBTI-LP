@@ -383,6 +383,11 @@ table.t-fit.nw1 td:nth-child(1),table.t-fit.nw2 td:nth-child(2),table.t-fit.nw3 
 table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」の所でだけ折り返す(水道・/光熱費) */
 }
 </style>
+<style>
+#fr-1 .fr-tile .v{font-size:21px;white-space:normal;word-break:auto-phrase}
+#fr-1 .fr-tile .v small{font-size:.7em}
+@media(max-width:374px){#fr-1 .fr-tile .v{font-size:18px}}
+</style>
 </head>
 <body>
 
@@ -414,7 +419,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
           <div class="fr-tile"><span class="k">1年より短く住む</span><span class="v">家具家電付き</span><span class="d"><span>家賃の上乗せより、</span><span>そろえる費用が大きい</span></span></div>
           <div class="fr-tile"><span class="k">1年以上住む</span><span class="v">自分でそろえる<small>+特典</small></span><span class="d"><span>上乗せの合計が、</span><span>そろえる費用を追いこす</span></span></div>
         </div>
-        <div class="fr-sum"><span class="k">自分でそろえるほうが安くなるのは</span><span class="v">約9か月〜1年5か月<small>から</small></span><span class="d">家賃の上乗せが月1万円なら9か月、月5,000円なら1年5か月</span></div>
+        <div class="fr-sum"><span class="k">逆転するのは</span><span class="v">約9か月〜1年5か月</span><span class="d">ここから先は、自分でそろえるほうが安い。上乗せ月1万円なら9か月、月5,000円なら1年5か月</span></div>
         <p class="fr-foot">上乗せは月5,000〜10,000円が多い。家具家電一式は約8.5万円で計算</p>
         <div class="fr-neko"><i aria-hidden="true"></i><p>上乗せを選ぶと、期間ごとの総額が出ます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上乗せをえらぶ"><span class="fr-chips-l">上乗せは?</span><button type="button" class="fr-chip" data-dest="0.5">月5,000円</button><button type="button" class="fr-chip" data-dest="1">月1万円</button></div>

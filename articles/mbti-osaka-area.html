@@ -140,6 +140,249 @@ h2 .h2-cat{width:38px;height:38px;border-radius:50%;border:2px solid #EDE0E6;bac
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>.rent a,.table-scroll td a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700}</style>
+<style>
+/* ===== 枠の中で切りかえる形 ===== */
+.fr [hidden]{display:none!important}
+.fr-neko{display:flex;gap:8px;align-items:center;margin-top:10px}
+.fr-neko i{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff url("data:image/png;base64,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") center/cover no-repeat}
+.fr-p .fr-neko p{position:relative;background:#FBF3F7;border-radius:12px;padding:6px 11px;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink);min-width:0}
+.fr-neko p:before{content:"";position:absolute;left:-4px;top:50%;width:9px;height:9px;margin-top:-4.5px;background:#FBF3F7;transform:rotate(45deg)}
+.fr-chips{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.fr:not(.js) .fr-chips{display:none}
+.fr-chips-l{font-size:12px;font-weight:700;color:var(--ink-soft);margin-right:2px;white-space:nowrap}
+.fr-chip{font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1;color:var(--apricot);background:#fff;border:1.5px solid #F0C9A8;border-radius:99px;padding:0 13px;min-height:36px;cursor:pointer;white-space:nowrap}
+.fr-chip[aria-pressed="true"]{background:var(--apricot);border-color:var(--apricot);color:#fff}
+#fr-4 .fr-chips{margin:0 0 10px}
+#fr-4 .fr-chips-l{font-family:var(--font-display);font-weight:900;font-size:16px;color:var(--ink);margin-right:4px}
+.fr-t tr.dim td{opacity:.5}
+.crumb{margin-top:14px}
+.article-head.fr-head{padding:10px 0 2px}
+.article-body p.fr-cat{margin:0 0 10px}
+.fr-cat .cat{margin-bottom:0}
+.fr-head h1{margin-bottom:10px;line-height:1.4}
+.fr-head h1 .fr-sub{display:block;font-size:.58em;line-height:1.55;color:var(--ink-soft);font-weight:700;margin-top:6px}
+.article-body h2{scroll-margin-top:80px}
+.fr{background:#fff;border:2px solid var(--marker);border-radius:18px;box-shadow:0 5px 0 rgba(74,52,85,.07);margin:4px 0 8px;overflow:hidden;scroll-margin-top:76px}
+.fr-tabs{display:flex;gap:4px;padding:8px 8px 0}
+.fr-tab{flex:1 1 auto;text-align:center;white-space:nowrap;font-family:var(--font-display);font-weight:700;font-size:clamp(11px,3.35vw,13.5px);line-height:1;padding:11px 4px 10px;border-radius:10px 10px 0 0;color:var(--ink-soft);background:#F7EEF3;text-decoration:none}
+.fr-tab[aria-current="true"]{background:var(--orange);color:#fff}
+.fr-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-top:2px solid var(--orange);outline-offset:-3px}
+.fr-track::-webkit-scrollbar{display:none}
+.fr-p{scroll-snap-align:start;scroll-snap-stop:always;min-width:0;padding:14px 14px 4px;display:flex;flex-direction:column;word-break:auto-phrase;text-wrap:pretty}
+.fr-p p{margin:0}
+.fr .fr-h{font-family:var(--font-display);font-weight:900;font-size:16px;line-height:1.45;margin:0 0 10px;color:var(--ink)}
+.fr .fr-more{margin-top:auto;padding-top:10px;text-align:right;font-size:12.5px}
+.fr .fr-more a{color:var(--orange);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.fr .fr-foot{font-size:14px;font-weight:700;color:var(--ink);margin-top:13px}
+.fr .fr-cap{font-size:10.5px;line-height:1.5;color:var(--ink-soft);margin-top:6px}
+.fr-ol{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.fr-ol li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;align-items:start;line-height:1.55}
+.fr-ol .n{width:24px;height:24px;border-radius:50%;background:var(--apricot);color:#fff;font-family:var(--font-display);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.fr-ol b{display:block;font-size:15.5px;color:var(--ink)}
+.fr-ol .t{display:block;font-size:13.5px;color:var(--ink-soft)}
+.fr-dl{margin:0}
+.fr-dl div{display:grid;grid-template-columns:7.3em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.5}
+.fr-dl div:first-child{padding-top:0}
+.fr-dl div:last-child{border-bottom:none;padding-bottom:0}
+.fr-dl dt{font-weight:700;color:var(--ink)}
+.fr-dl dd{margin:0;color:var(--ink-soft)}
+.fr-dl dd b{color:var(--ink)}
+.fr-mw{display:flex;flex-direction:column;gap:9px;flex:1 1 auto}
+.fr-side{min-width:0}
+.fr-map{position:relative;flex:1 1 142px;min-height:142px;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:#EEF1EC}
+.fr-map:before{content:"地図を読みこんでいます";position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-soft)}
+.fr-map iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;display:block}
+.fr-map-link{display:none}
+.fr:not(.js) .fr-map{flex:none;min-height:0;border:none;background:none;border-radius:0;overflow:visible}
+.fr:not(.js) .fr-map:before,.fr:not(.js) .fr-map iframe{display:none}
+.fr:not(.js) .fr-map-link{display:inline-block;font-size:13px;font-weight:700;color:var(--orange);text-decoration:underline;text-underline-offset:3px}
+#fr-2 .fr-dl div{padding:6px 0;font-size:13px}
+#fr-2 .fr-dl div:first-child{padding-top:0}
+#fr-2 .fr-dl div:last-child{padding-bottom:0}
+#fr-2 .fr-neko{display:none}
+.fr-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fr-tile{background:#FFF8F0;border:1.5px solid #F3D9BE;border-radius:12px;padding:12px 6px 11px;text-align:center;display:flex;flex-direction:column;min-width:0}
+.fr-tile .k{font-size:12px;font-weight:700;color:#7A6752;line-height:1.4}
+.fr-tile .v{font-family:var(--font-display);font-weight:900;font-size:32px;line-height:1.25;color:var(--apricot);white-space:nowrap}
+.fr-tile .v small{font-size:.48em;margin:0 1px}
+.fr-tile .d{font-size:11.5px;color:var(--ink-soft);line-height:1.4}
+table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-radius:0;font-size:13px;margin:0;overflow:visible}
+.fr-t thead th{background:transparent;color:var(--ink-soft);font-size:11px;font-weight:700;line-height:1.3;padding:0 4px 4px;border-bottom:1.5px solid var(--line);text-align:center;white-space:nowrap}
+.fr-t thead th:first-child{text-align:left;padding-left:8px}
+.fr-t td{padding:6px 4px;border-bottom:1px dashed var(--line);line-height:1.3;vertical-align:middle;text-align:center;white-space:nowrap;color:var(--ink)}
+.fr-t td:first-child{text-align:left;padding-left:8px}
+.fr-t tbody tr:last-child td{border-bottom:none}
+.fr-t tbody td{height:32px}
+.fr-t tbody tr.me td{height:45px}   /* 通勤先を変えても、枠の高さが動かないように行の高さをそろえる */
+.fr-t tr,.fr-t tr:nth-child(even){background:transparent}
+.fr-t tr.me,.fr-t tr.me:nth-child(even){background:#FDF3EA}
+.fr-t b{font-size:13.5px;color:var(--ink)}
+.fr-t td.mn b{color:var(--apricot);font-family:var(--font-display);font-size:14.5px}
+.fr-t .sm{display:block;font-size:10.5px;color:#7A6752}
+.fr-t .sm.in{display:inline;margin-left:1px}
+.fr-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 10px}
+.fr:not(.js) .fr-nav{display:none}
+.fr-btn{font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:0 14px;min-height:40px;min-width:84px;cursor:pointer;white-space:nowrap}
+.fr-btn.fr-next{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 3px 0 #8E4397;min-width:118px}
+.fr-btn.fr-prev{min-width:40px;width:40px;padding:0;font-size:18px}
+.fr-btn:disabled{opacity:.35;box-shadow:none;cursor:default}
+.fr-pos{display:flex;align-items:center;gap:8px;min-width:0}
+.fr-dots{display:flex;gap:5px;align-items:center}
+.fr-dot{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .2s}
+.fr-dot.on{background:var(--orange);width:18px}
+.fr-cnt{font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
+.article-body p.fr-hint{font-size:12px;color:var(--ink-soft);text-align:center;margin:0 0 4px}
+.cta-band.tools2#fr-tools{margin:14px 0 8px;scroll-margin-top:76px}
+.article-body p.fr-sep{display:flex;align-items:center;gap:10px;margin:28px 0 16px;font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--ink-soft)}
+.fr-sep:before,.fr-sep:after{content:"";flex:1;height:1.5px;background:var(--line)}
+@media(max-width:359px){.fr-p{padding:12px 10px 4px}.fr-tabs{padding:6px 6px 0;gap:3px}.fr-btn.fr-next{min-width:104px;padding:0 10px}.fr-cnt{display:none}.fr-chip{padding:0 10px;font-size:12.5px}.fr-p .fr-neko p{font-size:12px}.fr-dl div{grid-template-columns:7.2em minmax(0,1fr);font-size:12.5px;padding:8px 0}.fr-t{font-size:12px}.fr-t b{font-size:12.5px}.fr-t td.mn b{font-size:13.5px}.fr-t .sm{font-size:10px}.fr-t td,.fr-t thead th{padding-left:2px;padding-right:2px}.fr-tile{padding:9px 4px 8px}.fr-tile .v{font-size:26px}.fr-ol{gap:10px}.fr-ol b{font-size:14px}.fr-ol .t{font-size:12.5px}#fr-2 .fr-dl div{font-size:12px;grid-template-columns:7.1em minmax(0,1fr);gap:6px;padding:6px 0}}
+@media(max-width:374px){#fr-4 .fr-chips-l{font-size:14px}.fr-chip{padding:0 10px}}
+@media(max-width:339px){#fr-4 .fr-chips-l{font-size:13px;margin-right:0}.fr-chip{font-size:12px;padding:0 8px}.fr-chips{gap:5px}}
+@media(min-width:680px){.fr-p{padding:20px 24px 6px}.fr .fr-h{font-size:18px}.fr-ol b{font-size:16.5px}.fr-ol .t{font-size:14.5px}.fr-dl div{font-size:15px;grid-template-columns:9em minmax(0,1fr)}.fr-tiles{grid-template-columns:repeat(4,1fr)}.fr-t{font-size:14.5px}.fr-t b{font-size:15px}.fr-t td.mn b{font-size:16px}.fr-t .sm{font-size:12px}.fr-t thead th{font-size:12.5px}.fr-t td{padding:8px 4px}.fr-nav{padding:10px 16px 14px}.fr .fr-cap{font-size:12px}}
+@media(min-width:768px){.fr-mw{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}.fr-mw .fr-map{order:2;height:auto;min-height:230px}.fr-side{order:1;display:flex;flex-direction:column}.fr-side .fr-dl{flex:1 1 auto;display:grid;grid-auto-rows:1fr}#fr-2 .fr-dl div,#fr-2 .fr-dl div:first-child,#fr-2 .fr-dl div:last-child{padding:7px 0;font-size:14.5px;align-items:center;grid-template-columns:7.3em minmax(0,1fr)}#fr-2 .fr-neko{display:flex;margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.fr-dot{transition:none}}
+</style>
+<style>
+/* 形のちがう3本(No.003・011・020)の枠で足す分 */
+.fr-head h1 .fr-sub .kp{display:inline}
+#fr-2 .fr-neko{display:flex}
+.fr-dl.yk div{grid-template-columns:5.5em minmax(0,1fr);gap:8px;padding:7px 0;font-size:13px;line-height:1.45}
+.fr-dl.yk div:first-child{padding-top:0}
+.fr-dl.yk div:last-child{padding-bottom:0}
+.fr-dl.yk dt{font-size:13.5px}
+/* 選ぶボタンと、選んだ結果(No.011・020)。結果は、ぜんぶ同じ場所に重ねて置き、選んだものだけ見せる=どれを選んでも高さが同じ */
+#fr-1 .fr-chips,#fr-2 .fr-chips{flex-wrap:nowrap;gap:6px}
+#fr-1 .fr-chip,#fr-2 .fr-chip{flex:1 1 auto;min-width:0;padding:0 8px}
+#fr-2 .fr-chips{margin:0 0 9px}
+.fr-st{display:grid}
+.fr-st>div{grid-area:1/1;min-width:0}
+.fr.js .fr-st>div[hidden]{display:block!important;visibility:hidden}
+@media(max-width:374px){#fr-1 .fr-chips,#fr-2 .fr-chips{gap:5px}#fr-1 .fr-chip,#fr-2 .fr-chip{padding:0 6px;font-size:12.5px}}
+@media(max-width:339px){#fr-1 .fr-chips,#fr-2 .fr-chips{gap:4px}#fr-1 .fr-chip,#fr-2 .fr-chip{padding:0 4px;font-size:11.5px}}
+@media(max-width:359px){.fr-dl.yk div{grid-template-columns:5.3em minmax(0,1fr);gap:6px;font-size:12px}.fr-dl.yk dt{font-size:12.5px}}
+@media(min-width:680px){.fr-dl.yk div{grid-template-columns:7em minmax(0,1fr);padding:9px 0;font-size:14.5px}.fr-dl.yk dt{font-size:15px}}
+</style>
+<style>
+.fr .fr-more a+a{margin-left:14px}
+</style>
+<style>
+/* お金の記事の枠で足す分(No.019 の見本から) */
+.fr-chips-l{font-family:var(--font-display);font-weight:900;font-size:14.5px;color:var(--ink);margin-right:2px;white-space:nowrap;align-self:center}
+#fr-1 .fr-chips{margin-top:10px}
+.fr-tiles.g2{grid-template-columns:1fr 1fr;gap:8px}
+.fr-tiles.g2 .fr-tile{padding:8px 4px 8px}
+.fr-tiles.g2 .fr-tile .v{font-size:22px}
+.fr-tiles.g2 .fr-tile .d{min-height:2.8em;margin-top:2px}
+.fr-tiles.g2 .fr-tile .d span{display:inline-block}
+#fr-1 .fr-foot{font-size:11.5px;font-weight:500;color:#7A6752;margin:6px 0 0;text-align:center}
+/* 1枚目=2つの箱の下に「1年目の合計」(本文の表のいちばん小さい数字〜いちばん大きい数字) */
+.fr-sum{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:8px;margin-top:8px;padding:7px 12px 8px;background:#fff;border:1.5px solid #F3D9BE;border-radius:12px}
+.fr-sum .k{font-family:var(--font-display);font-weight:900;font-size:13.5px;color:var(--ink);white-space:nowrap}
+.fr-sum .v{font-family:var(--font-display);font-weight:900;font-size:20px;line-height:1.25;color:var(--apricot);text-align:right;white-space:nowrap}
+.fr-sum .v small{font-size:.55em;margin-left:1px}
+.fr-sum .d{grid-column:1/-1;font-size:11.5px;color:var(--ink-soft);line-height:1.4;text-align:right}
+.fr .ib{display:inline-block}      /* ここでは折り返さない、というまとまり */
+.fr .nw{white-space:nowrap}      /* 数字の幅(6.5〜7.5万円 など)を途中で折らない */
+.fr .fr-more a{white-space:nowrap}      /* 「くわしく読む」を途中で折らない(入りきらない幅では、まるごと次の行へ) */
+/* 2枚目=内訳の表(家賃を選ぶ。記事の表の「敷礼ゼロ〜礼金1か月」の幅を、2列に分けて見せる) */
+.fr-t.hi{table-layout:fixed}
+.fr-t.hi thead th:nth-child(1){width:46%}
+.fr-t.hi thead th:nth-child(2),.fr-t.hi thead th:nth-child(3){width:27%;text-align:right;padding-right:8px}
+.fr-t.hi tbody td{height:28px;padding:3px 4px}
+.fr-t.hi td.k{text-align:left;padding-left:6px;font-size:12.5px;white-space:normal;line-height:1.3}
+.fr-t.hi td.n{text-align:right;padding-right:8px;font-size:13px}
+.fr-t.hi td.n.c{text-align:center;padding-right:4px}
+.fr-t.hi tr.sum td{background:#FFF3E6;font-weight:700}
+.fr-t.hi tr.sum td.n{font-family:var(--font-display);font-weight:900;font-size:14.5px;color:var(--apricot)}
+.fr-t.hi tbody tr:last-child td{border-bottom:none}
+#fr-2 .fr-neko{margin-top:8px}
+/* 5枚目=よくある質問(短い答え) */
+.fr-qa{margin:0}
+.fr-qa div{padding:8px 0;border-bottom:1px dashed var(--line)}
+.fr-qa div:first-child{padding-top:0}
+.fr-qa div:last-child{border-bottom:none;padding-bottom:2px}
+.fr-qa dt{position:relative;padding-left:22px;font-weight:700;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.fr-qa dt:before{content:"Q";position:absolute;left:1px;top:-1px;font-family:var(--font-display);font-weight:900;font-size:15px;color:var(--apricot)}
+.fr-qa dd{margin:3px 0 0;padding-left:22px;font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+@media(max-width:359px){.fr-sum{padding:6px 9px 7px}.fr-sum .k{font-size:12.5px}.fr-sum .v{font-size:18px}.fr-sum .d{font-size:11px}.fr-chips-l{font-size:13px}.fr-tiles.g2 .fr-tile .v{font-size:19px}.fr-t.hi td.k{font-size:11.5px}.fr-t.hi td.n{font-size:12px}.fr-t.hi tr.sum td.n{font-size:13px}.fr-qa dt{font-size:12.5px}.fr-qa dd{font-size:12px}}
+@media(min-width:680px){.fr-sum{padding:10px 18px 11px;margin-top:10px}.fr-sum .k{font-size:16px}.fr-sum .v{font-size:26px}.fr-sum .d{font-size:13px}.fr-chips-l{font-size:16px}.fr-tiles.g2 .fr-tile .v{font-size:30px}#fr-1 .fr-foot{font-size:13px}.fr-t.hi tbody td{height:34px}.fr-t.hi td.k{font-size:14.5px}.fr-t.hi td.n{font-size:15px}.fr-t.hi tr.sum td.n{font-size:17px}.fr-qa dt{font-size:15.5px}.fr-qa dd{font-size:14.5px}.fr-qa div{padding:10px 0}}
+</style>
+<style>
+/* plain(ほかの8本)の部品 */
+.fr .fr-ft{font-size:11.5px;font-weight:500;line-height:1.5;color:#7A6752;margin:7px 0 0;text-align:center}
+.fr-t.kv{table-layout:fixed}
+.fr-t.kv thead th{white-space:normal;padding-bottom:5px}
+.fr-t.kv tbody td{height:auto;padding:7px 4px;white-space:normal;font-size:12.5px;line-height:1.45}
+.fr-t.kv td.k{font-weight:700;color:var(--ink);text-align:left;padding-left:6px}
+.fr-t.kv td.v{font-family:var(--font-display);font-weight:900;font-size:14px;color:var(--apricot);white-space:nowrap}
+.fr-t.kv td.l{text-align:left;color:var(--ink-soft)}
+.fr-t.kv td.c{text-align:center}
+.fr-t.kv td.s{text-align:left;color:var(--ink-soft);font-size:11.5px;white-space:nowrap}      /* 1行で入る短いひとこと */
+.fr-t.kv td.sw{text-align:left;color:var(--ink-soft);font-size:11.5px;line-height:1.45}      /* 駅の名前を並べる所(駅と駅のあいだでだけ折り返す) */
+.fr-t.kv.tt tbody td{padding:5px 4px}      /* 行が多い表は、行をつめる */
+.fr-t.kv tr.me td{background:#FFF3E6}
+.fr-t.kv thead th.l{text-align:left}
+.fr .fr-lead{font-family:var(--font-display);font-weight:900;font-size:15px;line-height:1.5;color:var(--apricot);margin:0 0 8px}      /* 1枚目の頭に置く、ひとことの答え */
+.fr-t.kv td.v2{font-family:var(--font-display);font-weight:900;font-size:14px;color:var(--apricot);white-space:nowrap;text-align:right;padding-right:8px}
+.fr-t.kv thead th.r{text-align:right;padding-right:8px}
+.fr-ol.s5{gap:8px}      /* 5つ並べるときは、間をつめる */
+.fr-tiles.g2.q4 .fr-tile{padding:6px 4px 6px}
+.fr-tiles.g2.q4 .fr-tile .v{font-size:20px}
+.fr-tiles.g2.q4 .fr-tile .d{min-height:0}      /* 箱が4つのとき(東京→大阪の「4つの箱」) */
+.fr-t.kv td.k .sm{display:block;font-weight:500;font-size:10.5px;color:#7A6752}
+.fr-ol.s4{gap:10px}
+@media(max-width:359px){.fr-t.kv td.sw{font-size:10.5px}.fr-t.kv tbody td{font-size:11.5px;padding:6px 2px}.fr-t.kv td.v{font-size:12.5px}.fr-t.kv td.s{font-size:10.5px;white-space:normal}.fr-t.kv.tt tbody td{padding:4px 2px}}
+@media(min-width:680px){.fr-t.kv td.sw{font-size:13.5px}.fr .fr-lead{font-size:18px;margin-bottom:10px}.fr-t.kv td.v2{font-size:16.5px}.fr .fr-ft{font-size:13px}.fr-t.kv td.s{font-size:13.5px}.fr-t.kv.tt tbody td{padding:6px 6px}.fr-t.kv tbody td{font-size:14.5px;padding:9px 6px}.fr-t.kv td.v{font-size:16.5px}.fr-ol.s5{gap:11px}}
+</style>
+<style>
+/* 街の記事:地図の1枚(駅の記事と同じ部品)。説明の一覧は、間をつめる */
+.fr-side .fr-ol{gap:8px}
+.fr-mw .fr-neko{margin-top:8px}
+@media(max-width:679px){#fr-2 .fr-mw .fr-neko{display:none}}      /* スマホでは、地図の1枚のねこは出さない(駅の記事と同じ。地図を大きく見せるため) */
+</style>
+<style>
+/* ===== 16タイプのボタン(4×4)と、答えの箱(MBTIの記事) ===== */
+.fr-head h1 .fr-bar{display:none}      /* 見出しの「|」は、字として残して見た目だけ消す(前を大きく・後ろを小さく、2行に分けて見せるため) */
+.article-body h2[id]{scroll-margin-top:84px}      /* 枠から本文の章へ飛んだとき、見出しが上の帯にかくれないように(h3 と同じ 84px) */
+#hayawakari .fr-chips.g16{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 6px;margin:0 0 6px}
+#hayawakari .fr-chips.g16 .fr-chip{min-width:0;padding:0;min-height:32px;font-size:13px;letter-spacing:.03em}
+.fr-res{border:1.5px solid #F3DCC6;border-radius:14px;background:#FFFBF6;padding:8px 13px 9px}      /* 重ねて置くしくみは .fr-st(No.011・020 と同じ) */
+.fr:not(.js) .fr-res,#hayawakari:not(.js) .fr-chips.g16{display:none}      /* JS が動かないときは、押せないボタンと箱を出さない */
+.fr .fr-nojs{font-size:13px;line-height:1.6;color:var(--ink-soft);margin:0}
+.fr.js .fr-nojs{display:none}
+.fr-res .nm{font-size:12px;font-weight:700;color:#7A6752;line-height:1.4}
+.fr-res .big{font-family:var(--font-display);font-weight:900;font-size:21px;line-height:1.25;color:var(--apricot)}
+.fr-res .rt{font-size:13px;font-weight:700;line-height:1.5;color:var(--ink);margin:1px 0 3px}
+.fr-res .rt small{font-size:11px;font-weight:500;color:#7A6752}
+.fr-res .tx{font-size:12.5px;line-height:1.6;color:var(--ink)}
+.fr-res .lk{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--orange);text-decoration:underline;text-underline-offset:3px}
+.fr-res dl{margin:4px 0 0;display:grid;gap:6px}
+.fr-res dl>div{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:8px;align-items:baseline}
+.fr-res dt{font-size:11px;font-weight:700;color:#7A6752;line-height:1.5}
+.fr-res dd{margin:0;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--ink)}
+.fr-res .nm.t{font-family:var(--font-display);font-weight:900;font-size:17px;color:var(--apricot);line-height:1.3}
+@media(max-width:359px){#hayawakari .fr-chips.g16{gap:5px}#hayawakari .fr-chips.g16 .fr-chip{font-size:12px;min-height:31px}.fr-res{padding:8px 10px 9px}.fr-res .big{font-size:19px}.fr-res .tx{font-size:12px}.fr-res dl>div{grid-template-columns:84px minmax(0,1fr);column-gap:6px}.fr-res dt{font-size:10.5px}.fr-res dd{font-size:12.5px}}
+@media(min-width:680px){#hayawakari .fr-chips.g16{gap:8px;margin-bottom:12px}#hayawakari .fr-chips.g16 .fr-chip{min-height:38px;font-size:15px}.fr-res{padding:14px 18px 15px}.fr-res .nm{font-size:13.5px}.fr-res .big{font-size:26px}.fr-res .rt{font-size:15px}.fr-res .rt small{font-size:12.5px}.fr-res .tx{font-size:14.5px}.fr-res .lk{font-size:14px}.fr-res dl>div{grid-template-columns:120px minmax(0,1fr)}.fr-res dt{font-size:12.5px}.fr-res dd{font-size:15.5px}.fr-res .nm.t{font-size:20px}}
+</style>
+<style>
+/* タイプのカードの絵:読みこむ前から場所を取る(比は絵そのものから) */
+.type-card[src$="/ENFJ.png"],.article-hero[src$="/ENFJ.png"]{aspect-ratio:auto 266/167}
+.type-card[src$="/ENFP.png"],.article-hero[src$="/ENFP.png"]{aspect-ratio:auto 283/167}
+.type-card[src$="/ENTJ.png"],.article-hero[src$="/ENTJ.png"]{aspect-ratio:auto 266/179}
+.type-card[src$="/ENTP.png"],.article-hero[src$="/ENTP.png"]{aspect-ratio:auto 283/179}
+.type-card[src$="/ESFJ.png"],.article-hero[src$="/ESFJ.png"]{aspect-ratio:auto 283/156}
+.type-card[src$="/ESFP.png"],.article-hero[src$="/ESFP.png"]{aspect-ratio:auto 283/166}
+.type-card[src$="/ESTJ.png"],.article-hero[src$="/ESTJ.png"]{aspect-ratio:auto 266/156}
+.type-card[src$="/ESTP.png"],.article-hero[src$="/ESTP.png"]{aspect-ratio:auto 266/166}
+.type-card[src$="/INFJ.png"],.article-hero[src$="/INFJ.png"]{aspect-ratio:auto 294/167}
+.type-card[src$="/INFP.png"],.article-hero[src$="/INFP.png"]{aspect-ratio:auto 269/167}
+.type-card[src$="/INTJ.png"],.article-hero[src$="/INTJ.png"]{aspect-ratio:auto 294/179}
+.type-card[src$="/INTP.png"],.article-hero[src$="/INTP.png"]{aspect-ratio:auto 269/179}
+.type-card[src$="/ISFJ.png"],.article-hero[src$="/ISFJ.png"]{aspect-ratio:auto 269/156}
+.type-card[src$="/ISFP.png"],.article-hero[src$="/ISFP.png"]{aspect-ratio:auto 269/166}
+.type-card[src$="/ISTJ.png"],.article-hero[src$="/ISTJ.png"]{aspect-ratio:auto 294/156}
+.type-card[src$="/ISTP.png"],.article-hero[src$="/ISTP.png"]{aspect-ratio:auto 294/166}
+</style>
 </head>
 <body>
 
@@ -157,39 +400,126 @@ h2 .h2-cat{width:38px;height:38px;border-radius:50%;border:2px solid #EDE0E6;bac
 <div class="wrap">
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › MBTI別・大阪おすすめエリア</p>
 
-  <div class="article-head">
-    <span class="cat">レポート No.001</span>
-    <h1>【MBTI別】大阪一人暮らしのおすすめエリア|16タイプ全解説</h1>
+  <div class="article-head fr-head">
+    <h1>【MBTI別】大阪一人暮らしのおすすめエリア<span class="fr-sub"><span class="fr-bar">|</span>16タイプ全解説</span></h1>
   </div>
 
-  <img class="article-hero" src="../img/types/INTJ.png" alt="INTJ 戦略的な理想追求タイプ(タイプカード)" >
-
   <div class="article-body">
+    <section class="fr" id="hayawakari" aria-label="この記事の早わかり(5枚)">
+      <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">タイプ別</a><a class="fr-tab" href="#fr-2">早見表①</a><a class="fr-tab" href="#fr-3">早見表②</a><a class="fr-tab" href="#fr-4">街別</a><a class="fr-tab" href="#fr-5">よくある質問</a></nav>
+      <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
+      <div class="fr-p" id="fr-1" aria-label="タイプ別(1枚目/5枚)">
+        <p class="fr-h">あなたのタイプを押してください</p>
+        <div class="fr-chips g16" role="group" aria-label="タイプをえらぶ"><button type="button" class="fr-chip" data-dest="intj" aria-pressed="true">INTJ</button><button type="button" class="fr-chip" data-dest="intp" aria-pressed="false">INTP</button><button type="button" class="fr-chip" data-dest="entj" aria-pressed="false">ENTJ</button><button type="button" class="fr-chip" data-dest="entp" aria-pressed="false">ENTP</button><button type="button" class="fr-chip" data-dest="infj" aria-pressed="false">INFJ</button><button type="button" class="fr-chip" data-dest="infp" aria-pressed="false">INFP</button><button type="button" class="fr-chip" data-dest="enfj" aria-pressed="false">ENFJ</button><button type="button" class="fr-chip" data-dest="enfp" aria-pressed="false">ENFP</button><button type="button" class="fr-chip" data-dest="istj" aria-pressed="false">ISTJ</button><button type="button" class="fr-chip" data-dest="isfj" aria-pressed="false">ISFJ</button><button type="button" class="fr-chip" data-dest="estj" aria-pressed="false">ESTJ</button><button type="button" class="fr-chip" data-dest="esfj" aria-pressed="false">ESFJ</button><button type="button" class="fr-chip" data-dest="istp" aria-pressed="false">ISTP</button><button type="button" class="fr-chip" data-dest="isfp" aria-pressed="false">ISFP</button><button type="button" class="fr-chip" data-dest="estp" aria-pressed="false">ESTP</button><button type="button" class="fr-chip" data-dest="esfp" aria-pressed="false">ESFP</button></div>
+        <div class="fr-st fr-res">
+          <div class="ri" data-dest="intj"><p class="nm">INTJ(建築家)におすすめ</p><p class="big">本町・江坂</p><p class="rt">家賃目安 6〜8万円<small>(1R〜1K)</small></p><p class="tx">一人の時間と効率を重視するINTJには、オフィス街に近く静かに暮らせる本町、または碁盤目状で生活動線が整理された江坂が好相性。</p><a class="lk" href="#intj">INTJの解説を読む ↓</a></div>
+          <div class="ri" data-dest="intp" hidden><p class="nm">INTP(論理学者)におすすめ</p><p class="big">中崎町・谷町六丁目</p><p class="rt">家賃目安 5.5〜7万円<small>(1R〜1K)</small></p><p class="tx">マイペースに知的好奇心を満たしたいINTPには、古書店やカフェが点在する中崎町、落ち着いた文化の香りがある谷町六丁目(からほり)を。</p><a class="lk" href="#intp">INTPの解説を読む ↓</a></div>
+          <div class="ri" data-dest="entj" hidden><p class="nm">ENTJ(指揮官)におすすめ</p><p class="big">梅田周辺・福島</p><p class="rt">家賃目安 6〜8.5万円<small>(1R〜1K)</small></p><p class="tx">キャリア最優先のENTJは、大阪の中枢・梅田エリアか、その隣で飲食・利便のバランスが良い福島へ。</p><a class="lk" href="#entj">ENTJの解説を読む ↓</a></div>
+          <div class="ri" data-dest="entp" hidden><p class="nm">ENTP(討論者)におすすめ</p><p class="big">天満・福島</p><p class="rt">家賃目安 5.5〜7.5万円<small>(1R〜1K)</small></p><p class="tx">刺激と出会いがエネルギー源のENTPには、日本一長い天神橋筋商店街と飲み屋文化の天満がぴったり。</p><a class="lk" href="#entp">ENTPの解説を読む ↓</a></div>
+          <div class="ri" data-dest="infj" hidden><p class="nm">INFJ(提唱者)におすすめ</p><p class="big">緑地公園・玉造</p><p class="rt">家賃目安 5〜6.5万円<small>(1R〜1K)</small></p><p class="tx">静けさと意味のある暮らしを求めるINFJには、服部緑地の自然が身近な緑地公園、下町の温かさが残る玉造を。</p><a class="lk" href="#infj">INFJの解説を読む ↓</a></div>
+          <div class="ri" data-dest="infp" hidden><p class="nm">INFP(仲介者)におすすめ</p><p class="big">中崎町・昭和町</p><p class="rt">家賃目安 4.5〜7万円<small>(1R〜1K)</small></p><p class="tx">自分の世界観を大切にするINFPには、レトロな長屋カフェの中崎町、桃ヶ池公園と古民家リノベの街・昭和町が好相性。</p><a class="lk" href="#infp">INFPの解説を読む ↓</a></div>
+          <div class="ri" data-dest="enfj" hidden><p class="nm">ENFJ(主人公)におすすめ</p><p class="big">天王寺・上本町</p><p class="rt">家賃目安 5.5〜7万円<small>(1R〜1K)</small></p><p class="tx">人とのつながりを育てたいENFJには、商業・公園・学びが揃う天王寺、文教エリアの上本町を。</p><a class="lk" href="#enfj">ENFJの解説を読む ↓</a></div>
+          <div class="ri" data-dest="enfp" hidden><p class="nm">ENFP(広報運動家)におすすめ</p><p class="big">堀江・中崎町</p><p class="rt">家賃目安 5.5〜8万円<small>(1R〜1K)</small></p><p class="tx">好奇心のままに街を楽しみたいENFPには、カフェ・古着・雑貨が集まる堀江エリアが王道。</p><a class="lk" href="#enfp">ENFPの解説を読む ↓</a></div>
+          <div class="ri" data-dest="istj" hidden><p class="nm">ISTJ(管理者)におすすめ</p><p class="big">江坂・弁天町</p><p class="rt">家賃目安 5.5〜7.5万円<small>(1R〜1K)</small></p><p class="tx">規則正しい生活を好むISTJには、生活インフラが計画的に揃う江坂、再開発でスーパー・商業が充実した弁天町を。</p><a class="lk" href="#istj">ISTJの解説を読む ↓</a></div>
+          <div class="ri" data-dest="isfj" hidden><p class="nm">ISFJ(擁護者)におすすめ</p><p class="big">都島・玉造</p><p class="rt">家賃目安 5〜6.5万円<small>(1R〜1K)</small></p><p class="tx">安心感と穏やかさを重視するISFJには、病院・スーパーが揃い落ち着いた住環境の都島がおすすめ。</p><a class="lk" href="#isfj">ISFJの解説を読む ↓</a></div>
+          <div class="ri" data-dest="estj" hidden><p class="nm">ESTJ(幹部)におすすめ</p><p class="big">本町・京橋</p><p class="rt">家賃目安 5〜8万円<small>(1R〜1K)</small></p><p class="tx">実務的で時間に厳しいESTJには、ビジネス直結の本町、京阪・JR・地下鉄が交差するターミナル京橋を。</p><a class="lk" href="#estj">ESTJの解説を読む ↓</a></div>
+          <div class="ri" data-dest="esfj" hidden><p class="nm">ESFJ(領事)におすすめ</p><p class="big">天王寺・南森町</p><p class="rt">家賃目安 5.5〜7万円<small>(1R〜1K)</small></p><p class="tx">人付き合いと利便性の両立なら、商業集積の天王寺、梅田徒歩圏で商店街もある南森町。</p><a class="lk" href="#esfj">ESFJの解説を読む ↓</a></div>
+          <div class="ri" data-dest="istp" hidden><p class="nm">ISTP(巨匠)におすすめ</p><p class="big">寺田町・弁天町</p><p class="rt">家賃目安 5.5〜6.5万円<small>(1R〜1K)</small></p><p class="tx">自分の趣味に没頭したいISTPには、家賃を抑えて広めの部屋を狙える寺田町が狙い目。</p><a class="lk" href="#istp">ISTPの解説を読む ↓</a></div>
+          <div class="ri" data-dest="isfp" hidden><p class="nm">ISFP(冒険家)におすすめ</p><p class="big">昭和町・中崎町</p><p class="rt">家賃目安 4.5〜7万円<small>(1R〜1K)</small></p><p class="tx">感性で暮らしを選ぶISFPには、緑と古民家カフェの昭和町を。</p><a class="lk" href="#isfp">ISFPの解説を読む ↓</a></div>
+          <div class="ri" data-dest="estp" hidden><p class="nm">ESTP(起業家)におすすめ</p><p class="big">心斎橋周辺・京橋</p><p class="rt">家賃目安 5〜8.5万円<small>(1R〜1K)</small></p><p class="tx">行動力の塊のESTPには、遊びも仕事も全部近い心斎橋周辺、飲みの聖地・京橋を。</p><a class="lk" href="#estp">ESTPの解説を読む ↓</a></div>
+          <div class="ri" data-dest="esfp" hidden><p class="nm">ESFP(エンターテイナー)におすすめ</p><p class="big">難波周辺・福島</p><p class="rt">家賃目安 6〜8万円<small>(1R〜1K)</small></p><p class="tx">いつも人の輪の中心にいたいESFPには、ミナミの中心・難波、グルメ激戦区の福島を。</p><a class="lk" href="#esfp">ESFPの解説を読む ↓</a></div>
+        </div>
+        <p class="fr-nojs">下の早見表で、あなたのタイプの街と家賃の目安を見られます。</p>
+        <p class="fr-more"><a href="#hayami">16タイプの早見表へ ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-2" aria-label="早見表①(2枚目/5枚)">
+        <p class="fr-h">早見表①:分析家・外交官タイプ</p>
+        <table class="fr-t kv tt"><colgroup><col style="width:20%"><col style="width:48%"><col style="width:32%"></colgroup>
+          <thead><tr><th class="l">タイプ</th><th class="l">おすすめエリア</th><th class="r">家賃目安</th></tr></thead>
+          <tbody>
+          <tr><td class="k">INTJ</td><td class="l">本町・江坂</td><td class="v2">6〜8万円</td></tr>
+          <tr><td class="k">INTP</td><td class="l">中崎町・谷町六丁目</td><td class="v2">5.5〜7万円</td></tr>
+          <tr><td class="k">ENTJ</td><td class="l">梅田周辺・福島</td><td class="v2">6〜8.5万円</td></tr>
+          <tr><td class="k">ENTP</td><td class="l">天満・福島</td><td class="v2">5.5〜7.5万円</td></tr>
+          <tr><td class="k">INFJ</td><td class="l">緑地公園・玉造</td><td class="v2">5〜6.5万円</td></tr>
+          <tr><td class="k">INFP</td><td class="l">中崎町・昭和町</td><td class="v2">4.5〜7万円</td></tr>
+          <tr><td class="k">ENFJ</td><td class="l">天王寺・上本町</td><td class="v2">5.5〜7万円</td></tr>
+          <tr><td class="k">ENFP</td><td class="l">堀江・中崎町</td><td class="v2">5.5〜8万円</td></tr>
+          </tbody></table>
+        <p class="fr-more"><a href="#hayami">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-3" aria-label="早見表②(3枚目/5枚)">
+        <p class="fr-h">早見表②:番人・探検家タイプ</p>
+        <table class="fr-t kv tt"><colgroup><col style="width:20%"><col style="width:48%"><col style="width:32%"></colgroup>
+          <thead><tr><th class="l">タイプ</th><th class="l">おすすめエリア</th><th class="r">家賃目安</th></tr></thead>
+          <tbody>
+          <tr><td class="k">ISTJ</td><td class="l">江坂・弁天町</td><td class="v2">5.5〜7.5万円</td></tr>
+          <tr><td class="k">ISFJ</td><td class="l">都島・玉造</td><td class="v2">5〜6.5万円</td></tr>
+          <tr><td class="k">ESTJ</td><td class="l">本町・京橋</td><td class="v2">5〜8万円</td></tr>
+          <tr><td class="k">ESFJ</td><td class="l">天王寺・南森町</td><td class="v2">5.5〜7万円</td></tr>
+          <tr><td class="k">ISTP</td><td class="l">寺田町・弁天町</td><td class="v2">5.5〜6.5万円</td></tr>
+          <tr><td class="k">ISFP</td><td class="l">昭和町・中崎町</td><td class="v2">4.5〜7万円</td></tr>
+          <tr><td class="k">ESTP</td><td class="l">心斎橋周辺・京橋</td><td class="v2">5〜8.5万円</td></tr>
+          <tr><td class="k">ESFP</td><td class="l">難波周辺・福島</td><td class="v2">6〜8万円</td></tr>
+          </tbody></table>
+        <p class="fr-more"><a href="#hayami">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-4" aria-label="街別(4枚目/5枚)">
+        <p class="fr-h">複数のタイプに、おすすめの街</p>
+        <table class="fr-t kv tt"><colgroup><col style="width:22%"><col style="width:46%"><col style="width:32%"></colgroup>
+          <thead><tr><th class="l">街</th><th class="l">おすすめのタイプ</th><th class="r">家賃目安</th></tr></thead>
+          <tbody>
+          <tr><td class="k">中崎町</td><td class="sw">INTP・INFP・ENFP・ISFP</td><td class="v2">5.5〜7万円</td></tr>
+          <tr><td class="k">福島</td><td class="sw">ENTJ・ENTP・ESFP</td><td class="v2">6〜7.5万円</td></tr>
+          <tr><td class="k">本町</td><td class="sw">INTJ・ESTJ</td><td class="v2">6.5〜8万円</td></tr>
+          <tr><td class="k">江坂</td><td class="sw">INTJ・ISTJ</td><td class="v2">6〜7.5万円</td></tr>
+          <tr><td class="k">玉造</td><td class="sw">INFJ・ISFJ</td><td class="v2">5〜6.5万円</td></tr>
+          <tr><td class="k">昭和町</td><td class="sw">INFP・ISFP</td><td class="v2">4.5〜6万円</td></tr>
+          <tr><td class="k">天王寺</td><td class="sw">ENFJ・ESFJ</td><td class="v2">5.5〜7万円</td></tr>
+          <tr><td class="k">弁天町</td><td class="sw">ISTJ・ISTP</td><td class="v2">5.5〜6.5万円</td></tr>
+          <tr><td class="k">京橋</td><td class="sw">ESTJ・ESTP</td><td class="v2">5〜6.5万円</td></tr>
+          </tbody></table>
+        <p class="fr-more"><a href="#hayami">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-5" aria-label="よくある質問(5枚目/5枚)">
+        <p class="fr-h">よくある質問</p>
+        <dl class="fr-qa">
+          <div><dt>MBTIだけで住む街を決めて大丈夫?</dt><dd>MBTIは「暮らしの好み」を整理するヒント。通勤時間・家賃・治安を合わせて判断するのがおすすめです</dd></div>
+          <div><dt>家賃を抑えたい場合はどうすれば?</dt><dd>敷金礼金なし物件のご提案や、初期費用の分割払い・クレジットカード払いに対応しています</dd></div>
+          <div><dt>大阪に土地勘がなくても相談できますか?</dt><dd>はい。LINEで来店不要のオンライン相談ができます</dd></div>
+        </dl>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>タイプ診断はあくまで入口。<span class="ib">最後は内見で「しっくりくるか」を!</span></p></div>
+        <p class="fr-more"><a href="#faq">くわしく読む ↓</a></p>
+      </div>
+      </div>
+      <div class="fr-nav">
+        <button type="button" class="fr-btn fr-prev" aria-label="前の1枚へ" disabled>‹</button>
+        <span class="fr-pos"><span class="fr-dots" aria-hidden="true"><i class="fr-dot on"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i></span><span class="fr-cnt">1 / 5</span></span>
+        <button type="button" class="fr-btn fr-next">次:早見表① ›</button>
+      </div>
+    </section>
+    <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
+
+    <div class="cta-band tools2" id="fr-tools">
+      <p class="t">🔎 自分に合う街を、2つのツールでしぼる</p>
+      <p class="s">通勤先と家賃の上限が決まれば、比べる街は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <div class="t2">
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+      </div>
+      <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談する</a></div>
+    </div>
+
+    <p class="fr-sep"><span>ここから下は、くわしい説明です</span></p>
+    <p class="fr-cat"><span class="cat">レポート No.001</span></p>
+
+    <img class="article-hero" src="../img/types/INTJ.png" alt="INTJ 戦略的な理想追求タイプ(タイプカード)" loading="lazy">
     <p>「はじめての一人暮らし、どの街を選べばいいかわからない」——大阪には個性の違う街がたくさんあり、家賃や通勤時間だけで選ぶと「住んでみたら合わなかった」が起こりがちです。</p>
     <p>このレポートでは、大阪で単身者向けの賃貸仲介を行う<strong>住まらぼ 大阪福島店(AS-PARTNERS株式会社)</strong>が、MBTIの16タイプ別に「性格に合う大阪の街」を解説します。家賃の目安つきなので、そのままお部屋探しに使えます。</p>
     <p class="note">※家賃はワンルーム〜1Kのおおよその目安です。時期や物件条件で変わるため、最新の相場はLINEで無料でお調べします。</p>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">性格に合う街は、ちゃんとあります。まずは目次から、あなたのタイプの章へどうぞ!</p>
-    </div>
-
-
-    <div class="toc">
-      <p>あなたのタイプへジャンプ</p>
-      <div class="toc-grid">
-        <a href="#intj">INTJ</a><a href="#intp">INTP</a><a href="#entj">ENTJ</a><a href="#entp">ENTP</a>
-        <a href="#infj">INFJ</a><a href="#infp">INFP</a><a href="#enfj">ENFJ</a><a href="#enfp">ENFP</a>
-        <a href="#istj">ISTJ</a><a href="#isfj">ISFJ</a><a href="#estj">ESTJ</a><a href="#esfj">ESFJ</a>
-        <a href="#istp">ISTP</a><a href="#isfp">ISFP</a><a href="#estp">ESTP</a><a href="#esfp">ESFP</a>
-      </div>
-    </div>
-
-    <div class="cta-band">
-      <p class="t">🕒 読む前に、3分の無料診断もどうぞ</p>
-      <p class="s">MBTI×通勤×家賃から、あなたに合うエリアをその場で絞り込めます。</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="https://sumalabo-line.vercel.app" rel="noopener">無料エリア診断をする</a>
-      </div>
+      <p class="say">性格に合う街は、ちゃんとあります。まずは上の枠で、あなたのタイプを押してください!</p>
     </div>
 
     <h2>分析家タイプ(INTJ・INTP・ENTJ・ENTP)</h2>
@@ -289,7 +619,7 @@ h2 .h2-cat{width:38px;height:38px;border-radius:50%;border:2px solid #EDE0E6;bac
     <p>いつも人の輪の中心にいたいESFPには、ミナミの中心・<strong>難波</strong>、グルメ激戦区の<strong>福島</strong>を。毎晩が楽しいエリアです。</p>
     <p class="rent"><a href="josei-eki-ranking-namba.html">難波周辺</a>:家賃目安 <b>6〜8万円</b></p>
 
-    <h2>タイプ別早見表</h2>
+    <h2 id="hayami">タイプ別早見表</h2>
     <div class="table-scroll">
     <table>
       <thead><tr><th>タイプ</th><th>おすすめエリア</th><th>家賃目安(1R〜1K)</th></tr></thead>
@@ -320,7 +650,7 @@ h2 .h2-cat{width:38px;height:38px;border-radius:50%;border:2px solid #EDE0E6;bac
       <p class="say">タイプ診断はあくまで入口。最後は内見で「しっくりくるか」を確かめるのがいちばんです!</p>
     </div>
     <div class="detour">🐾 <b>寄り道</b><a href="osaka-hitorigurashi-guide.html">大阪で一人暮らしするなら、どこに住む?(20本の案内)</a><span>街のイメージより先に「通勤先」から決める3ステップ</span></div>
-    <h2>よくある質問</h2>
+    <h2 id="faq">よくある質問</h2>
     <details>
       <summary>MBTIだけで住む街を決めて大丈夫?</summary>
       <div class="a">MBTIは「暮らしの好み」を整理するヒントです。実際には通勤時間・家賃・治安を合わせて判断するのがおすすめで、当店の無料診断ではその3つを掛け合わせてご提案しています。</div>
@@ -375,5 +705,84 @@ h2 .h2-cat{width:38px;height:38px;border-radius:50%;border:2px solid #EDE0E6;bac
   <a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談</a>
 </div>
 
+<script>
+/* 枠の中の切りかえ。ここが動かなくても、上の名前を押せば その1枚に行ける作り */
+(function(){
+  var fr=document.querySelector('.fr'); if(!fr||!fr.querySelector) return;
+  var track=fr.querySelector('.fr-track'),
+      tabs=[].slice.call(fr.querySelectorAll('.fr-tab')),
+      ps=[].slice.call(fr.querySelectorAll('.fr-p')),
+      dots=[].slice.call(fr.querySelectorAll('.fr-dot')),
+      prev=fr.querySelector('.fr-prev'), next=fr.querySelector('.fr-next'), cnt=fr.querySelector('.fr-cnt'),
+      tools=document.getElementById('fr-tools'), cur=-1,
+      names=tabs.map(function(t){ return t.textContent; }),
+      chips=[].slice.call(fr.querySelectorAll('.fr-chip')),
+      byDest=[].slice.call(fr.querySelectorAll('[data-dest]:not(.fr-chip)')), dest='', home=-1,
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      map=fr.querySelector('.fr-map iframe[data-src]'), mapAt=-1, aim=-1, idle=0;
+  fr.classList.add('js');
+  ps.forEach(function(p,k){ if(home<0&&p.querySelector('.fr-chip[aria-pressed]')) home=k; });   /* 選んだ結果が出る1枚 */
+  /* 地図(Googleマップ)は、ページを開いただけでは読みこまない。地図のある1枚へ向かったときに読みこむ。
+     aim=ボタンで飛んでいる先。ほかの1枚へ飛ぶ途中で地図の1枚を通りすぎるだけなら、読みこまない */
+  if(map){ ps.forEach(function(p,k){ if(p.contains(map)) mapAt=k; }); }
+  function loadMap(){ if(map&&!map.getAttribute('src')) map.setAttribute('src',map.getAttribute('data-src')); }
+  function show(i){
+    if(!(i>=0&&i<ps.length)||i===cur) return; cur=i;   /* 数にならない値は相手にしない */
+    tabs.forEach(function(t,k){ if(k===i) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current'); });
+    dots.forEach(function(d,k){ d.classList.toggle('on',k===i); });
+    cnt.textContent=(i+1)+' / '+ps.length;
+    prev.disabled=(i===0);
+    next.textContent=(i===ps.length-1&&tools)?'2つのツールへ ↓':'次:'+names[i+1]+' ›';
+  }
+  function go(i){
+    i=Math.max(0,Math.min(ps.length-1,i));
+    if(i===mapAt){ aim=-1; loadMap(); } else aim=i;
+    track.scrollTo({left:i*track.clientWidth,behavior:calm?'auto':'smooth'});
+    if(calm) show(i);
+  }
+  var waiting=0, hold=0;
+  track.addEventListener('scroll',function(){
+    clearTimeout(idle);
+    idle=setTimeout(function(){ aim=-1; if(cur===mapAt) loadMap(); },180);      /* 動きが止まったとき、地図の1枚にいれば読みこむ */
+    if(waiting||hold) return;
+    waiting=requestAnimationFrame(function(){
+      waiting=0; var w=track.clientWidth; if(!w||hold) return;
+      var x=track.scrollLeft/w;
+      show(Math.max(0,Math.min(ps.length-1,Math.round(x))));
+      if(aim<0&&mapAt>=0&&Math.abs(x-mapAt)<0.97) loadMap();      /* 指でめくりはじめて、地図の1枚が見えてきたとき */
+    });
+  },{passive:true});
+  tabs.forEach(function(t,k){ t.addEventListener('click',function(e){ e.preventDefault(); go(k); }); });
+  prev.addEventListener('click',function(){ go(cur-1); });
+  next.addEventListener('click',function(){
+    if(cur===ps.length-1&&tools){ tools.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}); }
+    else go(cur+1);
+  });
+  /* 選ぶボタン:押すと、data-dest が同じ部品だけを見せる。結果の1枚の外で押したときは、選んでそのまま結果の1枚へ行く */
+  function pick(k){
+    dest=k;
+    chips.forEach(function(c){ if(c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed',c.getAttribute('data-dest')===dest?'true':'false'); });
+    byDest.forEach(function(e){ e.hidden=(e.getAttribute('data-dest')!==dest); });
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      var k=c.getAttribute('data-dest'), f=fr.getAttribute('data-sync');
+      pick(k);
+      if(f&&typeof window[f]==='function'){ try{ window[f](parseFloat(k)); }catch(e){} }   /* 本文のチェッカーも同じにする */
+      if(home>=0&&!ps[home].contains(c)) go(home);
+    });
+  });
+  /* 画面の向きや幅が変わっても、見ていた1枚のままにする。
+     幅が同じときは何もしない(スマホで上下に動かすと、アドレスバーの出入りでも この合図が来る。
+     そこで元の1枚に戻すと、名前を押して切りかえている途中の動きを止めてしまう) */
+  var lastW=track.clientWidth;
+  window.addEventListener('resize',function(){
+    var w0=track.clientWidth; if(!(cur>=0)||!w0||w0===lastW) return;
+    lastW=w0; hold=1;
+    requestAnimationFrame(function(){ var w=track.clientWidth; if(w) track.scrollLeft=cur*w; requestAnimationFrame(function(){ hold=0; }); });
+  });
+  show(0);
+})();
+</script>
 </body>
 </html>

@@ -428,6 +428,10 @@ table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-g
 table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 }
 </style>
+<style>
+/* スマホの地図の箱の高さ(この記事だけ) */
+@media(max-width:767px){.fr-mw .fr-map{flex-basis:152px;min-height:152px}}
+</style>
 </head>
 <body>
 
@@ -467,7 +471,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
         <p class="fr-h">福島区のどこに住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
-            <iframe title="福島区の地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.4743!3d34.6931!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <iframe title="福島区の地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.4743!3d34.6928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" data-src-wide="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d11000!2d135.4743!3d34.6928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E7%A6%8F%E5%B3%B6%E5%8C%BA" target="_blank" rel="noopener">Googleマップで福島区を見る ↗</a>
           </div>
           <div class="fr-side">
@@ -800,7 +804,11 @@ chips();render();
   /* 地図(Googleマップ)は、ページを開いただけでは読みこまない。地図のある1枚へ向かったときに読みこむ。
      aim=ボタンで飛んでいる先。ほかの1枚へ飛ぶ途中で地図の1枚を通りすぎるだけなら、読みこまない */
   if(map){ ps.forEach(function(p,k){ if(p.contains(map)) mapAt=k; }); }
-  function loadMap(){ if(map&&!map.getAttribute('src')) map.setAttribute('src',map.getAttribute('data-src')); }
+  function loadMap(){   /* 背の高い箱(パソコン)では、同じ住所だと1だん寄って映る。パソコン用の住所(data-src-wide)があれば、そちらを使う */
+    if(!map||map.getAttribute('src')) return;
+    var w=map.getAttribute('data-src-wide');
+    map.setAttribute('src',(w&&map.clientHeight>=230)?w:map.getAttribute('data-src'));
+  }
   function show(i){
     if(!(i>=0&&i<ps.length)||i===cur) return; cur=i;   /* 数にならない値は相手にしない */
     tabs.forEach(function(t,k){ if(k===i) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current'); });

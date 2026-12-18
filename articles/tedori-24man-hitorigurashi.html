@@ -388,6 +388,35 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 /* 本文のねこの吹き出し:長い言葉があっても、せまい画面で右にはみ出さない(入りきらないときだけ、言葉の途中で折り返す) */
 .cat-note .say{overflow-wrap:anywhere}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -513,10 +542,10 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <h2 id="ikura"><span class="kp">手取り24万円の家賃は</span><span class="kp">いくらまで?(3割・3.5割・4割)</span></h2>
     <p class="pt">割合ごとに、家賃と残る貯金を並べるとこうなる。</p>
-    <div class="table-scroll"><table><tr><th>家賃の割合</th><th>家賃</th><th>自炊派</th><th>半々</th><th>外食派</th></tr>
-      <tr><td><strong>3割</strong></td><td><strong>7.2万</strong></td><td>8.8万 ◎</td><td>7.8万 ◎</td><td>6.3万 ◎</td></tr>
-      <tr style="background:#FDF3EA"><td><strong>3.5割(上限)</strong></td><td><strong>8.4万</strong></td><td>7.6万 ◎</td><td>6.6万 ◎</td><td>5.1万 ◎</td></tr>
-      <tr><td><strong>4割</strong></td><td><strong>9.6万</strong></td><td>6.4万 ◎</td><td>5.4万 ◎</td><td>3.9万 ◎</td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>家賃の割合</th><th>家賃</th><th>自炊派</th><th>半々</th><th>外食派</th></tr>
+      <tr><td class="ttl" data-pre="家賃の割合 "><strong>3割</strong></td><td data-th="家賃"><strong>7.2万</strong></td><td data-th="自炊派">8.8万 ◎</td><td data-th="半々">7.8万 ◎</td><td data-th="外食派">6.3万 ◎</td></tr>
+      <tr style="background:#FDF3EA"><td class="ttl" data-pre="家賃の割合 "><strong>3.5割(上限)</strong></td><td data-th="家賃"><strong>8.4万</strong></td><td data-th="自炊派">7.6万 ◎</td><td data-th="半々">6.6万 ◎</td><td data-th="外食派">5.1万 ◎</td></tr>
+      <tr><td class="ttl" data-pre="家賃の割合 "><strong>4割</strong></td><td data-th="家賃"><strong>9.6万</strong></td><td data-th="自炊派">6.4万 ◎</td><td data-th="半々">5.4万 ◎</td><td data-th="外食派">3.9万 ◎</td></tr>
     </table></div>
     <p class="note">貯金の余力=手取り24万−家賃−生活費(食費+光熱1.0・通信0.8・日用0.5・交際2.7)。2万円以上で◎(No.021)。</p>
     <p>4割の9.6万円でも数字の上では◎ですが、家賃は一度上げると下げにくい固定費なので、店頭の上限は3.5割の8.4万円です。手取り24万円で9.6万円の部屋に住む人は、たいてい「相場より高い市内中心部寄りの築浅」を選んでいて、それ自体は悪くない。ただ、<strong>同じ満足を7万円台で手に入れる方法がある</strong>——それが次の章です。</p>
@@ -541,13 +570,13 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <h2 id="josei"><span class="kp">女性の一人暮らし:</span><span class="kp">トラブルが少ない区×設備</span></h2>
     <p class="pt">街頭トラブルが少ない区・市の駅(市区ごとに1駅)。右の列は、上限8.4万円との差額=設備に回せる額。</p>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>安心の数字</th><th>差額</th></tr>
-      <tr><td><a href="esaka-hitorigurashi.html"><strong>江坂</strong></a></td><td style="font-size:.85em">御堂筋線・北急</td><td><strong>6.8万</strong></td><td style="font-size:.85em">吹田市 2.5件/1万人</td><td><strong>+1.6万</strong></td></tr>
-      <tr><td><a href="takatsuki-hitorigurashi.html"><strong>高槻(JR)</strong></a></td><td style="font-size:.85em">JR京都線(新快速)</td><td><strong>5.3万</strong></td><td style="font-size:.85em">高槻市 3.2件/1万人</td><td><strong>+3.1万</strong></td></tr>
-      <tr><td><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td style="font-size:.85em">京阪本線(特急)</td><td><strong>4.9万</strong></td><td style="font-size:.85em">枚方市 3.7件/1万人</td><td><strong>+3.5万</strong></td></tr>
-      <tr><td><a href="fuse-hitorigurashi.html"><strong>近鉄八尾</strong></a></td><td style="font-size:.85em">近鉄大阪線(準急)</td><td><strong>5.2万</strong></td><td style="font-size:.85em">八尾市 3.7件/1万人</td><td><strong>+3.2万</strong></td></tr>
-      <tr><td><a href="ibaraki-hitorigurashi.html"><strong>茨木(JR)</strong></a></td><td style="font-size:.85em">JR京都線(快速)</td><td><strong>5.7万</strong></td><td style="font-size:.85em">茨木市 3.9件/1万人</td><td><strong>+2.7万</strong></td></tr>
-      <tr><td><a href="josei-eki-ranking-umeda.html"><strong>御幣島</strong></a></td><td style="font-size:.85em">JR東西線</td><td><strong>5.9万</strong></td><td style="font-size:.85em">西淀川区 4.2件/1万人</td><td><strong>+2.5万</strong></td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>安心の数字</th><th>差額</th></tr>
+      <tr><td class="ttl"><a href="esaka-hitorigurashi.html"><strong>江坂</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・北急</td><td data-th="1K/1DK"><strong>6.8万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td><td data-th="差額"><strong>+1.6万</strong></td></tr>
+      <tr><td class="ttl"><a href="takatsuki-hitorigurashi.html"><strong>高槻(JR)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線(新快速)</td><td data-th="1K/1DK"><strong>5.3万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">高槻市 3.2件/1万人</td><td data-th="差額"><strong>+3.1万</strong></td></tr>
+      <tr><td class="ttl"><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(特急)</td><td data-th="1K/1DK"><strong>4.9万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">枚方市 3.7件/1万人</td><td data-th="差額"><strong>+3.5万</strong></td></tr>
+      <tr><td class="ttl"><a href="fuse-hitorigurashi.html"><strong>近鉄八尾</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄大阪線(準急)</td><td data-th="1K/1DK"><strong>5.2万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">八尾市 3.7件/1万人</td><td data-th="差額"><strong>+3.2万</strong></td></tr>
+      <tr><td class="ttl"><a href="ibaraki-hitorigurashi.html"><strong>茨木(JR)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線(快速)</td><td data-th="1K/1DK"><strong>5.7万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">茨木市 3.9件/1万人</td><td data-th="差額"><strong>+2.7万</strong></td></tr>
+      <tr><td class="ttl"><a href="josei-eki-ranking-umeda.html"><strong>御幣島</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR東西線</td><td data-th="1K/1DK"><strong>5.9万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">西淀川区 4.2件/1万人</td><td data-th="差額"><strong>+2.5万</strong></td></tr>
     </table></div>
     <p class="note">安心の数字は大阪府警2025年統計の街頭6種(路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入)/1万人、大阪市24区の平均11.6より少ない区・市だけ。兵庫県は刑法犯/1,000人。相場はSUUMO沿線1K/1DK(2026年10月10日更新)。</p>
     <p>手取り24万円の女性の一人暮らしは、<strong>トラブルが少ない区の駅に、差額で設備をそろえる</strong>のが一番安心に効きます。たとえば高槻(JR)(5.3万・高槻市3.2件)なら差額3.1万円——相場より3.1万円高い予算で、その駅の一番いい部屋を選べる計算です。帰り道は、駅から部屋までが商業地か大通りで完結する部屋を選び、内見は夕方に1回、実際に歩いて。女性向けの駅ランキングは梅田勤務が<a href="josei-eki-ranking-umeda.html">No.015</a>、なんば・本町が<a href="josei-eki-ranking-namba.html">No.014</a>、天王寺が<a href="josei-eki-ranking-tennoji.html">No.013</a>、新大阪・江坂が<a href="josei-eki-ranking-shinosaka.html">No.016</a>へ。</p>
@@ -560,44 +589,44 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <h2 id="eki"><span class="kp">トラブルが少ない区の駅:</span><span class="kp">通勤先別</span></h2>
     <p class="pt">通勤先まで20分以内・相場8.4万円以下で、街頭トラブルが少ない順に5駅。右の列は設備に回せる差額。</p>
     <h3>梅田に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th><th>差額</th></tr>
-      <tr><td><a href="suita-hitorigurashi.html"><strong>吹田(JR)</strong></a></td><td style="font-size:.85em">JR京都線</td><td><strong>5.6万</strong></td><td style="font-size:.85em">梅田10分・新大阪・江坂7分</td><td style="font-size:.85em">吹田市 2.5件/1万人</td><td><strong>+2.8万</strong></td></tr>
-      <tr><td><a href="esaka-hitorigurashi.html"><strong>江坂</strong></a></td><td style="font-size:.85em">御堂筋線・北急</td><td><strong>6.8万</strong></td><td style="font-size:.85em">梅田11分・なんば・本町17分・新大阪・江坂4分</td><td style="font-size:.85em">吹田市 2.5件/1万人</td><td><strong>+1.6万</strong></td></tr>
-      <tr><td><a href="suita-hitorigurashi.html"><strong>岸辺</strong></a></td><td style="font-size:.85em">JR京都線</td><td><strong>6.0万</strong></td><td style="font-size:.85em">梅田12分・新大阪・江坂9分</td><td style="font-size:.85em">吹田市 2.5件/1万人</td><td><strong>+2.4万</strong></td></tr>
-      <tr><td><a href="esaka-hitorigurashi.html"><strong>桃山台</strong></a></td><td style="font-size:.85em">北大阪急行</td><td><strong>5.5万</strong></td><td style="font-size:.85em">梅田15分・新大阪・江坂8分</td><td style="font-size:.85em">吹田市 2.5件/1万人</td><td><strong>+2.9万</strong></td></tr>
-      <tr><td><a href="suita-hitorigurashi.html"><strong>吹田(阪急)</strong></a></td><td style="font-size:.85em">阪急千里線</td><td><strong>6.1万</strong></td><td style="font-size:.85em">梅田15分</td><td style="font-size:.85em">吹田市 2.5件/1万人</td><td><strong>+2.3万</strong></td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th><th>差額</th></tr>
+      <tr><td class="ttl"><a href="suita-hitorigurashi.html"><strong>吹田(JR)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK"><strong>5.6万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田10分・新大阪・江坂7分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td><td data-th="差額"><strong>+2.8万</strong></td></tr>
+      <tr><td class="ttl"><a href="esaka-hitorigurashi.html"><strong>江坂</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・北急</td><td data-th="1K/1DK"><strong>6.8万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田11分・なんば・本町17分・新大阪・江坂4分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td><td data-th="差額"><strong>+1.6万</strong></td></tr>
+      <tr><td class="ttl"><a href="suita-hitorigurashi.html"><strong>岸辺</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK"><strong>6.0万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田12分・新大阪・江坂9分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td><td data-th="差額"><strong>+2.4万</strong></td></tr>
+      <tr><td class="ttl"><a href="esaka-hitorigurashi.html"><strong>桃山台</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK"><strong>5.5万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田15分・新大阪・江坂8分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td><td data-th="差額"><strong>+2.9万</strong></td></tr>
+      <tr><td class="ttl"><a href="suita-hitorigurashi.html"><strong>吹田(阪急)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急千里線</td><td data-th="1K/1DK"><strong>6.1万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田15分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td><td data-th="差額"><strong>+2.3万</strong></td></tr>
     </table></div>
     <h3>なんば・本町に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th><th>差額</th></tr>
-      <tr><td><a href="esaka-hitorigurashi.html"><strong>江坂</strong></a></td><td style="font-size:.85em">御堂筋線・北急</td><td><strong>6.8万</strong></td><td style="font-size:.85em">梅田11分・なんば・本町17分・新大阪・江坂4分</td><td style="font-size:.85em">吹田市 2.5件/1万人</td><td><strong>+1.6万</strong></td></tr>
-      <tr><td><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td style="font-size:.85em">京阪本線(特急)</td><td><strong>4.9万</strong></td><td style="font-size:.85em">なんば・本町20分・京橋12分</td><td style="font-size:.85em">枚方市 3.7件/1万人</td><td><strong>+3.5万</strong></td></tr>
-      <tr><td><a href="fuse-hitorigurashi.html"><strong>近鉄八尾</strong></a></td><td style="font-size:.85em">近鉄大阪線(準急)</td><td><strong>5.2万</strong></td><td style="font-size:.85em">なんば・本町20分</td><td style="font-size:.85em">八尾市 3.7件/1万人</td><td><strong>+3.2万</strong></td></tr>
-      <tr><td><a href="nishikujo-hitorigurashi.html"><strong>出来島</strong></a></td><td style="font-size:.85em">阪神なんば線</td><td><strong>5.5万</strong></td><td style="font-size:.85em">なんば・本町14分</td><td style="font-size:.85em">西淀川区 4.2件/1万人</td><td><strong>+2.9万</strong></td></tr>
-      <tr><td><a href="honmachi-hitorigurashi.html"><strong>森ノ宮</strong></a></td><td style="font-size:.85em">中央線・JR環状線</td><td><strong>6.3万</strong></td><td style="font-size:.85em">なんば・本町6分・天王寺8分・京橋5分</td><td style="font-size:.85em">中央区/城東区 4.4件/1万人</td><td><strong>+2.1万</strong></td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th><th>差額</th></tr>
+      <tr><td class="ttl"><a href="esaka-hitorigurashi.html"><strong>江坂</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・北急</td><td data-th="1K/1DK"><strong>6.8万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田11分・なんば・本町17分・新大阪・江坂4分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td><td data-th="差額"><strong>+1.6万</strong></td></tr>
+      <tr><td class="ttl"><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(特急)</td><td data-th="1K/1DK"><strong>4.9万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町20分・京橋12分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">枚方市 3.7件/1万人</td><td data-th="差額"><strong>+3.5万</strong></td></tr>
+      <tr><td class="ttl"><a href="fuse-hitorigurashi.html"><strong>近鉄八尾</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄大阪線(準急)</td><td data-th="1K/1DK"><strong>5.2万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町20分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">八尾市 3.7件/1万人</td><td data-th="差額"><strong>+3.2万</strong></td></tr>
+      <tr><td class="ttl"><a href="nishikujo-hitorigurashi.html"><strong>出来島</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪神なんば線</td><td data-th="1K/1DK"><strong>5.5万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町14分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">西淀川区 4.2件/1万人</td><td data-th="差額"><strong>+2.9万</strong></td></tr>
+      <tr><td class="ttl"><a href="honmachi-hitorigurashi.html"><strong>森ノ宮</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線・JR環状線</td><td data-th="1K/1DK"><strong>6.3万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町6分・天王寺8分・京橋5分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">中央区/城東区 4.4件/1万人</td><td data-th="差額"><strong>+2.1万</strong></td></tr>
     </table></div>
     <h3>天王寺に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th><th>差額</th></tr>
-      <tr><td><a href="honmachi-hitorigurashi.html"><strong>森ノ宮</strong></a></td><td style="font-size:.85em">中央線・JR環状線</td><td><strong>6.3万</strong></td><td style="font-size:.85em">なんば・本町6分・天王寺8分・京橋5分</td><td style="font-size:.85em">中央区/城東区 4.4件/1万人</td><td><strong>+2.1万</strong></td></tr>
-      <tr><td><a href="josei-eki-ranking-tennoji.html"><strong>平野</strong></a></td><td style="font-size:.85em">谷町線・JR大和路線</td><td><strong>4.5万</strong></td><td style="font-size:.85em">天王寺5分</td><td style="font-size:.85em">平野区 4.9件/1万人</td><td><strong>+3.9万</strong></td></tr>
-      <tr><td><a href="nagai-hitorigurashi.html"><strong>長居</strong></a></td><td style="font-size:.85em">御堂筋線・JR阪和線</td><td><strong>4.8万</strong></td><td style="font-size:.85em">梅田22分・なんば・本町11分・天王寺6分</td><td style="font-size:.85em">住吉区 6.1件/1万人</td><td><strong>+3.6万</strong></td></tr>
-      <tr><td><a href="nagai-hitorigurashi.html"><strong>あびこ</strong></a></td><td style="font-size:.85em">御堂筋線・JR阪和線</td><td><strong>4.7万</strong></td><td style="font-size:.85em">梅田24分・なんば・本町13分・天王寺8分</td><td style="font-size:.85em">住吉区 6.1件/1万人</td><td><strong>+3.7万</strong></td></tr>
-      <tr><td><a href="nagai-hitorigurashi.html"><strong>杉本町</strong></a></td><td style="font-size:.85em">JR阪和線</td><td><strong>4.6万</strong></td><td style="font-size:.85em">天王寺10分</td><td style="font-size:.85em">住吉区 6.1件/1万人</td><td><strong>+3.8万</strong></td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th><th>差額</th></tr>
+      <tr><td class="ttl"><a href="honmachi-hitorigurashi.html"><strong>森ノ宮</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線・JR環状線</td><td data-th="1K/1DK"><strong>6.3万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町6分・天王寺8分・京橋5分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">中央区/城東区 4.4件/1万人</td><td data-th="差額"><strong>+2.1万</strong></td></tr>
+      <tr><td class="ttl"><a href="josei-eki-ranking-tennoji.html"><strong>平野</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・JR大和路線</td><td data-th="1K/1DK"><strong>4.5万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">天王寺5分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">平野区 4.9件/1万人</td><td data-th="差額"><strong>+3.9万</strong></td></tr>
+      <tr><td class="ttl"><a href="nagai-hitorigurashi.html"><strong>長居</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・JR阪和線</td><td data-th="1K/1DK"><strong>4.8万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田22分・なんば・本町11分・天王寺6分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">住吉区 6.1件/1万人</td><td data-th="差額"><strong>+3.6万</strong></td></tr>
+      <tr><td class="ttl"><a href="nagai-hitorigurashi.html"><strong>あびこ</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・JR阪和線</td><td data-th="1K/1DK"><strong>4.7万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田24分・なんば・本町13分・天王寺8分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">住吉区 6.1件/1万人</td><td data-th="差額"><strong>+3.7万</strong></td></tr>
+      <tr><td class="ttl"><a href="nagai-hitorigurashi.html"><strong>杉本町</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR阪和線</td><td data-th="1K/1DK"><strong>4.6万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">天王寺10分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">住吉区 6.1件/1万人</td><td data-th="差額"><strong>+3.8万</strong></td></tr>
     </table></div>
     <h3>新大阪・江坂に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th><th>差額</th></tr>
-      <tr><td><a href="esaka-hitorigurashi.html"><strong>江坂</strong></a></td><td style="font-size:.85em">御堂筋線・北急</td><td><strong>6.8万</strong></td><td style="font-size:.85em">梅田11分・なんば・本町17分・新大阪・江坂4分</td><td style="font-size:.85em">吹田市 2.5件/1万人</td><td><strong>+1.6万</strong></td></tr>
-      <tr><td><a href="suita-hitorigurashi.html"><strong>吹田(JR)</strong></a></td><td style="font-size:.85em">JR京都線</td><td><strong>5.6万</strong></td><td style="font-size:.85em">梅田10分・新大阪・江坂7分</td><td style="font-size:.85em">吹田市 2.5件/1万人</td><td><strong>+2.8万</strong></td></tr>
-      <tr><td><a href="esaka-hitorigurashi.html"><strong>桃山台</strong></a></td><td style="font-size:.85em">北大阪急行</td><td><strong>5.5万</strong></td><td style="font-size:.85em">梅田15分・新大阪・江坂8分</td><td style="font-size:.85em">吹田市 2.5件/1万人</td><td><strong>+2.9万</strong></td></tr>
-      <tr><td><a href="suita-hitorigurashi.html"><strong>岸辺</strong></a></td><td style="font-size:.85em">JR京都線</td><td><strong>6.0万</strong></td><td style="font-size:.85em">梅田12分・新大阪・江坂9分</td><td style="font-size:.85em">吹田市 2.5件/1万人</td><td><strong>+2.4万</strong></td></tr>
-      <tr><td><a href="takatsuki-hitorigurashi.html"><strong>高槻(JR)</strong></a></td><td style="font-size:.85em">JR京都線(新快速)</td><td><strong>5.3万</strong></td><td style="font-size:.85em">梅田15分・新大阪・江坂11分</td><td style="font-size:.85em">高槻市 3.2件/1万人</td><td><strong>+3.1万</strong></td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th><th>差額</th></tr>
+      <tr><td class="ttl"><a href="esaka-hitorigurashi.html"><strong>江坂</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・北急</td><td data-th="1K/1DK"><strong>6.8万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田11分・なんば・本町17分・新大阪・江坂4分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td><td data-th="差額"><strong>+1.6万</strong></td></tr>
+      <tr><td class="ttl"><a href="suita-hitorigurashi.html"><strong>吹田(JR)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK"><strong>5.6万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田10分・新大阪・江坂7分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td><td data-th="差額"><strong>+2.8万</strong></td></tr>
+      <tr><td class="ttl"><a href="esaka-hitorigurashi.html"><strong>桃山台</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK"><strong>5.5万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田15分・新大阪・江坂8分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td><td data-th="差額"><strong>+2.9万</strong></td></tr>
+      <tr><td class="ttl"><a href="suita-hitorigurashi.html"><strong>岸辺</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK"><strong>6.0万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田12分・新大阪・江坂9分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td><td data-th="差額"><strong>+2.4万</strong></td></tr>
+      <tr><td class="ttl"><a href="takatsuki-hitorigurashi.html"><strong>高槻(JR)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線(新快速)</td><td data-th="1K/1DK"><strong>5.3万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田15分・新大阪・江坂11分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">高槻市 3.2件/1万人</td><td data-th="差額"><strong>+3.1万</strong></td></tr>
     </table></div>
     <h3>京橋に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th><th>差額</th></tr>
-      <tr><td><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td style="font-size:.85em">京阪本線(特急)</td><td><strong>4.9万</strong></td><td style="font-size:.85em">なんば・本町20分・京橋12分</td><td style="font-size:.85em">枚方市 3.7件/1万人</td><td><strong>+3.5万</strong></td></tr>
-      <tr><td><a href="hirakata-hitorigurashi.html"><strong>樟葉</strong></a></td><td style="font-size:.85em">京阪本線(特急)</td><td><strong>4.6万</strong></td><td style="font-size:.85em">なんば・本町24分・京橋16分</td><td style="font-size:.85em">枚方市 3.7件/1万人</td><td><strong>+3.8万</strong></td></tr>
-      <tr><td><a href="kyobashi-hitorigurashi.html"><strong>蒲生四丁目</strong></a></td><td style="font-size:.85em">長堀鶴見緑地線・今里筋線</td><td><strong>6.0万</strong></td><td style="font-size:.85em">なんば・本町10分・京橋1分</td><td style="font-size:.85em">城東区 4.4件/1万人</td><td><strong>+2.4万</strong></td></tr>
-      <tr><td><a href="kyobashi-hitorigurashi.html"><strong>鴫野</strong></a></td><td style="font-size:.85em">JR学研都市線・今里筋線</td><td><strong>6.0万</strong></td><td style="font-size:.85em">京橋2分</td><td style="font-size:.85em">城東区 4.4件/1万人</td><td><strong>+2.4万</strong></td></tr>
-      <tr><td><a href="kyobashi-hitorigurashi.html"><strong>野江内代</strong></a></td><td style="font-size:.85em">谷町線</td><td><strong>6.1万</strong></td><td style="font-size:.85em">梅田10分・新大阪・江坂12分・京橋3分</td><td style="font-size:.85em">城東区 4.4件/1万人</td><td><strong>+2.3万</strong></td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th><th>差額</th></tr>
+      <tr><td class="ttl"><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(特急)</td><td data-th="1K/1DK"><strong>4.9万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町20分・京橋12分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">枚方市 3.7件/1万人</td><td data-th="差額"><strong>+3.5万</strong></td></tr>
+      <tr><td class="ttl"><a href="hirakata-hitorigurashi.html"><strong>樟葉</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(特急)</td><td data-th="1K/1DK"><strong>4.6万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町24分・京橋16分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">枚方市 3.7件/1万人</td><td data-th="差額"><strong>+3.8万</strong></td></tr>
+      <tr><td class="ttl"><a href="kyobashi-hitorigurashi.html"><strong>蒲生四丁目</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">長堀鶴見緑地線・今里筋線</td><td data-th="1K/1DK"><strong>6.0万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町10分・京橋1分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">城東区 4.4件/1万人</td><td data-th="差額"><strong>+2.4万</strong></td></tr>
+      <tr><td class="ttl"><a href="kyobashi-hitorigurashi.html"><strong>鴫野</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR学研都市線・今里筋線</td><td data-th="1K/1DK"><strong>6.0万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">京橋2分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">城東区 4.4件/1万人</td><td data-th="差額"><strong>+2.4万</strong></td></tr>
+      <tr><td class="ttl"><a href="kyobashi-hitorigurashi.html"><strong>野江内代</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK"><strong>6.1万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田10分・新大阪・江坂12分・京橋3分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">城東区 4.4件/1万人</td><td data-th="差額"><strong>+2.3万</strong></td></tr>
     </table></div>
     <p class="note">通勤先の指定を変えて全部の駅を見るなら、<a href="../seikatsuhi.html#t24">生活費シミュレーション</a>へ(結果画面で「女性の一人暮らし」を押すと、トラブルが少ない区の順に並びます)。</p>
 

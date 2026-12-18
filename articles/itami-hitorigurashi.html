@@ -339,6 +339,35 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -466,18 +495,18 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>JR伊丹の相場5.5万円は、同じ宝塚線で大阪側の隣・JR塚口(5.7万)より2,000円安く、尼崎(5.7万)・川西池田(5.6万)・中山寺(5.5万)と横並び。<strong>快速停車で大阪14分、JR東西線に直通して北新地・京橋へも乗換なし、駅前にイオンモール</strong>——この組み合わせで5.5万円は、大阪市内には無い値段です。阪急伊丹は相場表に無いので空欄にしていますが、店頭では阪急側のほうが古い建物が多く、同じ5万円台前半で案内しています。</p>
     <p>数字の話は尼崎・西宮北口の記事と同じ物差しで。兵庫県警は街頭6種を市区町別に公表していないため、両府県が公表する<strong>「刑法犯の総数÷人口(1,000人あたり)」</strong>で比べると、伊丹市は<strong>7.9件</strong>。大阪市全体14.4件の半分近くで、大阪市で最も少ない城東区7.4・鶴見区7.7・西淀川区8.3と並びます。隣の尼崎市は10.5件、北隣の川西市は5.1件、宝塚市は7.0件。<strong>JR宝塚線は、大阪から離れるほど数字が少なくなる</strong>線です。北伊丹5.2万・猪名寺5.2万は伊丹の両隣で、3,000円下がります。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>大阪・梅田</th><th>空港</th><th>伊丹</th><th>刑法犯<br><span style="font-weight:400;font-size:.8em">/1,000人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>伊丹(JR)</strong></td><td style="font-size:.85em">JR宝塚線(快速停車)・JR東西線直通</td><td><strong>5.5万</strong></td><td>14分</td><td>10分</td><td>—</td><td style="font-size:.85em">伊丹市 7.9</td></tr>
-      <tr style="background:#FDF3EA"><td><strong>伊丹(阪急)</strong></td><td style="font-size:.85em">阪急伊丹線(終点)</td><td><strong>—</strong></td><td>20分</td><td>10分</td><td>乗換</td><td style="font-size:.85em">伊丹市 7.9</td></tr>
-      <tr><td><strong>北伊丹</strong></td><td style="font-size:.85em">JR宝塚線</td><td><strong>5.2万</strong></td><td>17分</td><td>15分</td><td>2分</td><td style="font-size:.85em">伊丹市 7.9</td></tr>
-      <tr><td><strong>猪名寺</strong></td><td style="font-size:.85em">JR宝塚線</td><td><strong>5.2万</strong></td><td>12分</td><td>15分</td><td>2分</td><td style="font-size:.85em">尼崎市 10.5</td></tr>
-      <tr><td><strong>塚口(JR)</strong></td><td style="font-size:.85em">JR宝塚線</td><td><strong>5.7万</strong></td><td>12分</td><td>—</td><td>4分</td><td style="font-size:.85em">尼崎市 10.5</td></tr>
-      <tr><td><strong>尼崎(JR)</strong></td><td style="font-size:.85em">JR神戸線・宝塚線・東西線</td><td><strong>5.7万</strong></td><td>6分</td><td>—</td><td>7分</td><td style="font-size:.85em">尼崎市 10.5</td></tr>
-      <tr><td><strong>川西池田</strong></td><td style="font-size:.85em">JR宝塚線(快速停車)</td><td><strong>5.6万</strong></td><td>18分</td><td>—</td><td>4分</td><td style="font-size:.85em">川西市 5.1</td></tr>
-      <tr><td><strong>中山寺</strong></td><td style="font-size:.85em">JR宝塚線(快速停車)</td><td><strong>5.5万</strong></td><td>22分</td><td>—</td><td>8分</td><td style="font-size:.85em">宝塚市 7.0</td></tr>
-      <tr><td><strong>宝塚</strong></td><td style="font-size:.85em">JR宝塚線・阪急</td><td><strong>6.0万</strong></td><td>25分</td><td>—</td><td>11分</td><td style="font-size:.85em">宝塚市 7.0</td></tr>
-      <tr><td><strong>大阪空港(モノレール)</strong></td><td style="font-size:.85em">大阪モノレール</td><td><strong>4.8万</strong></td><td>乗換</td><td>直結</td><td>乗換</td><td style="font-size:.85em">豊中市 5.8</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>大阪・梅田</th><th>空港</th><th>伊丹</th><th>刑法犯<br><span style="font-weight:400;font-size:.8em">/1,000人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>伊丹(JR)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR宝塚線(快速停車)・JR東西線直通</td><td data-th="1K/1DK"><strong>5.5万</strong></td><td data-th="大阪・梅田">14分</td><td data-th="空港">10分</td><td data-th="伊丹">—</td><td data-th="刑法犯(/1,000人)" class="w2" style="font-size:.85em">伊丹市 7.9</td></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>伊丹(阪急)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急伊丹線(終点)</td><td data-th="1K/1DK"><strong>—</strong></td><td data-th="大阪・梅田">20分</td><td data-th="空港">10分</td><td data-th="伊丹">乗換</td><td data-th="刑法犯(/1,000人)" class="w2" style="font-size:.85em">伊丹市 7.9</td></tr>
+      <tr><td class="ttl"><strong>北伊丹</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR宝塚線</td><td data-th="1K/1DK"><strong>5.2万</strong></td><td data-th="大阪・梅田">17分</td><td data-th="空港">15分</td><td data-th="伊丹">2分</td><td data-th="刑法犯(/1,000人)" class="w2" style="font-size:.85em">伊丹市 7.9</td></tr>
+      <tr><td class="ttl"><strong>猪名寺</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR宝塚線</td><td data-th="1K/1DK"><strong>5.2万</strong></td><td data-th="大阪・梅田">12分</td><td data-th="空港">15分</td><td data-th="伊丹">2分</td><td data-th="刑法犯(/1,000人)" class="w2" style="font-size:.85em">尼崎市 10.5</td></tr>
+      <tr><td class="ttl"><strong>塚口(JR)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR宝塚線</td><td data-th="1K/1DK"><strong>5.7万</strong></td><td data-th="大阪・梅田">12分</td><td data-th="空港">—</td><td data-th="伊丹">4分</td><td data-th="刑法犯(/1,000人)" class="w2" style="font-size:.85em">尼崎市 10.5</td></tr>
+      <tr><td class="ttl"><strong>尼崎(JR)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR神戸線・宝塚線・東西線</td><td data-th="1K/1DK"><strong>5.7万</strong></td><td data-th="大阪・梅田">6分</td><td data-th="空港">—</td><td data-th="伊丹">7分</td><td data-th="刑法犯(/1,000人)" class="w2" style="font-size:.85em">尼崎市 10.5</td></tr>
+      <tr><td class="ttl"><strong>川西池田</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR宝塚線(快速停車)</td><td data-th="1K/1DK"><strong>5.6万</strong></td><td data-th="大阪・梅田">18分</td><td data-th="空港">—</td><td data-th="伊丹">4分</td><td data-th="刑法犯(/1,000人)" class="w2" style="font-size:.85em">川西市 5.1</td></tr>
+      <tr><td class="ttl"><strong>中山寺</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR宝塚線(快速停車)</td><td data-th="1K/1DK"><strong>5.5万</strong></td><td data-th="大阪・梅田">22分</td><td data-th="空港">—</td><td data-th="伊丹">8分</td><td data-th="刑法犯(/1,000人)" class="w2" style="font-size:.85em">宝塚市 7.0</td></tr>
+      <tr><td class="ttl"><strong>宝塚</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR宝塚線・阪急</td><td data-th="1K/1DK"><strong>6.0万</strong></td><td data-th="大阪・梅田">25分</td><td data-th="空港">—</td><td data-th="伊丹">11分</td><td data-th="刑法犯(/1,000人)" class="w2" style="font-size:.85em">宝塚市 7.0</td></tr>
+      <tr><td class="ttl"><strong>大阪空港(モノレール)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">大阪モノレール</td><td data-th="1K/1DK"><strong>4.8万</strong></td><td data-th="大阪・梅田">乗換</td><td data-th="空港">直結</td><td data-th="伊丹">乗換</td><td data-th="刑法犯(/1,000人)" class="w2" style="font-size:.85em">豊中市 5.8</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年10月10日更新)。分数は乗換なし・日中の目安(JRは快速/普通、阪急伊丹線は塚口乗換の合計)。空港はバスまたはモノレールの目安。刑法犯/1,000人は、兵庫県警「市区町別主な刑法犯認知状況(令和7年中)」と大阪府警「令和7年中の犯罪統計(市区町村別・確定値)」の刑法犯総数を人口で割ったもの。大阪市平均14.4より少なければ「少ない側」。</p>

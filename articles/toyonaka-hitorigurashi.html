@@ -339,6 +339,35 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -466,17 +495,17 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>豊中の相場5.7万円は、同じ宝塚線の服部天神・庄内(5.6万)・岡町(5.5万)と横並びで、十三(6.0万)・三国(6.2万)より安い。<strong>急行が止まって梅田15分の駅としては、妥当な値段</strong>です。豊中が選ばれる理由は値段より中身——駅前に商業施設・市役所・図書館がまとまり、少し歩くと戸建てと低層マンションの住宅地。<strong>「静かな街に住んで、梅田に15分で出る」</strong>の形が、豊中の一人暮らしです。</p>
     <p>予算を下げるなら、同じ豊中市の中で。<strong>曽根5.2万(梅田15分・普通)</strong>は服部緑地が近く、梅田勤務の女性ランキング(No.015)で9位。<strong>蛍池5.0万(急行停車・梅田17分)</strong>はモノレールで伊丹空港と千里中央へ。<strong>石橋阪大前5.0万(急行停車・梅田15分)</strong>は阪大豊中キャンパスの最寄りで、学生街の物価。どれも豊中市なので、安心の数字は4.5件のままです。北急側の<strong>緑地公園5.9万・千里中央5.2万</strong>も豊中市で、御堂筋線直通で梅田13〜18分。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>梅田</th><th>豊中</th><th>停車</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>豊中</strong></td><td style="font-size:.85em">阪急宝塚線(急行停車)</td><td><strong>5.7万</strong></td><td>15分</td><td>—</td><td style="font-size:.85em">急行・普通</td><td style="font-size:.85em">豊中市 4.5</td></tr>
-      <tr><td><strong>岡町</strong></td><td style="font-size:.85em">阪急宝塚線</td><td><strong>5.5万</strong></td><td>17分</td><td>2分</td><td style="font-size:.85em">普通</td><td style="font-size:.85em">豊中市 4.5</td></tr>
-      <tr><td><strong>曽根</strong></td><td style="font-size:.85em">阪急宝塚線</td><td><strong>5.2万</strong></td><td>14分</td><td>4分</td><td style="font-size:.85em">普通</td><td style="font-size:.85em">豊中市 4.5</td></tr>
-      <tr><td><strong>服部天神</strong></td><td style="font-size:.85em">阪急宝塚線</td><td><strong>5.6万</strong></td><td>12分</td><td>6分</td><td style="font-size:.85em">普通</td><td style="font-size:.85em">豊中市 4.5</td></tr>
-      <tr><td><strong>庄内</strong></td><td style="font-size:.85em">阪急宝塚線</td><td><strong>5.6万</strong></td><td>10分</td><td>8分</td><td style="font-size:.85em">普通</td><td style="font-size:.85em">豊中市 4.5</td></tr>
-      <tr><td><strong>蛍池</strong></td><td style="font-size:.85em">阪急宝塚線(急行停車)・大阪モノレール</td><td><strong>5.0万</strong></td><td>17分</td><td>2分</td><td style="font-size:.85em">急行・普通</td><td style="font-size:.85em">豊中市 4.5</td></tr>
-      <tr><td><strong>石橋阪大前</strong></td><td style="font-size:.85em">阪急宝塚線(急行停車)・箕面線</td><td><strong>5.0万</strong></td><td>15分</td><td>4分</td><td style="font-size:.85em">急行・普通</td><td style="font-size:.85em">池田市 統計外</td></tr>
-      <tr><td><strong>緑地公園</strong></td><td style="font-size:.85em">北大阪急行(御堂筋線直通)</td><td><strong>5.9万</strong></td><td>13分</td><td>乗換</td><td style="font-size:.85em">—</td><td style="font-size:.85em">豊中市 4.5</td></tr>
-      <tr><td><strong>千里中央</strong></td><td style="font-size:.85em">北大阪急行(御堂筋線直通)</td><td><strong>5.2万</strong></td><td>18分</td><td>乗換</td><td style="font-size:.85em">—</td><td style="font-size:.85em">豊中市 4.5</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>梅田</th><th>豊中</th><th>停車</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>豊中</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急宝塚線(急行停車)</td><td data-th="1K/1DK"><strong>5.7万</strong></td><td data-th="梅田">15分</td><td data-th="豊中">—</td><td data-th="停車" style="font-size:.85em">急行・普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">豊中市 4.5</td></tr>
+      <tr><td class="ttl"><strong>岡町</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急宝塚線</td><td data-th="1K/1DK"><strong>5.5万</strong></td><td data-th="梅田">17分</td><td data-th="豊中">2分</td><td data-th="停車" style="font-size:.85em">普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">豊中市 4.5</td></tr>
+      <tr><td class="ttl"><strong>曽根</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急宝塚線</td><td data-th="1K/1DK"><strong>5.2万</strong></td><td data-th="梅田">14分</td><td data-th="豊中">4分</td><td data-th="停車" style="font-size:.85em">普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">豊中市 4.5</td></tr>
+      <tr><td class="ttl"><strong>服部天神</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急宝塚線</td><td data-th="1K/1DK"><strong>5.6万</strong></td><td data-th="梅田">12分</td><td data-th="豊中">6分</td><td data-th="停車" style="font-size:.85em">普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">豊中市 4.5</td></tr>
+      <tr><td class="ttl"><strong>庄内</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急宝塚線</td><td data-th="1K/1DK"><strong>5.6万</strong></td><td data-th="梅田">10分</td><td data-th="豊中">8分</td><td data-th="停車" style="font-size:.85em">普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">豊中市 4.5</td></tr>
+      <tr><td class="ttl"><strong>蛍池</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急宝塚線(急行停車)・大阪モノレール</td><td data-th="1K/1DK"><strong>5.0万</strong></td><td data-th="梅田">17分</td><td data-th="豊中">2分</td><td data-th="停車" style="font-size:.85em">急行・普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">豊中市 4.5</td></tr>
+      <tr><td class="ttl"><strong>石橋阪大前</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急宝塚線(急行停車)・箕面線</td><td data-th="1K/1DK"><strong>5.0万</strong></td><td data-th="梅田">15分</td><td data-th="豊中">4分</td><td data-th="停車" style="font-size:.85em">急行・普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">池田市 統計外</td></tr>
+      <tr><td class="ttl"><strong>緑地公園</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行(御堂筋線直通)</td><td data-th="1K/1DK"><strong>5.9万</strong></td><td data-th="梅田">13分</td><td data-th="豊中">乗換</td><td data-th="停車" style="font-size:.85em">—</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">豊中市 4.5</td></tr>
+      <tr><td class="ttl"><strong>千里中央</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行(御堂筋線直通)</td><td data-th="1K/1DK"><strong>5.2万</strong></td><td data-th="梅田">18分</td><td data-th="豊中">乗換</td><td data-th="停車" style="font-size:.85em">—</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">豊中市 4.5</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年7月10日更新)。分数は乗換なし・日中の目安(宝塚線は急行/普通、北急は御堂筋線直通)。街頭トラブルは大阪府警2025年統計の路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入を人口1万人あたりに換算(大阪市24区の平均11.6)。豊中市4.5・吹田市2.5・箕面市3.8はいずれも大阪市のどの区より少ない。</p>

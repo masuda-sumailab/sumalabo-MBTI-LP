@@ -339,6 +339,35 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -466,17 +495,17 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>十三の相場6.0万円は、同じ阪急の中津(6.3万)・南方(6.2万)・三国(6.2万)より安く、梅田(6.6万)より6,000円安い。<strong>特急も急行も止まる駅でこの相場は、大阪の主要路線では十三だけ</strong>です。理由は駅の西口の繁華街のイメージと、築年数の経った建物の多さ。つまり<strong>「街のイメージで値段が下がっている駅」</strong>なので、住む場所を選べば、便利さだけを安く買えます。</p>
     <p>住むなら、<strong>東改札から商店街を抜けた先の住宅地(十三東)</strong>が基本です。西口はサカエマチ商店街を中心とした繁華街で夜までにぎやか、東口は商店街の先に神津神社や淀川区役所があり、戸建てとマンションが広がります。同じ駅でも、改札が変わると別の街。さらに予算を下げるなら、<strong>神戸線で1駅の神崎川5.9万、宝塚線で2駅の庄内5.6万(豊中市4.5件)、京都線で2駅の淡路5.5万(東淀川区5.5件)、神戸線で2駅の園田4.9万</strong>。どれも十三まで3〜7分、梅田まで10分以内です。淀川区(十三)は8.1件で平均より少ない側(13位)。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>梅田</th><th>十三</th><th>停車</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>十三</strong></td><td style="font-size:.85em">阪急 神戸線・宝塚線・京都線</td><td><strong>6.0万</strong></td><td>3分</td><td>—</td><td style="font-size:.85em">特急・急行・普通すべて</td><td style="font-size:.85em">淀川区 8.1</td></tr>
-      <tr><td><strong>南方(西中島南方)</strong></td><td style="font-size:.85em">阪急京都線・御堂筋線</td><td><strong>6.2万</strong></td><td>5分</td><td>2分</td><td style="font-size:.85em">普通・準急</td><td style="font-size:.85em">淀川区 8.1</td></tr>
-      <tr><td><strong>三国</strong></td><td style="font-size:.85em">阪急宝塚線</td><td><strong>6.2万</strong></td><td>8分</td><td>4分</td><td style="font-size:.85em">普通・準急</td><td style="font-size:.85em">淀川区 8.1</td></tr>
-      <tr><td><strong>崇禅寺</strong></td><td style="font-size:.85em">阪急京都線</td><td><strong>6.2万</strong></td><td>7分</td><td>4分</td><td style="font-size:.85em">普通</td><td style="font-size:.85em">東淀川区 5.5</td></tr>
-      <tr><td><strong>神崎川</strong></td><td style="font-size:.85em">阪急神戸線</td><td><strong>5.9万</strong></td><td>6分</td><td>3分</td><td style="font-size:.85em">普通</td><td style="font-size:.85em">淀川区 8.1</td></tr>
-      <tr><td><strong>塚本</strong></td><td style="font-size:.85em">JR京都線</td><td><strong>5.9万</strong></td><td>4分</td><td>歩15分</td><td style="font-size:.85em">普通</td><td style="font-size:.85em">淀川区 8.1</td></tr>
-      <tr><td><strong>庄内</strong></td><td style="font-size:.85em">阪急宝塚線</td><td><strong>5.6万</strong></td><td>10分</td><td>7分</td><td style="font-size:.85em">普通・準急</td><td style="font-size:.85em">豊中市 4.5</td></tr>
-      <tr><td><strong>淡路</strong></td><td style="font-size:.85em">阪急京都線・千里線</td><td><strong>5.5万</strong></td><td>7分</td><td>5分</td><td style="font-size:.85em">急行・準急・普通</td><td style="font-size:.85em">東淀川区 5.5</td></tr>
-      <tr><td><strong>塚口</strong></td><td style="font-size:.85em">阪急神戸線</td><td><strong>5.7万</strong></td><td>10分</td><td>7分</td><td style="font-size:.85em">急行・普通</td><td style="font-size:.85em">尼崎市 統計外</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>梅田</th><th>十三</th><th>停車</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>十三</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急 神戸線・宝塚線・京都線</td><td data-th="1K/1DK" class="w2"><strong>6.0万</strong></td><td data-th="梅田">3分</td><td data-th="十三">—</td><td data-th="停車" class="w2" style="font-size:.85em">特急・急行・普通すべて</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">淀川区 8.1</td></tr>
+      <tr><td class="ttl"><strong>南方(西中島南方)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線・御堂筋線</td><td data-th="1K/1DK" class="w2"><strong>6.2万</strong></td><td data-th="梅田">5分</td><td data-th="十三">2分</td><td data-th="停車" class="w2" style="font-size:.85em">普通・準急</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">淀川区 8.1</td></tr>
+      <tr><td class="ttl"><strong>三国</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急宝塚線</td><td data-th="1K/1DK" class="w2"><strong>6.2万</strong></td><td data-th="梅田">8分</td><td data-th="十三">4分</td><td data-th="停車" class="w2" style="font-size:.85em">普通・準急</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">淀川区 8.1</td></tr>
+      <tr><td class="ttl"><strong>崇禅寺</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線</td><td data-th="1K/1DK" class="w2"><strong>6.2万</strong></td><td data-th="梅田">7分</td><td data-th="十三">4分</td><td data-th="停車" class="w2" style="font-size:.85em">普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">東淀川区 5.5</td></tr>
+      <tr><td class="ttl"><strong>神崎川</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急神戸線</td><td data-th="1K/1DK" class="w2"><strong>5.9万</strong></td><td data-th="梅田">6分</td><td data-th="十三">3分</td><td data-th="停車" class="w2" style="font-size:.85em">普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">淀川区 8.1</td></tr>
+      <tr><td class="ttl"><strong>塚本</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK" class="w2"><strong>5.9万</strong></td><td data-th="梅田">4分</td><td data-th="十三">歩15分</td><td data-th="停車" class="w2" style="font-size:.85em">普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">淀川区 8.1</td></tr>
+      <tr><td class="ttl"><strong>庄内</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急宝塚線</td><td data-th="1K/1DK" class="w2"><strong>5.6万</strong></td><td data-th="梅田">10分</td><td data-th="十三">7分</td><td data-th="停車" class="w2" style="font-size:.85em">普通・準急</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">豊中市 4.5</td></tr>
+      <tr><td class="ttl"><strong>淡路</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線・千里線</td><td data-th="1K/1DK" class="w2"><strong>5.5万</strong></td><td data-th="梅田">7分</td><td data-th="十三">5分</td><td data-th="停車" class="w2" style="font-size:.85em">急行・準急・普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">東淀川区 5.5</td></tr>
+      <tr><td class="ttl"><strong>塚口</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急神戸線</td><td data-th="1K/1DK" class="w2"><strong>5.7万</strong></td><td data-th="梅田">10分</td><td data-th="十三">7分</td><td data-th="停車" class="w2" style="font-size:.85em">急行・普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">尼崎市 統計外</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年7月10日更新)。分数は乗換なし・日中の目安。街頭トラブルは大阪府警2025年統計の路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入を人口1万人あたりに換算(大阪市24区の平均11.6)。北区(中津)は平均超のため対象外、尼崎市(園田・塚口)は大阪府警の統計外のため空欄。</p>

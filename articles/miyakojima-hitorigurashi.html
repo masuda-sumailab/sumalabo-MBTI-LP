@@ -339,6 +339,35 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -466,17 +495,17 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>都島の相場6.1万円は、谷町線で隣の天神橋筋六丁目(6.1万)・野江内代(6.1万)と同じで、梅田(6.6万)・中崎町(6.5万)より安い。<strong>東梅田まで9分の駅としては、相場が上がっていない</strong>側です。理由は、都島が「住む人の街」で、飲食店街やオフィス街のような相場を押し上げる要素が少ないから。その代わり、<strong>商店街・公園・病院・区役所・図書館・学校が駅から歩ける範囲に全部ある</strong>。一人暮らしで病院が近いこと、自炊の買い物が商店街で済むことの価値は、住んでから分かります。</p>
     <p>都島区の街頭トラブル(府警2025年・6種/1万人)は<strong>11.55件で、24区の平均(11.6)とほぼ同じ</strong>。このレポートでは「少ない側だけ載せる」方針のため、都島区は採点していません。数字で選びたい人は、谷町線で東へ<strong>野江内代6.1万(1駅)・関目高殿5.6万(2駅)=城東区4.4件(大阪市2位)、千林大宮5.3万(3駅)=旭区6.4件(8位)</strong>。都島の便利さをほぼ保ったまま、数字で選べる駅が谷町線の先に並んでいます。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>梅田</th><th>都島</th><th>京橋</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>都島</strong></td><td style="font-size:.85em">谷町線</td><td><strong>6.1万</strong></td><td>9分</td><td>—</td><td>乗換</td><td style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
-      <tr><td><strong>野江内代</strong></td><td style="font-size:.85em">谷町線</td><td><strong>6.1万</strong></td><td>10分</td><td>2分</td><td>3分</td><td style="font-size:.85em">城東区 4.4</td></tr>
-      <tr><td><strong>関目高殿</strong></td><td style="font-size:.85em">谷町線</td><td><strong>5.6万</strong></td><td>12分</td><td>4分</td><td>5分</td><td style="font-size:.85em">城東区 4.4</td></tr>
-      <tr><td><strong>千林大宮</strong></td><td style="font-size:.85em">谷町線</td><td><strong>5.3万</strong></td><td>14分</td><td>6分</td><td>乗換</td><td style="font-size:.85em">旭区 6.4</td></tr>
-      <tr><td><strong>太子橋今市</strong></td><td style="font-size:.85em">谷町線・今里筋線</td><td><strong>5.1万</strong></td><td>16分</td><td>8分</td><td>乗換</td><td style="font-size:.85em">旭区 6.4</td></tr>
-      <tr><td><strong>天神橋筋六丁目</strong></td><td style="font-size:.85em">谷町線・堺筋線・阪急千里線</td><td><strong>6.1万</strong></td><td>4分</td><td>2分</td><td>乗換</td><td style="font-size:.85em">北区 平均超(対象外)</td></tr>
-      <tr><td><strong>桜ノ宮</strong></td><td style="font-size:.85em">JR環状線</td><td><strong>6.2万</strong></td><td>5分</td><td>乗換</td><td>2分</td><td style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
-      <tr><td><strong>大阪城北詰</strong></td><td style="font-size:.85em">JR東西線</td><td><strong>6.9万</strong></td><td>4分</td><td>乗換</td><td>1分</td><td style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
-      <tr><td><strong>京橋</strong></td><td style="font-size:.85em">JR環状線ほか4路線</td><td><strong>6.2万</strong></td><td>7分</td><td>乗換</td><td>—</td><td style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>梅田</th><th>都島</th><th>京橋</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>都島</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK"><strong>6.1万</strong></td><td data-th="梅田">9分</td><td data-th="都島">—</td><td data-th="京橋">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
+      <tr><td class="ttl"><strong>野江内代</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK"><strong>6.1万</strong></td><td data-th="梅田">10分</td><td data-th="都島">2分</td><td data-th="京橋">3分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">城東区 4.4</td></tr>
+      <tr><td class="ttl"><strong>関目高殿</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK"><strong>5.6万</strong></td><td data-th="梅田">12分</td><td data-th="都島">4分</td><td data-th="京橋">5分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">城東区 4.4</td></tr>
+      <tr><td class="ttl"><strong>千林大宮</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK"><strong>5.3万</strong></td><td data-th="梅田">14分</td><td data-th="都島">6分</td><td data-th="京橋">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">旭区 6.4</td></tr>
+      <tr><td class="ttl"><strong>太子橋今市</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・今里筋線</td><td data-th="1K/1DK"><strong>5.1万</strong></td><td data-th="梅田">16分</td><td data-th="都島">8分</td><td data-th="京橋">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">旭区 6.4</td></tr>
+      <tr><td class="ttl"><strong>天神橋筋六丁目</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・堺筋線・阪急千里線</td><td data-th="1K/1DK"><strong>6.1万</strong></td><td data-th="梅田">4分</td><td data-th="都島">2分</td><td data-th="京橋">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">北区 平均超(対象外)</td></tr>
+      <tr><td class="ttl"><strong>桜ノ宮</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR環状線</td><td data-th="1K/1DK"><strong>6.2万</strong></td><td data-th="梅田">5分</td><td data-th="都島">乗換</td><td data-th="京橋">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
+      <tr><td class="ttl"><strong>大阪城北詰</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR東西線</td><td data-th="1K/1DK"><strong>6.9万</strong></td><td data-th="梅田">4分</td><td data-th="都島">乗換</td><td data-th="京橋">1分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
+      <tr><td class="ttl"><strong>京橋</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR環状線ほか4路線</td><td data-th="1K/1DK"><strong>6.2万</strong></td><td data-th="梅田">7分</td><td data-th="都島">乗換</td><td data-th="京橋">—</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年7月10日更新)。分数は乗換なし・日中の目安。街頭トラブルは大阪府警2025年統計の路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入を人口1万人あたりに換算(大阪市24区の平均11.6)。都島区は平均とほぼ同じ、北区は平均超のため対象外。</p>

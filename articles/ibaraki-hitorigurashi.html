@@ -339,6 +339,35 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -466,17 +495,17 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>茨木の相場は<strong>JR茨木5.7万円・阪急茨木市5.4万円</strong>。新快速が止まる高槻(5.2万)より高いのは、大阪に近く、駅前の再開発で築浅のマンションが増えているからです。注目は、<strong>特急が止まる阪急茨木市のほうが3,000円安い</strong>こと。JRは快速で大阪駅15分、阪急は特急で梅田17分と差は2分。勤務先が阪急で通える場所なら、阪急側で探すだけで年3.6万円の差になります。</p>
     <p>さらに下げるなら、阪急で1駅京都寄りの<strong>総持寺5.0万円</strong>(追手門学院大の駅)、JRの<strong>JR総持寺5.1万円</strong>、<strong>千里丘5.5万円</strong>(摂津市)、高槻市に入って<strong>摂津富田5.0万円・富田4.7万円</strong>。茨木市は3.9件、高槻市3.2件、吹田市(岸辺)2.5件と、<strong>この一帯はどこも大阪市のどの区より少ない側</strong>です。摂津市(千里丘)は5.9件で、これも平均より少ない。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>大阪・梅田</th><th>京都</th><th>停車</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>茨木(JR)</strong></td><td style="font-size:.85em">JR京都線(快速停車)</td><td><strong>5.7万</strong></td><td>15分</td><td>22分</td><td style="font-size:.85em">快速・普通(新快速は通過)</td><td style="font-size:.85em">茨木市 3.9</td></tr>
-      <tr style="background:#FDF3EA"><td><strong>茨木市(阪急)</strong></td><td style="font-size:.85em">阪急京都線(特急停車)</td><td><strong>5.4万</strong></td><td>17分</td><td>25分</td><td style="font-size:.85em">特急・準急・普通</td><td style="font-size:.85em">茨木市 3.9</td></tr>
-      <tr><td><strong>南茨木</strong></td><td style="font-size:.85em">阪急京都線・大阪モノレール</td><td><strong>5.8万</strong></td><td>20分</td><td>28分</td><td style="font-size:.85em">準急・普通</td><td style="font-size:.85em">茨木市 3.9</td></tr>
-      <tr><td><strong>総持寺(阪急)</strong></td><td style="font-size:.85em">阪急京都線</td><td><strong>5.0万</strong></td><td>22分</td><td>20分</td><td style="font-size:.85em">普通</td><td style="font-size:.85em">茨木市 3.9</td></tr>
-      <tr><td><strong>JR総持寺</strong></td><td style="font-size:.85em">JR京都線</td><td><strong>5.1万</strong></td><td>18分</td><td>15分</td><td style="font-size:.85em">普通</td><td style="font-size:.85em">高槻市 3.2</td></tr>
-      <tr><td><strong>千里丘(JR)</strong></td><td style="font-size:.85em">JR京都線</td><td><strong>5.5万</strong></td><td>14分</td><td>24分</td><td style="font-size:.85em">普通</td><td style="font-size:.85em">摂津市 5.9</td></tr>
-      <tr><td><strong>岸辺(JR)</strong></td><td style="font-size:.85em">JR京都線</td><td><strong>5.9万</strong></td><td>12分</td><td>26分</td><td style="font-size:.85em">普通</td><td style="font-size:.85em">吹田市 2.5</td></tr>
-      <tr><td><strong>摂津富田(JR)</strong></td><td style="font-size:.85em">JR京都線</td><td><strong>5.0万</strong></td><td>20分</td><td>17分</td><td style="font-size:.85em">快速・普通</td><td style="font-size:.85em">高槻市 3.2</td></tr>
-      <tr><td><strong>富田(阪急)</strong></td><td style="font-size:.85em">阪急京都線</td><td><strong>4.7万</strong></td><td>25分</td><td>24分</td><td style="font-size:.85em">準急・普通</td><td style="font-size:.85em">高槻市 3.2</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>大阪・梅田</th><th>京都</th><th>停車</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>茨木(JR)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線(快速停車)</td><td data-th="1K/1DK" class="w2"><strong>5.7万</strong></td><td data-th="大阪・梅田">15分</td><td data-th="京都">22分</td><td data-th="停車" class="w2" style="font-size:.85em">快速・普通(新快速は通過)</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">茨木市 3.9</td></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>茨木市(阪急)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線(特急停車)</td><td data-th="1K/1DK" class="w2"><strong>5.4万</strong></td><td data-th="大阪・梅田">17分</td><td data-th="京都">25分</td><td data-th="停車" class="w2" style="font-size:.85em">特急・準急・普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">茨木市 3.9</td></tr>
+      <tr><td class="ttl"><strong>南茨木</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線・大阪モノレール</td><td data-th="1K/1DK" class="w2"><strong>5.8万</strong></td><td data-th="大阪・梅田">20分</td><td data-th="京都">28分</td><td data-th="停車" class="w2" style="font-size:.85em">準急・普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">茨木市 3.9</td></tr>
+      <tr><td class="ttl"><strong>総持寺(阪急)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線</td><td data-th="1K/1DK" class="w2"><strong>5.0万</strong></td><td data-th="大阪・梅田">22分</td><td data-th="京都">20分</td><td data-th="停車" class="w2" style="font-size:.85em">普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">茨木市 3.9</td></tr>
+      <tr><td class="ttl"><strong>JR総持寺</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK" class="w2"><strong>5.1万</strong></td><td data-th="大阪・梅田">18分</td><td data-th="京都">15分</td><td data-th="停車" class="w2" style="font-size:.85em">普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">高槻市 3.2</td></tr>
+      <tr><td class="ttl"><strong>千里丘(JR)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK" class="w2"><strong>5.5万</strong></td><td data-th="大阪・梅田">14分</td><td data-th="京都">24分</td><td data-th="停車" class="w2" style="font-size:.85em">普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">摂津市 5.9</td></tr>
+      <tr><td class="ttl"><strong>岸辺(JR)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK" class="w2"><strong>5.9万</strong></td><td data-th="大阪・梅田">12分</td><td data-th="京都">26分</td><td data-th="停車" class="w2" style="font-size:.85em">普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">吹田市 2.5</td></tr>
+      <tr><td class="ttl"><strong>摂津富田(JR)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK" class="w2"><strong>5.0万</strong></td><td data-th="大阪・梅田">20分</td><td data-th="京都">17分</td><td data-th="停車" class="w2" style="font-size:.85em">快速・普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">高槻市 3.2</td></tr>
+      <tr><td class="ttl"><strong>富田(阪急)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線</td><td data-th="1K/1DK" class="w2"><strong>4.7万</strong></td><td data-th="大阪・梅田">25分</td><td data-th="京都">24分</td><td data-th="停車" class="w2" style="font-size:.85em">準急・普通</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">高槻市 3.2</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年7月10日更新)。分数は乗換なし・日中の目安(JRは快速/新快速、阪急は特急/準急/普通)。街頭トラブルは大阪府警2025年統計の路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入を人口1万人あたりに換算(大阪市24区の平均11.6)。茨木市3.9・高槻市3.2・吹田市2.5・摂津市5.9はいずれも大阪市の平均より少ない。</p>

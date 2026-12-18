@@ -339,6 +339,35 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -466,18 +495,18 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>枚方市の相場4.9万円は、京阪の特急停車駅では樟葉(4.6万)に次ぐ安さで、京橋(6.3万)より1.4万円、淀屋橋(7.8万)より2.9万円安い。<strong>京阪は淀屋橋から東へ行くほど下がり、枚方市でついに4万円台</strong>。しかも枚方市は特急停車で駅前に大型商業施設——京阪の中では「安さと便利さが交わる駅」です。隣の枚方公園(5.2万)が枚方市より高いのは、新しいマンションが増えているから。各停の御殿山・牧野(4.5万)、交野線の星ケ丘(4.4万)・村野(3.8万)まで下げられます。</p>
     <p>数字が、枚方のもうひとつの強み。大阪府警2025年の統計で街頭6種を1万人あたりに直すと、<strong>枚方市は3.7件</strong>。大阪市で最少の西淀川区(4.2)より少なく、北摂の高槻市(3.2)・箕面市(3.8)と同じ級です。京阪で隣の寝屋川市は5.7件、交野線の先の交野市は2.3件(府内最少級)。<strong>枚方市・交野市は、京阪沿線で「数字がそろう」側</strong>。守口市(5.0)まで含めて、京阪の東側は大阪市平均(11.6)の半分以下が並びます。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>淀屋橋</th><th>京橋</th><th>枚方市</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>枚方市</strong></td><td style="font-size:.85em">京阪本線(特急停車)・交野線</td><td><strong>4.9万</strong></td><td>20分</td><td>12分</td><td>—</td><td style="font-size:.85em">枚方市 3.7</td></tr>
-      <tr><td><strong>枚方公園</strong></td><td style="font-size:.85em">京阪本線</td><td><strong>5.2万</strong></td><td>24分</td><td>14分</td><td>2分</td><td style="font-size:.85em">枚方市 3.7</td></tr>
-      <tr><td><strong>御殿山</strong></td><td style="font-size:.85em">京阪本線</td><td><strong>4.5万</strong></td><td>25分</td><td>17分</td><td>2分</td><td style="font-size:.85em">枚方市 3.7</td></tr>
-      <tr><td><strong>牧野</strong></td><td style="font-size:.85em">京阪本線</td><td><strong>4.5万</strong></td><td>27分</td><td>19分</td><td>4分</td><td style="font-size:.85em">枚方市 3.7</td></tr>
-      <tr><td><strong>樟葉</strong></td><td style="font-size:.85em">京阪本線(特急停車)</td><td><strong>4.6万</strong></td><td>24分</td><td>16分</td><td>4分</td><td style="font-size:.85em">枚方市 3.7</td></tr>
-      <tr><td><strong>宮之阪</strong></td><td style="font-size:.85em">京阪交野線</td><td><strong>4.9万</strong></td><td>乗換</td><td>乗換</td><td>2分</td><td style="font-size:.85em">枚方市 3.7</td></tr>
-      <tr><td><strong>星ケ丘</strong></td><td style="font-size:.85em">京阪交野線</td><td><strong>4.4万</strong></td><td>乗換</td><td>乗換</td><td>4分</td><td style="font-size:.85em">枚方市 3.7</td></tr>
-      <tr><td><strong>香里園</strong></td><td style="font-size:.85em">京阪本線(準急停車)</td><td><strong>4.0万</strong></td><td>22分</td><td>10分</td><td>4分</td><td style="font-size:.85em">寝屋川市 5.7</td></tr>
-      <tr><td><strong>寝屋川市</strong></td><td style="font-size:.85em">京阪本線(準急・急行停車)</td><td><strong>3.7万</strong></td><td>19分</td><td>8分</td><td>6分</td><td style="font-size:.85em">寝屋川市 5.7</td></tr>
-      <tr><td><strong>交野市</strong></td><td style="font-size:.85em">京阪交野線</td><td><strong>5.0万</strong></td><td>乗換</td><td>乗換</td><td>8分</td><td style="font-size:.85em">交野市 2.3</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>淀屋橋</th><th>京橋</th><th>枚方市</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>枚方市</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(特急停車)・交野線</td><td data-th="1K/1DK"><strong>4.9万</strong></td><td data-th="淀屋橋">20分</td><td data-th="京橋">12分</td><td data-th="枚方市">—</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">枚方市 3.7</td></tr>
+      <tr><td class="ttl"><strong>枚方公園</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線</td><td data-th="1K/1DK"><strong>5.2万</strong></td><td data-th="淀屋橋">24分</td><td data-th="京橋">14分</td><td data-th="枚方市">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">枚方市 3.7</td></tr>
+      <tr><td class="ttl"><strong>御殿山</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線</td><td data-th="1K/1DK"><strong>4.5万</strong></td><td data-th="淀屋橋">25分</td><td data-th="京橋">17分</td><td data-th="枚方市">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">枚方市 3.7</td></tr>
+      <tr><td class="ttl"><strong>牧野</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線</td><td data-th="1K/1DK"><strong>4.5万</strong></td><td data-th="淀屋橋">27分</td><td data-th="京橋">19分</td><td data-th="枚方市">4分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">枚方市 3.7</td></tr>
+      <tr><td class="ttl"><strong>樟葉</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(特急停車)</td><td data-th="1K/1DK"><strong>4.6万</strong></td><td data-th="淀屋橋">24分</td><td data-th="京橋">16分</td><td data-th="枚方市">4分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">枚方市 3.7</td></tr>
+      <tr><td class="ttl"><strong>宮之阪</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪交野線</td><td data-th="1K/1DK"><strong>4.9万</strong></td><td data-th="淀屋橋">乗換</td><td data-th="京橋">乗換</td><td data-th="枚方市">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">枚方市 3.7</td></tr>
+      <tr><td class="ttl"><strong>星ケ丘</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪交野線</td><td data-th="1K/1DK"><strong>4.4万</strong></td><td data-th="淀屋橋">乗換</td><td data-th="京橋">乗換</td><td data-th="枚方市">4分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">枚方市 3.7</td></tr>
+      <tr><td class="ttl"><strong>香里園</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(準急停車)</td><td data-th="1K/1DK"><strong>4.0万</strong></td><td data-th="淀屋橋">22分</td><td data-th="京橋">10分</td><td data-th="枚方市">4分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">寝屋川市 5.7</td></tr>
+      <tr><td class="ttl"><strong>寝屋川市</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(準急・急行停車)</td><td data-th="1K/1DK"><strong>3.7万</strong></td><td data-th="淀屋橋">19分</td><td data-th="京橋">8分</td><td data-th="枚方市">6分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">寝屋川市 5.7</td></tr>
+      <tr><td class="ttl"><strong>交野市</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪交野線</td><td data-th="1K/1DK"><strong>5.0万</strong></td><td data-th="淀屋橋">乗換</td><td data-th="京橋">乗換</td><td data-th="枚方市">8分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">交野市 2.3</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年10月10日更新)。分数は乗換なし・日中の目安(特急は樟葉・枚方市・京橋・天満橋・北浜・淀屋橋に停車、各停駅は準急/普通で枚方市乗換の目安)。街頭トラブルは大阪府警2025年統計の路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入を人口1万人あたりに換算(大阪市24区の平均11.6)。八幡市(京都府)は統計外。</p>

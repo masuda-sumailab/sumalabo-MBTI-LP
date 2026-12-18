@@ -358,6 +358,35 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 /* 本文のねこの吹き出し:長い言葉があっても、せまい画面で右にはみ出さない(入りきらないときだけ、言葉の途中で折り返す) */
 .cat-note .say{overflow-wrap:anywhere}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -478,15 +507,15 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <p class="say">まず、この1枚が今日の結論。外食派は足りない。自炊か、家賃を下げるか、どちらかが要ります!</p>
     </div>
     <div class="table-scroll">
-    <table>
-      <tr><th>項目</th><th>自炊派</th><th>半々</th><th>外食派</th><th>中身</th></tr>
-      <tr><td><strong>家賃</strong></td><td>5.2万</td><td>5.2万</td><td>5.2万</td><td>手取りの3.5割。管理費込みで考える</td></tr>
-      <tr><td>食費</td><td>3.0万</td><td>4.0万</td><td>5.5万</td><td>半々=自炊7割+外食。週1の外食を2回にすると+1万</td></tr>
-      <tr><td>水道・光熱</td><td>1.0万</td><td>1.0万</td><td>1.0万</td><td>電気4,500〜6,000・ガス3,000〜4,000・水道1,500</td></tr>
-      <tr><td>スマホ・ネット</td><td>0.8万</td><td>0.8万</td><td>0.8万</td><td>格安プラン+固定回線。ネット無料物件なら0.5万</td></tr>
-      <tr><td>日用品</td><td>0.5万</td><td>0.5万</td><td>0.5万</td><td>洗剤・紙類・消耗品</td></tr>
-      <tr><td>交際・娯楽</td><td>2.7万</td><td>2.7万</td><td>2.7万</td><td>調整弁。1.7万まで絞る人も</td></tr>
-      <tr style="background:#FDF3EA"><td><strong>貯金の余力</strong></td><td><strong>1.8万 ○</strong></td><td><strong>0.8万 ○</strong></td><td><strong>-0.7万 △</strong></td><td>2万円以上で◎。手取り15万円では家賃を下げないと◎にならない</td></tr>
+    <table class="t-cards c2 bt">
+      <tr class="hd"><th>項目</th><th>自炊派</th><th>半々</th><th>外食派</th><th>中身</th></tr>
+      <tr><td class="ttl"><strong>家賃</strong></td><td data-th="自炊派">5.2万</td><td data-th="半々">5.2万</td><td data-th="外食派">5.2万</td><td data-th="中身" class="w2 long">手取りの3.5割。管理費込みで考える</td></tr>
+      <tr><td class="ttl">食費</td><td data-th="自炊派">3.0万</td><td data-th="半々">4.0万</td><td data-th="外食派">5.5万</td><td data-th="中身" class="w2 long">半々=自炊7割+外食。週1の外食を2回にすると+1万</td></tr>
+      <tr><td class="ttl">水道・光熱</td><td data-th="自炊派">1.0万</td><td data-th="半々">1.0万</td><td data-th="外食派">1.0万</td><td data-th="中身" class="w2 long">電気4,500〜6,000・ガス3,000〜4,000・水道1,500</td></tr>
+      <tr><td class="ttl">スマホ・ネット</td><td data-th="自炊派">0.8万</td><td data-th="半々">0.8万</td><td data-th="外食派">0.8万</td><td data-th="中身" class="w2 long">格安プラン+固定回線。ネット無料物件なら0.5万</td></tr>
+      <tr><td class="ttl">日用品</td><td data-th="自炊派">0.5万</td><td data-th="半々">0.5万</td><td data-th="外食派">0.5万</td><td data-th="中身" class="w2 long">洗剤・紙類・消耗品</td></tr>
+      <tr><td class="ttl">交際・娯楽</td><td data-th="自炊派">2.7万</td><td data-th="半々">2.7万</td><td data-th="外食派">2.7万</td><td data-th="中身" class="w2 long">調整弁。1.7万まで絞る人も</td></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>貯金の余力</strong></td><td data-th="自炊派"><strong>1.8万 ○</strong></td><td data-th="半々"><strong>0.8万 ○</strong></td><td data-th="外食派"><strong>-0.7万 △</strong></td><td data-th="中身" class="w2 long">2万円以上で◎。手取り15万円では家賃を下げないと◎にならない</td></tr>
     </table>
     </div>
     <p>手取り15万円の特徴は、<strong>家賃を3.5割いっぱいに使うと貯金がほぼゼロになる</strong>こと。<a href="tedori-18man-hitorigurashi.html">手取り18万円</a>なら家賃6.3万円で貯金2.7万円、<a href="tedori-20man-hitorigurashi.html">20万円</a>なら7.0万円で4.0万円が残りますが、15万円は5.2万円で0.8万円。だから15万円の人だけは、<strong>「3.5割」ではなく「貯金2万円から逆算した家賃」</strong>で探します。半々なら4.0万円、自炊派なら5.0万円——これが本当の上限です。</p>
@@ -524,17 +553,17 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <h2 id="yon"><span class="kp">貯金が出る</span><span class="kp">「4万円台の駅」</span></h2>
     <p class="pt">相場4.0〜4.9万円の駅を、街頭トラブルが少ない順に。半々で貯金1〜2万、自炊派なら2〜3万が出る家賃です。</p>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
-      <tr><td><a href="takatsuki-hitorigurashi.html"><strong>富田</strong></a></td><td style="font-size:.85em">阪急京都線</td><td><strong>4.6万</strong></td><td style="font-size:.85em">梅田25分</td><td style="font-size:.85em">高槻市 3.2件/1万人</td></tr>
-      <tr><td><a href="hirakata-hitorigurashi.html"><strong>樟葉</strong></a></td><td style="font-size:.85em">京阪本線(特急)</td><td><strong>4.6万</strong></td><td style="font-size:.85em">なんば・本町24分・京橋16分</td><td style="font-size:.85em">枚方市 3.7件/1万人</td></tr>
-      <tr><td><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td style="font-size:.85em">京阪本線(特急)</td><td><strong>4.9万</strong></td><td style="font-size:.85em">なんば・本町20分・京橋12分</td><td style="font-size:.85em">枚方市 3.7件/1万人</td></tr>
-      <tr><td><a href="josei-eki-ranking-tennoji.html"><strong>平野</strong></a></td><td style="font-size:.85em">谷町線・JR大和路線</td><td><strong>4.5万</strong></td><td style="font-size:.85em">天王寺5分</td><td style="font-size:.85em">平野区 4.9件/1万人</td></tr>
-      <tr><td><a href="moriguchi-hitorigurashi.html"><strong>大日</strong></a></td><td style="font-size:.85em">谷町線(始発)・モノレール</td><td><strong>4.3万</strong></td><td style="font-size:.85em">梅田20分</td><td style="font-size:.85em">守口市 5.0件/1万人</td></tr>
-      <tr><td><a href="josei-eki-ranking-umeda.html"><strong>上新庄</strong></a></td><td style="font-size:.85em">阪急京都線</td><td><strong>4.2万</strong></td><td style="font-size:.85em">梅田10分</td><td style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
-      <tr><td><a href="suita-hitorigurashi.html"><strong>相川</strong></a></td><td style="font-size:.85em">阪急京都線</td><td><strong>4.7万</strong></td><td style="font-size:.85em">梅田11分</td><td style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
-      <tr><td><a href="minamimorimachi-hitorigurashi.html"><strong>下新庄</strong></a></td><td style="font-size:.85em">阪急千里線</td><td><strong>4.8万</strong></td><td style="font-size:.85em">梅田12分・なんば・本町13分</td><td style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
-      <tr><td><a href="hirakata-hitorigurashi.html"><strong>寝屋川市</strong></a></td><td style="font-size:.85em">京阪本線(急行)</td><td><strong>3.7万</strong></td><td style="font-size:.85em">なんば・本町19分・京橋8分</td><td style="font-size:.85em">寝屋川市 5.7件/1万人</td></tr>
-      <tr><td><a href="nagai-hitorigurashi.html"><strong>住吉大社</strong></a></td><td style="font-size:.85em">南海本線</td><td><strong>4.5万</strong></td><td style="font-size:.85em">なんば・本町10分</td><td style="font-size:.85em">住吉区 6.1件/1万人</td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
+      <tr><td class="ttl"><a href="takatsuki-hitorigurashi.html"><strong>富田</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線</td><td data-th="1K/1DK" class="w2"><strong>4.6万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田25分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">高槻市 3.2件/1万人</td></tr>
+      <tr><td class="ttl"><a href="hirakata-hitorigurashi.html"><strong>樟葉</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(特急)</td><td data-th="1K/1DK" class="w2"><strong>4.6万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町24分・京橋16分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">枚方市 3.7件/1万人</td></tr>
+      <tr><td class="ttl"><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(特急)</td><td data-th="1K/1DK" class="w2"><strong>4.9万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町20分・京橋12分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">枚方市 3.7件/1万人</td></tr>
+      <tr><td class="ttl"><a href="josei-eki-ranking-tennoji.html"><strong>平野</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・JR大和路線</td><td data-th="1K/1DK" class="w2"><strong>4.5万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">天王寺5分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">平野区 4.9件/1万人</td></tr>
+      <tr><td class="ttl"><a href="moriguchi-hitorigurashi.html"><strong>大日</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線(始発)・モノレール</td><td data-th="1K/1DK" class="w2"><strong>4.3万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田20分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">守口市 5.0件/1万人</td></tr>
+      <tr><td class="ttl"><a href="josei-eki-ranking-umeda.html"><strong>上新庄</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線</td><td data-th="1K/1DK" class="w2"><strong>4.2万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田10分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="suita-hitorigurashi.html"><strong>相川</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線</td><td data-th="1K/1DK" class="w2"><strong>4.7万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田11分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="minamimorimachi-hitorigurashi.html"><strong>下新庄</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急千里線</td><td data-th="1K/1DK" class="w2"><strong>4.8万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田12分・なんば・本町13分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="hirakata-hitorigurashi.html"><strong>寝屋川市</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(急行)</td><td data-th="1K/1DK" class="w2"><strong>3.7万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町19分・京橋8分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">寝屋川市 5.7件/1万人</td></tr>
+      <tr><td class="ttl"><a href="nagai-hitorigurashi.html"><strong>住吉大社</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">南海本線</td><td data-th="1K/1DK" class="w2"><strong>4.5万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町10分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">住吉区 6.1件/1万人</td></tr>
     </table></div>
     <p class="note">相場はSUUMO沿線1K/1DK(2026年10月10日更新)。安心の数字は大阪府警2025年統計の街頭6種(路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入)/1万人、大阪市24区の平均11.6より少ない区だけ載せ、平均超・平均並みは「対象外」。</p>
     <p>4万円台の駅の多くは、吹田市・枚方市・守口市・東大阪市・住吉区・東住吉区・東淀川区——<strong>街頭トラブルの数字が大阪市平均の半分以下の区・市</strong>に集まっています。大阪の家賃が安い理由は「危ないから」ではなく、「梅田・なんばから15〜20分で、各停しか止まらないから」。その仕組みは<a href="juso-yachin-yasui-naze.html">No.017</a>・<a href="kaisoku-tomaranai-eki.html">No.007</a>で書いています。</p>
@@ -547,44 +576,44 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <h2 id="eki"><span class="kp">家賃5.2万円で住める駅:</span><span class="kp">通勤先別</span></h2>
     <p class="pt">相場5.2万円以下(背伸びは5.7万まで)の駅を、通勤先ごとに近い順で5駅。駅名を押すと、その駅のレポートへ。</p>
     <h3>梅田に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
-      <tr><td><a href="tsukaguchi-hitorigurashi.html"><strong>園田</strong></a></td><td style="font-size:.85em">阪急神戸線</td><td><strong>4.9万</strong></td><td style="font-size:.85em">梅田9分</td><td style="font-size:.85em">尼崎市 刑法犯10.5/千人</td></tr>
-      <tr><td><a href="josei-eki-ranking-umeda.html"><strong>上新庄</strong></a></td><td style="font-size:.85em">阪急京都線</td><td><strong>4.2万</strong></td><td style="font-size:.85em">梅田10分</td><td style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
-      <tr><td><a href="suita-hitorigurashi.html"><strong>相川</strong></a></td><td style="font-size:.85em">阪急京都線</td><td><strong>4.7万</strong></td><td style="font-size:.85em">梅田11分</td><td style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
-      <tr><td><a href="minamimorimachi-hitorigurashi.html"><strong>下新庄</strong></a></td><td style="font-size:.85em">阪急千里線</td><td><strong>4.8万</strong></td><td style="font-size:.85em">梅田12分・なんば・本町13分</td><td style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
-      <tr><td><a href="toyonaka-hitorigurashi.html"><strong>曽根</strong></a></td><td style="font-size:.85em">阪急宝塚線</td><td><strong>5.2万</strong></td><td style="font-size:.85em">梅田14分</td><td style="font-size:.85em">豊中市 4.5件/1万人</td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
+      <tr><td class="ttl"><a href="tsukaguchi-hitorigurashi.html"><strong>園田</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急神戸線</td><td data-th="1K/1DK" class="w2"><strong>4.9万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田9分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">尼崎市 刑法犯10.5/千人</td></tr>
+      <tr><td class="ttl"><a href="josei-eki-ranking-umeda.html"><strong>上新庄</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線</td><td data-th="1K/1DK" class="w2"><strong>4.2万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田10分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="suita-hitorigurashi.html"><strong>相川</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線</td><td data-th="1K/1DK" class="w2"><strong>4.7万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田11分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="minamimorimachi-hitorigurashi.html"><strong>下新庄</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急千里線</td><td data-th="1K/1DK" class="w2"><strong>4.8万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田12分・なんば・本町13分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="toyonaka-hitorigurashi.html"><strong>曽根</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急宝塚線</td><td data-th="1K/1DK" class="w2"><strong>5.2万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田14分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">豊中市 4.5件/1万人</td></tr>
     </table></div>
     <h3>なんば・本町に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
-      <tr><td><a href="nagai-hitorigurashi.html"><strong>住吉大社</strong></a></td><td style="font-size:.85em">南海本線</td><td><strong>4.5万</strong></td><td style="font-size:.85em">なんば・本町10分</td><td style="font-size:.85em">住吉区 6.1件/1万人</td></tr>
-      <tr><td><a href="nagai-hitorigurashi.html"><strong>長居</strong></a></td><td style="font-size:.85em">御堂筋線・JR阪和線</td><td><strong>4.8万</strong></td><td style="font-size:.85em">梅田22分・なんば・本町11分・天王寺6分</td><td style="font-size:.85em">住吉区 6.1件/1万人</td></tr>
-      <tr><td><a href="nagai-hitorigurashi.html"><strong>あびこ</strong></a></td><td style="font-size:.85em">御堂筋線・JR阪和線</td><td><strong>4.7万</strong></td><td style="font-size:.85em">梅田24分・なんば・本町13分・天王寺8分</td><td style="font-size:.85em">住吉区 6.1件/1万人</td></tr>
-      <tr><td><a href="minamimorimachi-hitorigurashi.html"><strong>下新庄</strong></a></td><td style="font-size:.85em">阪急千里線</td><td><strong>4.8万</strong></td><td style="font-size:.85em">梅田12分・なんば・本町13分</td><td style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
-      <tr><td><a href="fuse-hitorigurashi.html"><strong>長瀬</strong></a></td><td style="font-size:.85em">近鉄大阪線</td><td><strong>4.3万</strong></td><td style="font-size:.85em">なんば・本町16分</td><td style="font-size:.85em">東大阪市 7.5件/1万人</td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
+      <tr><td class="ttl"><a href="nagai-hitorigurashi.html"><strong>住吉大社</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">南海本線</td><td data-th="1K/1DK" class="w2"><strong>4.5万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町10分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">住吉区 6.1件/1万人</td></tr>
+      <tr><td class="ttl"><a href="nagai-hitorigurashi.html"><strong>長居</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・JR阪和線</td><td data-th="1K/1DK" class="w2"><strong>4.8万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田22分・なんば・本町11分・天王寺6分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">住吉区 6.1件/1万人</td></tr>
+      <tr><td class="ttl"><a href="nagai-hitorigurashi.html"><strong>あびこ</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・JR阪和線</td><td data-th="1K/1DK" class="w2"><strong>4.7万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田24分・なんば・本町13分・天王寺8分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">住吉区 6.1件/1万人</td></tr>
+      <tr><td class="ttl"><a href="minamimorimachi-hitorigurashi.html"><strong>下新庄</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急千里線</td><td data-th="1K/1DK" class="w2"><strong>4.8万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田12分・なんば・本町13分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">東淀川区 5.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="fuse-hitorigurashi.html"><strong>長瀬</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄大阪線</td><td data-th="1K/1DK" class="w2"><strong>4.3万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町16分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">東大阪市 7.5件/1万人</td></tr>
     </table></div>
     <h3>天王寺に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
-      <tr><td><a href="josei-eki-ranking-tennoji.html"><strong>平野</strong></a></td><td style="font-size:.85em">谷町線・JR大和路線</td><td><strong>4.5万</strong></td><td style="font-size:.85em">天王寺5分</td><td style="font-size:.85em">平野区 4.9件/1万人</td></tr>
-      <tr><td><a href="tennoji-hitorigurashi.html"><strong>今川</strong></a></td><td style="font-size:.85em">近鉄南大阪線</td><td><strong>4.7万</strong></td><td style="font-size:.85em">天王寺5分</td><td style="font-size:.85em">東住吉区 7.6件/1万人</td></tr>
-      <tr><td><a href="nagai-hitorigurashi.html"><strong>長居</strong></a></td><td style="font-size:.85em">御堂筋線・JR阪和線</td><td><strong>4.8万</strong></td><td style="font-size:.85em">梅田22分・なんば・本町11分・天王寺6分</td><td style="font-size:.85em">住吉区 6.1件/1万人</td></tr>
-      <tr><td><a href="nagai-hitorigurashi.html"><strong>針中野</strong></a></td><td style="font-size:.85em">近鉄南大阪線</td><td><strong>4.1万</strong></td><td style="font-size:.85em">天王寺8分</td><td style="font-size:.85em">東住吉区 7.6件/1万人</td></tr>
-      <tr><td><a href="nagai-hitorigurashi.html"><strong>駒川中野</strong></a></td><td style="font-size:.85em">谷町線</td><td><strong>4.4万</strong></td><td style="font-size:.85em">天王寺8分</td><td style="font-size:.85em">東住吉区 7.6件/1万人</td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
+      <tr><td class="ttl"><a href="josei-eki-ranking-tennoji.html"><strong>平野</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・JR大和路線</td><td data-th="1K/1DK" class="w2"><strong>4.5万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">天王寺5分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">平野区 4.9件/1万人</td></tr>
+      <tr><td class="ttl"><a href="tennoji-hitorigurashi.html"><strong>今川</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄南大阪線</td><td data-th="1K/1DK" class="w2"><strong>4.7万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">天王寺5分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">東住吉区 7.6件/1万人</td></tr>
+      <tr><td class="ttl"><a href="nagai-hitorigurashi.html"><strong>長居</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・JR阪和線</td><td data-th="1K/1DK" class="w2"><strong>4.8万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田22分・なんば・本町11分・天王寺6分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">住吉区 6.1件/1万人</td></tr>
+      <tr><td class="ttl"><a href="nagai-hitorigurashi.html"><strong>針中野</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄南大阪線</td><td data-th="1K/1DK" class="w2"><strong>4.1万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">天王寺8分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">東住吉区 7.6件/1万人</td></tr>
+      <tr><td class="ttl"><a href="nagai-hitorigurashi.html"><strong>駒川中野</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK" class="w2"><strong>4.4万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">天王寺8分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">東住吉区 7.6件/1万人</td></tr>
     </table></div>
     <h3>新大阪・江坂に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
-      <tr><td><a href="takatsuki-hitorigurashi.html"><strong>摂津富田</strong></a></td><td style="font-size:.85em">JR京都線</td><td><strong>5.0万</strong></td><td style="font-size:.85em">梅田20分・新大阪・江坂16分</td><td style="font-size:.85em">高槻市 3.2件/1万人</td></tr>
-      <tr><td><a href="suita-hitorigurashi.html"><strong>吹田(JR)</strong></a></td><td style="font-size:.85em">JR京都線</td><td><strong>5.6万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></td><td style="font-size:.85em">梅田10分・新大阪・江坂7分</td><td style="font-size:.85em">吹田市 2.5件/1万人</td></tr>
-      <tr><td><a href="esaka-hitorigurashi.html"><strong>桃山台</strong></a></td><td style="font-size:.85em">北大阪急行</td><td><strong>5.5万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></td><td style="font-size:.85em">梅田15分・新大阪・江坂8分</td><td style="font-size:.85em">吹田市 2.5件/1万人</td></tr>
-      <tr><td><a href="toyonaka-hitorigurashi.html"><strong>千里中央</strong></a></td><td style="font-size:.85em">北大阪急行</td><td><strong>5.3万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></td><td style="font-size:.85em">梅田18分・新大阪・江坂11分</td><td style="font-size:.85em">豊中市 4.5件/1万人</td></tr>
-      <tr><td><a href="takatsuki-hitorigurashi.html"><strong>高槻(JR)</strong></a></td><td style="font-size:.85em">JR京都線(新快速)</td><td><strong>5.3万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></td><td style="font-size:.85em">梅田15分・新大阪・江坂11分</td><td style="font-size:.85em">高槻市 3.2件/1万人</td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
+      <tr><td class="ttl"><a href="takatsuki-hitorigurashi.html"><strong>摂津富田</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK" class="w2"><strong>5.0万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田20分・新大阪・江坂16分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">高槻市 3.2件/1万人</td></tr>
+      <tr><td class="ttl"><a href="suita-hitorigurashi.html"><strong>吹田(JR)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK" class="w2"><strong>5.6万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田10分・新大阪・江坂7分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="esaka-hitorigurashi.html"><strong>桃山台</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK" class="w2"><strong>5.5万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田15分・新大阪・江坂8分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="toyonaka-hitorigurashi.html"><strong>千里中央</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK" class="w2"><strong>5.3万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田18分・新大阪・江坂11分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">豊中市 4.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="takatsuki-hitorigurashi.html"><strong>高槻(JR)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線(新快速)</td><td data-th="1K/1DK" class="w2"><strong>5.3万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田15分・新大阪・江坂11分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">高槻市 3.2件/1万人</td></tr>
     </table></div>
     <h3>京橋に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
-      <tr><td><a href="moriguchi-hitorigurashi.html"><strong>守口</strong></a></td><td style="font-size:.85em">谷町線・京阪</td><td><strong>5.2万</strong></td><td style="font-size:.85em">梅田18分・京橋5分</td><td style="font-size:.85em">守口市 5.0件/1万人</td></tr>
-      <tr><td><a href="hirakata-hitorigurashi.html"><strong>寝屋川市</strong></a></td><td style="font-size:.85em">京阪本線(急行)</td><td><strong>3.7万</strong></td><td style="font-size:.85em">なんば・本町19分・京橋8分</td><td style="font-size:.85em">寝屋川市 5.7件/1万人</td></tr>
-      <tr><td><a href="moriguchi-hitorigurashi.html"><strong>門真市</strong></a></td><td style="font-size:.85em">京阪・モノレール</td><td><strong>4.7万</strong></td><td style="font-size:.85em">京橋8分</td><td style="font-size:.85em">門真市 9.2件/1万人</td></tr>
-      <tr><td><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td style="font-size:.85em">京阪本線(特急)</td><td><strong>4.9万</strong></td><td style="font-size:.85em">なんば・本町20分・京橋12分</td><td style="font-size:.85em">枚方市 3.7件/1万人</td></tr>
-      <tr><td><a href="hirakata-hitorigurashi.html"><strong>樟葉</strong></a></td><td style="font-size:.85em">京阪本線(特急)</td><td><strong>4.6万</strong></td><td style="font-size:.85em">なんば・本町24分・京橋16分</td><td style="font-size:.85em">枚方市 3.7件/1万人</td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
+      <tr><td class="ttl"><a href="moriguchi-hitorigurashi.html"><strong>守口</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・京阪</td><td data-th="1K/1DK" class="w2"><strong>5.2万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田18分・京橋5分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">守口市 5.0件/1万人</td></tr>
+      <tr><td class="ttl"><a href="hirakata-hitorigurashi.html"><strong>寝屋川市</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(急行)</td><td data-th="1K/1DK" class="w2"><strong>3.7万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町19分・京橋8分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">寝屋川市 5.7件/1万人</td></tr>
+      <tr><td class="ttl"><a href="moriguchi-hitorigurashi.html"><strong>門真市</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪・モノレール</td><td data-th="1K/1DK" class="w2"><strong>4.7万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">京橋8分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">門真市 9.2件/1万人</td></tr>
+      <tr><td class="ttl"><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(特急)</td><td data-th="1K/1DK" class="w2"><strong>4.9万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町20分・京橋12分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">枚方市 3.7件/1万人</td></tr>
+      <tr><td class="ttl"><a href="hirakata-hitorigurashi.html"><strong>樟葉</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(特急)</td><td data-th="1K/1DK" class="w2"><strong>4.6万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町24分・京橋16分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">枚方市 3.7件/1万人</td></tr>
     </table></div>
     <p class="note">通勤先の指定を変えて全部の駅を見るなら、<a href="../seikatsuhi.html#t15">生活費シミュレーション</a>へ。</p>
     <p>手取り15万円の5.2万円は、<strong>主要駅(福島6.5・京橋6.2・天王寺6.1)には届かないが、その1〜3駅外側には届く</strong>水準です。梅田なら塚本5.9(背伸び)・園田4.9・下新庄4.8、なんばなら布施5.5・住吉大社4.5、天王寺なら長居4.8・平野4.5。<strong>「主要駅の隣」が、15万円の人の定位置</strong>です。</p>
@@ -592,13 +621,13 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <h2 id="josei"><span class="kp">女性・学生・</span><span class="kp">奨学金ありの場合</span></h2>
     <h3>女性の一人暮らし:街頭トラブルが少ない区の順に</h3>
     <p class="pt">家賃5.2万円以下で、区の街頭トラブルが少ない順(市区ごとに1駅)。</p>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>安心の数字</th></tr>
-      <tr><td><a href="takatsuki-hitorigurashi.html"><strong>摂津富田</strong></a></td><td style="font-size:.85em">JR京都線</td><td><strong>5.0万</strong></td><td style="font-size:.85em">高槻市 3.2件/1万人</td></tr>
-      <tr><td><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td style="font-size:.85em">京阪本線(特急)</td><td><strong>4.9万</strong></td><td style="font-size:.85em">枚方市 3.7件/1万人</td></tr>
-      <tr><td><a href="fuse-hitorigurashi.html"><strong>近鉄八尾</strong></a></td><td style="font-size:.85em">近鉄大阪線(準急)</td><td><strong>5.2万</strong></td><td style="font-size:.85em">八尾市 3.7件/1万人</td></tr>
-      <tr><td><a href="ibaraki-hitorigurashi.html"><strong>総持寺</strong></a></td><td style="font-size:.85em">阪急京都線</td><td><strong>5.0万</strong></td><td style="font-size:.85em">茨木市 3.9件/1万人</td></tr>
-      <tr><td><a href="toyonaka-hitorigurashi.html"><strong>石橋阪大前</strong></a></td><td style="font-size:.85em">阪急宝塚線(急行)</td><td><strong>5.0万</strong></td><td style="font-size:.85em">池田市 4.4件/1万人</td></tr>
-      <tr><td><a href="toyonaka-hitorigurashi.html"><strong>曽根</strong></a></td><td style="font-size:.85em">阪急宝塚線</td><td><strong>5.2万</strong></td><td style="font-size:.85em">豊中市 4.5件/1万人</td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>安心の数字</th></tr>
+      <tr><td class="ttl"><a href="takatsuki-hitorigurashi.html"><strong>摂津富田</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK" class="w2"><strong>5.0万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">高槻市 3.2件/1万人</td></tr>
+      <tr><td class="ttl"><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(特急)</td><td data-th="1K/1DK" class="w2"><strong>4.9万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">枚方市 3.7件/1万人</td></tr>
+      <tr><td class="ttl"><a href="fuse-hitorigurashi.html"><strong>近鉄八尾</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄大阪線(準急)</td><td data-th="1K/1DK" class="w2"><strong>5.2万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">八尾市 3.7件/1万人</td></tr>
+      <tr><td class="ttl"><a href="ibaraki-hitorigurashi.html"><strong>総持寺</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線</td><td data-th="1K/1DK" class="w2"><strong>5.0万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">茨木市 3.9件/1万人</td></tr>
+      <tr><td class="ttl"><a href="toyonaka-hitorigurashi.html"><strong>石橋阪大前</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急宝塚線(急行)</td><td data-th="1K/1DK" class="w2"><strong>5.0万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">池田市 4.4件/1万人</td></tr>
+      <tr><td class="ttl"><a href="toyonaka-hitorigurashi.html"><strong>曽根</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急宝塚線</td><td data-th="1K/1DK" class="w2"><strong>5.2万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">豊中市 4.5件/1万人</td></tr>
     </table></div>
     <p>手取り15万円の女性の一人暮らしは、「安い駅=不安」と思い込んで家賃を上げてしまうのが一番の損です。上の表のとおり、5.2万円以下でもトラブルが少ない区の駅は十分にあります。部屋は<strong>2階以上・オートロック</strong>を優先し、築年数で妥協する。女性向けの駅ランキングは梅田勤務が<a href="josei-eki-ranking-umeda.html">No.015</a>、なんば・本町が<a href="josei-eki-ranking-namba.html">No.014</a>、天王寺が<a href="josei-eki-ranking-tennoji.html">No.013</a>へ。</p>
     <h3>学生・新卒:大学と会社の近くに、安い駅がある</h3>

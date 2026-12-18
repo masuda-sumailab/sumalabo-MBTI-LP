@@ -339,6 +339,35 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -466,17 +495,17 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>長居の相場4.8万円は、御堂筋線で天王寺6分の駅として<strong>大阪で最安級</strong>です。御堂筋線は「北高南低」で、天王寺6.0万→昭和町5.8万→西田辺5.3万→長居4.8万→あびこ4.6万と、南へ1駅ごとに下がる——長居はその「4万円台に入る最初の駅」。しかも<strong>長居公園が庭で、住吉区は街頭トラブル6.1件と少ない側</strong>。「安い・公園・数字」の3つがそろう駅は、御堂筋線では長居とあびこの2駅だけです。</p>
     <p>さらに下げるなら、御堂筋線で1駅の<strong>あびこ4.6万</strong>(JR我孫子町も徒歩圏・女性①3位)、JR阪和線で<strong>杉本町4.5万</strong>(大阪公立大学の学生街・女性①8位)、南海本線で<strong>住吉大社4.5万</strong>(なんば10分)。どれも住吉区のまま。近鉄の<strong>針中野4.0万</strong>・谷町線の<strong>駒川中野4.4万</strong>は東住吉区(7.6件)で、こちらも少ない側です。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>天王寺</th><th>なんば</th><th>長居</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>長居</strong></td><td style="font-size:.85em">御堂筋線・JR阪和線</td><td><strong>4.8万</strong></td><td>6分</td><td>11分</td><td>—</td><td style="font-size:.85em">住吉区 6.1</td></tr>
-      <tr><td><strong>西田辺</strong></td><td style="font-size:.85em">御堂筋線</td><td><strong>5.3万</strong></td><td>4分</td><td>9分</td><td>2分</td><td style="font-size:.85em">阿倍野区 7.8</td></tr>
-      <tr><td><strong>あびこ・我孫子町</strong></td><td style="font-size:.85em">御堂筋線・JR阪和線</td><td><strong>4.6万</strong></td><td>8分</td><td>13分</td><td>2分</td><td style="font-size:.85em">住吉区 6.1</td></tr>
-      <tr><td><strong>杉本町</strong></td><td style="font-size:.85em">JR阪和線</td><td><strong>4.5万</strong></td><td>10分</td><td>乗換</td><td>4分</td><td style="font-size:.85em">住吉区 6.1</td></tr>
-      <tr><td><strong>住吉大社</strong></td><td style="font-size:.85em">南海本線</td><td><strong>4.5万</strong></td><td>乗換</td><td>10分</td><td>乗換</td><td style="font-size:.85em">住吉区 6.1</td></tr>
-      <tr><td><strong>鶴ケ丘</strong></td><td style="font-size:.85em">JR阪和線</td><td><strong>5.2万</strong></td><td>5分</td><td>乗換</td><td>1分</td><td style="font-size:.85em">阿倍野区 7.8</td></tr>
-      <tr><td><strong>針中野・駒川中野</strong></td><td style="font-size:.85em">近鉄南大阪線・谷町線</td><td><strong>4.0万</strong></td><td>8分</td><td>乗換</td><td>乗換</td><td style="font-size:.85em">東住吉区 7.6</td></tr>
-      <tr><td><strong>北花田</strong></td><td style="font-size:.85em">御堂筋線</td><td><strong>5.0万</strong></td><td>10分</td><td>15分</td><td>2分</td><td style="font-size:.85em">堺市 統計外</td></tr>
-      <tr><td><strong>新金岡</strong></td><td style="font-size:.85em">御堂筋線</td><td><strong>5.1万</strong></td><td>12分</td><td>17分</td><td>4分</td><td style="font-size:.85em">堺市 統計外</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>天王寺</th><th>なんば</th><th>長居</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>長居</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・JR阪和線</td><td data-th="1K/1DK"><strong>4.8万</strong></td><td data-th="天王寺">6分</td><td data-th="なんば">11分</td><td data-th="長居">—</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">住吉区 6.1</td></tr>
+      <tr><td class="ttl"><strong>西田辺</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線</td><td data-th="1K/1DK"><strong>5.3万</strong></td><td data-th="天王寺">4分</td><td data-th="なんば">9分</td><td data-th="長居">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">阿倍野区 7.8</td></tr>
+      <tr><td class="ttl"><strong>あびこ・我孫子町</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・JR阪和線</td><td data-th="1K/1DK"><strong>4.6万</strong></td><td data-th="天王寺">8分</td><td data-th="なんば">13分</td><td data-th="長居">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">住吉区 6.1</td></tr>
+      <tr><td class="ttl"><strong>杉本町</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR阪和線</td><td data-th="1K/1DK"><strong>4.5万</strong></td><td data-th="天王寺">10分</td><td data-th="なんば">乗換</td><td data-th="長居">4分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">住吉区 6.1</td></tr>
+      <tr><td class="ttl"><strong>住吉大社</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">南海本線</td><td data-th="1K/1DK"><strong>4.5万</strong></td><td data-th="天王寺">乗換</td><td data-th="なんば">10分</td><td data-th="長居">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">住吉区 6.1</td></tr>
+      <tr><td class="ttl"><strong>鶴ケ丘</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR阪和線</td><td data-th="1K/1DK"><strong>5.2万</strong></td><td data-th="天王寺">5分</td><td data-th="なんば">乗換</td><td data-th="長居">1分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">阿倍野区 7.8</td></tr>
+      <tr><td class="ttl"><strong>針中野・駒川中野</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄南大阪線・谷町線</td><td data-th="1K/1DK"><strong>4.0万</strong></td><td data-th="天王寺">8分</td><td data-th="なんば">乗換</td><td data-th="長居">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">東住吉区 7.6</td></tr>
+      <tr><td class="ttl"><strong>北花田</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線</td><td data-th="1K/1DK"><strong>5.0万</strong></td><td data-th="天王寺">10分</td><td data-th="なんば">15分</td><td data-th="長居">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">堺市 統計外</td></tr>
+      <tr><td class="ttl"><strong>新金岡</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線</td><td data-th="1K/1DK"><strong>5.1万</strong></td><td data-th="天王寺">12分</td><td data-th="なんば">17分</td><td data-th="長居">4分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">堺市 統計外</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年7月10日更新)。分数は乗換なし・日中の目安。街頭トラブルは大阪府警2025年統計の路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入を人口1万人あたりに換算(大阪市24区の平均11.6)。堺市は市区町村別統計の集計対象外のため空欄。</p>

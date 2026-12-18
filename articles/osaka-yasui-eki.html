@@ -286,6 +286,35 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(max-width:359px){.fr-t.hy td.to{font-size:11.5px}.fr-t.hy td.y{font-size:13px;padding-right:4px}.fr-t.hy thead th:nth-child(3){padding-right:4px}.fr-t.hy tr.ln td{font-size:10px}}
 @media(min-width:680px){.fr-t.hy tbody td{height:30px}.fr-t.hy td.to{font-size:14px}.fr-t.hy td.y{font-size:16.5px}.fr-t.hy tr.ln td{font-size:12px}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -395,16 +424,16 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <h2 id="hayami">狙い目5駅の早見表</h2>
     <div class="table-scroll">
-    <table>
+    <table class="t-cards c2">
       <thead>
-        <tr><th>駅</th><th>使える路線</th><th>梅田まで</th><th>1Kの目安</th></tr>
+        <tr class="hd"><th>駅</th><th>使える路線</th><th>梅田まで</th><th>1Kの目安</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>野田</strong></td><td>JR環状線・阪神・地下鉄千日前線</td><td>約5分</td><td>6万円前後</td></tr>
-        <tr><td><strong>塚本</strong></td><td>JR神戸線</td><td>1駅・約4分</td><td>5〜6万円</td></tr>
-        <tr><td><strong>蒲生四丁目</strong></td><td>長堀鶴見緑地線・今里筋線</td><td>約15分</td><td>5.5万円前後</td></tr>
-        <tr><td><strong>下新庄</strong></td><td>阪急千里線</td><td>約15分</td><td>4.5〜5.5万円</td></tr>
-        <tr><td><strong>三国</strong></td><td>阪急宝塚線</td><td>約10分</td><td>5〜6万円</td></tr>
+        <tr><td class="ttl"><strong>野田</strong></td><td data-th="使える路線" class="w2 wr">JR環状線・阪神・地下鉄千日前線</td><td data-th="梅田まで">約5分</td><td data-th="1Kの目安" class="w2">6万円前後</td></tr>
+        <tr><td class="ttl"><strong>塚本</strong></td><td data-th="使える路線" class="w2 wr">JR神戸線</td><td data-th="梅田まで">1駅・約4分</td><td data-th="1Kの目安" class="w2">5〜6万円</td></tr>
+        <tr><td class="ttl"><strong>蒲生四丁目</strong></td><td data-th="使える路線" class="w2 wr">長堀鶴見緑地線・今里筋線</td><td data-th="梅田まで">約15分</td><td data-th="1Kの目安" class="w2">5.5万円前後</td></tr>
+        <tr><td class="ttl"><strong>下新庄</strong></td><td data-th="使える路線" class="w2 wr">阪急千里線</td><td data-th="梅田まで">約15分</td><td data-th="1Kの目安" class="w2">4.5〜5.5万円</td></tr>
+        <tr><td class="ttl"><strong>三国</strong></td><td data-th="使える路線" class="w2 wr">阪急宝塚線</td><td data-th="梅田まで">約10分</td><td data-th="1Kの目安" class="w2">5〜6万円</td></tr>
       </tbody>
     </table>
     </div>

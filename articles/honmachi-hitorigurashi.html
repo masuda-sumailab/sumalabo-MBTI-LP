@@ -339,6 +339,35 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -466,18 +495,18 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>本町の相場7.1万円は、淀屋橋(7.5万)・心斎橋(7.0万)・堺筋本町(6.9万)と並ぶ、大阪の「オフィス街の値段」です。本町駅のまわりは船場のオフィス街で、住宅は<strong>西側(西本町・靭公園・阿波座)</strong>と<strong>南側(南船場・堀江寄り)</strong>に。中央区は街頭トラブル(府警2025年・6種/1万人)が平均を超えるため、このレポートでは安心の採点をしていません。<strong>西区(10.2件)は平均より少ない側</strong>なので、本町で「数字も見たい」人は西区側で探すのが答えです。</p>
     <p>そして本町の便利さの正体は、<strong>中央線が東西に、御堂筋線が南北に走っている</strong>こと。中央線で西へ阿波座6.5万(2分・西区)→九条6.0万(4分・西区)→弁天町5.9万(5分・港区8.3件)、東へ森ノ宮6.2万(6分)→緑橋6.0万(8分・東成区6.4件)→深江橋5.9万(9分・東成区)。<strong>どれも本町まで乗換なし10分以内で、相場は6万円前後</strong>。なんば・本町勤務の女性ランキング(No.014)で弁天町が5位、九条が9位、緑橋が10位に入っているのも、この構図です。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>本町</th><th>梅田</th><th>なんば</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>本町</strong></td><td style="font-size:.85em">御堂筋線・四つ橋線・中央線</td><td><strong>7.1万</strong></td><td>—</td><td>5分</td><td>4分</td><td style="font-size:.85em">中央区/西区 西区側のみ採点可</td></tr>
-      <tr><td><strong>阿波座</strong></td><td style="font-size:.85em">中央線・千日前線</td><td><strong>6.5万</strong></td><td>2分</td><td>乗換</td><td>7分</td><td style="font-size:.85em">西区 10.2</td></tr>
-      <tr><td><strong>肥後橋</strong></td><td style="font-size:.85em">四つ橋線</td><td><strong>6.9万</strong></td><td>2分</td><td>2分</td><td>6分</td><td style="font-size:.85em">西区 10.2</td></tr>
-      <tr><td><strong>四ツ橋</strong></td><td style="font-size:.85em">四つ橋線</td><td><strong>6.8万</strong></td><td>2分</td><td>6分</td><td>2分</td><td style="font-size:.85em">西区 10.2</td></tr>
-      <tr><td><strong>西長堀</strong></td><td style="font-size:.85em">千日前線・長堀鶴見緑地線</td><td><strong>6.4万</strong></td><td>乗換</td><td>乗換</td><td>5分</td><td style="font-size:.85em">西区 10.2</td></tr>
-      <tr><td><strong>九条</strong></td><td style="font-size:.85em">中央線・阪神なんば線</td><td><strong>6.0万</strong></td><td>4分</td><td>乗換</td><td>4分</td><td style="font-size:.85em">西区 10.2</td></tr>
-      <tr><td><strong>弁天町</strong></td><td style="font-size:.85em">中央線・JR環状線</td><td><strong>5.9万</strong></td><td>5分</td><td>乗換</td><td>乗換</td><td style="font-size:.85em">港区 8.3</td></tr>
-      <tr><td><strong>森ノ宮</strong></td><td style="font-size:.85em">中央線・JR環状線・長堀鶴見緑地線</td><td><strong>6.2万</strong></td><td>6分</td><td>乗換</td><td>乗換</td><td style="font-size:.85em">中央区/城東区 城東区側のみ採点可</td></tr>
-      <tr><td><strong>緑橋</strong></td><td style="font-size:.85em">中央線・今里筋線</td><td><strong>6.0万</strong></td><td>8分</td><td>乗換</td><td>乗換</td><td style="font-size:.85em">東成区 6.4</td></tr>
-      <tr><td><strong>深江橋</strong></td><td style="font-size:.85em">中央線</td><td><strong>5.9万</strong></td><td>9分</td><td>乗換</td><td>乗換</td><td style="font-size:.85em">東成区 6.4</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>本町</th><th>梅田</th><th>なんば</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>本町</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・四つ橋線・中央線</td><td data-th="1K/1DK"><strong>7.1万</strong></td><td data-th="本町">—</td><td data-th="梅田">5分</td><td data-th="なんば">4分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">中央区/西区 西区側のみ採点可</td></tr>
+      <tr><td class="ttl"><strong>阿波座</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線・千日前線</td><td data-th="1K/1DK"><strong>6.5万</strong></td><td data-th="本町">2分</td><td data-th="梅田">乗換</td><td data-th="なんば">7分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">西区 10.2</td></tr>
+      <tr><td class="ttl"><strong>肥後橋</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">四つ橋線</td><td data-th="1K/1DK"><strong>6.9万</strong></td><td data-th="本町">2分</td><td data-th="梅田">2分</td><td data-th="なんば">6分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">西区 10.2</td></tr>
+      <tr><td class="ttl"><strong>四ツ橋</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">四つ橋線</td><td data-th="1K/1DK"><strong>6.8万</strong></td><td data-th="本町">2分</td><td data-th="梅田">6分</td><td data-th="なんば">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">西区 10.2</td></tr>
+      <tr><td class="ttl"><strong>西長堀</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">千日前線・長堀鶴見緑地線</td><td data-th="1K/1DK"><strong>6.4万</strong></td><td data-th="本町">乗換</td><td data-th="梅田">乗換</td><td data-th="なんば">5分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">西区 10.2</td></tr>
+      <tr><td class="ttl"><strong>九条</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線・阪神なんば線</td><td data-th="1K/1DK"><strong>6.0万</strong></td><td data-th="本町">4分</td><td data-th="梅田">乗換</td><td data-th="なんば">4分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">西区 10.2</td></tr>
+      <tr><td class="ttl"><strong>弁天町</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線・JR環状線</td><td data-th="1K/1DK"><strong>5.9万</strong></td><td data-th="本町">5分</td><td data-th="梅田">乗換</td><td data-th="なんば">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">港区 8.3</td></tr>
+      <tr><td class="ttl"><strong>森ノ宮</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線・JR環状線・長堀鶴見緑地線</td><td data-th="1K/1DK"><strong>6.2万</strong></td><td data-th="本町">6分</td><td data-th="梅田">乗換</td><td data-th="なんば">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">中央区/城東区 城東区側のみ採点可</td></tr>
+      <tr><td class="ttl"><strong>緑橋</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線・今里筋線</td><td data-th="1K/1DK"><strong>6.0万</strong></td><td data-th="本町">8分</td><td data-th="梅田">乗換</td><td data-th="なんば">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">東成区 6.4</td></tr>
+      <tr><td class="ttl"><strong>深江橋</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線</td><td data-th="1K/1DK"><strong>5.9万</strong></td><td data-th="本町">9分</td><td data-th="梅田">乗換</td><td data-th="なんば">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">東成区 6.4</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年7月10日更新)。分数は乗換なし・日中の目安。街頭トラブルは大阪府警2025年統計の路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入を人口1万人あたりに換算(大阪市24区の平均11.6)。中央区・浪速区は平均超のため対象外。</p>

@@ -339,6 +339,35 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -466,18 +495,18 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>布施の相場5.5万円は、近鉄で大阪側の隣・今里(5.7万)・鶴橋(6.1万)より安く、なんば(6.3万)より8,000円安い。<strong>準急で12分、2線が使える分岐駅</strong>としては相場が静かな駅です。理由のひとつは、快速急行・急行が止まらないこと(十三の記事で書いた「全列車停車なのに安い」とは逆で、布施は「準急停車だから安い」)。もうひとつは、東大阪市の住所。でも大阪市内の隣の生野区(7.2件)と東大阪市(7.5件)は、数字ではほぼ同じです。</p>
     <p>分岐の先が、布施の本当の強み。<strong>奈良線なら河内永和4.8万(2分)→河内小阪4.5万(4分)→八戸ノ里4.5万(5分)</strong>、<strong>大阪線なら俊徳道4.7万(2分)→長瀬4.2万(4分)→久宝寺口4.7万</strong>——どちらも1〜2駅で4万円台に入り、全部が東大阪市の7.5件のまま。八戸ノ里・長瀬は近畿大学の最寄り駅で、学生街の物価の安さも手伝っています。<strong>布施に通える範囲で、4万円台と数字が両方そろう</strong>のが、この駅の一帯です。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>なんば</th><th>鶴橋</th><th>布施</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>布施</strong></td><td style="font-size:.85em">近鉄奈良線・大阪線(準急停車)</td><td><strong>5.5万</strong></td><td>12分</td><td>4分</td><td>—</td><td style="font-size:.85em">東大阪市 7.5</td></tr>
-      <tr><td><strong>河内永和</strong></td><td style="font-size:.85em">近鉄奈良線・おおさか東線(JR河内永和)</td><td><strong>4.8万</strong></td><td>14分</td><td>6分</td><td>2分</td><td style="font-size:.85em">東大阪市 7.5</td></tr>
-      <tr><td><strong>河内小阪</strong></td><td style="font-size:.85em">近鉄奈良線(準急停車)</td><td><strong>4.5万</strong></td><td>16分</td><td>8分</td><td>4分</td><td style="font-size:.85em">東大阪市 7.5</td></tr>
-      <tr><td><strong>八戸ノ里</strong></td><td style="font-size:.85em">近鉄奈良線(準急停車)</td><td><strong>4.5万</strong></td><td>17分</td><td>9分</td><td>5分</td><td style="font-size:.85em">東大阪市 7.5</td></tr>
-      <tr><td><strong>俊徳道</strong></td><td style="font-size:.85em">近鉄大阪線・おおさか東線(JR俊徳道)</td><td><strong>4.7万</strong></td><td>14分</td><td>6分</td><td>2分</td><td style="font-size:.85em">東大阪市 7.5</td></tr>
-      <tr><td><strong>長瀬</strong></td><td style="font-size:.85em">近鉄大阪線</td><td><strong>4.2万</strong></td><td>16分</td><td>8分</td><td>4分</td><td style="font-size:.85em">東大阪市 7.5</td></tr>
-      <tr><td><strong>久宝寺口</strong></td><td style="font-size:.85em">近鉄大阪線</td><td><strong>4.7万</strong></td><td>18分</td><td>10分</td><td>6分</td><td style="font-size:.85em">八尾市 —</td></tr>
-      <tr><td><strong>今里(近鉄)</strong></td><td style="font-size:.85em">近鉄奈良線・大阪線</td><td><strong>5.7万</strong></td><td>10分</td><td>2分</td><td>2分</td><td style="font-size:.85em">生野区 7.2</td></tr>
-      <tr><td><strong>鶴橋</strong></td><td style="font-size:.85em">近鉄・JR環状線・千日前線</td><td><strong>6.1万</strong></td><td>8分</td><td>—</td><td>4分</td><td style="font-size:.85em">生野区 7.2</td></tr>
-      <tr><td><strong>高井田</strong></td><td style="font-size:.85em">中央線</td><td><strong>5.8万</strong></td><td>乗換</td><td>乗換</td><td>乗換</td><td style="font-size:.85em">東大阪市 7.5</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>なんば</th><th>鶴橋</th><th>布施</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>布施</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄奈良線・大阪線(準急停車)</td><td data-th="1K/1DK"><strong>5.5万</strong></td><td data-th="なんば">12分</td><td data-th="鶴橋">4分</td><td data-th="布施">—</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">東大阪市 7.5</td></tr>
+      <tr><td class="ttl"><strong>河内永和</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄奈良線・おおさか東線(JR河内永和)</td><td data-th="1K/1DK"><strong>4.8万</strong></td><td data-th="なんば">14分</td><td data-th="鶴橋">6分</td><td data-th="布施">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">東大阪市 7.5</td></tr>
+      <tr><td class="ttl"><strong>河内小阪</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄奈良線(準急停車)</td><td data-th="1K/1DK"><strong>4.5万</strong></td><td data-th="なんば">16分</td><td data-th="鶴橋">8分</td><td data-th="布施">4分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">東大阪市 7.5</td></tr>
+      <tr><td class="ttl"><strong>八戸ノ里</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄奈良線(準急停車)</td><td data-th="1K/1DK"><strong>4.5万</strong></td><td data-th="なんば">17分</td><td data-th="鶴橋">9分</td><td data-th="布施">5分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">東大阪市 7.5</td></tr>
+      <tr><td class="ttl"><strong>俊徳道</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄大阪線・おおさか東線(JR俊徳道)</td><td data-th="1K/1DK"><strong>4.7万</strong></td><td data-th="なんば">14分</td><td data-th="鶴橋">6分</td><td data-th="布施">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">東大阪市 7.5</td></tr>
+      <tr><td class="ttl"><strong>長瀬</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄大阪線</td><td data-th="1K/1DK"><strong>4.2万</strong></td><td data-th="なんば">16分</td><td data-th="鶴橋">8分</td><td data-th="布施">4分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">東大阪市 7.5</td></tr>
+      <tr><td class="ttl"><strong>久宝寺口</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄大阪線</td><td data-th="1K/1DK"><strong>4.7万</strong></td><td data-th="なんば">18分</td><td data-th="鶴橋">10分</td><td data-th="布施">6分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">八尾市 —</td></tr>
+      <tr><td class="ttl"><strong>今里(近鉄)</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄奈良線・大阪線</td><td data-th="1K/1DK"><strong>5.7万</strong></td><td data-th="なんば">10分</td><td data-th="鶴橋">2分</td><td data-th="布施">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">生野区 7.2</td></tr>
+      <tr><td class="ttl"><strong>鶴橋</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄・JR環状線・千日前線</td><td data-th="1K/1DK"><strong>6.1万</strong></td><td data-th="なんば">8分</td><td data-th="鶴橋">—</td><td data-th="布施">4分</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">生野区 7.2</td></tr>
+      <tr><td class="ttl"><strong>高井田</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線</td><td data-th="1K/1DK"><strong>5.8万</strong></td><td data-th="なんば">乗換</td><td data-th="鶴橋">乗換</td><td data-th="布施">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2" style="font-size:.85em">東大阪市 7.5</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年7月10日更新)。分数は乗換なし・日中の目安(近鉄は準急/普通、快速急行・急行は布施通過)。街頭トラブルは大阪府警2025年統計の路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入を人口1万人あたりに換算(大阪市24区の平均11.6)。</p>

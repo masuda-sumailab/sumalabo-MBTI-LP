@@ -271,6 +271,36 @@ h1,h2,h3,.cat-note .say,.cta-band .t,.series,.xdoor,.carry{word-break:keep-all;o
 }
 @supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards td.ttl{width:auto}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -306,16 +336,16 @@ h1,h2,h3,.cat-note .say,.cta-band .t,.series,.xdoor,.carry{word-break:keep-all;o
     <h2 id="model"><span class="kp">この<wbr>道具の<wbr>数字は、</span><span class="kp">どこから<wbr>来ているか</span></h2>
     <p class="pt">平均ではなく、大阪の賃貸店が店頭で使っている家計簿モデル。51本のレポートと同じ物差しです。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>項目</th><th>月額</th><th>中身・調整のしかた</th></tr>
-      <tr><td><strong>家賃</strong></td><td>手取りの<strong>3.5割</strong></td><td>「3割」は目安、「3.5割」が現実、背伸びは5,000円まで。管理費・共益費込みで考える(No.021)</td></tr>
-      <tr><td>食費</td><td>3.0〜5.5万</td><td>自炊派3.0・半々4.0・外食派5.5。半々=自炊7割+外食。週1の外食を2回にすると+1万</td></tr>
-      <tr><td>水道・光熱</td><td>1.0万</td><td>電気4,500〜6,000・ガス3,000〜4,000・水道1,500。冬は+5,000</td></tr>
-      <tr><td>スマホ・ネット</td><td>0.8万</td><td>格安プラン+固定回線。ネット無料の物件なら0.5万に</td></tr>
-      <tr><td>日用品</td><td>0.5万</td><td>洗剤・紙類・消耗品</td></tr>
-      <tr><td>交際・娯楽</td><td>2.7万</td><td>ここが調整弁。ゼロにはできないが、1.7万まで絞る人も</td></tr>
-      <tr><td>固定の支払い</td><td>任意</td><td>奨学金・ローン・仕送り。家賃より先に引く</td></tr>
-      <tr><td><strong>貯金の余力</strong></td><td>=残り</td><td><strong>2万円以上残れば◎</strong>。0〜2万は○(家賃か交際費を調整)、マイナスは△</td></tr>
+    <table class="t-cards c2 bt">
+      <tr class="hd"><th>項目</th><th>月額</th><th>中身・調整のしかた</th></tr>
+      <tr><td class="ttl"><strong>家賃</strong></td><td data-th="月額" class="w2"><span>手取りの<strong>3.5割</strong></span></td><td data-th="中身・調整のしかた" class="w2 long">「3割」は目安、「3.5割」が現実、背伸びは5,000円まで。管理費・共益費込みで考える(No.021)</td></tr>
+      <tr><td class="ttl">食費</td><td data-th="月額" class="w2">3.0〜5.5万</td><td data-th="中身・調整のしかた" class="w2 long">自炊派3.0・半々4.0・外食派5.5。半々=自炊7割+外食。週1の外食を2回にすると+1万</td></tr>
+      <tr><td class="ttl">水道・光熱</td><td data-th="月額" class="w2">1.0万</td><td data-th="中身・調整のしかた" class="w2 long">電気4,500〜6,000・ガス3,000〜4,000・水道1,500。冬は+5,000</td></tr>
+      <tr><td class="ttl">スマホ・ネット</td><td data-th="月額" class="w2">0.8万</td><td data-th="中身・調整のしかた" class="w2 long">格安プラン+固定回線。ネット無料の物件なら0.5万に</td></tr>
+      <tr><td class="ttl">日用品</td><td data-th="月額" class="w2">0.5万</td><td data-th="中身・調整のしかた" class="w2 long">洗剤・紙類・消耗品</td></tr>
+      <tr><td class="ttl">交際・娯楽</td><td data-th="月額" class="w2">2.7万</td><td data-th="中身・調整のしかた" class="w2 long">ここが調整弁。ゼロにはできないが、1.7万まで絞る人も</td></tr>
+      <tr><td class="ttl">固定の支払い</td><td data-th="月額" class="w2">任意</td><td data-th="中身・調整のしかた" class="w2 long">奨学金・ローン・仕送り。家賃より先に引く</td></tr>
+      <tr><td class="ttl"><strong>貯金の余力</strong></td><td data-th="月額" class="w2">=残り</td><td data-th="中身・調整のしかた" class="w2 long"><strong>2万円以上残れば◎</strong>。0〜2万は○(家賃か交際費を調整)、マイナスは△</td></tr>
     </table>
     </div>
     <p class="note">額面(総支給)しか分からない人は「額面で」を押せば、手取り=額面×約8割で換算します。初期費用は敷金礼金ゼロ〜礼金1か月の物件で家賃の4.5〜5か月分(No.002)。法人契約・ペット可は6〜6.5か月分になることも。住める駅は、このサイトのレポートで扱った100駅(大阪市内・北摂・東大阪・京阪沿線・阪神間)から選んでいます。</p>

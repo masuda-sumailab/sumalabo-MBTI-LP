@@ -385,7 +385,7 @@ a{color:inherit}
 .tool-slot{max-width:420px;margin:30px auto 0;border-radius:18px}
 #sim .tool-slot{margin-top:0}
 /* 会社HPなどから「…/#tool」「…/#sim」で開いたとき、上の帯にカードがかくれないように */
-#tool,#sim{scroll-margin-top:77px}
+#tool,#sim,#articles{scroll-margin-top:77px}
 .tool-slot-lead{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-display);font-weight:900;font-size:15px;line-height:1.5;color:var(--ink);margin:0 0 12px;text-align:center}
 .tool-slot-lead::before,.tool-slot-lead::after{content:"";flex:1;max-width:44px;height:2px;border-radius:2px;background:var(--marker)}
 /* 生活費シミュレーションのカード(診断のカードと同じ形。頭だけ明るい色) */
@@ -424,6 +424,10 @@ a{color:inherit}
 @media(max-width:374px){.door2{padding:12px 10px 11px}.door2 .cat{width:36px;height:36px}.sim-quick a{padding:6px 11px;font-size:13.5px}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* いちばん幅のせまいスマホ(359pxまで)だけの直し(2026-12-18 表示チェック)。2つの入口カードの上の言葉(「いくらかかる?」)が、ねこの絵の下にかくれないように */
+@media(max-width:359px){.door2 .q{font-size:10px;padding:2px 7px}.door2 .cat{width:30px;height:30px;top:8px;right:7px}}
+</style>
 <style>
 /* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
    上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、

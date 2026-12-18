@@ -380,12 +380,17 @@ table.t-cards.c2 td.ttl{padding-bottom:3px}
 table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 table.t-cards td.wr::before{flex:0 0 auto}
 table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards td.ttl{width:auto}
 table.t-cards thead{display:block}
 }
 @media(min-width:360px) and (max-width:599px){
 table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
 table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 }
+</style>
+<style>
+/* いちばん幅のせまいスマホ(359pxまで)だけの直し(2026-12-18 表示チェック)。枠の中の家計の表: 1列目の「スマホ・ネット」が、隣のマスにはみ出さないように */
+@media(max-width:359px){.fr-t.uc tbody td:first-child{font-size:12px;padding-left:6px}}
 </style>
 <style>
 /* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
@@ -611,10 +616,10 @@ h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p,.cta-band.tools2 p.t,.cta-ban
     <h3>新大阪・<wbr>江坂に<wbr>通う</h3>
     <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
       <tr><td class="ttl"><a href="takatsuki-hitorigurashi.html"><strong>摂津富田</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK" class="w2"><strong>5.0万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田20分・新大阪・江坂16分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">高槻市 3.2件/1万人</td></tr>
-      <tr><td class="ttl"><a href="suita-hitorigurashi.html"><strong>吹田(JR)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK" class="w2"><strong>5.6万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田10分・新大阪・江坂7分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td></tr>
-      <tr><td class="ttl"><a href="esaka-hitorigurashi.html"><strong>桃山台</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK" class="w2"><strong>5.5万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田15分・新大阪・江坂8分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td></tr>
-      <tr><td class="ttl"><a href="toyonaka-hitorigurashi.html"><strong>千里中央</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK" class="w2"><strong>5.3万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田18分・新大阪・江坂11分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">豊中市 4.5件/1万人</td></tr>
-      <tr><td class="ttl"><a href="takatsuki-hitorigurashi.html"><strong>高槻(JR)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線(新快速)</td><td data-th="1K/1DK" class="w2"><strong>5.3万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田15分・新大阪・江坂11分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">高槻市 3.2件/1万人</td></tr>
+      <tr><td class="ttl"><a href="suita-hitorigurashi.html"><strong>吹田(JR)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線</td><td data-th="1K/1DK" class="w2"><span><strong>5.6万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></span></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田10分・新大阪・江坂7分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="esaka-hitorigurashi.html"><strong>桃山台</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK" class="w2"><span><strong>5.5万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></span></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田15分・新大阪・江坂8分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="toyonaka-hitorigurashi.html"><strong>千里中央</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK" class="w2"><span><strong>5.3万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></span></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田18分・新大阪・江坂11分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">豊中市 4.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="takatsuki-hitorigurashi.html"><strong>高槻(JR)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線(新快速)</td><td data-th="1K/1DK" class="w2"><span><strong>5.3万</strong> <span style="color:#9A5A00;font-size:.85em">(背伸び)</span></span></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田15分・新大阪・江坂11分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">高槻市 3.2件/1万人</td></tr>
     </table></div>
     <h3>京橋に<wbr>通う</h3>
     <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>

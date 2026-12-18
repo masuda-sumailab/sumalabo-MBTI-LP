@@ -377,12 +377,17 @@ table.t-cards.c2 td.ttl{padding-bottom:3px}
 table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 table.t-cards td.wr::before{flex:0 0 auto}
 table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards td.ttl{width:auto}
 table.t-cards thead{display:block}
 }
 @media(min-width:360px) and (max-width:599px){
 table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
 table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 }
+</style>
+<style>
+/* いちばん幅のせまいスマホ(359pxまで)だけの直し(2026-12-18 表示チェック)。枠の中の家計の表: 1列目の「スマホ・ネット」が、隣のマスにはみ出さないように */
+@media(max-width:359px){.fr-t.uc tbody td:first-child{font-size:12px;padding-left:6px}}
 </style>
 <style>
 /* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。

@@ -392,6 +392,15 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(max-width:359px){.fr-t.kv td.sw{font-size:10.5px}.fr-t.kv tbody td{font-size:11.5px;padding:6px 2px}.fr-t.kv td.v{font-size:12.5px}.fr-t.kv td.s{font-size:10.5px;white-space:normal}.fr-t.kv.tt tbody td{padding:4px 2px}}
 @media(min-width:680px){.fr-t.kv td.sw{font-size:13.5px}.fr .fr-lead{font-size:18px;margin-bottom:10px}.fr-t.kv td.v2{font-size:16.5px}.fr .fr-ft{font-size:13px}.fr-t.kv td.s{font-size:13.5px}.fr-t.kv.tt tbody td{padding:6px 6px}.fr-t.kv tbody td{font-size:14.5px;padding:9px 6px}.fr-t.kv td.v{font-size:16.5px}.fr-ol.s5{gap:11px}}
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p,.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -410,7 +419,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 大阪の家賃相場はいくら?</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">大阪の家賃相場はいくら?【2026年10月版】</span><span class="fr-sub"><span class="kp">一人暮らしの1K/1DKは、通勤10分圏で6.0万・20分圏で5.3万。</span><span class="kp">路線別・通勤先別の目安と、7月から上がった駅・下がった駅</span></span></h1>
+    <h1><span class="kp">大阪の<wbr>家賃相場は<wbr>いくら?<wbr>【2026年10月版】</span><span class="fr-sub"><span class="kp">一人暮らしの<wbr>1K/1DKは、<wbr>通勤10分圏で<wbr>6.0万・20分圏で<wbr>5.3万。</span><span class="kp"><wbr>路線別・通勤先別の<wbr>目安と、<wbr>7月から<wbr>上がった<wbr>駅・下がった駅</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -418,20 +427,20 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">通勤先別</a><a class="fr-tab" href="#fr-3">手取り別</a><a class="fr-tab" href="#fr-4">7月から</a><a class="fr-tab" href="#fr-5">安い理由</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論(1K/1DKの相場)</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論<wbr>(1K/1DKの<wbr>相場)</p>
         <div class="fr-tiles g2">
-          <div class="fr-tile"><span class="k">拠点まで10分以内</span><span class="v">6.0<small>万円</small></span><span class="d"><span>65駅の中央値</span></span></div>
-          <div class="fr-tile"><span class="k">拠点まで11〜20分</span><span class="v">5.3<small>万円</small></span><span class="d"><span>33駅の中央値</span></span></div>
+          <div class="fr-tile"><span class="k">拠点まで10分以内</span><span class="v">6.0<small>万円</small></span><span class="d"><span>65駅の<wbr>中央値</span></span></div>
+          <div class="fr-tile"><span class="k">拠点まで<wbr>11〜20分</span><span class="v">5.3<small>万円</small></span><span class="d"><span>33駅の<wbr>中央値</span></span></div>
         </div>
         <div class="fr-sum"><span class="k">市内のど真ん中</span><span class="v">7.0〜8.2<small>万円</small></span><span class="d">西梅田・北新地・淀屋橋・本町・北浜</span></div>
-        <p class="fr-ft">拠点=梅田・なんば本町・天王寺・新大阪江坂・京橋。<span class="ib">SUUMO 2026年10月10日更新</span></p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>1駅ずらすと、1万円動きます!</p></div>
+        <p class="fr-ft">拠点=梅田・なんば<wbr>本町・天王寺・新大阪江坂・京橋。<span class="ib">SUUMO 2026年10月10日更新</span></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>1駅ずらすと、<wbr>1万円動きます!</p></div>
         <p class="fr-more"><a href="#ketsuron">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="通勤先別(2枚目/5枚)">
-        <p class="fr-h">通勤先別の相場(15分以内・乗換なし)</p>
+        <p class="fr-h">通勤先別の<wbr>相場(15分以内・乗換なし)</p>
         <table class="fr-t kv tt"><colgroup><col style="width:26%"><col style="width:16%"><col style="width:58%"></colgroup>
-          <thead><tr><th class="l">通勤先</th><th>中央値</th><th class="l">安い3駅(万円)</th></tr></thead>
+          <thead><tr><th class="l">通勤先</th><th>中央値</th><th class="l">安い<wbr>3駅(万円)</th></tr></thead>
           <tbody>
           <tr><td class="k">梅田</td><td class="v">6.0万</td><td class="sw"><span class="ib">上新庄4.2・</span><span class="ib">相川4.7・</span><span class="ib">下新庄4.8</span></td></tr>
           <tr><td class="k">なんば・本町</td><td class="v">6.0万</td><td class="sw"><span class="ib">住吉大社4.5・</span><span class="ib">あびこ4.7・</span><span class="ib">長居4.8</span></td></tr>
@@ -439,13 +448,13 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
           <tr><td class="k">新大阪・江坂</td><td class="v">6.0万</td><td class="sw"><span class="ib">千里中央5.3・</span><span class="ib">高槻(JR)5.3・</span><span class="ib">桃山台5.5</span></td></tr>
           <tr><td class="k">京橋</td><td class="v">6.0万</td><td class="sw"><span class="ib">寝屋川市3.7・</span><span class="ib">門真市4.7・</span><span class="ib">枚方市4.9</span></td></tr>
           </tbody></table>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>差をつけるのは、<span class="ib">「安い側の駅を知っているかどうか」です!</span></p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>差を<wbr>つけるのは、<span class="ib">「安い側の<wbr>駅を<wbr>知っているかどうか」です!</span></p></div>
         <p class="fr-more"><a href="#rosen">路線別を見る ↓</a><a href="#tsukin">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="手取り別(3枚目/5枚)">
-        <p class="fr-h">手取り別に住める相場(3.5割の線)</p>
+        <p class="fr-h">手取り別に<wbr>住める<wbr>相場(3.5割の線)</p>
         <table class="fr-t kv tt"><colgroup><col style="width:20%"><col style="width:21%"><col style="width:59%"></colgroup>
-          <thead><tr><th class="l">手取り</th><th>家賃の上限</th><th class="l">10分以内で住める駅の例(万円)</th></tr></thead>
+          <thead><tr><th class="l">手取り</th><th>家賃の<wbr>上限</th><th class="l">10分以内で<wbr>住める<wbr>駅の<wbr>例(万円)</th></tr></thead>
           <tbody>
           <tr><td class="k">15万円</td><td class="v">5.2万</td><td class="sw"><span class="ib">守口5.2・</span><span class="ib">園田4.9・</span><span class="ib">長居4.8</span></td></tr>
           <tr><td class="k">16万円</td><td class="v">5.6万</td><td class="sw"><span class="ib">吹田(JR)5.6・</span><span class="ib">桃山台5.5・</span><span class="ib">西田辺5.4</span></td></tr>
@@ -454,29 +463,29 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
           <tr><td class="k">20万円</td><td class="v">7.0万</td><td class="sw"><span class="ib">北浜7.0・</span><span class="ib">天満橋6.8・</span><span class="ib">江坂6.8</span></td></tr>
           <tr><td class="k">22万円</td><td class="v">7.7万</td><td class="sw"><span class="ib">本町7.3・</span><span class="ib">北浜7.0・</span><span class="ib">天満橋6.8</span></td></tr>
           </tbody></table>
-        <p class="fr-cap">家賃の上限は、手取りの3.5割(端数は切り捨て)。背伸びは+5,000円まで</p>
+        <p class="fr-cap">家賃の<wbr>上限は、<wbr>手取りの<wbr>3.5割(端数は<wbr>切り捨て)。<wbr>背伸びは<wbr>+5,000円まで</p>
         <p class="fr-more"><a href="#tedori">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="7月から(4枚目/5枚)">
-        <p class="fr-h">7月→10月で、何が変わった?</p>
+        <p class="fr-h">7月→10月で、<wbr>何が<wbr>変わった?</p>
         <div class="fr-tiles g2">
-          <div class="fr-tile"><span class="k">上がった駅</span><span class="v">200<small>駅</small></span><span class="d"><span>422駅のうち半分近く</span></span></div>
-          <div class="fr-tile"><span class="k">下がった駅</span><span class="v">37<small>駅</small></span><span class="d"><span>同じは185駅</span></span></div>
+          <div class="fr-tile"><span class="k">上がった駅</span><span class="v">200<small>駅</small></span><span class="d"><span>422駅の<wbr>うち半分<wbr>近く</span></span></div>
+          <div class="fr-tile"><span class="k">下がった駅</span><span class="v">37<small>駅</small></span><span class="d"><span>同じは<wbr>185駅</span></span></div>
         </div>
-        <div class="fr-sum"><span class="k">大阪市内の標準</span><span class="v">+1,000<small>円</small></span><span class="d">3か月の動き(SUUMO沿線1K/1DK)</span></div>
-        <p class="fr-ft">3,000円以上上がった駅:天満橋 6.4→6.8万、<span class="ib">今宮 5.9→6.4万、浅香山 5.2→5.6万</span></p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>「大阪全体が上がった」ではなく、<span class="ib">「駅ごとに動いた」です</span></p></div>
+        <div class="fr-sum"><span class="k">大阪市内の標準</span><span class="v">+1,000<small>円</small></span><span class="d">3か<wbr>月の<wbr>動き(SUUMO沿線1K/1DK)</span></div>
+        <p class="fr-ft">3,000円以上<wbr>上がった<wbr>駅:天満橋 6.4→6.8万、<span class="ib">今宮 5.9→6.4万、<wbr>浅香山 5.2→5.6万</span></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>「大阪全体が<wbr>上がった」ではなく、<span class="ib">「駅ごとに<wbr>動いた」です</span></p></div>
         <p class="fr-more"><a href="#henka">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="安い理由(5枚目/5枚)">
-        <p class="fr-h">相場より安い部屋がある理由</p>
+        <p class="fr-h">相場より<wbr>安い<wbr>部屋が<wbr>ある<wbr>理由</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>急行・快速が止まらない駅</b><span class="t">1駅隣の急行停車駅より、<span class="nw">5,000円〜1万円</span>安いことが多い</span></span></li>
-          <li><span class="n">2</span><span><b>築年数が経っている</b><span class="t">築20年を超えると、相場より5,000円前後下がる</span></span></li>
-          <li><span class="n">3</span><span><b>駅から少し歩く</b><span class="t">徒歩10分を超えると、相場より下がる</span></span></li>
+          <li><span class="n">1</span><span><b>急行・快速が<wbr>止まらない駅</b><span class="t">1駅隣の<wbr>急行停車駅より、<span class="nw">5,000円〜1万円</span>安いことが<wbr>多い</span></span></li>
+          <li><span class="n">2</span><span><b>築年数が<wbr>経っている</b><span class="t">築20年を<wbr>超えると、<wbr>相場より<wbr>5,000円前後<wbr>下がる</span></span></li>
+          <li><span class="n">3</span><span><b>駅から<wbr>少し<wbr>歩く</b><span class="t">徒歩10分を<wbr>超えると、<wbr>相場より<wbr>下がる</span></span></li>
         </ol>
-        <p class="fr-ft">相場に、管理費・共益費(3,000〜8,000円)は含みません</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>「自分が気にしないもの」を1つ選ぶと、<span class="ib">家賃だけ下がります</span></p></div>
+        <p class="fr-ft">相場に、<wbr>管理費・共益費(3,000〜8,000円)は<wbr>含みません</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>「自分が<wbr>気にしない<wbr>もの」を<wbr>1つ<wbr>選ぶと、<span class="ib">家賃だけ<wbr>下がります</span></p></div>
         <p class="fr-more"><a href="#riyu">くわしく読む ↓</a></p>
       </div>
       </div>
@@ -489,11 +498,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分の数字で確かめる</p>
-      <p class="s">手取りを入れると、家賃の上限・月の内訳・住める駅が出ます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分の<wbr>数字で<wbr>確かめる</p>
+      <p class="s">手取りを<wbr>入れると、<wbr>家賃の<wbr>上限・月の<wbr>内訳・<wbr>住める<wbr>駅が<wbr>出ます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
       </div>
     </div>
 
@@ -504,7 +513,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">相場は"平均"じゃなく"駅ごと"。同じ10分でも、駅を1つ変えれば1万円動きます!</p>
+      <p class="say">相場は<wbr>"平均"じゃなく<wbr>"駅ごと"。<wbr>同じ10分でも、<wbr>駅を<wbr>1つ<wbr>変えれば<wbr>1万円動きます!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃相場はSUUMO沿線ページの1K/1DK(2026年10月10日更新)を当店が路線・駅ごとに集計したもの。通勤時間は乗換なし・日中の目安。治安は大阪府警2025年統計(市区町村別)と兵庫県警(令和7年)。数字はすべて同じ式で計算しています。</p>
@@ -516,13 +525,13 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <a class="btn btn-primary" href="../seikatsuhi.html" style="display:inline-block">手取りを入れて、住める駅を出す(生活費シミュレーション)→</a>
     </div>
 
-    <h2 id="ketsuron"><span class="kp">結論:通勤10分で6.0万、20分で5.3万——</span><span class="kp">「1駅ずらすと1万円」</span></h2>
+    <h2 id="ketsuron"><span class="kp">結論:通勤10分で<wbr>6.0万、<wbr>20分で<wbr>5.3万——</span><span class="kp">「1駅ずらすと<wbr>1万円」</span></h2>
     <p class="pt">大阪の相場は「どの区か」より「拠点まで何分か」で決まる。</p>
     <svg viewBox="0 0 380 318" role="img" aria-label="大阪の1K/1DKの家賃相場。拠点まで10分以内の駅は中央値6.0万円、11〜20分は5.3万円、市内のど真ん中は7.0〜8.2万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>大阪の1K/1DK家賃相場(2026年10月)</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">大阪の1K/1DK相場(万円・SUUMO 2026年10月10日更新)</text><text x="18" y="64" font-size="11.5" font-weight="bold" fill="#4A392C">拠点まで10分以内(65駅)</text><rect x="31.8" y="70" width="247.7" height="20" rx="4" fill="#D96820" opacity=".85"/><text x="27.8" y="84" font-size="10" fill="#4A392C" text-anchor="end">3.7</text><text x="283.4" y="84" font-size="10" fill="#4A392C">7.3</text><rect x="188.5" y="66" width="3" height="28" fill="#4A392C"/><text x="190.0" y="106" font-size="10.5" font-weight="bold" fill="#4A392C" text-anchor="middle">中央値 6.0万</text><text x="18" y="134" font-size="11.5" font-weight="bold" fill="#4A392C">拠点まで11〜20分(33駅)</text><rect x="73.0" y="140" width="123.8" height="20" rx="4" fill="#F2A65A" opacity=".85"/><text x="69.0" y="154" font-size="10" fill="#4A392C" text-anchor="end">4.3</text><text x="200.9" y="154" font-size="10" fill="#4A392C">6.1</text><rect x="140.3" y="136" width="3" height="28" fill="#4A392C"/><text x="141.8" y="176" font-size="10.5" font-weight="bold" fill="#4A392C" text-anchor="middle">中央値 5.3万</text><text x="18" y="204" font-size="11.5" font-weight="bold" fill="#4A392C">市内のど真ん中(西梅田・北新地・淀屋橋・本町・北浜)</text><rect x="258.8" y="210" width="82.6" height="20" rx="4" fill="#B5473A" opacity=".85"/><text x="254.8" y="224" font-size="10" fill="#4A392C" text-anchor="end">7.0</text><text x="345.4" y="224" font-size="10" fill="#4A392C">8.2</text><line x1="18" y1="262" x2="362" y2="262" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="284" font-size="11.5" font-weight="bold" fill="#4A392C">10分圏で6.0万、20分圏で5.3万。1駅ずらすと1万円動く。</text><text x="18" y="302" font-size="9.5" fill="#7A6752">拠点=梅田・なんば本町・天王寺・新大阪江坂・京橋。乗換なし・日中の分数</text></svg>
     <p class="note">図: 当店の100駅DB(拠点=梅田・なんば本町・天王寺・新大阪江坂・京橋へ乗換なしで行ける駅)で、相場の最安〜最高と中央値。市内のど真ん中は5駅の幅。</p>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。10分圏と20分圏の差は7,000円。でも同じ10分圏の中でも3.7万〜7.3万まであります!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>10分圏と20分圏の<wbr>差は<wbr>7,000円。<wbr>でも<wbr>同じ10分圏の<wbr>中でも<wbr>3.7万〜7.3万まであります!</p>
     </div>
     <ul class="st-list">
       <li><b>10分以内の駅(中央値6.0万)</b><span class="m">65駅。最安は寝屋川市3.7万、最高は本町7.3万。同じ10分圏で約3.6万円の幅がある</span></li>
@@ -533,7 +542,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-tedori-nanwari.html">家賃は手取りの何割が目安?</a><span>「3割」はもう古い?2026年の大阪で現実的な割合</span></div>
 
-    <h2 id="rosen"><span class="kp">路線別の相場:</span><span class="kp">地下鉄・JR・私鉄の中央値と、最安・最高の駅</span></h2>
+    <h2 id="rosen"><span class="kp">路線別の<wbr>相場:</span><span class="kp">地下鉄・JR・<wbr>私鉄の<wbr>中央値と、<wbr>最安・<wbr>最高の駅</span></h2>
     <p class="pt">同じ路線でも、端と中心で2倍近く違う。中央値と両端を並べると、路線の「値段の形」が見える。</p>
     <div class="table-scroll"><table><tr><th>路線</th><th>駅数</th><th>中央値</th><th>最安の駅</th><th>最高の駅</th></tr>
       <tr><td><strong>御堂筋線</strong></td><td>20駅</td><td><strong>6.3万</strong></td><td style="font-size:.85em">あびこ 4.7万</td><td style="font-size:.85em">淀屋橋 7.7万</td></tr>
@@ -573,7 +582,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="note">SUUMO沿線ページの1K/1DK(2026年10月10日更新)の掲載駅のまま集計。路線によっては兵庫・奈良側の駅を含む(阪神本線の元町、近鉄奈良線の生駒など)。駅の相場はSUUMOの沿線ページで駅名から確認できます。</p>
     <p><strong>プロの気づき:</strong>地下鉄8路線の中央値は5.7〜6.6万円で、どれを選んでも6万円前後。差が出るのは私鉄です。阪急3線は5.6〜5.9万、京阪は5.0万、近鉄は4.0〜4.2万、南海は4.7〜5.6万——<strong>「地下鉄で6万、私鉄で5万」</strong>が大阪の相場のいちばん粗いまとめ方です。ただし私鉄の中央値は郊外の駅に引っぱられているので、大阪市内に近い駅は地下鉄と変わりません。</p>
 
-    <h2 id="tsukin"><span class="kp">通勤先別の相場:</span><span class="kp">梅田・なんば本町・天王寺・新大阪江坂・京橋まで15分以内</span></h2>
+    <h2 id="tsukin"><span class="kp">通勤先別の<wbr>相場:</span><span class="kp">梅田・なんば<wbr>本町・天王寺・新大阪江坂・<wbr>京橋まで15分以内</span></h2>
     <p class="pt">通勤先ごとに、15分以内で乗換なしの駅の中央値と、その中で安い駅・高い駅。駅名を押すと、その駅のレポートへ。</p>
     <div class="table-scroll"><table><tr><th>通勤先</th><th>15分以内</th><th>中央値</th><th>安い3駅</th><th>高い側</th></tr>
       <tr><td><strong>梅田</strong></td><td>55駅</td><td><strong>6.0万</strong></td><td class="w" style="font-size:.85em"><a href="josei-eki-ranking-umeda.html">上新庄</a>4.2万(10分)・<a href="suita-hitorigurashi.html">相川</a>4.7万(11分)・<a href="minamimorimachi-hitorigurashi.html">下新庄</a>4.8万(12分)</td><td class="w" style="font-size:.85em;min-width:120px">江坂6.8万・本町7.3万</td></tr>
@@ -585,10 +594,10 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>5つの拠点とも中央値は6.0万円前後で横並び。違うのは「安い側の顔ぶれ」です。梅田なら上新庄・相川・下新庄(阪急京都線・千里線の各停駅)、なんば・本町なら住吉大社・あびこ・長居(南海・御堂筋線の南側)、天王寺なら針中野・駒川中野・平野(東住吉区・平野区)、京橋なら寝屋川市・門真市・枚方市(京阪の急行・特急停車駅)。<strong>通勤先が決まっている人は、この「安い3駅」から見始める</strong>と、相場の7割くらいの家賃で同じ通勤時間が手に入ります。</p>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">通勤先が同じなら、中央値はほぼ同じ。差をつけるのは「安い側の駅を知っているかどうか」だけです!</p>
+      <p class="say">通勤先が<wbr>同じなら、<wbr>中央値は<wbr>ほぼ<wbr>同じ。<wbr>差を<wbr>つけるのは<wbr>「安い側の<wbr>駅を<wbr>知っているかどうか」だけです!</p>
     </div>
 
-    <h2 id="henka"><span class="kp">7月→10月で何が変わった?</span><span class="kp">上がった駅200・下がった駅37</span></h2>
+    <h2 id="henka"><span class="kp">7月→10月で<wbr>何が<wbr>変わった?</span><span class="kp">上がった<wbr>駅200・下がった<wbr>駅37</span></h2>
     <p class="pt">SUUMOの相場は3か月に1回動く。2026年7月10日→10月10日の変化を、全422駅で数えた。</p>
     <ul class="st-list">
       <li><b>上がった駅 200 / 下がった駅 37 / 同じ 185</b><span class="m">422駅のうち半分近くが上がった。<strong>大阪市内は+1,000円が標準</strong>的な動き</span></li>
@@ -600,9 +609,9 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-neage-kyohi.html">家賃の値上げ通知が来た。断れる?断ったらどうなる?</a><span>相場が上がると、いま住んでいる部屋にも「値上げ通知」が来る。断れる?断ったらどうなる?</span></div>
 
-    <h2 id="ranking"><span class="kp">大阪で家賃が</span><span class="kp">高い駅・安い駅ランキング</span></h2>
+    <h2 id="ranking"><span class="kp">大阪で<wbr>家賃が</span><span class="kp">高い<wbr>駅・安い<wbr>駅ランキング</span></h2>
     <p class="pt">高い側は698駅全部から、安い側は「拠点まで15分以内」の駅だけから。</p>
-    <h3>家賃が高い駅 TOP10(1K/1DK)</h3>
+    <h3>家賃が<wbr>高い<wbr>駅 TOP10(1K/1DK)</h3>
     <div class="table-scroll"><table><tr><th>順位</th><th>駅</th><th>路線</th><th>1K/1DK</th></tr>
       <tr><td>1</td><td><strong>西梅田</strong></td><td style="font-size:.85em">四つ橋線</td><td><strong>8.2万</strong></td></tr>
       <tr><td>2</td><td><strong>大江橋</strong></td><td style="font-size:.85em">京阪中之島線</td><td><strong>8.0万</strong></td></tr>
@@ -616,7 +625,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <tr><td>10</td><td><strong>心斎橋</strong></td><td style="font-size:.85em">御堂筋線</td><td><strong>7.0万</strong></td></tr>
     </table></div>
     <p>高い側は、梅田のオフィス街(西梅田・北新地・東梅田)と、中之島・淀屋橋・本町・北浜のビジネス街で埋まります。<strong>7万円台後半〜8万円台は、一人暮らしなら手取り22万円以上(3.5割で7.7万)の世界</strong>。22万円以上の人の住み方は<a href="tedori-22man-hitorigurashi.html">No.056</a>・<a href="tedori-23man-hitorigurashi.html">No.057</a>・<a href="tedori-24man-hitorigurashi.html">No.058</a>へ。</p>
-    <h3>家賃が安い駅 TOP10(拠点まで15分以内・乗換なし)</h3>
+    <h3>家賃が<wbr>安い<wbr>駅 TOP10(拠点まで15分以内・乗換なし)</h3>
     <div class="table-scroll"><table><tr><th>順位</th><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
       <tr><td>1</td><td><a href="hirakata-hitorigurashi.html"><strong>寝屋川市</strong></a></td><td style="font-size:.85em">京阪本線(急行)</td><td><strong>3.7万</strong></td><td style="font-size:.85em">なんば・本町19分・京橋8分</td><td style="font-size:.85em">寝屋川市 5.7件/1万人</td></tr>
       <tr><td>2</td><td><a href="nagai-hitorigurashi.html"><strong>針中野</strong></a></td><td style="font-size:.85em">近鉄南大阪線</td><td><strong>4.1万</strong></td><td style="font-size:.85em">天王寺8分</td><td style="font-size:.85em">東住吉区 7.6件/1万人</td></tr>
@@ -632,7 +641,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="note">安心の数字は大阪府警2025年統計の街頭6種/1万人(大阪市24区の平均11.6より少ない区だけ掲載、平均超・平均並みは「対象外」)。「少ない側」だけを載せ、特定の街を危ないとは書きません。</p>
     <p>安い側の共通点は、<strong>各停しか止まらない・大きな商業地が無い・拠点から2〜3駅外側</strong>。多くが街頭トラブルの数字が大阪市平均より少ない区・市で、<strong>「安い=危ない」ではない</strong>のが大阪のいいところです。4万円台で梅田・天王寺・京橋へ10分圏に届く駅は、<a href="tedori-15man-hitorigurashi.html">手取り15万円</a>・<a href="tedori-16man-hitorigurashi.html">16万円</a>の人の定位置になります。</p>
 
-    <h2 id="tedori"><span class="kp">手取り別に住める相場帯:</span><span class="kp">3.5割の線で見る</span></h2>
+    <h2 id="tedori"><span class="kp">手取り別に<wbr>住める<wbr>相場帯:</span><span class="kp">3.5割の<wbr>線で<wbr>見る</span></h2>
     <p class="pt">家賃の上限は手取りの3.5割(端数は切り捨て)。その家賃で、拠点まで10分以内に住める駅の例。</p>
     <div class="table-scroll"><table><tr><th>手取り</th><th>家賃の上限(3.5割)</th><th>10分以内で住める駅の例(上限に近い順)</th></tr>
       <tr><td><a href="tedori-15man-hitorigurashi.html"><strong>手取り15万円</strong></a></td><td><strong>5.2万</strong></td><td class="w" style="font-size:.85em">守口5.2・園田4.9・長居4.8</td></tr>
@@ -647,12 +656,12 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="note">手取りを押すと、その手取りの内訳・貯金・住める駅を全部計算した記事へ。背伸びは+5,000円まで。「3割」は目安、「3.5割」までは現実的、というのが大阪の今の相場での当店の答えです(No.021)。</p>
     <p>店頭で新社会人・単身の方に多い家賃帯は6.5〜7万円弱。手取りでいうと19〜20万円の線で、<strong>通勤10分圏の中央値6.0万円をちょうど越えたところ</strong>にあります。「中央値より少し上の部屋を、通勤10分圏で」が、大阪の一人暮らしのいちばん多い形です。</p>
     <div class="cta-band">
-      <p class="t">🔎 自分の手取りで、家賃の上限と住める駅を出す</p>
+      <p class="t">🔎 自分の<wbr>手取りで、<wbr>家賃の<wbr>上限と<wbr>住める<wbr>駅を<wbr>出す</p>
       <p class="s">手取り(または月給)・ごはん・通勤先・奨学金・女性の条件を押すだけ。貯金が残る家賃と、相場10月版で住める駅まで出ます。</p>
       <div class="btns"><a class="btn btn-primary" href="../seikatsuhi.html">生活費シミュレーションで確かめる</a></div>
     </div>
 
-    <h2 id="riyu"><span class="kp">相場より安い部屋が</span><span class="kp">ある理由</span></h2>
+    <h2 id="riyu"><span class="kp">相場より<wbr>安い<wbr>部屋が</span><span class="kp">ある<wbr>理由</span></h2>
     <p class="pt">同じエリアでも、相場よりぐっと安い部屋には理由がある。多いのは3つ。</p>
     <ul class="st-list">
       <li><b>① 急行・快速が止まらない駅</b><span class="m">1駅隣の急行停車駅より5,000円〜1万円安いことが多い。通勤時間は各停で2〜3分しか変わらない。No.007「梅田まで10分なのに家賃が安い駅9選」、No.017「十三の家賃はなぜ安い?」</span></li>
@@ -663,7 +672,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="detour">🐾 <b>寄り道</b><a href="kaisoku-tomaranai-eki.html">梅田まで10分で家賃が安い駅9選</a><span>同じ通勤時間で1万円下げる——快速が止まらない駅の探し方</span></div>
 
-    <h2 id="mikata"><span class="kp">相場の数字の見方</span><span class="kp">(管理費・1R・築年)</span></h2>
+    <h2 id="mikata"><span class="kp">相場の<wbr>数字の<wbr>見方</span><span class="kp">(管理費・1R・<wbr>築年)</span></h2>
     <ul class="st-list">
       <li><b>管理費・共益費は別</b><span class="m">この記事の相場はSUUMOの1K/1DKの家賃で、管理費・共益費(3,000〜8,000円)は含まない。毎月払う総額で考える</span></li>
       <li><b>1Rは安め、築浅は高め</b><span class="m">相場は1K/1DKの平均。1Rなら5,000円前後安く、築浅・オートロック付きは5,000円〜1万円高く出る</span></li>
@@ -671,7 +680,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <li><b>「大阪府全体の平均」は使わない</b><span class="m">郊外や兵庫・奈良側の駅を含めた平均は5万円台前半まで下がるが、通勤に使える駅の実感とずれる。この記事は「拠点まで何分か」で区切って見ている</span></li>
     </ul>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <details>
       <summary>大阪の家賃相場は上がっていますか?</summary>
       <div class="a">上がっています。SUUMOの沿線相場(1K/1DK)を2026年7月と10月で比べると、422駅のうち上がった駅が200、下がった駅が37、同じが185。大阪市内は+1,000円が標準的な動きで、天満橋(6.4→6.8万)や今宮(5.9→6.4万)のように3,000円以上動いた駅もあります。一方で豊中(5.7→5.4万)や大阪城北詰(6.9→6.2万)のように下がった駅もあるので、「大阪全体が一律に上がった」のではなく「駅ごとに動いた」のが正確です。いま住んでいる部屋に値上げの通知が来た人は、No.059「家賃の値上げ通知が来た。断れる?」へ。</div>
@@ -687,11 +696,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">相場は、駅ごとに見る。10分圏で6万、1駅ずらして5万。この2つの数字を持って部屋を探せば大丈夫!</p>
+      <p class="say">相場は、<wbr>駅ごとに<wbr>見る。<wbr>10分圏で<wbr>6万、<wbr>1駅ずらして<wbr>5万。<wbr>この<wbr>2つの<wbr>数字を<wbr>持って<wbr>部屋を<wbr>探せば<wbr>大丈夫!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 通勤先と予算を送れば、相場10月版の中から3件お返事します</p>
+      <p class="t">💬 通勤先と<wbr>予算を<wbr>送れば、<wbr>相場10月版の<wbr>中から<wbr>3件お返事します</p>
       <p class="s">「通勤先・手取り(または月給)・こだわり1つ」の3つをLINEで送ってもらえれば、この記事の相場(SUUMO 2026年10月10日更新)の中から、貯金が残る家賃で3件、ますだが選んでお返事します。いま住んでいる部屋の家賃が相場と比べて高いか、の確認だけでもどうぞ(無料・しつこい営業なし)。</p>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで3件もらう</a></div>
     </div>

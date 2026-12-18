@@ -383,6 +383,19 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 .type-card[src$="/ISTJ.png"],.article-hero[src$="/ISTJ.png"]{aspect-ratio:auto 294/156}
 .type-card[src$="/ISTP.png"],.article-hero[src$="/ISTP.png"]{aspect-ratio:auto 294/166}
 </style>
+<style>
+/* 見出しを、言葉のまとまりで折る(ほかの記事と同じ決まり。この記事には無かった。2026-12-18 表示チェック) */
+h1,h2,h3{word-break:auto-phrase}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.fr-p,h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -401,7 +414,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › MBTI別・大阪おすすめエリア</p>
 
   <div class="article-head fr-head">
-    <h1>【MBTI別】大阪一人暮らしのおすすめエリア<span class="fr-sub"><span class="fr-bar">|</span>16タイプ全解説</span></h1>
+    <h1>【MBTI別】大阪一人暮らしの<wbr>おすすめエリア<span class="fr-sub"><span class="fr-bar">|</span>16タイプ全解説</span></h1>
   </div>
 
   <div class="article-body">
@@ -409,27 +422,27 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">タイプ別</a><a class="fr-tab" href="#fr-2">早見表①</a><a class="fr-tab" href="#fr-3">早見表②</a><a class="fr-tab" href="#fr-4">街別</a><a class="fr-tab" href="#fr-5">よくある質問</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="タイプ別(1枚目/5枚)">
-        <p class="fr-h">あなたのタイプを押してください</p>
+        <p class="fr-h">あなたの<wbr>タイプを<wbr>押してください</p>
         <div class="fr-chips g16" role="group" aria-label="タイプをえらぶ"><button type="button" class="fr-chip" data-dest="intj" aria-pressed="true">INTJ</button><button type="button" class="fr-chip" data-dest="intp" aria-pressed="false">INTP</button><button type="button" class="fr-chip" data-dest="entj" aria-pressed="false">ENTJ</button><button type="button" class="fr-chip" data-dest="entp" aria-pressed="false">ENTP</button><button type="button" class="fr-chip" data-dest="infj" aria-pressed="false">INFJ</button><button type="button" class="fr-chip" data-dest="infp" aria-pressed="false">INFP</button><button type="button" class="fr-chip" data-dest="enfj" aria-pressed="false">ENFJ</button><button type="button" class="fr-chip" data-dest="enfp" aria-pressed="false">ENFP</button><button type="button" class="fr-chip" data-dest="istj" aria-pressed="false">ISTJ</button><button type="button" class="fr-chip" data-dest="isfj" aria-pressed="false">ISFJ</button><button type="button" class="fr-chip" data-dest="estj" aria-pressed="false">ESTJ</button><button type="button" class="fr-chip" data-dest="esfj" aria-pressed="false">ESFJ</button><button type="button" class="fr-chip" data-dest="istp" aria-pressed="false">ISTP</button><button type="button" class="fr-chip" data-dest="isfp" aria-pressed="false">ISFP</button><button type="button" class="fr-chip" data-dest="estp" aria-pressed="false">ESTP</button><button type="button" class="fr-chip" data-dest="esfp" aria-pressed="false">ESFP</button></div>
         <div class="fr-st fr-res">
-          <div class="ri" data-dest="intj"><p class="nm">INTJ(建築家)におすすめ</p><p class="big">本町・江坂</p><p class="rt">家賃目安 6〜8万円<small>(1R〜1K)</small></p><p class="tx">一人の時間と効率を重視するINTJには、オフィス街に近く静かに暮らせる本町、または碁盤目状で生活動線が整理された江坂が好相性。</p><a class="lk" href="#intj">INTJの解説を読む ↓</a></div>
-          <div class="ri" data-dest="intp" hidden><p class="nm">INTP(論理学者)におすすめ</p><p class="big">中崎町・谷町六丁目</p><p class="rt">家賃目安 5.5〜7万円<small>(1R〜1K)</small></p><p class="tx">マイペースに知的好奇心を満たしたいINTPには、古書店やカフェが点在する中崎町、落ち着いた文化の香りがある谷町六丁目(からほり)を。</p><a class="lk" href="#intp">INTPの解説を読む ↓</a></div>
-          <div class="ri" data-dest="entj" hidden><p class="nm">ENTJ(指揮官)におすすめ</p><p class="big">梅田周辺・福島</p><p class="rt">家賃目安 6〜8.5万円<small>(1R〜1K)</small></p><p class="tx">キャリア最優先のENTJは、大阪の中枢・梅田エリアか、その隣で飲食・利便のバランスが良い福島へ。</p><a class="lk" href="#entj">ENTJの解説を読む ↓</a></div>
-          <div class="ri" data-dest="entp" hidden><p class="nm">ENTP(討論者)におすすめ</p><p class="big">天満・福島</p><p class="rt">家賃目安 5.5〜7.5万円<small>(1R〜1K)</small></p><p class="tx">刺激と出会いがエネルギー源のENTPには、日本一長い天神橋筋商店街と飲み屋文化の天満がぴったり。</p><a class="lk" href="#entp">ENTPの解説を読む ↓</a></div>
-          <div class="ri" data-dest="infj" hidden><p class="nm">INFJ(提唱者)におすすめ</p><p class="big">緑地公園・玉造</p><p class="rt">家賃目安 5〜6.5万円<small>(1R〜1K)</small></p><p class="tx">静けさと意味のある暮らしを求めるINFJには、服部緑地の自然が身近な緑地公園、下町の温かさが残る玉造を。</p><a class="lk" href="#infj">INFJの解説を読む ↓</a></div>
-          <div class="ri" data-dest="infp" hidden><p class="nm">INFP(仲介者)におすすめ</p><p class="big">中崎町・昭和町</p><p class="rt">家賃目安 4.5〜7万円<small>(1R〜1K)</small></p><p class="tx">自分の世界観を大切にするINFPには、レトロな長屋カフェの中崎町、桃ヶ池公園と古民家リノベの街・昭和町が好相性。</p><a class="lk" href="#infp">INFPの解説を読む ↓</a></div>
-          <div class="ri" data-dest="enfj" hidden><p class="nm">ENFJ(主人公)におすすめ</p><p class="big">天王寺・上本町</p><p class="rt">家賃目安 5.5〜7万円<small>(1R〜1K)</small></p><p class="tx">人とのつながりを育てたいENFJには、商業・公園・学びが揃う天王寺、文教エリアの上本町を。</p><a class="lk" href="#enfj">ENFJの解説を読む ↓</a></div>
-          <div class="ri" data-dest="enfp" hidden><p class="nm">ENFP(広報運動家)におすすめ</p><p class="big">堀江・中崎町</p><p class="rt">家賃目安 5.5〜8万円<small>(1R〜1K)</small></p><p class="tx">好奇心のままに街を楽しみたいENFPには、カフェ・古着・雑貨が集まる堀江エリアが王道。</p><a class="lk" href="#enfp">ENFPの解説を読む ↓</a></div>
-          <div class="ri" data-dest="istj" hidden><p class="nm">ISTJ(管理者)におすすめ</p><p class="big">江坂・弁天町</p><p class="rt">家賃目安 5.5〜7.5万円<small>(1R〜1K)</small></p><p class="tx">規則正しい生活を好むISTJには、生活インフラが計画的に揃う江坂、再開発でスーパー・商業が充実した弁天町を。</p><a class="lk" href="#istj">ISTJの解説を読む ↓</a></div>
-          <div class="ri" data-dest="isfj" hidden><p class="nm">ISFJ(擁護者)におすすめ</p><p class="big">都島・玉造</p><p class="rt">家賃目安 5〜6.5万円<small>(1R〜1K)</small></p><p class="tx">安心感と穏やかさを重視するISFJには、病院・スーパーが揃い落ち着いた住環境の都島がおすすめ。</p><a class="lk" href="#isfj">ISFJの解説を読む ↓</a></div>
-          <div class="ri" data-dest="estj" hidden><p class="nm">ESTJ(幹部)におすすめ</p><p class="big">本町・京橋</p><p class="rt">家賃目安 5〜8万円<small>(1R〜1K)</small></p><p class="tx">実務的で時間に厳しいESTJには、ビジネス直結の本町、京阪・JR・地下鉄が交差するターミナル京橋を。</p><a class="lk" href="#estj">ESTJの解説を読む ↓</a></div>
-          <div class="ri" data-dest="esfj" hidden><p class="nm">ESFJ(領事)におすすめ</p><p class="big">天王寺・南森町</p><p class="rt">家賃目安 5.5〜7万円<small>(1R〜1K)</small></p><p class="tx">人付き合いと利便性の両立なら、商業集積の天王寺、梅田徒歩圏で商店街もある南森町。</p><a class="lk" href="#esfj">ESFJの解説を読む ↓</a></div>
-          <div class="ri" data-dest="istp" hidden><p class="nm">ISTP(巨匠)におすすめ</p><p class="big">寺田町・弁天町</p><p class="rt">家賃目安 5.5〜6.5万円<small>(1R〜1K)</small></p><p class="tx">自分の趣味に没頭したいISTPには、家賃を抑えて広めの部屋を狙える寺田町が狙い目。</p><a class="lk" href="#istp">ISTPの解説を読む ↓</a></div>
-          <div class="ri" data-dest="isfp" hidden><p class="nm">ISFP(冒険家)におすすめ</p><p class="big">昭和町・中崎町</p><p class="rt">家賃目安 4.5〜7万円<small>(1R〜1K)</small></p><p class="tx">感性で暮らしを選ぶISFPには、緑と古民家カフェの昭和町を。</p><a class="lk" href="#isfp">ISFPの解説を読む ↓</a></div>
-          <div class="ri" data-dest="estp" hidden><p class="nm">ESTP(起業家)におすすめ</p><p class="big">心斎橋周辺・京橋</p><p class="rt">家賃目安 5〜8.5万円<small>(1R〜1K)</small></p><p class="tx">行動力の塊のESTPには、遊びも仕事も全部近い心斎橋周辺、飲みの聖地・京橋を。</p><a class="lk" href="#estp">ESTPの解説を読む ↓</a></div>
-          <div class="ri" data-dest="esfp" hidden><p class="nm">ESFP(エンターテイナー)におすすめ</p><p class="big">難波周辺・福島</p><p class="rt">家賃目安 6〜8万円<small>(1R〜1K)</small></p><p class="tx">いつも人の輪の中心にいたいESFPには、ミナミの中心・難波、グルメ激戦区の福島を。</p><a class="lk" href="#esfp">ESFPの解説を読む ↓</a></div>
+          <div class="ri" data-dest="intj"><p class="nm">INTJ(建築家)に<wbr>おすすめ</p><p class="big">本町・江坂</p><p class="rt">家賃目安 6〜8万円<small>(1R〜1K)</small></p><p class="tx">一人の<wbr>時間と<wbr>効率を<wbr>重視する<wbr>INTJには、<wbr>オフィス街に<wbr>近く<wbr>静かに<wbr>暮らせる<wbr>本町、<wbr>または<wbr>碁盤目状で<wbr>生活動線が<wbr>整理された<wbr>江坂が<wbr>好相性。</p><a class="lk" href="#intj">INTJの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="intp" hidden><p class="nm">INTP(論理学者)に<wbr>おすすめ</p><p class="big">中崎町・谷町六丁目</p><p class="rt">家賃目安 5.5〜7万円<small>(1R〜1K)</small></p><p class="tx">マイペースに<wbr>知的好奇心を<wbr>満たしたい<wbr>INTPには、<wbr>古書店や<wbr>カフェが<wbr>点在する<wbr>中崎町、<wbr>落ち着いた<wbr>文化の<wbr>香りが<wbr>ある<wbr>谷町六丁目(から<wbr>ほり)を。</p><a class="lk" href="#intp">INTPの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="entj" hidden><p class="nm">ENTJ(指揮官)に<wbr>おすすめ</p><p class="big">梅田周辺・福島</p><p class="rt">家賃目安 6〜8.5万円<small>(1R〜1K)</small></p><p class="tx">キャリア最優先の<wbr>ENTJは、<wbr>大阪の<wbr>中枢・梅田エリアか、<wbr>その<wbr>隣で<wbr>飲食・利便の<wbr>バランスが<wbr>良い<wbr>福島へ。</p><a class="lk" href="#entj">ENTJの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="entp" hidden><p class="nm">ENTP(討論者)に<wbr>おすすめ</p><p class="big">天満・福島</p><p class="rt">家賃目安 5.5〜7.5万円<small>(1R〜1K)</small></p><p class="tx">刺激と<wbr>出会いが<wbr>エネルギー源の<wbr>ENTPには、<wbr>日本一長い<wbr>天神橋筋商店街と<wbr>飲み屋文化の<wbr>天満が<wbr>ぴったり。</p><a class="lk" href="#entp">ENTPの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="infj" hidden><p class="nm">INFJ(提唱者)に<wbr>おすすめ</p><p class="big">緑地公園・玉造</p><p class="rt">家賃目安 5〜6.5万円<small>(1R〜1K)</small></p><p class="tx">静けさと<wbr>意味の<wbr>ある<wbr>暮らしを<wbr>求める<wbr>INFJには、<wbr>服部緑地の<wbr>自然が<wbr>身近な<wbr>緑地公園、<wbr>下町の<wbr>温かさが<wbr>残る<wbr>玉造を。</p><a class="lk" href="#infj">INFJの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="infp" hidden><p class="nm">INFP(仲介者)に<wbr>おすすめ</p><p class="big">中崎町・昭和町</p><p class="rt">家賃目安 4.5〜7万円<small>(1R〜1K)</small></p><p class="tx">自分の<wbr>世界観を<wbr>大切に<wbr>する<wbr>INFPには、<wbr>レトロな<wbr>長屋カフェの<wbr>中崎町、<wbr>桃ヶ池公園と<wbr>古民家リノベの<wbr>街・昭和町が<wbr>好相性。</p><a class="lk" href="#infp">INFPの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="enfj" hidden><p class="nm">ENFJ(主人公)に<wbr>おすすめ</p><p class="big">天王寺・上本町</p><p class="rt">家賃目安 5.5〜7万円<small>(1R〜1K)</small></p><p class="tx">人との<wbr>つながりを<wbr>育てたい<wbr>ENFJには、<wbr>商業・公園・<wbr>学びが<wbr>揃う<wbr>天王寺、<wbr>文教エリアの<wbr>上本町を。</p><a class="lk" href="#enfj">ENFJの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="enfp" hidden><p class="nm">ENFP(広報運動家)に<wbr>おすすめ</p><p class="big">堀江・中崎町</p><p class="rt">家賃目安 5.5〜8万円<small>(1R〜1K)</small></p><p class="tx">好奇心の<wbr>ままに<wbr>街を<wbr>楽しみたい<wbr>ENFPには、<wbr>カフェ・古着・雑貨が<wbr>集まる<wbr>堀江エリアが<wbr>王道。</p><a class="lk" href="#enfp">ENFPの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="istj" hidden><p class="nm">ISTJ(管理者)に<wbr>おすすめ</p><p class="big">江坂・弁天町</p><p class="rt">家賃目安 5.5〜7.5万円<small>(1R〜1K)</small></p><p class="tx">規則正しい<wbr>生活を<wbr>好む<wbr>ISTJには、<wbr>生活インフラが<wbr>計画的に<wbr>揃う<wbr>江坂、<wbr>再開発で<wbr>スーパー・<wbr>商業が<wbr>充実した<wbr>弁天町を。</p><a class="lk" href="#istj">ISTJの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="isfj" hidden><p class="nm">ISFJ(擁護者)に<wbr>おすすめ</p><p class="big">都島・玉造</p><p class="rt">家賃目安 5〜6.5万円<small>(1R〜1K)</small></p><p class="tx">安心感と<wbr>穏やかさを<wbr>重視する<wbr>ISFJには、<wbr>病院・スーパーが<wbr>揃い<wbr>落ち着いた<wbr>住環境の<wbr>都島が<wbr>おすすめ。</p><a class="lk" href="#isfj">ISFJの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="estj" hidden><p class="nm">ESTJ(幹部)に<wbr>おすすめ</p><p class="big">本町・京橋</p><p class="rt">家賃目安 5〜8万円<small>(1R〜1K)</small></p><p class="tx">実務的で<wbr>時間に<wbr>厳しい<wbr>ESTJには、<wbr>ビジネス直結の<wbr>本町、<wbr>京阪・JR・地下鉄が<wbr>交差する<wbr>ターミナル京橋を。</p><a class="lk" href="#estj">ESTJの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="esfj" hidden><p class="nm">ESFJ(領事)に<wbr>おすすめ</p><p class="big">天王寺・南森町</p><p class="rt">家賃目安 5.5〜7万円<small>(1R〜1K)</small></p><p class="tx">人付き合いと<wbr>利便性の<wbr>両立なら、<wbr>商業集積の<wbr>天王寺、<wbr>梅田徒歩圏で<wbr>商店街も<wbr>ある<wbr>南森町。</p><a class="lk" href="#esfj">ESFJの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="istp" hidden><p class="nm">ISTP(巨匠)に<wbr>おすすめ</p><p class="big">寺田町・弁天町</p><p class="rt">家賃目安 5.5〜6.5万円<small>(1R〜1K)</small></p><p class="tx">自分の<wbr>趣味に<wbr>没頭したい<wbr>ISTPには、<wbr>家賃を<wbr>抑えて<wbr>広めの<wbr>部屋を<wbr>狙える<wbr>寺田町が<wbr>狙い目。</p><a class="lk" href="#istp">ISTPの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="isfp" hidden><p class="nm">ISFP(冒険家)に<wbr>おすすめ</p><p class="big">昭和町・中崎町</p><p class="rt">家賃目安 4.5〜7万円<small>(1R〜1K)</small></p><p class="tx">感性で<wbr>暮らしを<wbr>選ぶ<wbr>ISFPには、<wbr>緑と<wbr>古民家カフェの<wbr>昭和町を。</p><a class="lk" href="#isfp">ISFPの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="estp" hidden><p class="nm">ESTP(起業家)に<wbr>おすすめ</p><p class="big">心斎橋周辺・京橋</p><p class="rt">家賃目安 5〜8.5万円<small>(1R〜1K)</small></p><p class="tx">行動力の<wbr>塊の<wbr>ESTPには、<wbr>遊びも<wbr>仕事も<wbr>全部<wbr>近い<wbr>心斎橋周辺、<wbr>飲みの<wbr>聖地・京橋を。</p><a class="lk" href="#estp">ESTPの<wbr>解説を<wbr>読む ↓</a></div>
+          <div class="ri" data-dest="esfp" hidden><p class="nm">ESFP(エンターテイナー)に<wbr>おすすめ</p><p class="big">難波周辺・福島</p><p class="rt">家賃目安 6〜8万円<small>(1R〜1K)</small></p><p class="tx">いつも<wbr>人の<wbr>輪の<wbr>中心に<wbr>いたい<wbr>ESFPには、<wbr>ミナミの<wbr>中心・難波、<wbr>グルメ激戦区の<wbr>福島を。</p><a class="lk" href="#esfp">ESFPの<wbr>解説を<wbr>読む ↓</a></div>
         </div>
-        <p class="fr-nojs">下の早見表で、あなたのタイプの街と家賃の目安を見られます。</p>
+        <p class="fr-nojs">下の<wbr>早見表で、<wbr>あなたの<wbr>タイプの<wbr>街と<wbr>家賃の<wbr>目安を<wbr>見られます。</p>
         <p class="fr-more"><a href="#hayami">16タイプの早見表へ ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="早見表①(2枚目/5枚)">
@@ -465,9 +478,9 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
         <p class="fr-more"><a href="#hayami">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="街別(4枚目/5枚)">
-        <p class="fr-h">複数のタイプに、おすすめの街</p>
+        <p class="fr-h">複数の<wbr>タイプに、<wbr>おすすめの街</p>
         <table class="fr-t kv tt"><colgroup><col style="width:22%"><col style="width:46%"><col style="width:32%"></colgroup>
-          <thead><tr><th class="l">街</th><th class="l">おすすめのタイプ</th><th class="r">家賃目安</th></tr></thead>
+          <thead><tr><th class="l">街</th><th class="l">おすすめの<wbr>タイプ</th><th class="r">家賃目安</th></tr></thead>
           <tbody>
           <tr><td class="k">中崎町</td><td class="sw">INTP・INFP・ENFP・ISFP</td><td class="v2">5.5〜7万円</td></tr>
           <tr><td class="k">福島</td><td class="sw">ENTJ・ENTP・ESFP</td><td class="v2">6〜7.5万円</td></tr>
@@ -482,13 +495,13 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
         <p class="fr-more"><a href="#hayami">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="よくある質問(5枚目/5枚)">
-        <p class="fr-h">よくある質問</p>
+        <p class="fr-h">よく<wbr>ある<wbr>質問</p>
         <dl class="fr-qa">
-          <div><dt>MBTIだけで住む街を決めて大丈夫?</dt><dd>MBTIは「暮らしの好み」を整理するヒント。通勤時間・家賃・治安を合わせて判断するのがおすすめです</dd></div>
-          <div><dt>家賃を抑えたい場合はどうすれば?</dt><dd>敷金礼金なし物件のご提案や、初期費用の分割払い・クレジットカード払いに対応しています</dd></div>
-          <div><dt>大阪に土地勘がなくても相談できますか?</dt><dd>はい。LINEで来店不要のオンライン相談ができます</dd></div>
+          <div><dt>MBTIだけで<wbr>住む<wbr>街を<wbr>決めて<wbr>大丈夫?</dt><dd>MBTIは<wbr>「暮らしの<wbr>好み」を<wbr>整理する<wbr>ヒント。<wbr>通勤時間・家賃・治安を<wbr>合わせて<wbr>判断するのが<wbr>おすすめです</dd></div>
+          <div><dt>家賃を<wbr>抑えたい<wbr>場合は<wbr>どうすれば?</dt><dd>敷金礼金なし物件の<wbr>ご提案や、<wbr>初期費用の<wbr>分割払い・クレジットカード払いに<wbr>対応しています</dd></div>
+          <div><dt>大阪に<wbr>土地勘が<wbr>なくても<wbr>相談できますか?</dt><dd>はい。<wbr>LINEで<wbr>来店不要の<wbr>オンライン相談が<wbr>できます</dd></div>
         </dl>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>タイプ診断はあくまで入口。<span class="ib">最後は内見で「しっくりくるか」を!</span></p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>タイプ診断は<wbr>あくまで<wbr>入口。<span class="ib">最後は<wbr>内見で<wbr>「しっくりくるか」を!</span></p></div>
         <p class="fr-more"><a href="#faq">くわしく読む ↓</a></p>
       </div>
       </div>
@@ -501,11 +514,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う街を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる街は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う<wbr>街を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>街は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談する</a></div>
     </div>
@@ -524,22 +537,22 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <h2>分析家タイプ(INTJ・INTP・ENTJ・ENTP)</h2>
 
-    <h3 id="intj"><span class="type">INTJ(建築家)</span>におすすめ:本町・江坂</h3>
+    <h3 id="intj"><span class="type">INTJ(建築家)</span>に<wbr>おすすめ:本町・江坂</h3>
     <img class="type-card" src="../img/types/INTJ.png" alt="INTJタイプのキャラクターカード" loading="lazy">
     <p>一人の時間と効率を重視するINTJには、オフィス街に近く静かに暮らせる<strong>本町</strong>、または碁盤目状で生活動線が整理された<strong>江坂</strong>が好相性。通勤時間を最小化でき、休日は静かに過ごせます。</p>
     <p class="rent"><a href="honmachi-hitorigurashi.html">本町</a>:家賃目安 <b>6.5〜8万円</b>/御堂筋線・中央線 <a href="esaka-hitorigurashi.html">江坂</a>:家賃目安 <b>6〜7.5万円</b>/御堂筋線始発圏で座って通勤も</p>
 
-    <h3 id="intp"><span class="type">INTP(論理学者)</span>におすすめ:中崎町・谷町六丁目</h3>
+    <h3 id="intp"><span class="type">INTP(論理学者)</span>に<wbr>おすすめ:中崎町・谷町六丁目</h3>
     <img class="type-card" src="../img/types/INTP.png" alt="INTPタイプのキャラクターカード" loading="lazy">
     <p>マイペースに知的好奇心を満たしたいINTPには、古書店やカフェが点在する<strong>中崎町</strong>、落ち着いた文化の香りがある<strong>谷町六丁目(からほり)</strong>を。梅田・天王寺に近いのに喧騒から一歩引ける立地です。</p>
     <p class="rent"><a href="minamimorimachi-hitorigurashi.html">中崎町</a>:家賃目安 <b>5.5〜7万円</b>/梅田徒歩圏 <a href="tamatsukuri-hitorigurashi.html">谷町六丁目</a>:家賃目安 <b>5.5〜7万円</b>/谷町線・長堀鶴見緑地線</p>
 
-    <h3 id="entj"><span class="type">ENTJ(指揮官)</span>におすすめ:梅田周辺・福島</h3>
+    <h3 id="entj"><span class="type">ENTJ(指揮官)</span>に<wbr>おすすめ:梅田周辺・福島</h3>
     <img class="type-card" src="../img/types/ENTJ.png" alt="ENTJタイプのキャラクターカード" loading="lazy">
     <p>キャリア最優先のENTJは、大阪の中枢・<strong>梅田エリア</strong>か、その隣で飲食・利便のバランスが良い<strong>福島</strong>へ。移動時間ゼロに近い暮らしが仕事の推進力になります。</p>
     <p class="rent"><a href="kaisoku-tomaranai-eki.html">梅田周辺</a>:家賃目安 <b>6.5〜8.5万円</b> <a href="osaka-fukushima-hitorigurashi.html">福島</a>:家賃目安 <b>6〜7.5万円</b>/環状線・東西線</p>
 
-    <h3 id="entp"><span class="type">ENTP(討論者)</span>におすすめ:天満・福島</h3>
+    <h3 id="entp"><span class="type">ENTP(討論者)</span>に<wbr>おすすめ:天満・福島</h3>
     <img class="type-card" src="../img/types/ENTP.png" alt="ENTPタイプのキャラクターカード" loading="lazy">
     <p>刺激と出会いがエネルギー源のENTPには、日本一長い天神橋筋商店街と飲み屋文化の<strong>天満</strong>がぴったり。人との偶然の交流が日常にあります。</p>
     <p class="rent"><a href="minamimorimachi-hitorigurashi.html">天満</a>:家賃目安 <b>5.5〜7万円</b>/環状線・堺筋線</p>
@@ -547,22 +560,22 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <div class="detour">🐾 <b>寄り道</b><a href="mbti-hitorigurashi.html">一人暮らしに向いているMBTIは?</a><span>自分のタイプは、そもそも一人暮らし向き?16タイプの「つまずきポイント」</span></div>
     <h2>外交官タイプ(INFJ・INFP・ENFJ・ENFP)</h2>
 
-    <h3 id="infj"><span class="type">INFJ(提唱者)</span>におすすめ:緑地公園・玉造</h3>
+    <h3 id="infj"><span class="type">INFJ(提唱者)</span>に<wbr>おすすめ:緑地公園・玉造</h3>
     <img class="type-card" src="../img/types/INFJ.png" alt="INFJタイプのキャラクターカード" loading="lazy">
     <p>静けさと意味のある暮らしを求めるINFJには、服部緑地の自然が身近な<strong>緑地公園</strong>、下町の温かさが残る<strong>玉造</strong>を。心が消耗しにくい環境です。</p>
     <p class="rent"><a href="esaka-hitorigurashi.html">緑地公園</a>:家賃目安 <b>5.5〜6.5万円</b>/御堂筋線 <a href="tamatsukuri-hitorigurashi.html">玉造</a>:家賃目安 <b>5〜6.5万円</b>/環状線・長堀鶴見緑地線</p>
 
-    <h3 id="infp"><span class="type">INFP(仲介者)</span>におすすめ:中崎町・昭和町</h3>
+    <h3 id="infp"><span class="type">INFP(仲介者)</span>に<wbr>おすすめ:中崎町・昭和町</h3>
     <img class="type-card" src="../img/types/INFP.png" alt="INFPタイプのキャラクターカード" loading="lazy">
     <p>自分の世界観を大切にするINFPには、レトロな長屋カフェの<strong>中崎町</strong>、桃ヶ池公園と古民家リノベの街・<strong>昭和町</strong>が好相性。「好き」に囲まれて暮らせます。</p>
     <p class="rent"><a href="tennoji-hitorigurashi.html">昭和町</a>:家賃目安 <b>4.5〜6万円</b>/御堂筋線</p>
 
-    <h3 id="enfj"><span class="type">ENFJ(主人公)</span>におすすめ:天王寺・上本町</h3>
+    <h3 id="enfj"><span class="type">ENFJ(主人公)</span>に<wbr>おすすめ:天王寺・上本町</h3>
     <img class="type-card" src="../img/types/ENFJ.png" alt="ENFJタイプのキャラクターカード" loading="lazy">
     <p>人とのつながりを育てたいENFJには、商業・公園・学びが揃う<strong>天王寺</strong>、文教エリアの<strong>上本町</strong>を。コミュニティ活動にもアクセスしやすい立地です。</p>
     <p class="rent"><a href="tennoji-hitorigurashi.html">天王寺</a>:家賃目安 <b>5.5〜7万円</b>/環状線・御堂筋線ほか <a href="tennoji-hitorigurashi.html">上本町</a>:家賃目安 <b>5.5〜7万円</b>/近鉄線・谷町九丁目至近</p>
 
-    <h3 id="enfp"><span class="type">ENFP(広報運動家)</span>におすすめ:堀江・中崎町</h3>
+    <h3 id="enfp"><span class="type">ENFP(広報運動家)</span>に<wbr>おすすめ:堀江・中崎町</h3>
     <img class="type-card" src="../img/types/ENFP.png" alt="ENFPタイプのキャラクターカード" loading="lazy">
     <p>好奇心のままに街を楽しみたいENFPには、カフェ・古着・雑貨が集まる<strong>堀江</strong>エリアが王道。トレンドの中心で毎日が楽しくなります。</p>
     <p class="rent"><a href="awaza-hitorigurashi.html">堀江・南堀江</a>:家賃目安 <b>6.5〜8万円</b>/四ツ橋・心斎橋徒歩圏</p>
@@ -577,44 +590,44 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <h2>番人タイプ(ISTJ・ISFJ・ESTJ・ESFJ)</h2>
 
-    <h3 id="istj"><span class="type">ISTJ(管理者)</span>におすすめ:江坂・弁天町</h3>
+    <h3 id="istj"><span class="type">ISTJ(管理者)</span>に<wbr>おすすめ:江坂・弁天町</h3>
     <img class="type-card" src="../img/types/ISTJ.png" alt="ISTJタイプのキャラクターカード" loading="lazy">
     <p>規則正しい生活を好むISTJには、生活インフラが計画的に揃う<strong>江坂</strong>、再開発でスーパー・商業が充実した<strong>弁天町</strong>を。「淡々と整う暮らし」が実現します。</p>
     <p class="rent"><a href="honmachi-hitorigurashi.html">弁天町</a>:家賃目安 <b>5.5〜6.5万円</b>/環状線・中央線</p>
 
-    <h3 id="isfj"><span class="type">ISFJ(擁護者)</span>におすすめ:都島・玉造</h3>
+    <h3 id="isfj"><span class="type">ISFJ(擁護者)</span>に<wbr>おすすめ:都島・玉造</h3>
     <img class="type-card" src="../img/types/ISFJ.png" alt="ISFJタイプのキャラクターカード" loading="lazy">
     <p>安心感と穏やかさを重視するISFJには、病院・スーパーが揃い落ち着いた住環境の<strong>都島</strong>がおすすめ。ファミリーも多く穏やかな街です。</p>
     <p class="rent"><a href="miyakojima-hitorigurashi.html">都島</a>:家賃目安 <b>5.5〜6.5万円</b>/谷町線</p>
 
-    <h3 id="estj"><span class="type">ESTJ(幹部)</span>におすすめ:本町・京橋</h3>
+    <h3 id="estj"><span class="type">ESTJ(幹部)</span>に<wbr>おすすめ:本町・京橋</h3>
     <img class="type-card" src="../img/types/ESTJ.png" alt="ESTJタイプのキャラクターカード" loading="lazy">
     <p>実務的で時間に厳しいESTJには、ビジネス直結の<strong>本町</strong>、京阪・JR・地下鉄が交差するターミナル<strong>京橋</strong>を。通勤効率が最大化できます。</p>
     <p class="rent"><a href="kyobashi-hitorigurashi.html">京橋</a>:家賃目安 <b>5〜6.5万円</b>/複数路線</p>
 
-    <h3 id="esfj"><span class="type">ESFJ(領事)</span>におすすめ:天王寺・南森町</h3>
+    <h3 id="esfj"><span class="type">ESFJ(領事)</span>に<wbr>おすすめ:天王寺・南森町</h3>
     <img class="type-card" src="../img/types/ESFJ.png" alt="ESFJタイプのキャラクターカード" loading="lazy">
     <p>人付き合いと利便性の両立なら、商業集積の<strong>天王寺</strong>、梅田徒歩圏で商店街もある<strong>南森町</strong>。友人を呼びやすい立地です。</p>
     <p class="rent"><a href="minamimorimachi-hitorigurashi.html">南森町</a>:家賃目安 <b>6〜7万円</b>/谷町線・堺筋線・JR東西線</p>
 
     <h2>探検家タイプ(ISTP・ISFP・ESTP・ESFP)</h2>
 
-    <h3 id="istp"><span class="type">ISTP(巨匠)</span>におすすめ:寺田町・弁天町</h3>
+    <h3 id="istp"><span class="type">ISTP(巨匠)</span>に<wbr>おすすめ:寺田町・弁天町</h3>
     <img class="type-card" src="../img/types/ISTP.png" alt="ISTPタイプのキャラクターカード" loading="lazy">
     <p>自分の趣味に没頭したいISTPには、家賃を抑えて広めの部屋を狙える<strong>寺田町</strong>が狙い目。浮いた予算を趣味に回せます。</p>
     <p class="rent"><a href="tennoji-hitorigurashi.html">寺田町</a>:家賃目安 <b>5.5〜6.5万円</b>/環状線</p>
 
-    <h3 id="isfp"><span class="type">ISFP(冒険家)</span>におすすめ:昭和町・中崎町</h3>
+    <h3 id="isfp"><span class="type">ISFP(冒険家)</span>に<wbr>おすすめ:昭和町・中崎町</h3>
     <img class="type-card" src="../img/types/ISFP.png" alt="ISFPタイプのキャラクターカード" loading="lazy">
     <p>感性で暮らしを選ぶISFPには、緑と古民家カフェの<strong>昭和町</strong>を。写真映えする日常が手に入ります。</p>
     <p class="rent"><a href="tennoji-hitorigurashi.html">昭和町</a>:家賃目安 <b>4.5〜6万円</b>/御堂筋線</p>
 
-    <h3 id="estp"><span class="type">ESTP(起業家)</span>におすすめ:心斎橋周辺・京橋</h3>
+    <h3 id="estp"><span class="type">ESTP(起業家)</span>に<wbr>おすすめ:心斎橋周辺・京橋</h3>
     <img class="type-card" src="../img/types/ESTP.png" alt="ESTPタイプのキャラクターカード" loading="lazy">
     <p>行動力の塊のESTPには、遊びも仕事も全部近い<strong>心斎橋周辺</strong>、飲みの聖地・<strong>京橋</strong>を。フットワークがそのまま活きる街です。</p>
     <p class="rent"><a href="honmachi-hitorigurashi.html">心斎橋周辺</a>:家賃目安 <b>6.5〜8.5万円</b></p>
 
-    <h3 id="esfp"><span class="type">ESFP(エンターテイナー)</span>におすすめ:難波周辺・福島</h3>
+    <h3 id="esfp"><span class="type">ESFP(エンターテイナー)</span>に<wbr>おすすめ:難波周辺・福島</h3>
     <img class="type-card" src="../img/types/ESFP.png" alt="ESFPタイプのキャラクターカード" loading="lazy">
     <p>いつも人の輪の中心にいたいESFPには、ミナミの中心・<strong>難波</strong>、グルメ激戦区の<strong>福島</strong>を。毎晩が楽しいエリアです。</p>
     <p class="rent"><a href="josei-eki-ranking-namba.html">難波周辺</a>:家賃目安 <b>6〜8万円</b></p>
@@ -650,7 +663,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <p class="say">タイプ診断はあくまで入口。最後は内見で「しっくりくるか」を確かめるのがいちばんです!</p>
     </div>
     <div class="detour">🐾 <b>寄り道</b><a href="osaka-hitorigurashi-guide.html">大阪で一人暮らしするなら、どこに住む?(20本の案内)</a><span>街のイメージより先に「通勤先」から決める3ステップ</span></div>
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <details>
       <summary>MBTIだけで住む街を決めて大丈夫?</summary>
       <div class="a">MBTIは「暮らしの好み」を整理するヒントです。実際には通勤時間・家賃・治安を合わせて判断するのがおすすめで、当店の無料診断ではその3つを掛け合わせてご提案しています。</div>
@@ -665,11 +678,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </details>
 
     <div class="cta-band tools2">
-      <p class="t">まずは3分の無料診断から</p>
-      <p class="s">あなたのMBTI×通勤先×予算で、ぴったりのエリアを絞り込めます。</p>
+      <p class="t">まずは3分の<wbr>無料診断から</p>
+      <p class="s">あなたの<wbr>MBTI×通勤先×予算で、<wbr>ぴったりの<wbr>エリアを<wbr>絞り込めます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談する</a></div>
     </div>

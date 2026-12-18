@@ -368,6 +368,15 @@ table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-g
 table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 }
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tslim,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -386,7 +395,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 布施で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">布施で一人暮らし</span><span class="fr-sub"><span class="kp">家賃5.5万円、</span><span class="kp">近鉄でなんば12分・奈良線と大阪線の分岐駅。東大阪市は7.5件/1万人、近大生は八戸ノ里・長瀬で4万円台</span></span></h1>
+    <h1><span class="kp">布施で<wbr>一人暮らし</span><span class="fr-sub"><span class="kp">家賃5.5万円、</span><span class="kp"><wbr>近鉄で<wbr>なんば12分・奈良線と<wbr>大阪線の<wbr>分岐駅。<wbr>東大阪市は<wbr>7.5件/1万人、<wbr>近大生は<wbr>八戸ノ里・長瀬で<wbr>4万円台</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -394,65 +403,65 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>近鉄の準急で、なんば12分・鶴橋4分</b><span class="t">1K/1DKの相場は5.5万円。なんば(6.3万)より8,000円安い</span></span></li>
-          <li><span class="n">2</span><span><b>奈良線と大阪線が分かれる駅</b><span class="t">どちらの線も、1〜2駅で4万円台に入る</span></span></li>
-          <li><span class="n">3</span><span><b>東大阪市は、街頭トラブルが少ない側</b><span class="t">人口1万人あたり7.5件(大阪市の平均は11.6件)</span></span></li>
+          <li><span class="n">1</span><span><b>近鉄の<wbr>準急で、<wbr>なんば12分・鶴橋4分</b><span class="t">1K/1DKの<wbr>相場は<wbr>5.5万円。<wbr>なんば<wbr>(6.3万)より<wbr>8,000円安い</span></span></li>
+          <li><span class="n">2</span><span><b>奈良線と<wbr>大阪線が<wbr>分かれる駅</b><span class="t">どちらの<wbr>線も、<wbr>1〜2駅で<wbr>4万円台に<wbr>入る</span></span></li>
+          <li><span class="n">3</span><span><b>東大阪市は、<wbr>街頭トラブルが<wbr>少ない側</b><span class="t">人口1万人あたり7.5件(大阪市の<wbr>平均は<wbr>11.6件)</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の<wbr>上限を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.0">4.0万</button><button type="button" class="fr-chip" data-dest="4.5">4.5万</button><button type="button" class="fr-chip" data-dest="5.0">5.0万</button><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button></div>
-        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#shikumi">相場を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
-        <p class="fr-h">布施のどこに住む?</p>
+        <p class="fr-h">布施の<wbr>どこに<wbr>住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="布施駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.5632!3d34.664!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B8%83%E6%96%BD%E9%A7%85%20%E6%9D%B1%E5%A4%A7%E9%98%AA%E5%B8%82" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B8%83%E6%96%BD%E9%A7%85%20%E6%9D%B1%E5%A4%A7%E9%98%AA%E5%B8%82" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>布施の駅前〜商店街</b><span class="t">2線が使える分岐駅の中心</span></span></li>
-          <li><span class="n">2</span><span><b>奈良線で1〜2駅</b><span class="t">河内永和・河内小阪・八戸ノ里(4.5〜4.8万)</span></span></li>
-          <li><span class="n">3</span><span><b>大阪線で1〜2駅</b><span class="t">俊徳道・長瀬・久宝寺口(4.2〜4.7万)</span></span></li>
+          <li><span class="n">1</span><span><b>布施の<wbr>駅前〜商店街</b><span class="t">2線が<wbr>使える<wbr>分岐駅の<wbr>中心</span></span></li>
+          <li><span class="n">2</span><span><b>奈良線で<wbr>1〜2駅</b><span class="t">河内永和・河内小阪・<wbr>八戸ノ里(4.5〜4.8万)</span></span></li>
+          <li><span class="n">3</span><span><b>大阪線で<wbr>1〜2駅</b><span class="t">俊徳道・長瀬・久宝寺口(4.2〜4.7万)</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>奈良線で帰るか、大阪線で帰るかで、住む側が決まります!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>奈良線で<wbr>帰るか、<wbr>大阪線で<wbr>帰るかで、<wbr>住む<wbr>側が<wbr>決まります!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
-        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <p class="fr-h">家賃の<wbr>上限で<wbr>選ぶ<wbr>(+5,000円まで)</p>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.0" aria-pressed="false">4.0万</button><button type="button" class="fr-chip" data-dest="4.5" aria-pressed="false">4.5万</button><button type="button" class="fr-chip" data-dest="5.0" aria-pressed="true">5.0万</button><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="false">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="false">6.0万</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th>なんばへ</th></tr></thead>
           <tbody data-dest="4.0" hidden><tr><td class="nm"><b>1. 長瀬</b></td><td class="y">4.2万<span class="up">+2千円</span></td><td class="to lg"><span>なんば16分・鶴橋8分</span></td></tr><tr><td class="nm"><b>2. 河内小阪</b></td><td class="y">4.5万<span class="up">+5千円</span></td><td class="to lg"><span>なんば16分・鶴橋8分</span></td></tr><tr><td class="nm"><b>3. 八戸ノ里</b></td><td class="y">4.5万<span class="up">+5千円</span></td><td class="to lg"><span>なんば17分・鶴橋9分</span></td></tr><tr><td class="nm"><b>4. 若江岩田</b></td><td class="y">4.1万<span class="up">+1千円</span></td><td class="to lg"><span>なんば20分・鶴橋12分</span></td></tr></tbody><tbody data-dest="4.5" hidden><tr><td class="nm"><b>1. 俊徳道</b></td><td class="y">4.7万<span class="up">+2千円</span></td><td class="to lg"><span>なんば14分・鶴橋6分</span></td></tr><tr><td class="nm"><b>2. 河内永和</b></td><td class="y">4.8万<span class="up">+3千円</span></td><td class="to lg"><span>なんば14分・鶴橋6分</span></td></tr><tr><td class="nm"><b>3. 長瀬</b></td><td class="y">4.2万</td><td class="to lg"><span>なんば16分・鶴橋8分</span></td></tr><tr><td class="nm"><b>4. 河内小阪</b></td><td class="y">4.5万</td><td class="to lg"><span>なんば16分・鶴橋8分</span></td></tr><tr><td class="nm"><b>5. 八戸ノ里</b></td><td class="y">4.5万</td><td class="to lg"><span>なんば17分・鶴橋9分</span></td></tr></tbody><tbody data-dest="5.0"><tr class="own"><td class="nm"><b>1. 布施</b></td><td class="y">5.5万<span class="up">+5千円</span></td><td class="to lg"><span>なんば12分・鶴橋4分</span></td></tr><tr><td class="nm"><b>2. 俊徳道</b></td><td class="y">4.7万</td><td class="to lg"><span>なんば14分・鶴橋6分</span></td></tr><tr><td class="nm"><b>3. 河内永和</b></td><td class="y">4.8万</td><td class="to lg"><span>なんば14分・鶴橋6分</span></td></tr><tr><td class="nm"><b>4. 長瀬</b></td><td class="y">4.2万</td><td class="to lg"><span>なんば16分・鶴橋8分</span></td></tr><tr><td class="nm"><b>5. 河内小阪</b></td><td class="y">4.5万</td><td class="to lg"><span>なんば16分・鶴橋8分</span></td></tr></tbody><tbody data-dest="5.5" hidden><tr><td class="nm lg"><b>1. 今里(近鉄)</b></td><td class="y">5.7万<span class="up">+2千円</span></td><td class="to lg"><span>なんば10分・鶴橋2分</span></td></tr><tr class="own"><td class="nm"><b>2. 布施</b></td><td class="y">5.5万</td><td class="to lg"><span>なんば12分・鶴橋4分</span></td></tr><tr><td class="nm"><b>3. 俊徳道</b></td><td class="y">4.7万</td><td class="to lg"><span>なんば14分・鶴橋6分</span></td></tr><tr><td class="nm"><b>4. 河内永和</b></td><td class="y">4.8万</td><td class="to lg"><span>なんば14分・鶴橋6分</span></td></tr><tr><td class="nm"><b>5. 長瀬</b></td><td class="y">4.2万</td><td class="to lg"><span>なんば16分・鶴橋8分</span></td></tr></tbody><tbody data-dest="6.0" hidden><tr><td class="nm lg"><b>1. 大阪上本町</b></td><td class="y">6.2万<span class="up">+2千円</span></td><td class="to">なんば4分</td></tr><tr><td class="nm"><b>2. 鶴橋</b></td><td class="y">6.1万<span class="up">+1千円</span></td><td class="to lg"><span>なんば8分・鶴橋の駅</span></td></tr><tr><td class="nm lg"><b>3. 今里(近鉄)</b></td><td class="y">5.7万</td><td class="to lg"><span>なんば10分・鶴橋2分</span></td></tr><tr class="own"><td class="nm"><b>4. 布施</b></td><td class="y">5.5万</td><td class="to lg"><span>なんば12分・鶴橋4分</span></td></tr><tr><td class="nm"><b>5. 俊徳道</b></td><td class="y">4.7万</td><td class="to lg"><span>なんば14分・鶴橋6分</span></td></tr></tbody>
         </table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="4.0" hidden>住める駅は4駅です!</span><span data-dest="4.5" hidden>住める駅は7駅。近い順に、まず5駅です!</span><span data-dest="5.0">住める駅は8駅。近い順に、まず5駅です!</span><span data-dest="5.5" hidden>住める駅は10駅。近い順に、まず5駅です!</span><span data-dest="6.0" hidden>住める駅は12駅。近い順に、まず5駅です!</span></p></div>
-        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="4.0" hidden>住める<wbr>駅は<wbr>4駅です!</span><span data-dest="4.5" hidden>住める<wbr>駅は<wbr>7駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="5.0">住める<wbr>駅は<wbr>8駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="5.5" hidden>住める<wbr>駅は<wbr>10駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.0" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
-        <p class="fr-h">女性の一人暮らしと、布施の治安</p>
+        <p class="fr-h">女性の<wbr>一人暮らしと、<wbr>布施の<wbr>治安</p>
         <div class="fr-tiles n3">
-          <div class="fr-tile"><span class="k">東大阪市(布施)</span><span class="v">7.5<small>件</small></span><span class="d">大阪市の平均より少ない</span></div>
+          <div class="fr-tile"><span class="k">東大阪市(布施)</span><span class="v">7.5<small>件</small></span><span class="d">大阪市の<wbr>平均より<wbr>少ない</span></div>
           <div class="fr-tile"><span class="k">生野区(鶴橋)</span><span class="v">7.2<small>件</small></span><span class="d">大阪側の隣</span></div>
-          <div class="fr-tile"><span class="k">24区の平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
+          <div class="fr-tile"><span class="k">24区の<wbr>平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
         </div>
-        <p class="fr-foot">奈良線・大阪線のどちらへ進んでも、同じ東大阪市の7.5件です</p>
-        <p class="fr-cap">街頭トラブル=府警2025年の6種を、人口1万人あたりに直した数</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>工場の脇の暗い道は、帰り道にしないようにしましょう!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">奈良線・大阪線の<wbr>どちらへ<wbr>進んでも、<wbr>同じ<wbr>東大阪市の<wbr>7.5件です</p>
+        <p class="fr-cap">街頭トラブル=府警2025年の<wbr>6種を、<wbr>人口1万人あたりに<wbr>直した数</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>工場の<wbr>脇の<wbr>暗い道は、<wbr>帰り道にしないようにしましょう!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>「奈良線か、大阪線か」を先に決める</b><span class="t">奈良線なら駅の北東側、大阪線なら南東側</span></span></li>
-          <li><span class="n">2</span><span><b>5.5万円は手取り16万円から射程</b><span class="t">4万円台なら、1駅先へ</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">商店街を抜けた先を歩く</span></span></li>
+          <li><span class="n">1</span><span><b>「奈良線か、<wbr>大阪線か」を<wbr>先に<wbr>決める</b><span class="t">奈良線なら<wbr>駅の<wbr>北東側、<wbr>大阪線なら<wbr>南東側</span></span></li>
+          <li><span class="n">2</span><span><b>5.5万円は<wbr>手取り16万円から<wbr>射程</b><span class="t">4万円台なら、<wbr>1駅先へ</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回</b><span class="t">商店街を<wbr>抜けた<wbr>先を<wbr>歩く</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>布施5.5万、1駅先はどちらの線でも4万円台!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>布施5.5万、<wbr>1駅先は<wbr>どちらの<wbr>線でも<wbr>4万円台!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -464,11 +473,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -479,15 +488,15 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">布施は「なんば12分の分岐駅」。奈良線で帰るか、大阪線で帰るかで住む側が決まります!</p>
+      <p class="say">布施は<wbr>「なんば12分の<wbr>分岐駅」。<wbr>奈良線で<wbr>帰るか、<wbr>大阪線で<wbr>帰るかで<wbr>住む側が<wbr>決まります!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計(市区町村別)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">布施は「なんば12分の分岐駅で5.5万」。</span><span class="kp">どの線で帰るかで住む側が決まる</span></h2>
+    <h2 id="shikumi"><span class="kp">布施は<wbr>「なんば12分の<wbr>分岐駅で<wbr>5.5万」。</span><span class="kp">どの<wbr>線で<wbr>帰るかで<wbr>住む側が<wbr>決まる</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。布施5.5万、1駅先はどちらの線でも4万円台!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>布施5.5万、<wbr>1駅先は<wbr>どちらの<wbr>線でも<wbr>4万円台!</p>
     </div>
     <div style="text-align:center"><svg viewBox="0 0 380 610" role="img" aria-label="布施と周辺駅の1K/1DK家賃相場の比較図。布施5.5万円、奈良線・大阪線の先は4.1〜4.8万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>布施はなんば12分の分岐駅で5.5万。1駅先はどちらも4万円台</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と布施までの目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">布施</text><text x="18" y="75" font-size="9" fill="#7A6752">準急 なんば12分</text><rect x="178" y="52" width="108" height="20" rx="7" fill="#D96820"/><text x="292" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">5.5万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">なんば(参考)</text><text x="18" y="117" font-size="9" fill="#7A6752">—</text><rect x="178" y="94" width="152" height="20" rx="7" fill="#E6D8C8"/><text x="336" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">6.3万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">鶴橋(生野区)</text><text x="18" y="159" font-size="9" fill="#7A6752">布施4分</text><rect x="178" y="136" width="141" height="20" rx="7" fill="#F0C9A6"/><text x="325" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.1万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">今里(近鉄・生野区)</text><text x="18" y="201" font-size="9" fill="#7A6752">布施2分</text><rect x="178" y="178" width="119" height="20" rx="7" fill="#F0C9A6"/><text x="303" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">5.7万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">河内永和(奈良線)</text><text x="18" y="243" font-size="9" fill="#7A6752">布施2分</text><rect x="178" y="220" width="68" height="20" rx="7" fill="#F0C9A6"/><text x="252" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">4.8万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">俊徳道(大阪線)</text><text x="18" y="285" font-size="9" fill="#7A6752">布施2分</text><rect x="178" y="262" width="63" height="20" rx="7" fill="#F0C9A6"/><text x="247" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">4.7万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">久宝寺口(八尾市)</text><text x="18" y="327" font-size="9" fill="#7A6752">布施6分</text><rect x="178" y="304" width="63" height="20" rx="7" fill="#F3D9BE"/><text x="247" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">4.7万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">河内小阪(奈良線)</text><text x="18" y="369" font-size="9" fill="#7A6752">布施4分</text><rect x="178" y="346" width="52" height="20" rx="7" fill="#F0C9A6"/><text x="236" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">4.5万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">八戸ノ里(奈良線)</text><text x="18" y="411" font-size="9" fill="#7A6752">布施5分・近大</text><rect x="178" y="388" width="52" height="20" rx="7" fill="#F0C9A6"/><text x="236" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">4.5万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">長瀬(大阪線)</text><text x="18" y="453" font-size="9" fill="#7A6752">布施4分・近大</text><rect x="178" y="430" width="35" height="20" rx="7" fill="#F0C9A6"/><text x="219" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">4.2万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">若江岩田(奈良線)</text><text x="18" y="495" font-size="9" fill="#7A6752">布施8分</text><rect x="178" y="472" width="29" height="20" rx="7" fill="#F0C9A6"/><text x="213" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">4.1万</text><line x1="18" y1="514" x2="362" y2="514" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="538" font-size="11.5" font-weight="bold" fill="#4A392C">東大阪市は7.5件/1万人。奈良線も大阪線も、一帯は同じ数字</text><text x="18" y="556" font-size="10.5" fill="#4A392C">濃いめの色=東大阪市(7.5)・生野区(7.2)の駅。八尾市は統計が手元に無い</text><text x="18" y="574" font-size="9.5" fill="#7A6752">分数は乗換なし・日中の目安(準急/普通)。快速急行・急行は布施を通過</text></svg></div>
     <p class="note">図: 布施とまわりの駅の1K/1DK相場(SUUMO沿線・2026年7月)。濃い色が布施。分数はなんば(大阪難波)まで乗換なしの目安。</p>
@@ -514,14 +523,14 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">「奈良線で帰りますか、大阪線で帰りますか」——店頭で最初に聞く一言です!</p>
+      <p class="say">「奈良線で<wbr>帰りますか、<wbr>大阪線で<wbr>帰りますか」<wbr>——店頭で<wbr>最初に<wbr>聞く<wbr>一言です!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="kyobashi-namba-eki.html">京橋・なんばまで10分で家賃が安い駅9選</a><span>近鉄の各停ゾーンの全体像はこちら</span></div>
 
-    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の上限で駅を選ぶ)</span></h2>
+    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の<wbr>上限で<wbr>駅を<wbr>選ぶ)</span></h2>
     <p>家賃の上限を押すと、その予算で住める布施まわりの駅(近鉄奈良線・大阪線・おおさか東線)が、なんばに近い順で出ます。</p>
-    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の上限が、</span><span class="ph">まだ分からない人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
+    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の<wbr>上限が、</span><span class="ph">まだ<wbr>分からない<wbr>人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で<wbr>出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
     <div class="checker">
       <div class="chips" id="chips"></div>
       <div class="count" id="cnt"></div>
@@ -530,16 +539,16 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 布施か、奈良線・大阪線の先か。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。なんば・天王寺の東側が候補に出たら、この記事の予算チェッカーで布施側も。</p>
+      <p class="t">🔎 布施か、<wbr>奈良線・大阪線の<wbr>先か。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>なんば・天王寺の<wbr>東側が<wbr>候補に<wbr>出たら、<wbr>この<wbr>記事の<wbr>予算チェッカーで<wbr>布施側も。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="eki"><span class="kp">布施のどこに住む?</span><span class="kp">3つの選び方</span></h2>
-    <h3>① 布施の駅前〜商店街:2線が使える分岐駅の中心</h3>
+    <h2 id="eki"><span class="kp">布施の<wbr>どこに<wbr>住む?</span><span class="kp">3つの<wbr>選び方</span></h2>
+    <h3>① 布施の<wbr>駅前〜商店街:2線が<wbr>使える<wbr>分岐駅の<wbr>中心</h3>
     <p class="pt">相場5.5万。駅前に商店街と商業施設。奈良線・大阪線のどちらにも乗れる。</p>
     <ul class="st-list">
       <li><b>駅前・商店街</b><span class="m">アーケードの商店街と商業施設。スーパー・総菜・飲食店が駅前で完結</span></li>
@@ -548,7 +557,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>向く人</b><span class="m">なんば・上本町・鶴橋勤務。奈良線か大阪線か決めかねている人</span></li>
     </ul>
     <p>「なんば12分で、商店街の生活」が布施の値段。奈良線か大阪線かを決めかねる人はここ。</p>
-    <h3>② 奈良線で1〜2駅:河内永和・河内小阪・八戸ノ里(4.5〜4.8万)</h3>
+    <h3>② 奈良線で<wbr>1〜2駅:河内永和・河内小阪・<wbr>八戸ノ里(4.5〜4.8万)</h3>
     <p class="pt">布施から2〜5分。近大の学生街で物価が安い。東大阪市のまま。</p>
     <ul class="st-list">
       <li><b>河内永和 4.8万(2分)</b><span class="m">おおさか東線のJR河内永和で新大阪へ直通。布施の隣</span></li>
@@ -557,7 +566,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>向く人</b><span class="m">近大(東大阪キャンパス)の学生。奈良・生駒方面にも用がある人</span></li>
     </ul>
     <p>近大(東大阪キャンパス)に通う人の基本形。八戸ノ里は正門に近く、河内小阪は商店街がある。</p>
-    <h3>③ 大阪線で1〜2駅:俊徳道・長瀬・久宝寺口(4.2〜4.7万)</h3>
+    <h3>③ 大阪線で<wbr>1〜2駅:俊徳道・長瀬・久宝寺口(4.2〜4.7万)</h3>
     <p class="pt">布施から2〜6分。長瀬4.2万はこの圏で一番安い。おおさか東線で新大阪へも。</p>
     <ul class="st-list">
       <li><b>俊徳道 4.7万(2分)</b><span class="m">おおさか東線のJR俊徳道で新大阪・久宝寺へ。布施の隣</span></li>
@@ -567,7 +576,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </ul>
     <p>八尾・大和八木方面に通う人、新大阪にも用がある人(俊徳道でおおさか東線)はこちら。</p>
 
-    <h2 id="josei"><span class="kp">女性の一人暮らしと、</span><span class="kp">布施の治安</span></h2>
+    <h2 id="josei"><span class="kp">女性の<wbr>一人暮らしと、</span><span class="kp">布施の<wbr>治安</span></h2>
     <p class="pt">東大阪市は7.5件/1万人。大阪市平均11.6より少なく、生野区(7.2)・東住吉区(7.6)と同じ水準。</p>
     <p>大阪府警2025年の統計から、一人暮らしに関わる街頭・住居の6種を人口1万人あたりに直すと、<strong>東大阪市は7.5件</strong>。大阪市24区の平均(11.6件)より少なく、大阪市の「少ない側」の区で言えば生野区(7.2)と東住吉区(7.6)の間、東成区(6.4)・旭区(6.4)の次です。布施から奈良線・大阪線のどちらへ進んでも、<strong>一帯すべてが同じ東大阪市の7.5件</strong>。大阪側の隣の生野区(鶴橋・今里)も7.2件で少ない側です。</p>
     <p>布施の駅前は商店街と商業施設で夜も明るく、少し離れると住宅と町工場の混ざる東大阪らしい街並み。女性の一人暮らしなら、駅から部屋までが商店街の中か大通り(中央大通・近鉄の高架沿い)で完結する部屋を選び、工場の脇の暗い道を帰り道にしないのが店頭の分け方です。</p>
@@ -586,17 +595,17 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p>「布施 一人暮らし」の検索には近大の学生も混ざっています。キャンパスの最寄りは八戸ノ里(奈良線)と長瀬(大阪線)。大学名で駅を決めると、通学もアルバイトも楽になります。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 「奈良線か、大阪線か」を先に決める</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 「奈良線か、<wbr>大阪線か」を<wbr>先に<wbr>決める</h3>
     <p>奈良線なら駅の北東側と河内小阪・八戸ノ里、大阪線なら南東側と俊徳道・長瀬。「布施駅 徒歩10分」がどちら側かを確かめてから候補を並べ直してください。</p>
-    <h3>② 5.5万円は手取り16万円から射程。4万円台なら1駅先へ</h3>
+    <h3>② 5.5万円は<wbr>手取り16万円から<wbr>射程。<wbr>4万円台なら<wbr>1駅先へ</h3>
     <p>5.5万円は手取り16万円(月給20万円)で3.5割に収まる線。手取り13〜14万円なら、河内小阪・八戸ノ里(4.5万)・長瀬(4.2万)。布施まで2〜5分で、数字は同じ東大阪市です。</p>
-    <h3>③ 内見は夕方1回。商店街を抜けた先を歩く</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>商店街を<wbr>抜けた<wbr>先を<wbr>歩く</h3>
     <p>候補が2〜3駅に絞れたら、内見は夕方に1回、駅から部屋まで実際に歩いて。商店街のアーケードを抜けた先の道の明るさを見てください。夜の雰囲気はご自身で一度歩いて確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="juso-hitorigurashi.html">十三で一人暮らし</a><span>同じ「分岐駅」の型。どの線で通うかで、隣の駅が決まる話の梅田版</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>布施は一人暮らしに向いていますか?</summary>
@@ -614,11 +623,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">通勤先か大学名と手取りを送ってくれたら、布施か奈良線・大阪線の先か、一緒に決めます!</p>
+      <p class="say">通勤先か<wbr>大学名と<wbr>手取りを<wbr>送ってくれたら、<wbr>布施か<wbr>奈良線・大阪線の<wbr>先か、<wbr>一緒に<wbr>決めます!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 布施とその先の空室、LINEで探します</p>
+      <p class="t">💬 布施と<wbr>その<wbr>先の<wbr>空室、<wbr>LINEで<wbr>探します</p>
       <p class="s">通勤先(または大学)・入居日・手取り(または月給)の3つを送ってもらえれば、布施・河内小阪・八戸ノ里・長瀬・俊徳道から無理のない家賃の候補と、初期費用の総額をお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

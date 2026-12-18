@@ -276,6 +276,15 @@ details.col[open] summary{margin-bottom:6px}
 @media (max-width:420px){.nw-mast .who img{width:76px;height:76px}.nw-mast .say{font-size:13px;padding:10px 12px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "大阪市の東南部で、大雨のときの浸水が10cmほど深くなる所がある想定。住之江のポンプが止まっているため(大阪市の発表)", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@type": "Organization", "name": "住まらぼ 大阪福島店"}, "publisher": {"@type": "Organization", "name": "AS-PARTNERS株式会社"}, "mainEntityOfPage": "https://sumalabo-mbti-lp.vercel.app/news/2026-12-10.html"}</script>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+h1,h2,h3,.cat-note .say,.cta-band .t,.series,.nw-mast .tag,.nw-mast .say,.nw-shindan .t,.nw-shindan .s{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -295,13 +304,13 @@ details.col[open] summary{margin-bottom:6px}
 
   <div class="article-head">
     <a class="nw-plate" href="index.html"><img src="img/shocho-shiraberu.png" alt="" width="46" height="46"><span><b>賃貸物件ニュース</b><span class="m">2026年12月10日(木)・防犯・防災</span></span></a>
-    <h1>大阪市の東南部で、大雨のときの浸水が10cmほど深くなる所がある想定。住之江のポンプが止まっているため(大阪市の発表)</h1>
+    <h1>大阪市の<wbr>東南部で、<wbr>大雨の<wbr>ときの<wbr>浸水が<wbr>10cmほど<wbr>深くなる<wbr>所が<wbr>ある<wbr>想定。<wbr>住之江の<wbr>ポンプが<wbr>止まっている<wbr>ため(大阪市の<wbr>発表)</h1>
   </div>
 
   <div class="article-body">
     <p>大阪市は12月9日、大雨のときの排水を受け持つ「なにわ大放水路」のポンプ(住之江抽水所)が止まっていることで、浸水のおそれがどう変わるかを発表しました。計算の結果、<strong>いちばん深い浸水が、これまでより10cmほど深くなる所がある</strong>としています。あわせて、大雨のときの避難の目安も示しました。</p>
 
-    <h2>何があった?</h2>
+    <h2>何が<wbr>あった?</h2>
 
     <ul class="st-list">
       <li><b>何が起きているか</b><span class="m">2026年6月26日の記録的な大雨で、住之江抽水所の雨水ポンプ6台がすべて水につかり、動かせなくなっています</span></li>
@@ -319,7 +328,7 @@ details.col[open] summary{margin-bottom:6px}
 
     <p class="nw-src">出どころ: <a href="https://www.city.osaka.lg.jp/hodoshiryo/kikikanrishitsu/0000692715.html" target="_blank" rel="noopener">大阪市(危機管理室・建設局)「報道発表資料「なにわ大放水路(住之江抽水所)の能力低下に伴う浸水リスク及び避難行動の目安について」」</a>(2026年12月9日・役所の発表) / <a href="https://www.city.osaka.lg.jp/hodoshiryo/cmsfiles/contents/0000692/692715/shinsuirisuku2.pdf" target="_blank" rel="noopener">大阪市「なにわ大放水路(住之江抽水所)の能力低下に伴う浸水リスク(発表の添付資料)」</a>(2026年12月9日・役所の発表) / <a href="https://www.city.osaka.lg.jp/hodoshiryo/cmsfiles/contents/0000692/692715/hinankoudou.pdf" target="_blank" rel="noopener">大阪市「住之江抽水所ポンプ停止時の浸水想定区域における避難行動の目安(ポイント)(発表の添付資料)」</a>(2026年12月9日・役所の発表)。数字は発表資料のとおりです。</p>
 
-    <h2>大阪で部屋を借りる人には</h2>
+    <h2>大阪で<wbr>部屋を<wbr>借りる<wbr>人には</h2>
 
     <div class="nw-osaka">
       <p class="who"><img src="img/shocho-point.png" alt="" width="60" height="60" loading="lazy"><b>所長の解説</b></p>
@@ -330,13 +339,13 @@ details.col[open] summary{margin-bottom:6px}
 
     <div class="cat-note">
       <img src="img/neko-bousai.png" alt="" width="54" height="54" loading="lazy">
-      <p class="say">雨の日のことも、部屋えらびのうち。ハザードマップと階数を、いっしょに見ておきましょう!</p>
+      <p class="say">雨の<wbr>日の<wbr>ことも、<wbr>部屋えらびの<wbr>うち。<wbr>ハザードマップと<wbr>階数を、<wbr>いっしょに<wbr>見ておきましょう!</p>
     </div>
 
     <div class="nw-shindan">
       <img src="img/shocho-shiraberu.png" alt="" width="56" height="56" loading="lazy">
-      <p class="t">あなたに合う大阪のエリアを、3分で診断</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。</p>
+      <p class="t">あなたに<wbr>合う<wbr>大阪の<wbr>エリアを、<wbr>3分で<wbr>診断</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。</p>
       <div class="btns"><a class="btn btn-primary" href="https://sumalabo-line.vercel.app" rel="noopener">無料エリア診断をする</a></div>
     </div>
 
@@ -348,7 +357,7 @@ details.col[open] summary{margin-bottom:6px}
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 いまの相場で住める部屋、LINEで3件送ります</p>
+      <p class="t">💬 いまの<wbr>相場で<wbr>住める<wbr>部屋、<wbr>LINEで<wbr>3件送ります</p>
       <p class="s">「通勤先・家賃の上限・こだわり1つ(駅・築年・設備など)」を送ってもらえれば、SUUMOの最新相場(2026年10月10日更新)の中から、ますだが3件選んでお返事します。内見はオンラインでも(無料・しつこい営業なし)。</p>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで3件もらう</a></div>
     </div>

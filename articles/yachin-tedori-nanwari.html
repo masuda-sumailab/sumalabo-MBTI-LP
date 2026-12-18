@@ -410,6 +410,15 @@ table.t-fit.nw1 td:nth-child(1),table.t-fit.nw2 td:nth-child(2),table.t-fit.nw3 
 table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」の所でだけ折り返す(水道・/光熱費) */
 }
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -428,7 +437,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 家賃は手取りの何割が目安?</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">家賃は手取りの</span><span class="kp">何割が目安?</span><span class="fr-sub"><span class="kp">「3割」はもう古い——</span><span class="kp">大阪の相場で考える現実的な割合</span></span></h1>
+    <h1><span class="kp">家賃は<wbr>手取りの</span><span class="kp">何割が<wbr>目安?</span><span class="fr-sub"><span class="kp">「3割」は<wbr>もう<wbr>古い<wbr>——</span><span class="kp">大阪の<wbr>相場で<wbr>考える<wbr>現実的な<wbr>割合</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -436,22 +445,22 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">早見表</a><a class="fr-tab" href="#fr-3">コツ</a><a class="fr-tab" href="#fr-4">注意点</a><a class="fr-tab" href="#fr-5">よくある質問</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <table class="fr-t kv"><colgroup><col style="width:16%"><col style="width:29%"><col style="width:55%"></colgroup>
           <thead><tr><th class="l">割合</th><th>ひとことで</th><th class="l">新社会人(手取り17〜18万円)なら</th></tr></thead>
           <tbody>
-          <tr><td class="k">3割</td><td class="v">目安</td><td class="l">5.1〜5.4万円。梅田・なんば・天王寺の駅前は、ほぼ届かない</td></tr>
-          <tr class="me"><td class="k">3.5割</td><td class="v">現実</td><td class="l">6〜6.3万円。主要駅の圏内に入る</td></tr>
-          <tr><td class="k">半分</td><td class="v">工夫が要る</td><td class="l">駅をずらすか、会社の制度で下げる</td></tr>
+          <tr><td class="k">3割</td><td class="v">目安</td><td class="l">5.1〜5.4万円。<wbr>梅田・なんば・天王寺の<wbr>駅前は、<wbr>ほぼ<wbr>届かない</td></tr>
+          <tr class="me"><td class="k">3.5割</td><td class="v">現実</td><td class="l">6〜6.3万円。<wbr>主要駅の<wbr>圏内に<wbr>入る</td></tr>
+          <tr><td class="k">半分</td><td class="v">工夫が要る</td><td class="l">駅を<wbr>ずらすか、<wbr>会社の<wbr>制度で<wbr>下げる</td></tr>
           </tbody></table>
-        <div class="fr-sum"><span class="k">貯金の余力が</span><span class="v">2<small>万円以上で合格</small></span><span class="d">手取り − 家賃 − 生活費9万円 = 貯金の余力</span></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>割合より大事なのは「引いた残り」です!</p></div>
+        <div class="fr-sum"><span class="k">貯金の余力が</span><span class="v">2<small>万円以上で合格</small></span><span class="d">手取り − 家賃 − 生活費9万円 = 貯金の<wbr>余力</span></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>割合より<wbr>大事なのは<wbr>「引いた<wbr>残り」です!</p></div>
         <p class="fr-more"><a href="#shikumi">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="早見表(2枚目/5枚)">
-        <p class="fr-h">手取り別・家賃の上限</p>
+        <p class="fr-h">手取り別・家賃の<wbr>上限</p>
         <table class="fr-t kv tt"><colgroup><col style="width:25%"><col style="width:22%"><col style="width:25%"><col style="width:28%"></colgroup>
-          <thead><tr><th class="l">手取り</th><th>3割</th><th>3.5割</th><th>3.5割の余力</th></tr></thead>
+          <thead><tr><th class="l">手取り</th><th>3割</th><th>3.5割</th><th>3.5割の<wbr>余力</th></tr></thead>
           <tbody>
           <tr><td class="k">14万円</td><td class="c">4.2万</td><td class="v">4.9万</td><td class="c">0.1万</td></tr>
           <tr><td class="k">16万円</td><td class="c">4.8万</td><td class="v">5.6万</td><td class="c">1.4万</td></tr>
@@ -460,36 +469,36 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
           <tr><td class="k">23万円</td><td class="c">6.9万</td><td class="v">8.0万</td><td class="c">6.0万</td></tr>
           <tr><td class="k">26万円</td><td class="c">7.8万</td><td class="v">9.1万</td><td class="c">7.9万</td></tr>
           </tbody></table>
-        <p class="fr-cap">余力=手取り−3.5割の家賃−生活費9万円。家賃は、管理費・共益費を含めて考えます</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>割合を決めると、駅が決まります</p></div>
+        <p class="fr-cap">余力=手取り−3.5割の<wbr>家賃−生活費9万円。<wbr>家賃は、<wbr>管理費・共益費を<wbr>含めて<wbr>考えます</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>割合を<wbr>決めると、<wbr>駅が<wbr>決まります</p></div>
         <p class="fr-more"><a href="#checker">チェッカーへ ↓</a><a href="#hayami">住める駅も見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="コツ(3枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>固定費を先に決める</b><span class="t">家賃+通信費+光熱費=手取りの4.5割以内なら、残りで生活費と貯金が回る</span></span></li>
-          <li><span class="n">2</span><span><b>1駅ずらす</b><span class="t">5,000円の差は、1年で約8万円。快速が止まらない隣の駅で、同じ通勤時間のまま下げる</span></span></li>
-          <li><span class="n">3</span><span><b>ボーナスを家賃に使わない</b><span class="t">月の手取りだけで回る家賃に。ボーナスは初期費用と貯金に回す</span></span></li>
+          <li><span class="n">1</span><span><b>固定費を<wbr>先に<wbr>決める</b><span class="t">家賃+通信費+光熱費=手取りの<wbr>4.5割以内なら、<wbr>残りで<wbr>生活費と<wbr>貯金が<wbr>回る</span></span></li>
+          <li><span class="n">2</span><span><b>1駅ずらす</b><span class="t">5,000円の<wbr>差は、<wbr>1年で<wbr>約8万円。<wbr>快速が<wbr>止まらない<wbr>隣の<wbr>駅で、<wbr>同じ<wbr>通勤時間の<wbr>まま<wbr>下げる</span></span></li>
+          <li><span class="n">3</span><span><b>ボーナスを<wbr>家賃に<wbr>使わない</b><span class="t">月の<wbr>手取りだけで<wbr>回る<wbr>家賃に。<wbr>ボーナスは<wbr>初期費用と<wbr>貯金に<wbr>回す</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>足りないときは、諦めずに「駅をずらす」!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>足りない<wbr>ときは、<wbr>諦めずに<wbr>「駅を<wbr>ずらす」!</p></div>
         <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="注意点(4枚目/5枚)">
-        <p class="fr-h">先に知っておきたい注意点</p>
+        <p class="fr-h">先に<wbr>知って<wbr>おきたい<wbr>注意点</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>手取りは、総支給(額面)の約8割</b><span class="t">給与明細の「差引支給額」が手取り。扶養や手当で前後します</span></span></li>
-          <li><span class="n">2</span><span><b>手取り14万円は、3.5割だと余力ほぼゼロ</b><span class="t">3割(4.2万円)にして、会社の住宅手当も確認を</span></span></li>
-          <li><span class="n">3</span><span><b>「審査の線」と「暮らしの線」は別</b><span class="t">審査は額面の3分の1以内(手取りの約4割)。暮らしが回るのは、手取りの3〜3.5割</span></span></li>
+          <li><span class="n">1</span><span><b>手取りは、<wbr>総支給(額面)の<wbr>約8割</b><span class="t">給与明細の<wbr>「差引支給額」が<wbr>手取り。<wbr>扶養や<wbr>手当で<wbr>前後します</span></span></li>
+          <li><span class="n">2</span><span><b>手取り14万円は、<wbr>3.5割だと<wbr>余力ほぼゼロ</b><span class="t">3割(4.2万円)に<wbr>して、<wbr>会社の<wbr>住宅手当も<wbr>確認を</span></span></li>
+          <li><span class="n">3</span><span><b>「審査の<wbr>線」と<wbr>「暮らしの<wbr>線」は別</b><span class="t">審査は<wbr>額面の3分の<wbr>1以内<wbr>(手取りの<wbr>約4割)。<wbr>暮らしが<wbr>回るのは、<wbr>手取りの<wbr>3〜3.5割</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>「半分」でも、駅をずらせば「4割以下」に戻せます</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>「半分」でも、<wbr>駅を<wbr>ずらせば<wbr>「4割以下」に<wbr>戻せます</p></div>
         <p class="fr-more"><a href="#hayami">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="よくある質問(5枚目/5枚)">
-        <p class="fr-h">よくある質問</p>
+        <p class="fr-h">よく<wbr>ある<wbr>質問</p>
         <dl class="fr-qa">
-          <div><dt>家賃は手取りの「3分の1」でもいいですか?</dt><dd>3分の1は約33%で、3.5割とほぼ同じ。大阪の相場なら現実的な上限です。貯金が2万円以上残るかは、必ず確かめて</dd></div>
-          <div><dt>家賃が手取りの半分になってしまいます。無理ですか?</dt><dd>引っ越しをやめる必要はありません。1〜2駅外側へずらすか、家賃補助など会社の制度で「4割以下」に戻せます</dd></div>
-          <div><dt>東京と大阪で、目安の割合は違いますか?</dt><dd>考え方は同じです。大阪は、3〜3.5割で主要駅の圏内に届くのが強み。二人暮らしは、世帯の手取りの2.5〜3割が目安</dd></div>
+          <div><dt>家賃は<wbr>手取りの<wbr>「3分の<wbr>1」でも<wbr>いいですか?</dt><dd>3分の<wbr>1は<wbr>約33%で、<wbr>3.5割と<wbr>ほぼ<wbr>同じ。<wbr>大阪の<wbr>相場なら<wbr>現実的な<wbr>上限です。<wbr>貯金が<wbr>2万円以上<wbr>残るかは、<wbr>必ず<wbr>確かめて</dd></div>
+          <div><dt>家賃が<wbr>手取りの<wbr>半分に<wbr>なってしまいます。<wbr>無理ですか?</dt><dd>引っ越しを<wbr>やめる<wbr>必要は<wbr>ありません。<wbr>1〜2駅外側へずらすか、<wbr>家賃補助など<wbr>会社の<wbr>制度で<wbr>「4割以下」に<wbr>戻せます</dd></div>
+          <div><dt>東京と<wbr>大阪で、<wbr>目安の<wbr>割合は<wbr>違いますか?</dt><dd>考え方は<wbr>同じです。<wbr>大阪は、<wbr>3〜3.5割で<wbr>主要駅の<wbr>圏内に<wbr>届くのが<wbr>強み。<wbr>二人暮らしは、<wbr>世帯の<wbr>手取りの<wbr>2.5〜3割が<wbr>目安</dd></div>
         </dl>
         <p class="fr-more"><a href="#faq">よくある質問を読む ↓</a></p>
       </div>
@@ -503,11 +512,11 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分の数字で確かめる</p>
-      <p class="s">手取りを入れると、家賃の上限・月の内訳・住める駅が出ます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分の<wbr>数字で<wbr>確かめる</p>
+      <p class="s">手取りを<wbr>入れると、<wbr>家賃の<wbr>上限・月の<wbr>内訳・<wbr>住める<wbr>駅が<wbr>出ます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
       </div>
     </div>
 
@@ -518,15 +527,15 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">「3割」は目安、「3.5割」が現実、「半分」は工夫が要る。この3行が今日の答えです!</p>
+      <p class="say">「3割」は<wbr>目安、<wbr>「3.5割」が<wbr>現実、<wbr>「半分」は<wbr>工夫が<wbr>要る。<wbr>この<wbr>3行が<wbr>今日の<wbr>答えです!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃相場はSUUMO沿線ページの1K/1DK(2026年7月10日更新)、生活費の内訳は当店の家計簿モデル(No.005)、割合の考え方は店頭での取り扱いにもとづきます。手取りは月給×約0.8で換算。</p>
 
-    <h2 id="shikumi"><span class="kp">「3割」は目安、</span><span class="kp">「3.5割」が現実、「半分」は工夫が要る</span></h2>
+    <h2 id="shikumi"><span class="kp">「3割」は<wbr>目安、</span><span class="kp">「3.5割」が<wbr>現実、<wbr>「半分」は<wbr>工夫が<wbr>要る</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。引き算ひとつで、自分の上限が分かります!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>引き算ひとつで、<wbr>自分の<wbr>上限が<wbr>分かります!</p>
     </div>
     <div style="text-align:center"><svg viewBox="0 0 380 470" role="img" aria-label="手取り別に、家賃を3割・3.5割・4割・5割にしたとき残る生活費を示した図" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>家賃を何割にすると、生活費9万円が残るか</title>
 <text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">手取り18万円の人が、家賃を何割にしたら?</text>
@@ -549,11 +558,11 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">割合より大事なのは「引いた残り」。2万円残れば合格です!</p>
+      <p class="say">割合より<wbr>大事なのは<wbr>「引いた<wbr>残り」。<wbr>2万円残れば合格です!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="osaka-yachin-souba.html">家賃相場はどれくらい?月給別の目安と住める街</a><span>上限が出たら——その家賃で住める街の早見表(月給別)</span></div>
-    <h2 id="checker"><span class="kp">家賃上限チェッカー</span><span class="kp">(手取りを押すだけ)</span></h2>
+    <h2 id="checker"><span class="kp">家賃上限チェッカー</span><span class="kp">(手取りを<wbr>押すだけ)</span></h2>
     <p>手取りを選ぶと、3割・3.5割・4割・5割の家賃上限と、生活費9万円を引いた残り(貯金の余力)が出ます。<strong>手取りが分からない人は「総支給(額面)で選ぶ」</strong>を押せば、額面から手取りを換算して同じ計算をします。</p>
     <div class="checker">
       <div class="chips" id="chips"></div>
@@ -575,15 +584,15 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 上限が出たら、その家賃で住める街を3分で</p>
-      <p class="s">MBTI×通勤×家賃の診断で、予算に合う大阪のエリアをその場で絞り込めます。</p>
+      <p class="t">🔎 上限が<wbr>出たら、<wbr>その<wbr>家賃で<wbr>住める<wbr>街を3分で</p>
+      <p class="s">MBTI×通勤×家賃の<wbr>診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="hayami"><span class="kp">手取り別・家賃上限早見表</span><span class="kp">(住める大阪の駅つき)</span></h2>
+    <h2 id="hayami"><span class="kp">手取り別・家賃上限早見表</span><span class="kp">(住める<wbr>大阪の<wbr>駅つき)</span></h2>
     <p>3割と3.5割の上限、3.5割にしたときの貯金の余力、その家賃で狙える駅(SUUMO沿線1K/1DK相場)を並べました。</p>
     <div class="table-scroll">
     <table class="t-cards">
@@ -604,7 +613,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-neage-kyohi.html">家賃の値上げ通知が来た。断れる?断ったらどうなる?</a><span>値上げ後の家賃が3.5割を超えるなら要注意。断り方と、更新のタイミングで引っ越す選択</span></div>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
     <ul class="st-list">
       <li><b>固定費を先に決める</b><span class="m">家賃+通信費+光熱費=手取りの4.5割以内に収まれば、残りで生活費と貯金が回る</span></li>
       <li><b>1駅ずらす</b><span class="m">5,000円の差は1年で約8万円。快速が止まらない隣の駅で、同じ通勤時間のまま下げる(→駅シリーズ)</span></li>
@@ -612,7 +621,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     </ul>
 
     <div class="detour">🐾 <b>寄り道</b><a href="osaka-hitorigurashi-hiyou.html">大阪で一人暮らし、費用は全部でいくら?</a><span>家賃だけじゃない。初期費用まで含めた1年目の総額</span></div>
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>家賃は手取りの「3分の1」でもいいですか?</summary>
@@ -630,11 +639,11 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">上限が決まれば、あとは楽しい駅探し。その家賃で住める駅は、大阪にちゃんとあります!</p>
+      <p class="say">上限が<wbr>決まれば、<wbr>あとは<wbr>楽しい<wbr>駅探し。<wbr>その<wbr>家賃で<wbr>住める<wbr>駅は、<wbr>大阪に<wbr>ちゃんと<wbr>あります!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 手取りを送るだけで、上限と住める駅をお返事します</p>
+      <p class="t">💬 手取りを<wbr>送るだけで、<wbr>上限と<wbr>住める<wbr>駅を<wbr>お返事します</p>
       <p class="s">月給(または手取り)と通勤先の2つで、無理のない家賃の上限、その家賃で住める駅、初期費用の総額までまとめてお返事。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

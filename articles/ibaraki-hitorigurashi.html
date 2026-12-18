@@ -368,6 +368,15 @@ table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-g
 table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 }
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tslim,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -386,7 +395,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 茨木で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">茨木で一人暮らし</span><span class="fr-sub"><span class="kp">家賃5.4〜5.7万円、</span><span class="kp">快速で大阪15分・阪急特急で梅田17分。JR茨木と阪急茨木市の使い分けと、学生の駅選び</span></span></h1>
+    <h1><span class="kp">茨木で<wbr>一人暮らし</span><span class="fr-sub"><span class="kp">家賃5.4〜5.7万円、</span><span class="kp"><wbr>快速で<wbr>大阪15分・阪急特急で<wbr>梅田17分。<wbr>JR茨木と<wbr>阪急茨木市の<wbr>使い分けと、<wbr>学生の<wbr>駅選び</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -394,65 +403,65 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>快速で大阪15分・阪急特急で梅田17分</b><span class="t">駅は2つ。JR茨木と阪急茨木市は、歩いて20分ほど</span></span></li>
-          <li><span class="n">2</span><span><b>相場はJR側5.7万円・阪急側5.4万円</b><span class="t">特急が止まる阪急側のほうが、3,000円安い</span></span></li>
-          <li><span class="n">3</span><span><b>茨木市は、街頭トラブルが少ない</b><span class="t">1万人あたり3.9件。大阪市のどの区より少ない</span></span></li>
+          <li><span class="n">1</span><span><b>快速で<wbr>大阪15分・阪急特急で<wbr>梅田17分</b><span class="t">駅は<wbr>2つ。<wbr>JR茨木と<wbr>阪急茨木市は、<wbr>歩いて20分ほど</span></span></li>
+          <li><span class="n">2</span><span><b>相場は<wbr>JR側5.7万円・阪急側5.4万円</b><span class="t">特急が<wbr>止まる<wbr>阪急側の<wbr>ほうが、<wbr>3,000円安い</span></span></li>
+          <li><span class="n">3</span><span><b>茨木市は、<wbr>街頭トラブルが<wbr>少ない</b><span class="t">1万人あたり3.9件。<wbr>大阪市の<wbr>どの<wbr>区より<wbr>少ない</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の<wbr>上限を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.5">4.5万</button><button type="button" class="fr-chip" data-dest="5.0">5.0万</button><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button></div>
-        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#shikumi">相場を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
-        <p class="fr-h">茨木のどこに住む?</p>
+        <p class="fr-h">茨木の<wbr>どこに<wbr>住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="JR茨木駅・阪急茨木市駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.5689!3d34.816!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8C%A8%E6%9C%A8%E9%A7%85" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8C%A8%E6%9C%A8%E9%A7%85" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>JR茨木側</b><span class="t">快速で大阪15分。再開発の駅前と立命館</span></span></li>
-          <li><span class="n">2</span><span><b>阪急茨木市側</b><span class="t">特急で梅田17分。3,000円安くて商店街</span></span></li>
-          <li><span class="n">3</span><span><b>隣の駅へ</b><span class="t">総持寺・千里丘・富田など(4.7〜5.5万)</span></span></li>
+          <li><span class="n">1</span><span><b>JR茨木側</b><span class="t">快速で<wbr>大阪15分。<wbr>再開発の<wbr>駅前と<wbr>立命館</span></span></li>
+          <li><span class="n">2</span><span><b>阪急茨木市側</b><span class="t">特急で<wbr>梅田17分。<wbr>3,000円安くて<wbr>商店街</span></span></li>
+          <li><span class="n">3</span><span><b>隣の<wbr>駅へ</b><span class="t">総持寺・千里丘・富田など<wbr>(4.7〜5.5万)</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>勤務先(か大学)の最寄りがJRか阪急か。それが決まれば半日で終わります!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>勤務先(か<wbr>大学)の<wbr>最寄りが<wbr>JRか<wbr>阪急か。<wbr>それが<wbr>決まれば<wbr>半日で<wbr>終わります!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
-        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <p class="fr-h">家賃の<wbr>上限で<wbr>選ぶ<wbr>(+5,000円まで)</p>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.5" aria-pressed="false">4.5万</button><button type="button" class="fr-chip" data-dest="5.0" aria-pressed="false">5.0万</button><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="true">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="false">6.0万</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th>大阪へ</th></tr></thead>
           <tbody data-dest="4.5" hidden><tr><td class="nm lg"><b>1. 摂津富田(JR)</b></td><td class="y">5.0万<span class="up">+5千円</span></td><td class="to lg"><span>大阪・梅田20分・京都17分</span></td></tr><tr><td class="nm lg"><b>2. 総持寺(阪急)</b></td><td class="y">5.0万<span class="up">+5千円</span></td><td class="to lg"><span>大阪・梅田22分・京都20分</span></td></tr><tr><td class="nm lg"><b>3. 富田(阪急)</b></td><td class="y">4.7万<span class="up">+2千円</span></td><td class="to lg"><span>大阪・梅田25分・京都24分</span></td></tr></tbody><tbody data-dest="5.0" hidden><tr><td class="nm lg"><b>1. 千里丘(JR)</b></td><td class="y">5.5万<span class="up">+5千円</span></td><td class="to lg"><span>大阪・梅田14分・京都24分</span></td></tr><tr><td class="nm"><b>2. 高槻(JR)</b></td><td class="y">5.2万<span class="up">+2千円</span></td><td class="to lg"><span>大阪・梅田15分・京都12分</span></td></tr><tr class="own"><td class="nm lg"><b>3. 茨木市(阪急)</b></td><td class="y">5.4万<span class="up">+4千円</span></td><td class="to lg"><span>大阪・梅田17分・京都25分</span></td></tr><tr><td class="nm"><b>4. JR総持寺</b></td><td class="y">5.1万<span class="up">+1千円</span></td><td class="to lg"><span>大阪・梅田18分・京都15分</span></td></tr><tr><td class="nm lg"><b>5. 摂津富田(JR)</b></td><td class="y">5.0万</td><td class="to lg"><span>大阪・梅田20分・京都17分</span></td></tr></tbody><tbody data-dest="5.5"><tr><td class="nm"><b>1. 岸辺(JR)</b></td><td class="y">5.9万<span class="up">+4千円</span></td><td class="to lg"><span>大阪・梅田12分・京都26分</span></td></tr><tr><td class="nm lg"><b>2. 千里丘(JR)</b></td><td class="y">5.5万</td><td class="to lg"><span>大阪・梅田14分・京都24分</span></td></tr><tr><td class="nm"><b>3. 高槻(JR)</b></td><td class="y">5.2万</td><td class="to lg"><span>大阪・梅田15分・京都12分</span></td></tr><tr class="own"><td class="nm"><b>4. 茨木(JR)</b></td><td class="y">5.7万<span class="up">+2千円</span></td><td class="to lg"><span>大阪・梅田15分・京都22分</span></td></tr><tr class="own"><td class="nm lg"><b>5. 茨木市(阪急)</b></td><td class="y">5.4万</td><td class="to lg"><span>大阪・梅田17分・京都25分</span></td></tr></tbody><tbody data-dest="6.0" hidden><tr><td class="nm"><b>1. 岸辺(JR)</b></td><td class="y">5.9万</td><td class="to lg"><span>大阪・梅田12分・京都26分</span></td></tr><tr><td class="nm lg"><b>2. 千里丘(JR)</b></td><td class="y">5.5万</td><td class="to lg"><span>大阪・梅田14分・京都24分</span></td></tr><tr><td class="nm"><b>3. 高槻(JR)</b></td><td class="y">5.2万</td><td class="to lg"><span>大阪・梅田15分・京都12分</span></td></tr><tr class="own"><td class="nm"><b>4. 茨木(JR)</b></td><td class="y">5.7万</td><td class="to lg"><span>大阪・梅田15分・京都22分</span></td></tr><tr class="own"><td class="nm lg"><b>5. 茨木市(阪急)</b></td><td class="y">5.4万</td><td class="to lg"><span>大阪・梅田17分・京都25分</span></td></tr></tbody>
         </table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="4.5" hidden>住める駅は3駅です!</span><span data-dest="5.0" hidden>住める駅は8駅。近い順に、まず5駅です!</span><span data-dest="5.5">住める駅は11駅。近い順に、まず5駅です!</span><span data-dest="6.0" hidden>住める駅は11駅。近い順に、まず5駅です!</span></p></div>
-        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="4.5" hidden>住める<wbr>駅は<wbr>3駅です!</span><span data-dest="5.0" hidden>住める<wbr>駅は<wbr>8駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="5.5">住める<wbr>駅は<wbr>11駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.0" hidden>住める<wbr>駅は<wbr>11駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
-        <p class="fr-h">女性の一人暮らしと、茨木の治安</p>
+        <p class="fr-h">女性の<wbr>一人暮らしと、<wbr>茨木の<wbr>治安</p>
         <div class="fr-tiles n3">
-          <div class="fr-tile"><span class="k">茨木市</span><span class="v">3.9<small>件</small></span><span class="d">大阪市のどの区より少ない</span></div>
+          <div class="fr-tile"><span class="k">茨木市</span><span class="v">3.9<small>件</small></span><span class="d">大阪市の<wbr>どの<wbr>区より<wbr>少ない</span></div>
           <div class="fr-tile"><span class="k">高槻市(富田)</span><span class="v">3.2<small>件</small></span><span class="d">隣の市</span></div>
-          <div class="fr-tile"><span class="k">24区の平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
+          <div class="fr-tile"><span class="k">24区の<wbr>平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
         </div>
-        <p class="fr-foot">大阪市で最少の西淀川区(4.2件)より少ない数字です</p>
-        <p class="fr-cap">街頭トラブル=府警2025年の6種を、人口1万人あたりに直した数</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>駅前の商業地を抜けて住宅地に入る道の明るさを、夕方に見てください!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">大阪市で<wbr>最少の<wbr>西淀川区(4.2件)より<wbr>少ない<wbr>数字です</p>
+        <p class="fr-cap">街頭トラブル=府警2025年の<wbr>6種を、<wbr>人口1万人あたりに<wbr>直した数</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>駅前の<wbr>商業地を<wbr>抜けて<wbr>住宅地に<wbr>入る<wbr>道の<wbr>明るさを、<wbr>夕方に<wbr>見てください!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>「茨木」の物件は、JRか阪急かを先に見る</b><span class="t">「茨木駅」と「茨木市駅」は、場所も使う路線も違います</span></span></li>
-          <li><span class="n">2</span><span><b>阪急で通えるなら、阪急側で3,000円下げる</b><span class="t">特急停車の阪急茨木市は5.4万円</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">駅から部屋まで歩く</span></span></li>
+          <li><span class="n">1</span><span><b>「茨木」の<wbr>物件は、<wbr>JRか<wbr>阪急かを<wbr>先に<wbr>見る</b><span class="t">「茨木駅」と<wbr>「茨木市駅」は、<wbr>場所も<wbr>使う<wbr>路線も<wbr>違います</span></span></li>
+          <li><span class="n">2</span><span><b>阪急で<wbr>通えるなら、<wbr>阪急側で<wbr>3,000円下げる</b><span class="t">特急停車の<wbr>阪急茨木市は<wbr>5.4万円</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回</b><span class="t">駅から<wbr>部屋まで<wbr>歩く</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>特急が止まる阪急側のほうが、3,000円安い!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>特急が<wbr>止まる<wbr>阪急側の<wbr>ほうが、<wbr>3,000円安い!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -464,11 +473,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -479,15 +488,15 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">茨木は「JRの茨木」と「阪急の茨木市」で2つの顔。まずどっちか、から始めます!</p>
+      <p class="say">茨木は<wbr>「JRの<wbr>茨木」と<wbr>「阪急の<wbr>茨木市」で<wbr>2つの顔。<wbr>まず<wbr>どっちか、<wbr>から<wbr>始めます!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計(市区町村別)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">茨木は「JRと阪急で2つの顔」。</span><span class="kp">安いのは阪急側</span></h2>
+    <h2 id="shikumi"><span class="kp">茨木は<wbr>「JRと<wbr>阪急で<wbr>2つの顔」。</span><span class="kp">安いのは<wbr>阪急側</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。特急が止まる阪急側のほうが、3,000円安い!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>特急が<wbr>止まる<wbr>阪急側の<wbr>ほうが、<wbr>3,000円安い!</p>
     </div>
     <div style="text-align:center"><svg viewBox="0 0 380 652" role="img" aria-label="茨木と周辺駅の1K/1DK家賃相場の比較図。JR茨木5.7万円、阪急茨木市5.4万円、総持寺5.0万円、富田4.7万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>茨木はJRと阪急で2つの顔。特急が止まる阪急側のほうが安い</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と大阪・梅田までの目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">茨木(JR)</text><text x="18" y="75" font-size="9" fill="#7A6752">快速 大阪15分</text><rect x="172" y="52" width="96" height="20" rx="7" fill="#D96820"/><text x="274" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">5.7万</text><text x="18" y="103" font-size="11.5" font-weight="bold" fill="#C9611A">茨木市(阪急)</text><text x="18" y="117" font-size="9" fill="#7A6752">特急 梅田17分</text><rect x="172" y="94" width="78" height="20" rx="7" fill="#D96820"/><text x="256" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">5.4万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">梅田(参考)</text><text x="18" y="159" font-size="9" fill="#7A6752">—</text><rect x="172" y="136" width="149" height="20" rx="7" fill="#E6D8C8"/><text x="327" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">岸辺(吹田市)</text><text x="18" y="201" font-size="9" fill="#7A6752">大阪12分</text><rect x="172" y="178" width="108" height="20" rx="7" fill="#F3D9BE"/><text x="286" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">5.9万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">南茨木</text><text x="18" y="243" font-size="9" fill="#7A6752">準急 梅田20分</text><rect x="172" y="220" width="101" height="20" rx="7" fill="#F3D9BE"/><text x="279" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">5.8万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">千里丘(摂津市)</text><text x="18" y="285" font-size="9" fill="#7A6752">大阪14分</text><rect x="172" y="262" width="84" height="20" rx="7" fill="#F3D9BE"/><text x="262" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">5.5万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">高槻市(阪急)</text><text x="18" y="327" font-size="9" fill="#7A6752">特急 梅田20分</text><rect x="172" y="304" width="78" height="20" rx="7" fill="#F3D9BE"/><text x="256" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">5.4万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">高槻(JR)</text><text x="18" y="369" font-size="9" fill="#7A6752">新快速 大阪15分</text><rect x="172" y="346" width="66" height="20" rx="7" fill="#F3D9BE"/><text x="244" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">5.2万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">JR総持寺(高槻市)</text><text x="18" y="411" font-size="9" fill="#7A6752">大阪18分</text><rect x="172" y="388" width="59" height="20" rx="7" fill="#F3D9BE"/><text x="237" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">5.1万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">総持寺(阪急)</text><text x="18" y="453" font-size="9" fill="#7A6752">梅田約22分</text><rect x="172" y="430" width="54" height="20" rx="7" fill="#F3D9BE"/><text x="232" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">5.0万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">摂津富田(高槻市)</text><text x="18" y="495" font-size="9" fill="#7A6752">快速 大阪20分</text><rect x="172" y="472" width="54" height="20" rx="7" fill="#F3D9BE"/><text x="232" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">5.0万</text><text x="18" y="523" font-size="11.5" font-weight="normal" fill="#4A392C">富田(阪急・高槻市)</text><text x="18" y="537" font-size="9" fill="#7A6752">梅田約25分</text><rect x="172" y="514" width="36" height="20" rx="7" fill="#F3D9BE"/><text x="214" y="529" font-size="11.5" font-weight="bold" fill="#C9611A">4.7万</text><line x1="18" y1="556" x2="362" y2="556" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="580" font-size="11.5" font-weight="bold" fill="#4A392C">阪急で通えるなら阪急側。特急停車で3,000円安い</text><text x="18" y="598" font-size="10.5" fill="#4A392C">街頭トラブル(6種/1万人): 茨木3.9・高槻3.2・吹田2.5・摂津5.9</text><text x="18" y="616" font-size="9.5" fill="#7A6752">分数は乗換なし・日中の目安(JR快速/新快速・阪急特急/準急/普通)</text></svg></div>
     <p class="note">図: 茨木とまわりの駅の1K/1DK相場(SUUMO沿線・2026年7月)。濃い色がJR茨木と阪急茨木市。分数は大阪(梅田)まで乗換なしの目安。</p>
@@ -513,14 +522,14 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">勤務先(か大学)の最寄りがJRか阪急か。それが決まれば半日で終わります!</p>
+      <p class="say">勤務先(か<wbr>大学)の<wbr>最寄りが<wbr>JRか<wbr>阪急か。<wbr>それが<wbr>決まれば<wbr>半日で<wbr>終わります!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="takatsuki-hitorigurashi.html">高槻で一人暮らし</a><span>茨木の隣。新快速が止まるのに5.2万の理由と、JR・阪急の使い分けはこちら</span></div>
 
-    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の上限で駅を選ぶ)</span></h2>
+    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の<wbr>上限で<wbr>駅を<wbr>選ぶ)</span></h2>
     <p>家賃の上限を押すと、その予算で住める茨木まわりの駅(JR京都線・阪急京都線)が、大阪に近い順で出ます。</p>
-    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の上限が、</span><span class="ph">まだ分からない人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
+    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の<wbr>上限が、</span><span class="ph">まだ<wbr>分からない<wbr>人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で<wbr>出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
     <div class="checker">
       <div class="chips" id="chips"></div>
       <div class="count" id="cnt"></div>
@@ -529,16 +538,16 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 茨木か、隣の駅か。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。北摂・茨木が候補に出たら、この記事の予算チェッカーで駅を。</p>
+      <p class="t">🔎 茨木か、<wbr>隣の<wbr>駅か。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>北摂・茨木が<wbr>候補に<wbr>出たら、<wbr>この<wbr>記事の<wbr>予算チェッカーで<wbr>駅を。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="eki"><span class="kp">茨木のどこに住む?</span><span class="kp">3つの選び方</span></h2>
-    <h3>① JR茨木側:快速で大阪15分。再開発の駅前と、立命館いばらき</h3>
+    <h2 id="eki"><span class="kp">茨木の<wbr>どこに<wbr>住む?</span><span class="kp">3つの<wbr>選び方</span></h2>
+    <h3>① JR茨木側:快速で<wbr>大阪15分。<wbr>再開発の<wbr>駅前と、<wbr>立命館いばらき</h3>
     <p class="pt">相場5.7万。人通り1日8.3万人で北摂の拠点。北側に立命館大学。</p>
     <ul class="st-list">
       <li><b>駅前</b><span class="m">東口・西口とも再開発で新しい商業施設。市役所・図書館も近い</span></li>
@@ -547,7 +556,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>向く人</b><span class="m">大阪駅・新大阪・京都駅に通う人。立命館いばらきの学生</span></li>
     </ul>
     <p>大阪駅・新大阪・京都駅に通う人、立命館いばらきキャンパスの学生はこちら。駅前が新しく、築浅が多いぶん相場は高め。</p>
-    <h3>② 阪急茨木市側:特急で梅田17分。3,000円安くて商店街</h3>
+    <h3>② 阪急茨木市側:特急で<wbr>梅田17分。<wbr>3,000円安くて<wbr>商店街</h3>
     <p class="pt">相場5.4万。阪急沿線の勤務先なら、こちらが得。</p>
     <ul class="st-list">
       <li><b>駅前</b><span class="m">商店街と飲食店。阪急沿線らしい落ち着いた街並み</span></li>
@@ -556,7 +565,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>向く人</b><span class="m">阪急沿線(梅田・十三・烏丸・河原町)の勤務先。追手門学院大へも総持寺で1駅</span></li>
     </ul>
     <p>阪急で通える人は、JR側にこだわる理由がありません。特急停車で5.4万円は、北摂の阪急沿線では高槻市と並ぶお得な駅です。</p>
-    <h3>③ 隣の駅へ:総持寺・JR総持寺・千里丘・摂津富田・富田(4.7〜5.5万)</h3>
+    <h3>③ 隣の<wbr>駅へ:総持寺・JR総持寺・千里丘・摂津富田・富田(4.7〜5.5万)</h3>
     <p class="pt">茨木まで2〜5分で、相場は2,000〜1万円下がる。安心の数字はどこも少ない側。</p>
     <ul class="st-list">
       <li><b>総持寺(阪急) 5.0万・JR総持寺 5.1万</b><span class="m">同じ場所にある阪急とJRの駅。追手門学院大の学生街。茨木市と高槻市の境</span></li>
@@ -566,7 +575,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </ul>
     <p>追手門学院大の学生は総持寺が基本。社会人は「JRなら千里丘・JR総持寺、阪急なら総持寺・富田」で、通勤路線のまま下げられます。</p>
 
-    <h2 id="josei"><span class="kp">女性の一人暮らしと、</span><span class="kp">茨木の治安</span></h2>
+    <h2 id="josei"><span class="kp">女性の<wbr>一人暮らしと、</span><span class="kp">茨木の<wbr>治安</span></h2>
     <p class="pt">茨木市は3.9件/1万人。大阪市で最少の西淀川区(4.2)より少ない。</p>
     <p>大阪府警2025年の統計から、一人暮らしに関わる街頭・住居の6種を人口1万人あたりに直すと、<strong>茨木市は3.9件</strong>。大阪市24区で最少の西淀川区(4.2件)より少なく、大阪市平均(11.6件)の3分の1です。北摂では吹田市(2.5件)・高槻市(3.2件)・箕面市(3.8件)に次ぐ数字。JR茨木は1日約8.3万人が使う駅で、<strong>数字の少なさと人通りの多さが両立</strong>しています。梅田勤務の女性ランキング(No.015)で茨木が5位に入ったのも、この組み合わせです。</p>
     <p>JR茨木の駅前は再開発で明るく、大学があるので昼は学生で人が多い。阪急茨木市は商店街と飲食店で、夜も店の灯りがあります。住宅地はどちらの駅からも5〜10分歩いた先。女性の一人暮らしなら、駅前の商業地を抜けて住宅地に入る道の明るさを、夕方の内見で見てください。</p>
@@ -585,17 +594,17 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p>「茨木 一人暮らし」の検索には、立命館いばらきキャンパスの学生が多く混ざっています。大学名で駅を決めると、通学もアルバイトも楽になります。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 「茨木」の物件は、JRか阪急かを先に見る</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 「茨木」の<wbr>物件は、<wbr>JRか<wbr>阪急かを<wbr>先に<wbr>見る</h3>
     <p>「茨木駅 徒歩10分」と「茨木市駅 徒歩5分」は、場所も使う路線も違います。勤務先(または大学)の最寄りがJRか阪急かで、候補を並べ直してください。</p>
-    <h3>② 阪急で通えるなら、阪急側で3,000円下げる</h3>
+    <h3>② 阪急で<wbr>通えるなら、<wbr>阪急側で<wbr>3,000円下げる</h3>
     <p>特急停車の阪急茨木市は5.4万円。JR茨木より3,000円安く、梅田までの差は2分。さらに総持寺(5.0万)・富田(4.7万)まで下げても、茨木市・高槻市の安心度は変わりません。</p>
-    <h3>③ 内見は夕方1回。駅から部屋まで歩く</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>駅から<wbr>部屋まで<wbr>歩く</h3>
     <p>候補が2〜3駅に絞れたら、内見は夕方に1回、駅から部屋まで実際に歩いて。商業地を抜けて住宅地に入るところの道の明るさを見てください。夜の雰囲気はご自身で一度歩いて確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-tedori-nanwari.html">家賃は手取りの何割が目安?</a><span>5.4〜5.7万円なら手取り15.5〜16.5万円から。あなたの数字をチェッカーで</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>茨木は一人暮らしに向いていますか?</summary>
@@ -613,11 +622,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">通勤先か大学名と手取りを送ってくれたら、JR側か阪急側か、一緒に決めます!</p>
+      <p class="say">通勤先か<wbr>大学名と<wbr>手取りを<wbr>送ってくれたら、<wbr>JR側か<wbr>阪急側か、<wbr>一緒に<wbr>決めます!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 茨木とその隣の空室、LINEで探します</p>
+      <p class="t">💬 茨木と<wbr>その<wbr>隣の<wbr>空室、<wbr>LINEで<wbr>探します</p>
       <p class="s">通勤先(または大学)・入居日・手取り(または月給)の3つを送ってもらえれば、JR茨木・阪急茨木市・南茨木・総持寺・千里丘から無理のない家賃の候補と、初期費用の総額をお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

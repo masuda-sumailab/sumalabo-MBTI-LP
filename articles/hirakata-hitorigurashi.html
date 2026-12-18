@@ -368,6 +368,15 @@ table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-g
 table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 }
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tslim,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -386,7 +395,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 枚方市で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">枚方市で一人暮らし</span><span class="fr-sub"><span class="kp">家賃4.9万円、</span><span class="kp">京阪特急で淀屋橋20分・京都25分。枚方市は3.7件/1万人で大阪市のどの区より少なく、駅前にT-SITE</span></span></h1>
+    <h1><span class="kp">枚方市で<wbr>一人暮らし</span><span class="fr-sub"><span class="kp">家賃4.9万円、</span><span class="kp"><wbr>京阪特急で<wbr>淀屋橋20分・京都25分。<wbr>枚方市は<wbr>3.7件/1万人で<wbr>大阪市の<wbr>どの<wbr>区より<wbr>少なく、<wbr>駅前に<wbr>T-SITE</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -394,65 +403,65 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>京阪特急で、淀屋橋20分・京橋12分</b><span class="t">反対側は祇園四条25分。大阪と京都の両方に通える</span></span></li>
-          <li><span class="n">2</span><span><b>1K/1DKの相場は4.9万円</b><span class="t">淀屋橋(7.8万)より2.9万円安い</span></span></li>
-          <li><span class="n">3</span><span><b>枚方市は、街頭トラブルが少ない</b><span class="t">1万人あたり3.7件。大阪市のどの区より少ない</span></span></li>
+          <li><span class="n">1</span><span><b>京阪特急で、<wbr>淀屋橋20分・京橋12分</b><span class="t">反対側は<wbr>祇園四条25分。<wbr>大阪と<wbr>京都の<wbr>両方に<wbr>通える</span></span></li>
+          <li><span class="n">2</span><span><b>1K/1DKの<wbr>相場は<wbr>4.9万円</b><span class="t">淀屋橋(7.8万)より<wbr>2.9万円安い</span></span></li>
+          <li><span class="n">3</span><span><b>枚方市は、<wbr>街頭トラブルが<wbr>少ない</b><span class="t">1万人あたり3.7件。<wbr>大阪市の<wbr>どの<wbr>区より<wbr>少ない</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の<wbr>上限を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.0">4.0万</button><button type="button" class="fr-chip" data-dest="4.5">4.5万</button><button type="button" class="fr-chip" data-dest="5.0">5.0万</button><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button></div>
-        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#shikumi">相場を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
-        <p class="fr-h">枚方市のどこに住む?</p>
+        <p class="fr-h">枚方市の<wbr>どこに<wbr>住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="枚方市駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.6494!3d34.8161!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9E%9A%E6%96%B9%E5%B8%82%E9%A7%85" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9E%9A%E6%96%B9%E5%B8%82%E9%A7%85" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>枚方市の駅前</b><span class="t">T-SITEと商業施設、特急で大阪・京都へ</span></span></li>
-          <li><span class="n">2</span><span><b>各停で1〜2駅</b><span class="t">枚方公園・御殿山・牧野(4.5〜5.2万)</span></span></li>
-          <li><span class="n">3</span><span><b>樟葉と交野線</b><span class="t">樟葉は4.6万・特急停車。交野線は宮之阪・星ケ丘</span></span></li>
+          <li><span class="n">1</span><span><b>枚方市の<wbr>駅前</b><span class="t">T-SITEと<wbr>商業施設、<wbr>特急で<wbr>大阪・<wbr>京都へ</span></span></li>
+          <li><span class="n">2</span><span><b>各停で<wbr>1〜2駅</b><span class="t">枚方公園・御殿山・牧野(4.5〜5.2万)</span></span></li>
+          <li><span class="n">3</span><span><b>樟葉と<wbr>交野線</b><span class="t">樟葉は<wbr>4.6万・<wbr>特急停車。<wbr>交野線は<wbr>宮之阪・星ケ丘</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>京阪は東へ行くほど、家賃も数字も下がります!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>京阪は<wbr>東へ<wbr>行く<wbr>ほど、<wbr>家賃も<wbr>数字も<wbr>下がります!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
-        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <p class="fr-h">家賃の<wbr>上限で<wbr>選ぶ<wbr>(+5,000円まで)</p>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.0" aria-pressed="false">4.0万</button><button type="button" class="fr-chip" data-dest="4.5" aria-pressed="false">4.5万</button><button type="button" class="fr-chip" data-dest="5.0" aria-pressed="true">5.0万</button><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="false">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="false">6.0万</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th>淀屋橋へ</th></tr></thead>
           <tbody data-dest="4.0" hidden><tr><td class="nm"><b>1. 寝屋川市</b></td><td class="y">3.7万</td><td class="to lg"><span>淀屋橋19分・京橋8分</span></td></tr><tr><td class="nm"><b>2. 香里園</b></td><td class="y">4.0万</td><td class="to lg"><span>淀屋橋22分・京橋10分</span></td></tr><tr><td class="nm"><b>3. 星ケ丘</b></td><td class="y">4.4万<span class="up">+4千円</span></td><td class="to">枚方市4分</td></tr><tr><td class="nm"><b>4. 御殿山</b></td><td class="y">4.5万<span class="up">+5千円</span></td><td class="to lg"><span>淀屋橋25分・京橋17分</span></td></tr><tr><td class="nm"><b>5. 牧野</b></td><td class="y">4.5万<span class="up">+5千円</span></td><td class="to lg"><span>淀屋橋27分・京橋19分</span></td></tr></tbody><tbody data-dest="4.5" hidden><tr><td class="nm"><b>1. 寝屋川市</b></td><td class="y">3.7万</td><td class="to lg"><span>淀屋橋19分・京橋8分</span></td></tr><tr class="own"><td class="nm"><b>2. 枚方市</b></td><td class="y">4.9万<span class="up">+4千円</span></td><td class="to lg"><span>淀屋橋20分・京橋12分</span></td></tr><tr><td class="nm"><b>3. 香里園</b></td><td class="y">4.0万</td><td class="to lg"><span>淀屋橋22分・京橋10分</span></td></tr><tr><td class="nm"><b>4. 宮之阪</b></td><td class="y">4.9万<span class="up">+4千円</span></td><td class="to">枚方市2分</td></tr><tr><td class="nm"><b>5. 星ケ丘</b></td><td class="y">4.4万</td><td class="to">枚方市4分</td></tr></tbody><tbody data-dest="5.0"><tr><td class="nm"><b>1. 守口市</b></td><td class="y">5.3万<span class="up">+3千円</span></td><td class="to lg"><span>淀屋橋12分・京橋5分</span></td></tr><tr><td class="nm"><b>2. 寝屋川市</b></td><td class="y">3.7万</td><td class="to lg"><span>淀屋橋19分・京橋8分</span></td></tr><tr class="own"><td class="nm"><b>3. 枚方市</b></td><td class="y">4.9万</td><td class="to lg"><span>淀屋橋20分・京橋12分</span></td></tr><tr><td class="nm"><b>4. 香里園</b></td><td class="y">4.0万</td><td class="to lg"><span>淀屋橋22分・京橋10分</span></td></tr><tr><td class="nm"><b>5. 宮之阪</b></td><td class="y">4.9万</td><td class="to">枚方市2分</td></tr></tbody><tbody data-dest="5.5" hidden><tr><td class="nm"><b>1. 守口市</b></td><td class="y">5.3万</td><td class="to lg"><span>淀屋橋12分・京橋5分</span></td></tr><tr><td class="nm"><b>2. 寝屋川市</b></td><td class="y">3.7万</td><td class="to lg"><span>淀屋橋19分・京橋8分</span></td></tr><tr class="own"><td class="nm"><b>3. 枚方市</b></td><td class="y">4.9万</td><td class="to lg"><span>淀屋橋20分・京橋12分</span></td></tr><tr><td class="nm"><b>4. 香里園</b></td><td class="y">4.0万</td><td class="to lg"><span>淀屋橋22分・京橋10分</span></td></tr><tr><td class="nm"><b>5. 宮之阪</b></td><td class="y">4.9万</td><td class="to">枚方市2分</td></tr></tbody><tbody data-dest="6.0" hidden><tr><td class="nm"><b>1. 京橋</b></td><td class="y">6.3万<span class="up">+3千円</span></td><td class="to lg"><span>淀屋橋5分・京橋の駅</span></td></tr><tr><td class="nm"><b>2. 守口市</b></td><td class="y">5.3万</td><td class="to lg"><span>淀屋橋12分・京橋5分</span></td></tr><tr><td class="nm"><b>3. 寝屋川市</b></td><td class="y">3.7万</td><td class="to lg"><span>淀屋橋19分・京橋8分</span></td></tr><tr class="own"><td class="nm"><b>4. 枚方市</b></td><td class="y">4.9万</td><td class="to lg"><span>淀屋橋20分・京橋12分</span></td></tr><tr><td class="nm"><b>5. 香里園</b></td><td class="y">4.0万</td><td class="to lg"><span>淀屋橋22分・京橋10分</span></td></tr></tbody>
         </table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="4.0" hidden>住める駅は6駅。近い順に、まず5駅です!</span><span data-dest="4.5" hidden>住める駅は10駅。近い順に、まず5駅です!</span><span data-dest="5.0">住める駅は12駅。近い順に、まず5駅です!</span><span data-dest="5.5" hidden>住める駅は12駅。近い順に、まず5駅です!</span><span data-dest="6.0" hidden>住める駅は13駅。近い順に、まず5駅です!</span></p></div>
-        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="4.0" hidden>住める<wbr>駅は<wbr>6駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="4.5" hidden>住める<wbr>駅は<wbr>10駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="5.0">住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="5.5" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.0" hidden>住める<wbr>駅は<wbr>13駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
-        <p class="fr-h">女性の一人暮らしと、枚方市の治安</p>
+        <p class="fr-h">女性の<wbr>一人暮らしと、<wbr>枚方市の<wbr>治安</p>
         <div class="fr-tiles n3">
-          <div class="fr-tile"><span class="k">枚方市</span><span class="v">3.7<small>件</small></span><span class="d">大阪市のどの区より少ない</span></div>
+          <div class="fr-tile"><span class="k">枚方市</span><span class="v">3.7<small>件</small></span><span class="d">大阪市の<wbr>どの<wbr>区より<wbr>少ない</span></div>
           <div class="fr-tile"><span class="k">寝屋川市(隣)</span><span class="v">5.7<small>件</small></span><span class="d">少ない側</span></div>
-          <div class="fr-tile"><span class="k">24区の平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
+          <div class="fr-tile"><span class="k">24区の<wbr>平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
         </div>
-        <p class="fr-foot">大阪市で最少の西淀川区(4.2件)より少なく、高槻市・箕面市と同じ級です</p>
-        <p class="fr-cap">街頭トラブル=府警2025年の6種を、人口1万人あたりに直した数</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>住宅地へ入る道の明るさを、夕方の内見で見てください!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">大阪市で<wbr>最少の<wbr>西淀川区(4.2件)より<wbr>少なく、<wbr>高槻市・箕面市と<wbr>同じ<wbr>級です</p>
+        <p class="fr-cap">街頭トラブル=府警2025年の<wbr>6種を、<wbr>人口1万人あたりに<wbr>直した数</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>住宅地へ<wbr>入る<wbr>道の<wbr>明るさを、<wbr>夕方の<wbr>内見で<wbr>見てください!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>「京阪の駅に通うか」を先に決める</b><span class="t">淀屋橋・北浜・天満橋・京橋・京都なら、特急1本</span></span></li>
-          <li><span class="n">2</span><span><b>4.9万円は手取り14万円から射程</b><span class="t">余力は、築浅・2階以上・オートロックに</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">特急の時間も、一度乗ってみる</span></span></li>
+          <li><span class="n">1</span><span><b>「京阪の<wbr>駅に<wbr>通うか」を<wbr>先に<wbr>決める</b><span class="t">淀屋橋・北浜・天満橋・京橋・京都なら、<wbr>特急1本</span></span></li>
+          <li><span class="n">2</span><span><b>4.9万円は<wbr>手取り14万円から<wbr>射程</b><span class="t">余力は、<wbr>築浅・2階以上・オートロックに</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回</b><span class="t">特急の<wbr>時間も、<wbr>一度<wbr>乗ってみる</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>大阪にも京都にも特急1本、4.9万で数字は3.7件!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>大阪にも<wbr>京都にも<wbr>特急1本、<wbr>4.9万で<wbr>数字は<wbr>3.7件!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -464,11 +473,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -479,15 +488,15 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">枚方市は「京阪に通う人の街」。大阪にも京都にも特急1本、4.9万で数字は3.7件!</p>
+      <p class="say">枚方市は<wbr>「京阪に<wbr>通う<wbr>人の街」。<wbr>大阪にも<wbr>京都にも<wbr>特急1本、<wbr>4.9万で<wbr>数字は<wbr>3.7件!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年10月10日更新)、治安は大阪府警2025年統計(市区町村別)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">枚方市は「特急停車で4.9万」。</span><span class="kp">大阪と京都の両方に通える街</span></h2>
+    <h2 id="shikumi"><span class="kp">枚方市は<wbr>「特急停車で<wbr>4.9万」。</span><span class="kp">大阪と<wbr>京都の<wbr>両方に<wbr>通える街</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。京阪は東へ行くほど、家賃も数字も下がります!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>京阪は<wbr>東へ<wbr>行く<wbr>ほど、<wbr>家賃も<wbr>数字も<wbr>下がります!</p>
     </div>
     <div style="text-align:center"><svg viewBox="0 0 380 652" role="img" aria-label="枚方市と周辺駅の1K/1DK家賃相場の比較図。枚方市4.9万円、御殿山・牧野4.5万円、樟葉4.6万円、寝屋川市3.7万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>枚方市は特急停車で4.9万。大阪と京都の両方に通える街</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年10月)と淀屋橋までの目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">枚方市</text><text x="18" y="75" font-size="9" fill="#7A6752">特急 淀屋橋20分</text><rect x="178" y="52" width="62" height="20" rx="7" fill="#D96820"/><text x="246" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">4.9万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">淀屋橋(参考)</text><text x="18" y="117" font-size="9" fill="#7A6752">—</text><rect x="178" y="94" width="149" height="20" rx="7" fill="#E6D8C8"/><text x="333" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">7.8万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">京橋</text><text x="18" y="159" font-size="9" fill="#7A6752">特急 淀屋橋5分</text><rect x="178" y="136" width="104" height="20" rx="7" fill="#F3D9BE"/><text x="288" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.3万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">守口市(守口市)</text><text x="18" y="201" font-size="9" fill="#7A6752">準急 淀屋橋12分</text><rect x="178" y="178" width="74" height="20" rx="7" fill="#F3D9BE"/><text x="258" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">5.3万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">枚方公園</text><text x="18" y="243" font-size="9" fill="#7A6752">枚方市2分</text><rect x="178" y="220" width="71" height="20" rx="7" fill="#F0C9A6"/><text x="255" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">5.2万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">交野市(交野市)</text><text x="18" y="285" font-size="9" fill="#7A6752">交野線 枚方市8分</text><rect x="178" y="262" width="65" height="20" rx="7" fill="#F0C9A6"/><text x="249" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">5.0万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">樟葉</text><text x="18" y="327" font-size="9" fill="#7A6752">特急 淀屋橋24分</text><rect x="178" y="304" width="52" height="20" rx="7" fill="#F0C9A6"/><text x="236" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">4.6万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">御殿山</text><text x="18" y="369" font-size="9" fill="#7A6752">枚方市2分</text><rect x="178" y="346" width="50" height="20" rx="7" fill="#F0C9A6"/><text x="234" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">4.5万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">牧野</text><text x="18" y="411" font-size="9" fill="#7A6752">枚方市4分</text><rect x="178" y="388" width="50" height="20" rx="7" fill="#F0C9A6"/><text x="234" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">4.5万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">星ケ丘</text><text x="18" y="453" font-size="9" fill="#7A6752">交野線 枚方市4分</text><rect x="178" y="430" width="47" height="20" rx="7" fill="#F0C9A6"/><text x="231" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">4.4万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">香里園(寝屋川市)</text><text x="18" y="495" font-size="9" fill="#7A6752">準急 淀屋橋22分</text><rect x="178" y="472" width="35" height="20" rx="7" fill="#F3D9BE"/><text x="219" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">4.0万</text><text x="18" y="523" font-size="11.5" font-weight="normal" fill="#4A392C">寝屋川市(寝屋川市)</text><text x="18" y="537" font-size="9" fill="#7A6752">急行 淀屋橋19分</text><rect x="178" y="514" width="26" height="20" rx="7" fill="#F3D9BE"/><text x="210" y="529" font-size="11.5" font-weight="bold" fill="#C9611A">3.7万</text><line x1="18" y1="556" x2="362" y2="556" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="580" font-size="11.5" font-weight="bold" fill="#4A392C">枚方市は3.7件/1万人。高槻3.2・箕面3.8と同じ級</text><text x="18" y="598" font-size="10.5" fill="#4A392C">濃いめの色=枚方市・交野市の駅。東へ行くほど家賃も数字も下がる</text><text x="18" y="616" font-size="9.5" fill="#7A6752">分数は乗換なし・日中の目安。この記事はSUUMO 10月10日更新の数字</text></svg></div>
     <p class="note">図: 枚方市とまわりの駅の1K/1DK相場(SUUMO沿線・2026年10月)。濃い色が枚方市。分数は淀屋橋まで乗換なしの目安(特急/準急)。</p>
@@ -514,14 +523,14 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">「京阪の駅に通いますか?」——店頭で最初に聞く一言です。通うなら枚方市は本命!</p>
+      <p class="say">「京阪の<wbr>駅に<wbr>通いますか?」<wbr>——店頭で<wbr>最初に<wbr>聞く<wbr>一言です。<wbr>通うなら<wbr>枚方市は<wbr>本命!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="temmabashi-hitorigurashi.html">天満橋で一人暮らし</a><span>京阪で16分の大阪側。「京阪に乗るなら各停駅へ」の考え方の出発点</span></div>
 
-    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の上限で駅を選ぶ)</span></h2>
+    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の<wbr>上限で<wbr>駅を<wbr>選ぶ)</span></h2>
     <p>家賃の上限を押すと、その予算で住める枚方市まわりの駅(京阪本線・交野線・JR学研都市線)が、淀屋橋に近い順で出ます。</p>
-    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の上限が、</span><span class="ph">まだ分からない人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
+    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の<wbr>上限が、</span><span class="ph">まだ<wbr>分からない<wbr>人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で<wbr>出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
     <div class="checker">
       <div class="chips" id="chips"></div>
       <div class="count" id="cnt"></div>
@@ -530,16 +539,16 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 枚方市か、樟葉・各停駅か。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。京橋・城東が候補に出たら、この記事の予算チェッカーで枚方側も。</p>
+      <p class="t">🔎 枚方市か、<wbr>樟葉・各停駅か。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>京橋・城東が<wbr>候補に<wbr>出たら、<wbr>この<wbr>記事の<wbr>予算チェッカーで<wbr>枚方側も。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="eki"><span class="kp">枚方市のどこに住む?</span><span class="kp">3つの選び方</span></h2>
-    <h3>① 枚方市の駅前:T-SITEと商業施設、特急で大阪・京都へ</h3>
+    <h2 id="eki"><span class="kp">枚方市の<wbr>どこに<wbr>住む?</span><span class="kp">3つの<wbr>選び方</span></h2>
+    <h3>① 枚方市の<wbr>駅前:T-SITEと<wbr>商業施設、<wbr>特急で<wbr>大阪・<wbr>京都へ</h3>
     <p class="pt">相場4.9万。駅前に本屋とカフェ、スーパー、市役所。関西医大の病院も。</p>
     <ul class="st-list">
       <li><b>駅前</b><span class="m">枚方T-SITE(本屋・カフェ・雑貨)、商業施設、スーパー、市役所。関西医大の病院も徒歩圏</span></li>
@@ -548,7 +557,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>向く人</b><span class="m">淀屋橋・北浜・天満橋・京橋・京都勤務。駅前で暮らしを完結させたい人</span></li>
     </ul>
     <p>「特急停車で4.9万、駅前で全部そろう」が枚方市の値段。京阪に通う人の基本形です。</p>
-    <h3>② 各停で1〜2駅:枚方公園・御殿山・牧野(4.5〜5.2万)</h3>
+    <h3>② 各停で<wbr>1〜2駅:枚方公園・御殿山・牧野(4.5〜5.2万)</h3>
     <p class="pt">枚方市まで2〜5分。御殿山・牧野は4.5万で、同じ枚方市の数字。</p>
     <ul class="st-list">
       <li><b>枚方公園 5.2万(2分)</b><span class="m">ひらかたパークの駅。新しいマンションが多く、枚方市より3,000円高い</span></li>
@@ -557,7 +566,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>向く人</b><span class="m">特急にこだわらない人。枚方市まで2〜4分なら、特急は枚方市で乗り換えればいい</span></li>
     </ul>
     <p>特急にこだわらなければ、各停駅で4,000円下がる。枚方公園はひらかたパークの駅で新しいマンションが多い。</p>
-    <h3>③ 樟葉(4.6万・特急停車)と交野線(宮之阪・星ケ丘)</h3>
+    <h3>③ 樟葉(4.6万・<wbr>特急停車)と<wbr>交野線(宮之阪・星ケ丘)</h3>
     <p class="pt">樟葉は京都寄りの特急停車駅でくずはモール。交野線は関西外大の学生と、静かさを取る人。</p>
     <ul class="st-list">
       <li><b>樟葉 4.6万(特急停車)</b><span class="m">くずはモール直結。京都寄りで祇園四条まで約20分。京阪で最安の特急停車駅</span></li>
@@ -567,7 +576,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </ul>
     <p>京都勤務なら樟葉、学生なら宮之阪・星ケ丘。交野線の先の交野市は2.3件で府内最少級です。</p>
 
-    <h2 id="josei"><span class="kp">女性の一人暮らしと、</span><span class="kp">枚方市の治安</span></h2>
+    <h2 id="josei"><span class="kp">女性の<wbr>一人暮らしと、</span><span class="kp">枚方市の<wbr>治安</span></h2>
     <p class="pt">枚方市は3.7件/1万人。大阪市で最少の西淀川区(4.2)より少なく、高槻市・箕面市と同じ級。</p>
     <p>大阪府警2025年の統計から、一人暮らしに関わる街頭・住居の6種を人口1万人あたりに直すと、<strong>枚方市は3.7件</strong>。大阪市24区で最少の西淀川区(4.2件)より少なく、大阪市平均(11.6件)の3分の1。北摂の高槻市(3.2件)・箕面市(3.8件)と同じ級で、京阪沿線では交野市(2.3件)に次ぐ数字です。隣の寝屋川市は5.7件、守口市は5.0件で、どちらも少ない側。<strong>京阪で東へ行くほど、家賃も数字も下がる</strong>のが、この沿線の形です。</p>
     <p>枚方市の駅前は商業施設と病院で夜も明るく、少し歩くと住宅地。枚方公園側は新しいマンション街、御殿山・牧野は古くからの住宅地です。女性の一人暮らしなら、駅から部屋までが駅前の商業地を抜けて住宅地へ入る道の明るさを、夕方の内見で見てください。</p>
@@ -586,17 +595,17 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p>特急の始発は淀屋橋と出町柳で、枚方市は途中駅。朝の上りは座れないことが多い。でも数百円で座席指定の車両があるので、「20分を座って行く」が選べる沿線です。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 「京阪の駅に通うか」を先に決める</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 「京阪の<wbr>駅に<wbr>通うか」を<wbr>先に<wbr>決める</h3>
     <p>淀屋橋・北浜・天満橋・京橋・京都なら特急1本で枚方市は本命。梅田・なんば勤務なら乗換が増えるので、守口市・門真市(No.047)まで寄せたほうが楽です。</p>
-    <h3>② 4.9万円は手取り14万円から射程。余力は築浅・2階以上・オートロックに</h3>
+    <h3>② 4.9万円は<wbr>手取り14万円から<wbr>射程。<wbr>余力は<wbr>築浅・2階以上・オートロックに</h3>
     <p>4.9万円は手取り14万円(月給17万円)でも3.5割に収まる線。手取り17万円なら、同じ枚方市で築浅・2階以上・オートロックを選ぶ余力があります。相場が安い駅は、安さより条件に回すのがコツ。</p>
-    <h3>③ 内見は夕方1回。特急の時間も一度乗ってみる</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>特急の<wbr>時間も<wbr>一度<wbr>乗ってみる</h3>
     <p>候補が2〜3駅に絞れたら、内見は夕方に1回、駅から部屋まで実際に歩いて。帰りに特急に乗って、淀屋橋までの20分を体で確かめると迷いが消えます。夜の雰囲気はご自身で一度歩いて確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="moriguchi-hitorigurashi.html">守口で一人暮らし</a><span>京阪で10分の大阪寄り。梅田・なんば勤務ならこちらまで寄せる</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>枚方市は一人暮らしに向いていますか?</summary>
@@ -614,11 +623,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">通勤先(大阪か京都か)と手取りを送ってくれたら、枚方市か樟葉か各停駅か、一緒に決めます!</p>
+      <p class="say">通勤先(大阪か<wbr>京都か)と<wbr>手取りを<wbr>送ってくれたら、<wbr>枚方市か<wbr>樟葉か<wbr>各停駅か、<wbr>一緒に<wbr>決めます!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 枚方市とその隣の空室、LINEで探します</p>
+      <p class="t">💬 枚方市と<wbr>その<wbr>隣の<wbr>空室、<wbr>LINEで<wbr>探します</p>
       <p class="s">通勤先(大阪か京都か・京阪のどの駅か)・入居日・手取り(または月給)の3つを送ってもらえれば、枚方市・枚方公園・御殿山・樟葉・宮之阪から無理のない家賃の候補と、初期費用の総額をお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

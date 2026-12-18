@@ -368,6 +368,15 @@ table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-g
 table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 }
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tslim,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -386,7 +395,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 玉造で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">玉造で一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.1万円、</span><span class="kp">天王寺7分・心斎橋6分・京橋6分。上町台地の東端で、住むなら東成区側</span></span></h1>
+    <h1><span class="kp">玉造で<wbr>一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.1万円、</span><span class="kp"><wbr>天王寺7分・心斎橋6分・京橋6分。<wbr>上町台地の<wbr>東端で、<wbr>住むなら<wbr>東成区側</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -394,65 +403,65 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>天王寺7分・心斎橋6分・京橋6分</b><span class="t">JR環状線と長堀鶴見緑地線。1K/1DKの相場は6.1万円</span></span></li>
-          <li><span class="n">2</span><span><b>住むなら、東の東成区側</b><span class="t">今里6.0万・深江橋5.9万・桃谷5.8万にも、乗換なしで広がる</span></span></li>
-          <li><span class="n">3</span><span><b>東成区は、街頭トラブルが少ない側</b><span class="t">1万人あたり6.4件(大阪市24区の平均は11.6件)</span></span></li>
+          <li><span class="n">1</span><span><b>天王寺7分・心斎橋6分・京橋6分</b><span class="t">JR環状線と<wbr>長堀鶴見緑地線。<wbr>1K/1DKの<wbr>相場は<wbr>6.1万円</span></span></li>
+          <li><span class="n">2</span><span><b>住むなら、<wbr>東の<wbr>東成区側</b><span class="t">今里6.0万・深江橋5.9万・桃谷5.8万にも、<wbr>乗換なしで<wbr>広がる</span></span></li>
+          <li><span class="n">3</span><span><b>東成区は、<wbr>街頭トラブルが<wbr>少ない側</b><span class="t">1万人あたり6.4件(大阪市24区の<wbr>平均は<wbr>11.6件)</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の<wbr>上限を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button><button type="button" class="fr-chip" data-dest="6.5">6.5万</button><button type="button" class="fr-chip" data-dest="7.0">7.0万</button></div>
-        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#shikumi">相場を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
-        <p class="fr-h">玉造のどこに住む?</p>
+        <p class="fr-h">玉造の<wbr>どこに<wbr>住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="玉造駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.5328!3d34.6736!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8E%89%E9%80%A0%E9%A7%85%20%E5%A4%A7%E9%98%AA%E5%B8%82" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%8E%89%E9%80%A0%E9%A7%85%20%E5%A4%A7%E9%98%AA%E5%B8%82" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>東側(東成区)</b><span class="t">商店街と公園、数字で選べる住宅地</span></span></li>
-          <li><span class="n">2</span><span><b>西側(天王寺区・中央区)</b><span class="t">上町台地の住宅街</span></span></li>
-          <li><span class="n">3</span><span><b>東成区・生野区の隣の駅</b><span class="t">今里・深江橋・緑橋・桃谷(5.8〜6.0万)</span></span></li>
+          <li><span class="n">1</span><span><b>東側(東成区)</b><span class="t">商店街と<wbr>公園、<wbr>数字で<wbr>選べる<wbr>住宅地</span></span></li>
+          <li><span class="n">2</span><span><b>西側(天王寺区・中央区)</b><span class="t">上町台地の<wbr>住宅街</span></span></li>
+          <li><span class="n">3</span><span><b>東成区・生野区の<wbr>隣の駅</b><span class="t">今里・深江橋・緑橋・桃谷(5.8〜6.0万)</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>住所が東成区なら、数字で選べます!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>住所が<wbr>東成区なら、<wbr>数字で<wbr>選べます!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
-        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <p class="fr-h">家賃の<wbr>上限で<wbr>選ぶ<wbr>(+5,000円まで)</p>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="false">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="true">6.0万</button><button type="button" class="fr-chip" data-dest="6.5" aria-pressed="false">6.5万</button><button type="button" class="fr-chip" data-dest="7.0" aria-pressed="false">7.0万</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th>天王寺/心斎橋へ</th></tr></thead>
           <tbody data-dest="5.5" hidden><tr><td class="nm"><b>1. 天王寺</b></td><td class="y">6.0万<span class="up">+5千円</span></td><td class="to">天王寺の駅</td></tr><tr><td class="nm"><b>2. 桃谷</b></td><td class="y">5.8万<span class="up">+3千円</span></td><td class="to">天王寺3分</td></tr><tr><td class="nm"><b>3. 鶴橋</b></td><td class="y">6.0万<span class="up">+5千円</span></td><td class="to">天王寺5分</td></tr><tr><td class="nm"><b>4. 緑橋</b></td><td class="y">6.0万<span class="up">+5千円</span></td><td class="to">玉造5分</td></tr><tr><td class="nm"><b>5. 今里</b></td><td class="y">6.0万<span class="up">+5千円</span></td><td class="to">玉造6分</td></tr></tbody><tbody data-dest="6.0"><tr><td class="nm"><b>1. 天王寺</b></td><td class="y">6.0万</td><td class="to">天王寺の駅</td></tr><tr><td class="nm lg"><b>2. 谷町六丁目</b></td><td class="y">6.5万<span class="up">+5千円</span></td><td class="to lg"><span>天王寺6分・心斎橋2分</span></td></tr><tr><td class="nm"><b>3. 桃谷</b></td><td class="y">5.8万</td><td class="to">天王寺3分</td></tr><tr><td class="nm"><b>4. 森ノ宮</b></td><td class="y">6.2万<span class="up">+2千円</span></td><td class="to lg"><span>天王寺8分・心斎橋4分</span></td></tr><tr><td class="nm"><b>5. 鶴橋</b></td><td class="y">6.0万</td><td class="to">天王寺5分</td></tr></tbody><tbody data-dest="6.5" hidden><tr><td class="nm"><b>1. 天王寺</b></td><td class="y">6.0万</td><td class="to">天王寺の駅</td></tr><tr><td class="nm lg"><b>2. 谷町六丁目</b></td><td class="y">6.5万</td><td class="to lg"><span>天王寺6分・心斎橋2分</span></td></tr><tr><td class="nm"><b>3. 桃谷</b></td><td class="y">5.8万</td><td class="to">天王寺3分</td></tr><tr><td class="nm"><b>4. 森ノ宮</b></td><td class="y">6.2万</td><td class="to lg"><span>天王寺8分・心斎橋4分</span></td></tr><tr><td class="nm"><b>5. 鶴橋</b></td><td class="y">6.0万</td><td class="to">天王寺5分</td></tr></tbody><tbody data-dest="7.0" hidden><tr><td class="nm"><b>1. 天王寺</b></td><td class="y">6.0万</td><td class="to">天王寺の駅</td></tr><tr><td class="nm lg"><b>2. 谷町六丁目</b></td><td class="y">6.5万</td><td class="to lg"><span>天王寺6分・心斎橋2分</span></td></tr><tr><td class="nm"><b>3. 桃谷</b></td><td class="y">5.8万</td><td class="to">天王寺3分</td></tr><tr><td class="nm"><b>4. 森ノ宮</b></td><td class="y">6.2万</td><td class="to lg"><span>天王寺8分・心斎橋4分</span></td></tr><tr><td class="nm"><b>5. 鶴橋</b></td><td class="y">6.0万</td><td class="to">天王寺5分</td></tr></tbody>
         </table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.5" hidden>住める駅は6駅。近い順に、まず5駅です!</span><span data-dest="6.0">住める駅は12駅。近い順に、まず5駅です!</span><span data-dest="6.5" hidden>住める駅は12駅。近い順に、まず5駅です!</span><span data-dest="7.0" hidden>住める駅は12駅。近い順に、まず5駅です!</span></p></div>
-        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.5" hidden>住める<wbr>駅は<wbr>6駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.0">住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.5" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="7.0" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
-        <p class="fr-h">女性の一人暮らしと、玉造の治安</p>
+        <p class="fr-h">女性の<wbr>一人暮らしと、<wbr>玉造の<wbr>治安</p>
         <div class="fr-tiles n3">
-          <div class="fr-tile"><span class="k">東成区</span><span class="v">6.4<small>件</small></span><span class="d">玉造の東側。大阪市で8番目に少ない</span></div>
+          <div class="fr-tile"><span class="k">東成区</span><span class="v">6.4<small>件</small></span><span class="d">玉造の<wbr>東側。<wbr>大阪市で<wbr>8番目に<wbr>少ない</span></div>
           <div class="fr-tile"><span class="k">生野区(桃谷)</span><span class="v">7.2<small>件</small></span><span class="d">隣の区</span></div>
-          <div class="fr-tile"><span class="k">24区の平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
+          <div class="fr-tile"><span class="k">24区の<wbr>平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
         </div>
-        <p class="fr-foot">西側の天王寺区・中央区は平均を超えるため、数字を載せていません</p>
-        <p class="fr-cap">街頭トラブル=府警2025年の6種を、人口1万人あたりに直した数</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>台地の坂道を長く上る帰り道は、夕方に一度歩いてから決めてください!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">西側の<wbr>天王寺区・中央区は<wbr>平均を<wbr>超える<wbr>ため、<wbr>数字を<wbr>載せていません</p>
+        <p class="fr-cap">街頭トラブル=府警2025年の<wbr>6種を、<wbr>人口1万人あたりに<wbr>直した数</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>台地の<wbr>坂道を<wbr>長く<wbr>上る<wbr>帰り道は、<wbr>夕方に<wbr>一度<wbr>歩いてから<wbr>決めてください!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>住所が「東成区」かどうかを先に見る</b><span class="t">同じ玉造徒歩10分でも、区で数字が違います</span></span></li>
-          <li><span class="n">2</span><span><b>6.1万円が手取りの3.5割を超えるなら、今里・桃谷・深江橋へ</b><span class="t">6.1万円は、手取り17.5万円の線</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">坂道と商店街を歩く</span></span></li>
+          <li><span class="n">1</span><span><b>住所が<wbr>「東成区」か<wbr>どうかを<wbr>先に<wbr>見る</b><span class="t">同じ<wbr>玉造徒歩10分でも、<wbr>区で<wbr>数字が<wbr>違います</span></span></li>
+          <li><span class="n">2</span><span><b>6.1万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>今里・桃谷・深江橋へ</b><span class="t">6.1万円は、<wbr>手取り17.5万円の線</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回</b><span class="t">坂道と<wbr>商店街を<wbr>歩く</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>同じ駅で「台地の上」と「台地の下」が選べる駅です!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>同じ<wbr>駅で<wbr>「台地の<wbr>上」と<wbr>「台地の<wbr>下」が<wbr>選べる<wbr>駅です!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -464,11 +473,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -479,15 +488,15 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAkFBMVEX////k39nv0KL8xWn+xSHWpmnQvcHQs6W7vMH8owTXnlvrmA34mwLOmVmfnJqWl5Vklk9klUuqhlnOe0a6giTOcwOZcFabXxiQfIJ5hIR2dnBhjEhjZ1ZbiUZXhzxQdzlLZjVsTyBVV05NRzBGWjFHR0Q5Uyg3RimJOxdTNhpIP0c+QUE+P0A0OS4pNhoiIhYTquQhAAAM+0lEQVR42u2a65qjNhKGW/Q6HQ4Who1RgoVBHFs7Ae7/7vYrCTA+9diJJ/kz9WRmbDfWqzqX1Hl7+yk/5afcFPYvYZOE/xtcLsRe/PLPc5NPP3D3yT/PFX4A+Xypm9nHL+x77hWBkT1/adAIkXD2tb6WG/jJS6PGdX2hEvY9roc/4oW2TvZuQGjB7+7McJ033w8Ef6GlfTcA2Q3EbaW5tvq+vXn+K+OaCaIauak003viutiUg+h6JRjKvr8bevC5UpqRwCDwhDE0PvED/3VO/oXA7I3IwWRuxjhPZrEK+4wqNcLrdU7+sOCJ7O41Tz4/xX6/963s99iPURhguOOV4IDAb9baPsJ77y9uNw6Ahx1j4XeAf385eCLPrEXsG590dtwXhjWBXRsxhhzcFHzsOQjr14LdCewEgXsPTT9wDJi9Gsw810b2CmX24brzG//lYMckqcXZMubekuCV4F8s2PEvFL0jrwNTyQwcdmXhu+CX1mrPCx4Ev64xUndax/JN9y77eWE+MduPV4jgMrboMyHmd5+vKpoAX9THa30DNY7a/sB/2fjDxaVRfeFfoPFJgA9tNX+Vlz/EWkeyqlLiQmVrbmsM/9LLLJXsb2psgmuPjfhX1nZPER/oMw4vyzEEnvPnfbwu0V9k0vzDs57MKx6W+ICP+jky+6+N4wfyeH5ibWtW7jgvYQLQ+6cszvbBSdmJe4vu+zP5LLx4E4a8pBcpb/hzYPdKVf8qq3wcNsREPqtesoSlyQKc81Q+FdR799LCJnPONuP/NrI3KeZGcnIya9IwlDA1K0lz9jT4TDvFpXDPwWJM+ajmxBJyvh5gDSdgI0uJF80zYO/Srr5OMcX77gUYouYA8HWSfH4YsCQgrBzyZzXenCMQRGPP49GobLcUzODJDDjhack/2JTFIIJM3DR9xsdecAHejxZijOq/e+/vmHhWYFfo1VmHSWJa6fnfAvsGTNnjOcyJpfxgGE+E1mLJdX81h/BmBjdPBTXAl/URnWjUdhB7i/Ga0yA4IT0b2PuP0wIp4jlMZdk/U7HZB08Eib8qi4HSyrdcNABtlbPlw5/A7oqRSgKPJX8msmBIJZSA11Y10VQQ931ON3Nco5mbwL453fjrao1M5tD36QblnFqRWXlGs3kkm6zqr/rEGkyZzGUfPj/6rE9M0MjzTMWeFfY878Oc2LxVYROwP1u6YsgT2TzfkZmPQP7PrLA3qRwYMHM8jzH8IY1XgS9UnMwdCrUDofVXRgHP969OTC5deQD87iweWZVQsvRJY+RxKtNnwHTVgK9p4d44JbrOhV3Wu1LroMYSsny8dABZNqZUUM4G+/3l8dA7e/p9vSexKo2oXCFc/HBscYL2fdP0WmlK5P2Vzu+LWszx19z9euZCbIVJ+fAI4IxjY+RbrzWKsH/rKsB/dxhzHOfdX40keKU+zkY9yqaHg1qODfTt++7bt3HMcrVMO+tzzOrcspZ1DsO9SaKb8VEwA9OAYey+3UXFTL4Ygm5NfyI+LUM1Twkkv3gwnVbgfsyzLKpVsCK7NzW1VwJnXEJaNwnFngSPbZQfj1Gr/esR90pf31/Pzgnl4QT2H7uGWmu8y7Lj8XgotFjN9MEtO/uuqLuVg2n2A3gyjHgI3PTfJnC3O2Yk0bFVNyrYmXdVERUn8K+KWtWekpGee+gox8oeUd18+9b1/fGY59khyw5RjsPaxX3TerBWdR4dVtMNFz6qjhDTcw/91oCVlE6Ux3/2RTeMA9aMsig6Dti/H1yFN0JoaLG1w9B2O3a6PxfYTvAM2OaxqSBjK7Msb9s2j4zWbaW0oQfLeQXjVp3DF4esLZB68wy7E8FejWKpo78/Bv5mwSOWgoOjrB2Kg/E1XqJ874Pp8hZVXLcZPXTIhzaKol1em8oV9oIuCsz1rgE/pDEf/6Si2YG7w2LRIYKuQ36wcYZSpvyJjMXhBnqoGAp6NNplXUiDfAuwJutY8zwGDhHTo9H3ULS03gHSDmR2kt2uUGKyNLiZ5cpokqzD+Sxqhet3lZhD8bELCm7AY7vLqlL2HZFhS9kOXZGRTiAVinrDxD0UXREtXGwii3YAC6mWjvLYUM0IDO4ub3jCm4FUNkbuxq7IYXiUs5zyWuW7tsiKrjvsLBXP7bJWwue5ClSo5hHwwZt7gL+N3Q5VqyuTlJedUZnCOivqtgW87o7HQYgaYV7VRT5ra54qCljheKyE4qmiVg6F9eNdYiBulg9ljLN8GxkuoaFtUdSyLg5S11GOV4fFyoeD3R+sj8KDIZ7/UZpaqx6cBBgGkHxnAkkO0DmpTBqTWEJe1hKWx7uDLGfwwToEn1N+5dGQhikP6ZJIPTxzybGwASyzvJe/87QyoXuY3BhJgKdQWsCHw5RvmXl7PNY8lPwPtRePc9/CIVsk11JWSimqE0ZpAss6m7JWlpm1RnYoTBhMYRblXUhjT1c9c2qS7YwFpR2p1GPjuU3oNZg0llMARMUUBDN4x3/l5WmYZyxMQ/adAmJ1HSAF9UPf3Ceh701elFJO4HwG41Mk2gKGl4dyl8pCTsWbpU3XD+OXVmeyMGuhahXFaIYP2+kVBdSBEGTgKcxKSZuhuFOLuhSYUdEj04qBUCyU6O1dX3dfTl+sjU4uruy1j0/RqQdTu9GDoLKtUhZsoz3PV1yKTOybZhImO0BRC9O+Kxm/b+5wBS6mm41AfKIDytbEzo7AO0p0gOVSpPPijEtad6GpCvUAJF523YAN3L2EmSyNlaNd7c/TFXqN58jWgFt41q5clLK4BC/kqCNG01V9SqHN5VgNfd3G98BdvmTjTp2uMn29+eBjYTQuuzmgYMW5fuRtdE5uyaNsLHtzb1xilgG4G+K7BTPP5rzI1Or8IKTz8b+qb4+Im3bqRKiZxVSmo3zslhYFg2WdOZ2yvq54SqFVVXQiq+6DjcbRCTxdhbv+mCaNlGVX131BQgNJUZzaoeSmb9q3RWvPiHyQaHWdETur7+6ZukGdPizg6ZccOC+Kvh2bqkePljUtM/bRSaiASGRr1RaYiPOiNWMf8gizIuw7gUfaQvhFcM0Zmen58CL2NOUUQyfbvq8IXcv+VKfIRq00JzXsS5o7AAYL0wm7HgdAK9SPAaPEbIlbA0i9Wxasp3kWoaWKLIcqsKUs2q4uYO9o3YijIl3uEqhSlRXOI7DLOBhDk674Ul3fB7PyZMFMBfb6HaWaDjNHqsdogDlWqFeNmKKpSE8H1LI3alrz9lC2B5WwddHF92eudlF5l2ux11opnN3saYaqFMjHOf5Os1Y+D1bMhC9oExoWrikYjcK3gosuW4xUCxnlqRvBLW5LbsW+RtpYSbu6HZC1pKfBzo8jJmGIa1NzZW4uRZKo9mhHaoDryn4q0JTFHTn9gB7SPZkU3qTzj1WWBAWT3t2oXI43y1YhLUiXtq5UsrUfit/irbfFm60Vz9tYmb9lX2w9MdTGm0bHFXak3dyK6o95SUgiVKV1BVViSJIk+Ht7Jp7nba/F82JPjQZr4IPdQAddkYEt3rTXPdmhL8ZKK2EUSwzO/n2LschmC/cIWGZjH0tIOyQPyVCTZ4tlI3fA3iZBcSh7rWKrE6l7DfUSXekqmd8KPY4yROImG/M+Jk178m9XD9QKiVfPvr4N3iqZpmmM8qqE8egN/eJEaDwl+4mcVDBKyv9IUyLDxzEZdOxHk8UmuupVJtwEb7ZVmqSSli0rrZJb3ESbX+pghhwTwiAQk7KpGp4mid5SgMXGon03mfoMe1djoStpJZVjr5MlZhYysjUEJ+VcVsawSsmQp1rGGINNcJOprXUt+Fzq22CsM46mzsseS43Ww/HK0FBXV3ArCgXOR5UyUc95k0oVexPYQm1UX4JvlExnCRatG9n0cQyDqyTeUqoulpZc6kQgCHmK+Q1PIPxi2ZSlnhLZajwF0zkY7bLS/C4YGoI99nEVmntusL3NGVhsvSqFeUOOzUHRbaLEnAiUGfWcOyew+bdt8ZTzBZiyWKF+SFN7QylRR7wpk2BqOLMqwzCt4iZJw5ICIU5W4Ved1JzAtAv0UpVsNl+D8fUNPBurufAnSll0gtNnzNPY/Dop4QjC0rvM8q64AJv80khQMtx3wIQGXCgpQ6N2ijhC9MWa3tB/Ic5ySLzmKukSfeoME7gbKmEj1Pse2JvqH7TWdN3NyaeC0nacfl0oNeKwuk52tBM1zL4d6pwqtVoV+u9qfFpJaZnEEgZWlHCoW1RhpILhNne+EiPRKjgW7a1Gg4vXz30BptDcrgsm1oHJ5UjdY0sxDIlXSXaTjb6hWgyZyTodv2/qS8EqlTptzHTf+0/Tz+ArsMVlxfc+ngOv6hctuvGWILhD9mycXD90T2PPFgvPu6+Rd169n5Jbpmb0sfdXV3xYnBu/SKQ4/dHcW2C22f5wfW+Z2pB/vDh3/r+AzY8W5+2n/JQfLf8H3VdO7nOJY7QAAAAASUVORK5CYII=" alt="">
-      <p class="say">玉造は、同じ駅で「台地の上」と「台地の下」が選べる駅。一人暮らしは下が多数派です!</p>
+      <p class="say">玉造は、<wbr>同じ<wbr>駅で<wbr>「台地の<wbr>上」と<wbr>「台地の<wbr>下」が<wbr>選べる駅。<wbr>一人暮らしは<wbr>下が<wbr>多数派です!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計(市区町村別)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">玉造は「環状線と地下鉄の交点で6.1万」。</span><span class="kp">住むなら東成区側</span></h2>
+    <h2 id="shikumi"><span class="kp">玉造は<wbr>「環状線と<wbr>地下鉄の<wbr>交点で<wbr>6.1万」。</span><span class="kp">住むなら<wbr>東成区側</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。住所が東成区なら、数字で選べます!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>住所が<wbr>東成区なら、<wbr>数字で<wbr>選べます!</p>
     </div>
     <div style="text-align:center"><svg viewBox="0 0 380 652" role="img" aria-label="玉造と周辺駅の1K/1DK家賃相場の比較図。玉造6.1万円、東成区の今里・緑橋6.0万円、深江橋5.9万円、桃谷5.8万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>玉造は環状線と地下鉄の交点で6.1万。住むなら東成区側</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と通勤の目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">玉造</text><text x="18" y="75" font-size="9" fill="#7A6752">天王寺7分・心斎橋6分</text><rect x="172" y="52" width="71" height="20" rx="7" fill="#D96820"/><text x="249" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">6.1万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">谷町四丁目(参考)</text><text x="18" y="117" font-size="9" fill="#7A6752">上町台地の中心</text><rect x="172" y="94" width="127" height="20" rx="7" fill="#E6D8C8"/><text x="305" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">6.8万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">谷町六丁目</text><text x="18" y="159" font-size="9" fill="#7A6752">心斎橋2分</text><rect x="172" y="136" width="104" height="20" rx="7" fill="#F3D9BE"/><text x="282" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.5万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">大阪城公園</text><text x="18" y="201" font-size="9" fill="#7A6752">玉造2分</text><rect x="172" y="178" width="96" height="20" rx="7" fill="#F3D9BE"/><text x="274" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.4万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">森ノ宮</text><text x="18" y="243" font-size="9" fill="#7A6752">玉造1分</text><rect x="172" y="220" width="80" height="20" rx="7" fill="#F3D9BE"/><text x="258" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">京橋</text><text x="18" y="285" font-size="9" fill="#7A6752">玉造6分</text><rect x="172" y="262" width="80" height="20" rx="7" fill="#F3D9BE"/><text x="258" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">蒲生四丁目(城東区)</text><text x="18" y="327" font-size="9" fill="#7A6752">玉造3分</text><rect x="172" y="304" width="80" height="20" rx="7" fill="#F0C9A6"/><text x="258" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">鶴橋</text><text x="18" y="369" font-size="9" fill="#7A6752">玉造1分</text><rect x="172" y="346" width="64" height="20" rx="7" fill="#F3D9BE"/><text x="242" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">今里(東成区)</text><text x="18" y="411" font-size="9" fill="#7A6752">玉造6分</text><rect x="172" y="388" width="64" height="20" rx="7" fill="#F0C9A6"/><text x="242" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">緑橋(東成区)</text><text x="18" y="453" font-size="9" fill="#7A6752">玉造5分</text><rect x="172" y="430" width="64" height="20" rx="7" fill="#F0C9A6"/><text x="242" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">深江橋(東成区)</text><text x="18" y="495" font-size="9" fill="#7A6752">玉造7分</text><rect x="172" y="472" width="56" height="20" rx="7" fill="#F0C9A6"/><text x="234" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">5.9万</text><text x="18" y="523" font-size="11.5" font-weight="normal" fill="#4A392C">桃谷(生野区)</text><text x="18" y="537" font-size="9" fill="#7A6752">玉造3分</text><rect x="172" y="514" width="47" height="20" rx="7" fill="#F0C9A6"/><text x="225" y="529" font-size="11.5" font-weight="bold" fill="#C9611A">5.8万</text><line x1="18" y1="556" x2="362" y2="556" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="580" font-size="11.5" font-weight="bold" fill="#4A392C">住所が東成区なら、数字で選べる。一人暮らしは台地の下の東側</text><text x="18" y="598" font-size="10.5" fill="#4A392C">濃いめの色=「少ない側」の区(東成6.4・生野7.2・城東4.4)</text><text x="18" y="616" font-size="9.5" fill="#7A6752">分数は乗換なし・日中の目安。天王寺区・中央区は安心採点の対象外</text></svg></div>
     <p class="note">図: 玉造とまわりの駅の1K/1DK相場(SUUMO沿線・2026年7月)。濃い色が玉造。分数は天王寺または心斎橋まで乗換なしの目安。</p>
@@ -514,14 +523,14 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">「商店街のある東側も見ましたか?」店頭でいちばん多く聞く一言です!</p>
+      <p class="say">「商店街の<wbr>ある<wbr>東側も<wbr>見ましたか?」<wbr>店頭で<wbr>いちばん<wbr>多く<wbr>聞く<wbr>一言です!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="tennoji-hitorigurashi.html">天王寺で一人暮らし</a><span>環状線で7分の大ターミナル。南へ1駅ごとに5,000円下がる話はこちら</span></div>
 
-    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の上限で駅を選ぶ)</span></h2>
+    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の<wbr>上限で<wbr>駅を<wbr>選ぶ)</span></h2>
     <p>家賃の上限を押すと、その予算で住める玉造まわりの駅(JR環状線・長堀鶴見緑地線・千日前線・中央線)が、天王寺・心斎橋に近い順で出ます。</p>
-    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の上限が、</span><span class="ph">まだ分からない人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
+    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の<wbr>上限が、</span><span class="ph">まだ<wbr>分からない<wbr>人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で<wbr>出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
     <div class="checker">
       <div class="chips" id="chips"></div>
       <div class="count" id="cnt"></div>
@@ -530,16 +539,16 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 玉造か、東成区の隣の駅か。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。天王寺・東成区が候補に出たら、この記事の予算チェッカーで駅を。</p>
+      <p class="t">🔎 玉造か、<wbr>東成区の<wbr>隣の<wbr>駅か。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>天王寺・<wbr>東成区が<wbr>候補に<wbr>出たら、<wbr>この<wbr>記事の<wbr>予算チェッカーで<wbr>駅を。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="eki"><span class="kp">玉造のどこに住む?</span><span class="kp">3つの選び方</span></h2>
-    <h3>① 東側(東成区):商店街と公園、数字で選べる住宅地</h3>
+    <h2 id="eki"><span class="kp">玉造の<wbr>どこに<wbr>住む?</span><span class="kp">3つの<wbr>選び方</span></h2>
+    <h3>① 東側(東成区):商店街と<wbr>公園、<wbr>数字で<wbr>選べる<wbr>住宅地</h3>
     <p class="pt">相場6.1万。玉造日之出通商店街と真田山公園。環状線と地下鉄の両方に歩ける。</p>
     <ul class="st-list">
       <li><b>玉造日之出通商店街</b><span class="m">駅の東口から続く商店街。総菜・八百屋・銭湯。夜も店の灯りがある</span></li>
@@ -548,7 +557,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>向く人</b><span class="m">天王寺・心斎橋・京橋勤務で、商店街の生活と区の数字の両方を取りたい人</span></li>
     </ul>
     <p>「玉造に住む」の現実的な答えがここ。駅から東へ歩くと、下町の商店街と住宅地が続きます。</p>
-    <h3>② 西側(天王寺区・中央区):上町台地の住宅街。数字では採点しない</h3>
+    <h3>② 西側(天王寺区・中央区):上町台地の<wbr>住宅街。<wbr>数字では<wbr>採点しない</h3>
     <p class="pt">相場6.1〜6.5万。静かな台地の上。学校が多い。</p>
     <ul class="st-list">
       <li><b>上町台地の上(玉造本町・空堀寄り)</b><span class="m">静かな住宅街と学校。眺めがよく、坂がある</span></li>
@@ -557,7 +566,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>注意</b><span class="m">天王寺区・中央区は平均超のため、このレポートでは数字で採点しない。最後は夕方に歩いて判断を</span></li>
     </ul>
     <p>静かさと落ち着きを最優先する人の側。このレポートでは数字で採点しないので、最後は歩いて判断してください。</p>
-    <h3>③ 東成区・生野区の隣の駅:今里・深江橋・緑橋・桃谷(5.8〜6.0万)</h3>
+    <h3>③ 東成区・生野区の<wbr>隣の<wbr>駅:今里・深江橋・緑橋・桃谷(5.8〜6.0万)</h3>
     <p class="pt">玉造まで2〜6分。相場は1,000〜3,000円下がり、数字は少ない側のまま。</p>
     <ul class="st-list">
       <li><b>今里 6.0万(玉造6分)</b><span class="m">千日前線と今里筋線。今里商店街・新道商店街。なんば・本町勤務の女性ランキング4位。東成区</span></li>
@@ -567,7 +576,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </ul>
     <p>玉造の便利さをほぼ保ったまま、家賃を1段下げる駅がこの4つです。</p>
 
-    <h2 id="josei"><span class="kp">女性の一人暮らしと、</span><span class="kp">玉造の治安</span></h2>
+    <h2 id="josei"><span class="kp">女性の<wbr>一人暮らしと、</span><span class="kp">玉造の<wbr>治安</span></h2>
     <p class="pt">東成区は6.4件/1万人で大阪市8位。天王寺区・中央区側は数字では採点しない。</p>
     <p>大阪府警2025年の統計から、一人暮らしに関わる街頭・住居の6種を人口1万人あたりに直すと、玉造の東側・<strong>東成区は6.4件</strong>で、大阪市24区の平均(11.6件)の半分近く、8位の少なさです。西側の天王寺区・中央区は平均を超えるため、このレポートでは「少ない側だけ載せる」方針により採点していません。<strong>同じ玉造駅でも、住所が東成区なら数字で選べる</strong>——これが玉造の部屋探しの基本です。隣の生野区(桃谷)は7.2件、城東区(蒲生四丁目)は4.4件で、どちらも少ない側。</p>
     <p>駅前の商店街は夜も店の灯りがあり、真田山公園のまわりは街灯が整っています。女性の一人暮らしなら、駅から部屋までが商店街を抜けて住宅地へ入る道の部屋を選び、台地の坂道を長く上る帰り道は夕方に一度歩いてから決めてください。</p>
@@ -586,17 +595,17 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p>台地の上は静かで眺めがよく、台地の下は商店街と公園で暮らしやすい。玉造は、同じ駅で2つの街が選べる駅です。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 住所が「東成区」かどうかを先に見る</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 住所が<wbr>「東成区」か<wbr>どうかを<wbr>先に<wbr>見る</h3>
     <p>同じ玉造徒歩10分でも、天王寺区・中央区・東成区で区の数字が違います。数字で選ぶなら東成区。物件の住所を見るだけで、候補が整理できます。</p>
-    <h3>② 6.1万円が手取りの3.5割を超えるなら、今里・桃谷・深江橋へ</h3>
+    <h3>② 6.1万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>今里・桃谷・深江橋へ</h3>
     <p>6.1万円は手取り17.5万円(月給22万円)の線。それを超えるなら、今里(6.0万)・桃谷(5.8万)・深江橋(5.9万)。玉造まで2〜6分、天王寺・本町へ乗換なしのままです。</p>
-    <h3>③ 内見は夕方1回。坂道と商店街を歩く</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>坂道と<wbr>商店街を<wbr>歩く</h3>
     <p>候補が2〜3駅に絞れたら、内見は夕方に1回、駅から部屋まで実際に歩いて。台地の坂道の長さと、商店街を抜けた先の道の明るさを見てください。夜の雰囲気はご自身で一度歩いて確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="josei-eki-ranking-namba.html">なんば・本町勤務の女性におすすめの駅ランキング10選</a><span>今里4位・緑橋10位。玉造の東の東成区の駅の採点はこちら</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>玉造は一人暮らしに向いていますか?</summary>
@@ -614,11 +623,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">通勤先と手取りを送ってくれたら、東側か隣の駅か、一緒に決めます!</p>
+      <p class="say">通勤先と<wbr>手取りを<wbr>送ってくれたら、<wbr>東側か<wbr>隣の<wbr>駅か、<wbr>一緒に<wbr>決めます!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 玉造とその隣の空室、LINEで探します</p>
+      <p class="t">💬 玉造と<wbr>その<wbr>隣の<wbr>空室、<wbr>LINEで<wbr>探します</p>
       <p class="s">通勤先・入居日・手取り(または月給)の3つを送ってもらえれば、玉造・森ノ宮・今里・桃谷・深江橋から無理のない家賃の候補と、初期費用の総額をお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

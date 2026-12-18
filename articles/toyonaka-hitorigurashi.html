@@ -368,6 +368,15 @@ table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-g
 table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 }
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tslim,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -386,7 +395,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 豊中で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">豊中で一人暮らし</span><span class="fr-sub"><span class="kp">家賃5.7万円、</span><span class="kp">阪急の急行で梅田15分。北摂の住宅都市と、曽根・蛍池・石橋阪大前で5万円台前半に下げる方法</span></span></h1>
+    <h1><span class="kp">豊中で<wbr>一人暮らし</span><span class="fr-sub"><span class="kp">家賃5.7万円、</span><span class="kp"><wbr>阪急の<wbr>急行で<wbr>梅田15分。<wbr>北摂の<wbr>住宅都市と、<wbr>曽根・蛍池・石橋阪大前で<wbr>5万円台前半に<wbr>下げる<wbr>方法</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -394,65 +403,65 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>阪急の急行で、梅田15分</b><span class="t">1K/1DKの相場は5.7万円。駅前に商業施設と市役所</span></span></li>
-          <li><span class="n">2</span><span><b>同じ豊中市で、5,000〜7,000円下がる</b><span class="t">曽根5.2万・蛍池5.0万・石橋阪大前5.0万</span></span></li>
-          <li><span class="n">3</span><span><b>街頭トラブルは、大阪市平均の4割</b><span class="t">豊中市は1万人あたり4.5件(大阪市平均は11.6件)</span></span></li>
+          <li><span class="n">1</span><span><b>阪急の<wbr>急行で、<wbr>梅田15分</b><span class="t">1K/1DKの<wbr>相場は<wbr>5.7万円。<wbr>駅前に<wbr>商業施設と<wbr>市役所</span></span></li>
+          <li><span class="n">2</span><span><b>同じ<wbr>豊中市で、<wbr>5,000〜7,000円下がる</b><span class="t">曽根5.2万・蛍池5.0万・石橋阪大前5.0万</span></span></li>
+          <li><span class="n">3</span><span><b>街頭トラブルは、<wbr>大阪市平均の<wbr>4割</b><span class="t">豊中市は<wbr>1万人あたり4.5件(大阪市平均は<wbr>11.6件)</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の<wbr>上限を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.5">4.5万</button><button type="button" class="fr-chip" data-dest="5.0">5.0万</button><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button><button type="button" class="fr-chip" data-dest="6.5">6.5万</button></div>
-        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#shikumi">相場を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
-        <p class="fr-h">豊中のどこに住む?</p>
+        <p class="fr-h">豊中の<wbr>どこに<wbr>住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="豊中駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.4611!3d34.7873!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%B1%8A%E4%B8%AD%E9%A7%85" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%B1%8A%E4%B8%AD%E9%A7%85" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>豊中駅まわり</b><span class="t">商業施設と市役所、歩けば住宅地</span></span></li>
-          <li><span class="n">2</span><span><b>宝塚線で1〜2駅</b><span class="t">曽根・岡町・蛍池・石橋阪大前(5.0〜5.5万)</span></span></li>
+          <li><span class="n">1</span><span><b>豊中駅まわり</b><span class="t">商業施設と<wbr>市役所、<wbr>歩けば<wbr>住宅地</span></span></li>
+          <li><span class="n">2</span><span><b>宝塚線で<wbr>1〜2駅</b><span class="t">曽根・岡町・蛍池・石橋阪大前(5.0〜5.5万)</span></span></li>
           <li><span class="n">3</span><span><b>北急側</b><span class="t">緑地公園・千里中央(5.2〜5.9万)</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>急行に乗りたいか、座りたいか。それで豊中市の中の駅が決まります!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>急行に<wbr>乗りたいか、<wbr>座りたいか。<wbr>それで<wbr>豊中市の<wbr>中の<wbr>駅が<wbr>決まります!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
-        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <p class="fr-h">家賃の<wbr>上限で<wbr>選ぶ<wbr>(+5,000円まで)</p>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.5" aria-pressed="false">4.5万</button><button type="button" class="fr-chip" data-dest="5.0" aria-pressed="false">5.0万</button><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="true">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="false">6.0万</button><button type="button" class="fr-chip" data-dest="6.5" aria-pressed="false">6.5万</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th>梅田へ</th></tr></thead>
           <tbody data-dest="4.5" hidden><tr><td class="nm lg"><b>1. 石橋阪大前</b></td><td class="y">5.0万<span class="up">+5千円</span></td><td class="to lg"><span>梅田15分・豊中4分</span></td></tr><tr><td class="nm"><b>2. 蛍池</b></td><td class="y">5.0万<span class="up">+5千円</span></td><td class="to lg"><span>梅田17分・豊中2分</span></td></tr></tbody><tbody data-dest="5.0" hidden><tr><td class="nm"><b>1. 曽根</b></td><td class="y">5.2万<span class="up">+2千円</span></td><td class="to lg"><span>梅田14分・豊中4分</span></td></tr><tr><td class="nm lg"><b>2. 石橋阪大前</b></td><td class="y">5.0万</td><td class="to lg"><span>梅田15分・豊中4分</span></td></tr><tr><td class="nm"><b>3. 蛍池</b></td><td class="y">5.0万</td><td class="to lg"><span>梅田17分・豊中2分</span></td></tr><tr><td class="nm"><b>4. 岡町</b></td><td class="y">5.5万<span class="up">+5千円</span></td><td class="to lg"><span>梅田17分・豊中2分</span></td></tr><tr><td class="nm"><b>5. 千里中央</b></td><td class="y">5.2万<span class="up">+2千円</span></td><td class="to lg"><span>梅田18分・豊中 乗換</span></td></tr></tbody><tbody data-dest="5.5"><tr><td class="nm"><b>1. 十三</b></td><td class="y">6.0万<span class="up">+5千円</span></td><td class="to lg"><span>梅田3分・豊中12分</span></td></tr><tr><td class="nm"><b>2. 庄内</b></td><td class="y">5.6万<span class="up">+1千円</span></td><td class="to lg"><span>梅田10分・豊中8分</span></td></tr><tr><td class="nm"><b>3. 服部天神</b></td><td class="y">5.6万<span class="up">+1千円</span></td><td class="to lg"><span>梅田12分・豊中6分</span></td></tr><tr><td class="nm"><b>4. 緑地公園</b></td><td class="y">5.9万<span class="up">+4千円</span></td><td class="to lg"><span>梅田13分・豊中 乗換</span></td></tr><tr><td class="nm"><b>5. 曽根</b></td><td class="y">5.2万</td><td class="to lg"><span>梅田14分・豊中4分</span></td></tr></tbody><tbody data-dest="6.0" hidden><tr><td class="nm"><b>1. 十三</b></td><td class="y">6.0万</td><td class="to lg"><span>梅田3分・豊中12分</span></td></tr><tr><td class="nm"><b>2. 三国</b></td><td class="y">6.2万<span class="up">+2千円</span></td><td class="to lg"><span>梅田8分・豊中9分</span></td></tr><tr><td class="nm"><b>3. 庄内</b></td><td class="y">5.6万</td><td class="to lg"><span>梅田10分・豊中8分</span></td></tr><tr><td class="nm"><b>4. 服部天神</b></td><td class="y">5.6万</td><td class="to lg"><span>梅田12分・豊中6分</span></td></tr><tr><td class="nm"><b>5. 緑地公園</b></td><td class="y">5.9万</td><td class="to lg"><span>梅田13分・豊中 乗換</span></td></tr></tbody><tbody data-dest="6.5" hidden><tr><td class="nm"><b>1. 十三</b></td><td class="y">6.0万</td><td class="to lg"><span>梅田3分・豊中12分</span></td></tr><tr><td class="nm"><b>2. 三国</b></td><td class="y">6.2万</td><td class="to lg"><span>梅田8分・豊中9分</span></td></tr><tr><td class="nm"><b>3. 庄内</b></td><td class="y">5.6万</td><td class="to lg"><span>梅田10分・豊中8分</span></td></tr><tr><td class="nm"><b>4. 服部天神</b></td><td class="y">5.6万</td><td class="to lg"><span>梅田12分・豊中6分</span></td></tr><tr><td class="nm"><b>5. 緑地公園</b></td><td class="y">5.9万</td><td class="to lg"><span>梅田13分・豊中 乗換</span></td></tr></tbody>
         </table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="4.5" hidden>住める駅は2駅です!</span><span data-dest="5.0" hidden>住める駅は5駅です!</span><span data-dest="5.5">住める駅は10駅。近い順に、まず5駅です!</span><span data-dest="6.0" hidden>住める駅は11駅。近い順に、まず5駅です!</span><span data-dest="6.5" hidden>住める駅は11駅。近い順に、まず5駅です!</span></p></div>
-        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="4.5" hidden>住める<wbr>駅は<wbr>2駅です!</span><span data-dest="5.0" hidden>住める<wbr>駅は<wbr>5駅です!</span><span data-dest="5.5">住める<wbr>駅は<wbr>10駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.0" hidden>住める<wbr>駅は<wbr>11駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.5" hidden>住める<wbr>駅は<wbr>11駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
-        <p class="fr-h">女性の一人暮らしと、豊中の治安</p>
+        <p class="fr-h">女性の<wbr>一人暮らしと、<wbr>豊中の<wbr>治安</p>
         <div class="fr-tiles n3">
-          <div class="fr-tile"><span class="k">豊中市</span><span class="v">4.5<small>件</small></span><span class="d">大阪市平均の4割</span></div>
-          <div class="fr-tile"><span class="k">西淀川区</span><span class="v">4.2<small>件</small></span><span class="d">大阪市で最少。ほぼ同じ水準</span></div>
-          <div class="fr-tile"><span class="k">24区の平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
+          <div class="fr-tile"><span class="k">豊中市</span><span class="v">4.5<small>件</small></span><span class="d">大阪市平均の<wbr>4割</span></div>
+          <div class="fr-tile"><span class="k">西淀川区</span><span class="v">4.2<small>件</small></span><span class="d">大阪市で<wbr>最少。<wbr>ほぼ<wbr>同じ<wbr>水準</span></div>
+          <div class="fr-tile"><span class="k">24区の<wbr>平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
         </div>
-        <p class="fr-foot">豊中市内なら、どの駅でも同じ4.5件。駅は家賃と通勤で選べます</p>
-        <p class="fr-cap">街頭トラブル=府警2025年の6種を、人口1万人あたりに直した数</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>大通り(国道176号)沿いは車の音があるので、一本入った道が落ち着きます!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">豊中市内なら、<wbr>どの<wbr>駅でも<wbr>同じ<wbr>4.5件。<wbr>駅は<wbr>家賃と<wbr>通勤で<wbr>選べます</p>
+        <p class="fr-cap">街頭トラブル=府警2025年の<wbr>6種を、<wbr>人口1万人あたりに<wbr>直した数</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>大通り<wbr>(国道176号)沿いは<wbr>車の<wbr>音が<wbr>あるので、<wbr>一本<wbr>入った<wbr>道が<wbr>落ち着きます!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>「急行に乗りたいか、座りたいか」を先に決める</b><span class="t">急行停車は、豊中・蛍池・石橋阪大前</span></span></li>
-          <li><span class="n">2</span><span><b>5.7万円は手取り16万円から射程</b><span class="t">余力は、築浅と2階以上に</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">駅から部屋まで歩く</span></span></li>
+          <li><span class="n">1</span><span><b>「急行に<wbr>乗りたいか、<wbr>座りたいか」を<wbr>先に<wbr>決める</b><span class="t">急行停車は、<wbr>豊中・蛍池・石橋阪大前</span></span></li>
+          <li><span class="n">2</span><span><b>5.7万円は<wbr>手取り16万円から<wbr>射程</b><span class="t">余力は、<wbr>築浅と<wbr>2階以上に</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回</b><span class="t">駅から<wbr>部屋まで<wbr>歩く</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>「静かな街に住んで、梅田に15分」。北摂の住宅都市の、一人暮らし版です!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>「静かな<wbr>街に<wbr>住んで、<wbr>梅田に15分」。<wbr>北摂の<wbr>住宅都市の、<wbr>一人暮らし版です!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -464,11 +473,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -479,15 +488,15 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">豊中は「静かな街に住んで、梅田に15分」。北摂の住宅都市の、一人暮らし版です!</p>
+      <p class="say">豊中は<wbr>「静かな<wbr>街に<wbr>住んで、<wbr>梅田に15分」。<wbr>北摂の<wbr>住宅都市の、<wbr>一人暮らし版です!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計(市区町村別)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">豊中は「急行停車で5.7万」。</span><span class="kp">安心の数字は大阪市のどの区より上</span></h2>
+    <h2 id="shikumi"><span class="kp">豊中は<wbr>「急行停車で<wbr>5.7万」。</span><span class="kp">安心の<wbr>数字は<wbr>大阪市の<wbr>どの<wbr>区より上</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAkFBMVEX////359Du6ef64rnp39Tx17LwzJfpzKf7yGrWx6/Tycn2ySnsr1m8wrrJuLDHtMXQspe2ppP8ogX7nALxnxusnJzwigO4kjOul47NcwShinGlh3aXeYGUeG5ijapRgqVMe510j1lkizGRaFudVxNyVkxqXVhpTCs6ZYg2VRowTmmKORNsRjBaLxsvO0cvFgplnyOxAAALB0lEQVR42u2bC3ebOBaAEQhsGJbwkgeLapqOBExrVP//f7dXEmDAyCFxTnvO7tzkpPGLT/eh+xCp4/wPShr9FizmUpLfwCVSFOXl1+tMLue8yM9ffj33lBdFceLur+YWRgT5HfoWRS74b+DGJTi5x7+Om1xOoGtRYh/ol0+xdcQ5eXlz//ZnbWbfQZ/lZJcLEE7wG2/S/j3CEsqiOH+GkxORwzVLIR9tki8XzS2Rg534VJzFJziZKF3yPC+FsGpNpAnowMHYCU7F6fIJYGaMqCJHyMrdNvRZvycGLnY85eTkE8GAPl/4dEU3Sgipa65EGrDvKEUxZE3BPgdcBvGEZkppTDi/XCDozueyPJ9FqcDlYN8Y3sY/BXwqHTyQy0LwkHBxEWfIFHk5iFY4PwZIfeKowO4ngIsTRKvjA0hdPT9LA508MJPyCFoHxadElwIXapt4igxf+anYhBZ6YWWgwMUn1GQFPpmwGR29jR3RsQZ/IKyjpXuoATvGe2/KsKpL+n7wy9I9lQCXBeb3oNgp+UfKBIlWKXMC7+beg3fEGibLz2BR5KfjTkNPYLnyMdrBrarEXYEhGb5H3w80IaBumqYVebmhXQEFoHyPf3VREdX7im+UVmlKFvGlKwDyineAVY8r35tCkqpafoQo8DHeDzbf764T7rrPUfvpTdTGc+9uBlbbSbWPOzLGvYgvzyUQJxr6uHfqnd/6H7TT1veN3Ju4PL+rVhDYz/aaD51seFtFsny6G4hEkdsVzg01v1N6b3ghZO8zH+aK4mbsBRlsvas2Hg62V7jI3wzoPF+R850tH06D4ICcR83rJlmh8qWML+zLXvgAYPed4PwWzhNWN37DggpZJYTjj5oai1P+MKwnVdUPIW8mEFJK/uUtMMbWoN4HPkv1U05gITshkifa3JcHu2mucHntgHYVg+ULoUb0Z9rrdAUeIrecs42VryDdIgLO6BnwZQHOSxVreSnLYQHH4zGI9YOz6FZbvnxG4+QySxJKCxjRlHqaFft+RhgkZf9YnoY3xHEclEbn4JmM+TIPLnVheRWF0DYtod8mYF+pLIrG8SpNg9SA89h9KlXPwbmy8lUCN1cHAGCQ7ipN944Gt8MQN4bdUycDah9PudAkhhLm0nwcSzEbq1CwCIaTKJ85knDdRMIVSjMrgrpTnir8MfpGMC7nZJgqL7Ll/GPsRI5y1qp6alwdLDq+Jz6nruMPI/myrSc4Sj8Gjqokic9T3g8CCNnS9GDHUeFYPanDaAU+yeeG1cNZTf5DCYhj6PhPE1gxIcSQj0x05bPe6/kzzeMfx6MGq23rB0blU6wjOY5v7wtWXd/TZz8YktMfQ5pSljamLtfp0MvnCfwzDnGRsfToubHNPq645bJMn/bdnMBIiaX9iosyFwIKnTjNS8M8IaJjvqpZu7pb5Hm+EmSuEfurVZ3PAJUNYVBiZ9aMPYRVJUdBnK8b3j2GRsA1YG/w6HGhM6ohRf7xZ+s6uCNMFLNudjjmypflWXH3TIsekH1/VNmPAezNk0gvqRRHCqYjdDhVXVbKvMjzZfu365Be6+tN4OC4ApNKtbieOsYkoe7vbb3Irdtq8T4He2uN0foAPkYajNURweaEeGv5ykK0bfSOyAKtNS+44zpuy10OplYzu9tLUeab2GGA6GpE2j3Jw58ED4/v3tJyffDm6kUQIsWdj8f++iybEKvqskNnNGA95NjAjC/m2KjbGGt0a9nxFOnlk8bdr7IdXEm0uhlQ5qvIVv2BlMmUfhjbq7I3auzdgXGzPjH7IoaCNebS0+ksxDmefyZ5L9j37lxMKn53QHGaB/cJZKhYU1/M9oC9R2DWOm5DVmBxnjE1dsl1XDbFV0QepJAZ2F/3P3CFqIlWxwQrWXNN5tHyn+6bfScHMx+v+vBWXyBs58t+6UDFBbe8696jZuhDu7+pJVkvwWh5iWFjpKxheH6P62Qq8xDd8cZ1B/fQ7u9vVrAXjIkLVhig+49jjtyac5KYXSoT7xiXwzRVxsHmdEbYoLANrEI6CCaw488vk5iEz5W93ZQLwYEv9fbCnqooAbLfiFW2ot+tYL2d0imBwOO7ZR/GO0koqQitIr7rWFg52W2/d9+7B6krCIYGRD2ebQqTB+JVnasrmw6LAyPYCe637+23zHmosr64qsUemoWmUtVfh2xtuc3iLxbI1LtcjB9n6yAwHVewcLKx9DqJuqnFsf5GdL2ZNAOsqzH8cwMbS+P7ptTZA67e7vhUL3DwJ/DN0ttNG/J2gTO+s0LpliuYnzCTxrLzbQd1iypMWstZ9B0aOb5Y5CCynd59tDlatg1L0y3wm1ojB8vFRqHVDotqXSvGG0aihff3gpVNULdAsU0w9u7qQVNt/O1CtWtuw4Q1TddJ3jcNG+8BMbLDxS5rqs0YJHvmJyKl7Dt1AimFEP3QJW5/1MPz3g86X8vuYom+i0YeLqCVvbxJ35v3VsR64BomaY2dtE6Y9bItjkj7E+SBr0nHedMbaRvOWIOt20mBI85TVSJdTDtrwLTtjx+vX79+ff3rQSHhNasnYYy1Gom3piDF7adsGFoLFWmur+1rq8SucFtTyubC5cut71lsOpVhmtvTaWJVmP14bY3r7B5uAEzrOdl0Hsl6InDrcOmBrLIqQ36AmUFfadUYa0uHEC+J+k4oZzVrtyYCl2Z6fno7IeMmSn58VS5+4GPSMMoIDsMgVOJXDMANgY2QZLK96YzDVnLO276KsDs1OCgKkyS6PWM80rQYNH59VehHYGbAIH4I+Y8x2nY6LlrISpGLk1QlRV4RJerXloU67dCWa9e08AwZ05dLmgbW99OAXx+DKxwGw/SWaSen2NOSStmoCOGZu/hMzyPSNbdUiQl4k0K+jjIuKbTL4c+vfz02ddXWChz4C3DtB1qgLQKnuhtdZEvc+8QLPSinvnc4HNI3wdSAh/F8ALfUPyiBn+1mcnJJtP00S82lwp+vD8HI134awZPGBuwfPEtxrFqrAUN9ncNPHdRW8MGnjdIYzcCU0QF88GpiSRC29rHuuLmWAtuDy9dgWtfpdBhSwW6qG2o6sard7lysNcdNu9pcp339qr/+srU8WcNUyqyrDKQC7dUDDT54qUUxbD2882NpdPDaB6bWNglV5loIFAqpNQ5bi2L2apiKbnDZA7B7UENEJnvOtZ5KIGlD3mquVC3Kxo3s+Tfu6QBu/rGCfRwyzkV/bXgzEyjJXRN6du5G2ZpilXZDtCBmB6NaCnUzQ1zlwOy6rgf9+z6FwZW21lxnnYgC0Yy7g9rB9MphxgUy7fpOC7Qg0Po0TA3MmSlNMHeFRvBYCUZLuAgh152HPZosDUH7wwbGvRQUsAY+iJCSHvQAyVzIgRmBbygfCpyQLEsATmCLQeHIBqmqLJzGetqP+/Lgtz8sYJf3SsVOaIFegP75pwDVU5U7PEbDrMoI0KqKqpaIUrXhqgxTEqRZlqbZJBXNkiRELgpEOyoM12Cqvv3zurEpVEspJfTT3dDqqceZHxwCP5VXsL9cyhVe562EjNP2ai+omljDumBhWZKmSZh2FPkzSelmz+USqkpp0yiiHMCZWmvgU1iPcnyjX55Ew+HH1SxkFPi1Z1VKeZMuwEjdAHhw8xJHSZLphdPA5Ggoa2lqYgpUmUujVkfDNEuVDyhv1RNy5HPPv5M9kwzGxjuqMPn+/CL6CaWDH8KK0CTwSgjPwCpoTRlPPwa+3Zsxgm+BMq1GH7lOkftYQBH0zN8obC7KJr/4/6T8K//K/6P8F+7qpSmxjEZvAAAAAElFTkSuQmCC" alt="">
-      <p class="say">まず、この1枚が今日の結論。急行停車で5.7万、同じ市で5万円台前半も!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>急行停車で<wbr>5.7万、<wbr>同じ<wbr>市で<wbr>5万円台前半も!</p>
     </div>
     <div style="text-align:center"><svg viewBox="0 0 380 652" role="img" aria-label="豊中と周辺駅の1K/1DK家賃相場の比較図。豊中5.7万円、曽根5.2万円、蛍池・石橋阪大前5.0万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>豊中は急行停車で5.7万。同じ豊中市で5万円台前半へ</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と梅田までの目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">豊中</text><text x="18" y="75" font-size="9" fill="#7A6752">急行 梅田15分</text><rect x="168" y="52" width="96" height="20" rx="7" fill="#D96820"/><text x="270" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">5.7万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">梅田(参考)</text><text x="18" y="117" font-size="9" fill="#7A6752">—</text><rect x="168" y="94" width="149" height="20" rx="7" fill="#E6D8C8"/><text x="323" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">十三</text><text x="18" y="159" font-size="9" fill="#7A6752">梅田3分</text><rect x="168" y="136" width="114" height="20" rx="7" fill="#F3D9BE"/><text x="288" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">三国(淀川区)</text><text x="18" y="201" font-size="9" fill="#7A6752">梅田8分</text><rect x="168" y="178" width="126" height="20" rx="7" fill="#F3D9BE"/><text x="300" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">緑地公園</text><text x="18" y="243" font-size="9" fill="#7A6752">北急 梅田13分</text><rect x="168" y="220" width="108" height="20" rx="7" fill="#F0C9A6"/><text x="282" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">5.9万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">服部天神</text><text x="18" y="285" font-size="9" fill="#7A6752">梅田12分</text><rect x="168" y="262" width="89" height="20" rx="7" fill="#F0C9A6"/><text x="263" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">5.6万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">庄内</text><text x="18" y="327" font-size="9" fill="#7A6752">梅田10分</text><rect x="168" y="304" width="89" height="20" rx="7" fill="#F0C9A6"/><text x="263" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">5.6万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">岡町</text><text x="18" y="369" font-size="9" fill="#7A6752">梅田17分</text><rect x="168" y="346" width="84" height="20" rx="7" fill="#F0C9A6"/><text x="258" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">5.5万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">千里中央</text><text x="18" y="411" font-size="9" fill="#7A6752">北急 梅田18分(始発)</text><rect x="168" y="388" width="66" height="20" rx="7" fill="#F0C9A6"/><text x="240" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">5.2万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">曽根</text><text x="18" y="453" font-size="9" fill="#7A6752">梅田14分</text><rect x="168" y="430" width="66" height="20" rx="7" fill="#F0C9A6"/><text x="240" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">5.2万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">蛍池</text><text x="18" y="495" font-size="9" fill="#7A6752">急行 梅田17分</text><rect x="168" y="472" width="54" height="20" rx="7" fill="#F0C9A6"/><text x="228" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">5.0万</text><text x="18" y="523" font-size="11.5" font-weight="normal" fill="#4A392C">石橋阪大前(池田市)</text><text x="18" y="537" font-size="9" fill="#7A6752">急行 梅田15分</text><rect x="168" y="514" width="54" height="20" rx="7" fill="#F3D9BE"/><text x="228" y="529" font-size="11.5" font-weight="bold" fill="#C9611A">5.0万</text><line x1="18" y1="556" x2="362" y2="556" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="580" font-size="11.5" font-weight="bold" fill="#4A392C">豊中市はどの駅も4.5件/1万人。駅は家賃と通勤で選べばいい</text><text x="18" y="598" font-size="10.5" fill="#4A392C">濃いめの色=豊中市の駅。急行停車は豊中・蛍池・石橋阪大前</text><text x="18" y="616" font-size="9.5" fill="#7A6752">分数は乗換なし・日中の目安。池田市は大阪府警の統計外</text></svg></div>
     <p class="note">図: 豊中とまわりの駅の1K/1DK相場(SUUMO沿線・2026年7月)。濃い色が豊中。分数は梅田まで乗換なしの目安。</p>
@@ -513,14 +522,14 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">急行に乗りたいか、座りたいか。それで豊中市の中の駅が決まります!</p>
+      <p class="say">急行に<wbr>乗りたいか、<wbr>座りたいか。<wbr>それで<wbr>豊中市の<wbr>中の<wbr>駅が<wbr>決まります!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="josei-eki-ranking-shinosaka.html">新大阪・江坂勤務の女性におすすめの駅ランキング10選</a><span>千里中央1位・緑地公園4位。豊中市の北急側の採点はこちら</span></div>
 
-    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の上限で駅を選ぶ)</span></h2>
+    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の<wbr>上限で<wbr>駅を<wbr>選ぶ)</span></h2>
     <p>家賃の上限を押すと、その予算で住める豊中まわりの駅(阪急宝塚線・北大阪急行)が、梅田に近い順で出ます。</p>
-    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の上限が、</span><span class="ph">まだ分からない人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
+    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の<wbr>上限が、</span><span class="ph">まだ<wbr>分からない<wbr>人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で<wbr>出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
     <div class="checker">
       <div class="chips" id="chips"></div>
       <div class="count" id="cnt"></div>
@@ -529,16 +538,16 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 豊中か、隣の駅か。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。北摂・豊中が候補に出たら、この記事の予算チェッカーで駅を。</p>
+      <p class="t">🔎 豊中か、<wbr>隣の<wbr>駅か。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>北摂・豊中が<wbr>候補に<wbr>出たら、<wbr>この<wbr>記事の<wbr>予算チェッカーで<wbr>駅を。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="eki"><span class="kp">豊中のどこに住む?</span><span class="kp">3つの選び方</span></h2>
-    <h3>① 豊中駅まわり:商業施設と市役所、歩けば住宅地</h3>
+    <h2 id="eki"><span class="kp">豊中の<wbr>どこに<wbr>住む?</span><span class="kp">3つの<wbr>選び方</span></h2>
+    <h3>① 豊中駅まわり:商業施設と<wbr>市役所、<wbr>歩けば<wbr>住宅地</h3>
     <p class="pt">相場5.7万。駅前は便利、5分歩くと静か。急行で梅田15分。</p>
     <ul class="st-list">
       <li><b>駅前</b><span class="m">商業施設・市役所・図書館・文化芸術センターがまとまる。買い物と手続きは駅前で完結</span></li>
@@ -547,7 +556,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>向く人</b><span class="m">梅田勤務で急行に乗りたい人。静かな街に住みたい人。休日は服部緑地・箕面へ</span></li>
     </ul>
     <p>「北摂の住宅都市」の中心。駅前で用事が済んで、家は静か——この両立が豊中の価値です。</p>
-    <h3>② 宝塚線で1〜2駅:曽根・岡町・蛍池・石橋阪大前(5.0〜5.5万)</h3>
+    <h3>② 宝塚線で<wbr>1〜2駅:曽根・岡町・蛍池・石橋阪大前(5.0〜5.5万)</h3>
     <p class="pt">同じ豊中市で5,000〜7,000円下がる。急行停車なら蛍池・石橋阪大前。</p>
     <ul class="st-list">
       <li><b>曽根 5.2万(普通・梅田14分)</b><span class="m">服部緑地が近い住宅地。梅田勤務の女性ランキング9位。豊中より5,000円安い</span></li>
@@ -566,7 +575,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </ul>
     <p>勤務先が御堂筋線沿い(梅田・本町・なんば・新大阪)なら、同じ豊中市でも北急側が通勤は楽です。</p>
 
-    <h2 id="josei"><span class="kp">女性の一人暮らしと、</span><span class="kp">豊中の治安</span></h2>
+    <h2 id="josei"><span class="kp">女性の<wbr>一人暮らしと、</span><span class="kp">豊中の<wbr>治安</span></h2>
     <p class="pt">豊中市は4.5件/1万人。大阪市で最少の西淀川区(4.2)とほぼ同じ、大阪市平均の4割。</p>
     <p>大阪府警2025年の統計から、一人暮らしに関わる街頭・住居の6種を人口1万人あたりに直すと、<strong>豊中市は4.5件</strong>。大阪市24区で最少の西淀川区(4.2件)とほぼ同じ水準で、大阪市平均(11.6件)の4割です。北摂の中では吹田市(2.5件)・高槻市(3.2件)・箕面市(3.8件)に次ぎ、茨木市(3.9件)と並ぶ数字。豊中市内ならどの駅でも同じ4.5件なので、<strong>駅は家賃と通勤で選び、安心は区で確認済み</strong>、という探し方ができます。</p>
     <p>駅前の商業施設のまわりは夜も明るく、住宅地は街灯の整った道が多い。女性の一人暮らしなら、駅から部屋までが商業地を抜けて住宅地へ、という分かりやすい帰り道の部屋を選んでください。大通り(国道176号)沿いは車の音があるので、一本入った道が落ち着きます。</p>
@@ -585,17 +594,17 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p>「豊中 一人暮らし」で探すと豊中駅周辺が出てきますが、阪大豊中キャンパスの最寄りは石橋阪大前。学生は石橋阪大前・柴原・蛍池で探すと、通学もアルバイトも楽になります。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 「急行に乗りたいか、座りたいか」を先に決める</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 「急行に<wbr>乗りたいか、<wbr>座りたいか」を<wbr>先に<wbr>決める</h3>
     <p>急行停車は豊中・蛍池・石橋阪大前。座りたいなら、普通の曽根・岡町か、北急の千里中央(始発)。梅田までの差は数分で、家賃と座席が変わります。</p>
-    <h3>② 5.7万円は手取り16万円から射程。余力は築浅と2階以上に</h3>
+    <h3>② 5.7万円は<wbr>手取り16万円から<wbr>射程。<wbr>余力は<wbr>築浅と<wbr>2階以上に</h3>
     <p>5.7万円は手取り16万円(月給20万円)で3.5割に収まる線。手取り18万円なら、同じ豊中で築浅・2階以上・オートロックを選ぶ余力があります。相場が安い駅は、安さより条件に回すのがコツ。</p>
-    <h3>③ 内見は夕方1回。駅から部屋まで歩く</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>駅から<wbr>部屋まで<wbr>歩く</h3>
     <p>候補が2〜3駅に絞れたら、内見は夕方に1回、駅から部屋まで実際に歩いて。商業地を抜けて住宅地に入るところの道の明るさを見てください。夜の雰囲気はご自身で一度歩いて確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-tedori-nanwari.html">家賃は手取りの何割が目安?</a><span>5.7万円なら手取り16万円から射程。余力を条件に回す計算を</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>豊中は一人暮らしに向いていますか?</summary>
@@ -613,11 +622,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">通勤先(または大学)と手取りを送ってくれたら、宝塚線側か北急側か、一緒に決めます!</p>
+      <p class="say">通勤先(または<wbr>大学)と<wbr>手取りを<wbr>送ってくれたら、<wbr>宝塚線側か<wbr>北急側か、<wbr>一緒に<wbr>決めます!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 豊中とその隣の空室、LINEで探します</p>
+      <p class="t">💬 豊中と<wbr>その<wbr>隣の<wbr>空室、<wbr>LINEで<wbr>探します</p>
       <p class="s">通勤先(または大学)・入居日・手取り(または月給)の3つを送ってもらえれば、豊中・曽根・蛍池・石橋阪大前・緑地公園から無理のない家賃の候補と、初期費用の総額をお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

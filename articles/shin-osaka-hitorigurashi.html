@@ -368,6 +368,15 @@ table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-g
 table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 }
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tslim,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -386,7 +395,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 新大阪で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">新大阪で一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.3万円、</span><span class="kp">梅田6分・新幹線直結の実力と、東淀川区側で1万円下げる方法</span></span></h1>
+    <h1><span class="kp">新大阪で<wbr>一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.3万円、</span><span class="kp"><wbr>梅田6分・新幹線直結の<wbr>実力と、<wbr>東淀川区側で<wbr>1万円下げる<wbr>方法</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -394,65 +403,65 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>御堂筋線で梅田6分、JRで大阪4分</b><span class="t">新幹線で東京・博多へ。相場は6.3万円で、梅田(6.6万)より3,000円安い</span></span></li>
-          <li><span class="n">2</span><span><b>住むなら、東へ1駅の東淀川区側</b><span class="t">淡路5.5万円・JR淡路5.4万円。新大阪へ4分</span></span></li>
-          <li><span class="n">3</span><span><b>街頭トラブルは、平均より少ない側</b><span class="t">淀川区8.1件・東淀川区5.5件(大阪市24区の平均は11.6件)</span></span></li>
+          <li><span class="n">1</span><span><b>御堂筋線で<wbr>梅田6分、<wbr>JRで<wbr>大阪4分</b><span class="t">新幹線で<wbr>東京・博多へ。<wbr>相場は<wbr>6.3万円で、<wbr>梅田(6.6万)より<wbr>3,000円安い</span></span></li>
+          <li><span class="n">2</span><span><b>住むなら、<wbr>東へ<wbr>1駅の<wbr>東淀川区側</b><span class="t">淡路5.5万円・JR淡路5.4万円。<wbr>新大阪へ4分</span></span></li>
+          <li><span class="n">3</span><span><b>街頭トラブルは、<wbr>平均より<wbr>少ない側</b><span class="t">淀川区8.1件・<wbr>東淀川区5.5件(大阪市24区の<wbr>平均は<wbr>11.6件)</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の<wbr>上限を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.0">5.0万</button><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button><button type="button" class="fr-chip" data-dest="6.5">6.5万</button><button type="button" class="fr-chip" data-dest="7.0">7.0万</button></div>
-        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#shikumi">相場を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
-        <p class="fr-h">新大阪のどこに住む?</p>
+        <p class="fr-h">新大阪の<wbr>どこに<wbr>住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="新大阪駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.5002!3d34.7335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%A4%A7%E9%98%AA%E9%A7%85" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%A4%A7%E9%98%AA%E9%A7%85" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>新大阪に住む</b><span class="t">東側(新幹線改札側)か、西側(御堂筋線側)か</span></span></li>
-          <li><span class="n">2</span><span><b>御堂筋線で1駅</b><span class="t">西中島南方・東三国</span></span></li>
-          <li><span class="n">3</span><span><b>東へ1駅・東淀川区側</b><span class="t">JR淡路・淡路・崇禅寺・上新庄</span></span></li>
+          <li><span class="n">1</span><span><b>新大阪に<wbr>住む</b><span class="t">東側(新幹線改札側)か、<wbr>西側(御堂筋線側)か</span></span></li>
+          <li><span class="n">2</span><span><b>御堂筋線で<wbr>1駅</b><span class="t">西中島南方・<wbr>東三国</span></span></li>
+          <li><span class="n">3</span><span><b>東へ<wbr>1駅・<wbr>東淀川区側</b><span class="t">JR淡路・淡路・崇禅寺・上新庄</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>「新大阪徒歩5分」より「どの改札から5分か」。新幹線派は東側です!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>「新大阪徒歩5分」より<wbr>「どの<wbr>改札から5分か」。<wbr>新幹線派は<wbr>東側です!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
-        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <p class="fr-h">家賃の<wbr>上限で<wbr>選ぶ<wbr>(+5,000円まで)</p>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.0" aria-pressed="false">5.0万</button><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="false">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="true">6.0万</button><button type="button" class="fr-chip" data-dest="6.5" aria-pressed="false">6.5万</button><button type="button" class="fr-chip" data-dest="7.0" aria-pressed="false">7.0万</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th>新大阪へ</th></tr></thead>
           <tbody data-dest="5.0" hidden><tr><td class="nm"><b>1. JR淡路</b></td><td class="y">5.4万<span class="up">+4千円</span></td><td class="to lg"><span>新大阪4分・梅田9分</span></td></tr><tr><td class="nm"><b>2. 淡路</b></td><td class="y">5.5万<span class="up">+5千円</span></td><td class="to lg"><span>新大阪 乗換/自転車・梅田7分</span></td></tr><tr><td class="nm"><b>3. 上新庄</b></td><td class="y">4.0万</td><td class="to lg"><span>新大阪 乗換/自転車・梅田9分</span></td></tr></tbody><tbody data-dest="5.5" hidden><tr><td class="nm"><b>1. JR淡路</b></td><td class="y">5.4万</td><td class="to lg"><span>新大阪4分・梅田9分</span></td></tr><tr><td class="nm"><b>2. 十三</b></td><td class="y">6.0万<span class="up">+5千円</span></td><td class="to lg"><span>新大阪 乗換/自転車・梅田3分</span></td></tr><tr><td class="nm"><b>3. 塚本</b></td><td class="y">5.9万<span class="up">+4千円</span></td><td class="to lg"><span>新大阪 乗換/自転車・梅田4分</span></td></tr><tr><td class="nm"><b>4. 淡路</b></td><td class="y">5.5万</td><td class="to lg"><span>新大阪 乗換/自転車・梅田7分</span></td></tr><tr><td class="nm"><b>5. 上新庄</b></td><td class="y">4.0万</td><td class="to lg"><span>新大阪 乗換/自転車・梅田9分</span></td></tr></tbody><tbody data-dest="6.0"><tr class="own"><td class="nm"><b>1. 新大阪</b></td><td class="y">6.3万<span class="up">+3千円</span></td><td class="to lg"><span>新大阪の駅・梅田6分</span></td></tr><tr><td class="nm lg"><b>2. 西中島南方</b></td><td class="y">6.2万<span class="up">+2千円</span></td><td class="to lg"><span>新大阪2分・梅田4分</span></td></tr><tr><td class="nm lg"><b>3. 東淀川(JR)</b></td><td class="y">6.2万<span class="up">+2千円</span></td><td class="to lg"><span>新大阪2分・梅田6分</span></td></tr><tr><td class="nm"><b>4. 東三国</b></td><td class="y">6.3万<span class="up">+3千円</span></td><td class="to lg"><span>新大阪2分・梅田8分</span></td></tr><tr><td class="nm"><b>5. JR淡路</b></td><td class="y">5.4万</td><td class="to lg"><span>新大阪4分・梅田9分</span></td></tr></tbody><tbody data-dest="6.5" hidden><tr class="own"><td class="nm"><b>1. 新大阪</b></td><td class="y">6.3万</td><td class="to lg"><span>新大阪の駅・梅田6分</span></td></tr><tr><td class="nm lg"><b>2. 西中島南方</b></td><td class="y">6.2万</td><td class="to lg"><span>新大阪2分・梅田4分</span></td></tr><tr><td class="nm lg"><b>3. 東淀川(JR)</b></td><td class="y">6.2万</td><td class="to lg"><span>新大阪2分・梅田6分</span></td></tr><tr><td class="nm"><b>4. 東三国</b></td><td class="y">6.3万</td><td class="to lg"><span>新大阪2分・梅田8分</span></td></tr><tr><td class="nm"><b>5. 南吹田</b></td><td class="y">6.6万<span class="up">+1千円</span></td><td class="to lg"><span>新大阪2分・梅田10分</span></td></tr></tbody><tbody data-dest="7.0" hidden><tr class="own"><td class="nm"><b>1. 新大阪</b></td><td class="y">6.3万</td><td class="to lg"><span>新大阪の駅・梅田6分</span></td></tr><tr><td class="nm lg"><b>2. 西中島南方</b></td><td class="y">6.2万</td><td class="to lg"><span>新大阪2分・梅田4分</span></td></tr><tr><td class="nm lg"><b>3. 東淀川(JR)</b></td><td class="y">6.2万</td><td class="to lg"><span>新大阪2分・梅田6分</span></td></tr><tr><td class="nm"><b>4. 東三国</b></td><td class="y">6.3万</td><td class="to lg"><span>新大阪2分・梅田8分</span></td></tr><tr><td class="nm"><b>5. 南吹田</b></td><td class="y">6.6万</td><td class="to lg"><span>新大阪2分・梅田10分</span></td></tr></tbody>
         </table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.0" hidden>住める駅は3駅です!</span><span data-dest="5.5" hidden>住める駅は5駅です!</span><span data-dest="6.0">住める駅は11駅。近い順に、まず5駅です!</span><span data-dest="6.5" hidden>住める駅は12駅。近い順に、まず5駅です!</span><span data-dest="7.0" hidden>住める駅は12駅。近い順に、まず5駅です!</span></p></div>
-        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.0" hidden>住める<wbr>駅は<wbr>3駅です!</span><span data-dest="5.5" hidden>住める<wbr>駅は<wbr>5駅です!</span><span data-dest="6.0">住める<wbr>駅は<wbr>11駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.5" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="7.0" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
-        <p class="fr-h">女性の一人暮らしと、新大阪の治安</p>
+        <p class="fr-h">女性の<wbr>一人暮らしと、<wbr>新大阪の<wbr>治安</p>
         <div class="fr-tiles n3">
-          <div class="fr-tile"><span class="k">淀川区(新大阪)</span><span class="v">8.1<small>件</small></span><span class="d">平均より少ない側</span></div>
-          <div class="fr-tile"><span class="k">東淀川区</span><span class="v">5.5<small>件</small></span><span class="d">東隣。大阪市で5番目に少ない</span></div>
-          <div class="fr-tile"><span class="k">24区の平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
+          <div class="fr-tile"><span class="k">淀川区(新大阪)</span><span class="v">8.1<small>件</small></span><span class="d">平均より<wbr>少ない側</span></div>
+          <div class="fr-tile"><span class="k">東淀川区</span><span class="v">5.5<small>件</small></span><span class="d">東隣。<wbr>大阪市で<wbr>5番目に<wbr>少ない</span></div>
+          <div class="fr-tile"><span class="k">24区の<wbr>平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
         </div>
-        <p class="fr-foot">北隣の吹田市(南吹田)は2.5件です</p>
-        <p class="fr-cap">街頭トラブル=府警2025年の6種を、人口1万人あたりに直した数</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>帰り道が「ホテル街・飲食店街を抜けるか、住宅地を通るか」で、部屋の場所を決めてください!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">北隣の<wbr>吹田市(南吹田)は<wbr>2.5件です</p>
+        <p class="fr-cap">街頭トラブル=府警2025年の<wbr>6種を、<wbr>人口1万人あたりに<wbr>直した数</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>帰り道が<wbr>「ホテル街・飲食店街を<wbr>抜けるか、<wbr>住宅地を<wbr>通るか」で、<wbr>部屋の<wbr>場所を<wbr>決めてください!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>「新大阪徒歩◯分」は、どの改札までかを確かめる</b><span class="t">新幹線・JR・御堂筋線・おおさか東線で、改札が離れています</span></span></li>
-          <li><span class="n">2</span><span><b>6.3万円が手取りの3.5割を超えるなら、淡路・JR淡路へ</b><span class="t">6.3万円は、手取り18万円の線</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">平日の夜を見る</span></span></li>
+          <li><span class="n">1</span><span><b>「新大阪徒歩◯分」は、<wbr>どの<wbr>改札までかを<wbr>確かめる</b><span class="t">新幹線・JR・御堂筋線・<wbr>おおさか<wbr>東線で、<wbr>改札が<wbr>離れています</span></span></li>
+          <li><span class="n">2</span><span><b>6.3万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>淡路・JR淡路へ</b><span class="t">6.3万円は、<wbr>手取り18万円の線</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回</b><span class="t">平日の<wbr>夜を<wbr>見る</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>6.3万は安い、東へ1駅はもっと安い!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>6.3万は<wbr>安い、<wbr>東へ<wbr>1駅は<wbr>もっと<wbr>安い!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -464,11 +473,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -479,15 +488,15 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAkFBMVEX////q6ejn4tji0q34yGv+0hzW1tTIyMjKvMSxyM+4wrGSw9SJuMn8ogTurVHFt7C2trWsqaiftcF7scV3prX3mwKWm5vnlwmVl5WbjXfOdQOXfYO2hglwho1sdneRZ1prlaFriHRheIZQZnBXX2GgXg5tShSKOg5GW2s6VWRcNAs9QDgxR08mO0QdNkEeIiK32UnAAAANJElEQVR42u2bjXKbuhKALXCgLhBDAMn2CZggiQAXh/d/u7srAQZMYpL6zpk70502tROXj/3RandRNpu/8lf+yl/5XAzyr2AJldL+F7iBlPHp/EA1ztRY87mzPHlx/P7rUeDzu3w/07u+s8R7DNxY0keFi4yZx+T5zvX8WsYo3sNsbUvQw/NO8vyVvf0CzaxEGo8BUwB7ILH8wohUc9kWvj4qro8nDfY89k4/DWemzGIaDMDBY2L6DGDQRCn9vmxuWjNl5+1mw1h8+udBsXUC7sbUOi862q+Zcu4zvH6OH7WSbQlXNTc9+SRhmRp2QCn9h6IEdh9XDO9p+zjwuwIbPZnJ/Vm+v79LkBN+ea87hbf4cRNuQD4E/Os91uCODOtKnljc3QUDx59UZMXPxgB+yHr6JSEfgakNNKPXSXyV4b2pPm5CJD5mPfVglGdPraz4VlD9LSpqxOAM/1FgT4MNNqeN1QYbYwwi+JsL2aZp8IXGxjb+VHoHbLXG3wPbLUi+sJw02GRLLG8Kjp9N9j0wsS3RlqlofctaBJveZ1pOQwxvT+7XIC0UWwjRqj8XISgBGe+KXrw1vVtlb1Xu3qyJaistSyHKpk0BDa8ER3wKciA9GFYpYwtc9XrpVtas4/xSXUDaBpAcoIhGX7eXC+03CZUevAVtY7UjeXMwW5My04YHuxebgpFB9VLDA9/3k0aMdqfYm157UHnp++vAl1SZVIxEqXpo0r7kOnnxEvaq8lzWRHUPJhhiRMtmCt7PwaN3y5ZYsT0RiOLlSEgGsMlGqNjrvL2o/xBdv+6D27vg7VTFLlt7n/hc25quAHMEg30texkMCXpuz1GSvmr5isuu0/t0JqvAZLfbWW/+MrhPHUNoM9j8Y2++rKX6bn8X78Fd8AeY2qIb4w2sY/svPkoAytMBPE8dUjLJZnsjKspG9r9rawiuFMA+1E599rRsCO8R+PkmcWDZ4Xk36MmCOt9fTjnZ2Dv/YMDeYNm2vdvpYOvBag+euJcx1qEnXMZOrKuIsI0x7mYuABNKfbrDELuu497HxjxypSyKzp3xQPdYrRJtW+v4ul/9KDCkD8P4ZDmZ02xYtHVdgNQFm5i2rcH1oLSspVrsd1eyMvVX69gcLSEm26K3pmzZmCv7dyfVVNzPmlewbS2Dh1yF9lTqKBczWffrmzHgSnmWKoPIQoHvhbXAXG1Bw28erT6qbdu4grdXP3q1vmZNgQFWl31iKYon1vqqrYQSpGWrwbsD/f32G3q+A6UHEGpfwc/XwH3VrVndbAz0sKx1hcC8+vWpaCnJW3WHLTZ5UhzPX6YvoXcn84h1JC5hi/Sm1nXfs+4WOiOCjrJtraCV6GVZqEAuaoZBLSCkFVgWNciZ7snXCUT9WDmYjIotBJPD8YipUKq1HNc9GKSA3gz/gR9CoHerSYHB4Sjnu7lagzeGOb0/ihpDT4gXKfR4o6jHYHghnrdPT1vz2INVCGgfn57JCjA5+CY9zqO6N7Wna9ZYO9U7KbAytbU51ritnl+f1O3EOvaU3ub9XA1RbZkmaowBrUSBk1H9EXdGxBfo2BoqXgFFmYDXLxtaPD1B5lAOUcGue/T7YD+BcKZkc8CYpkGAM60eTNg1Jde1CjNgxN7WuvjKYjZ+lU9MVwewvNVnTvs1YLL7bZnWPHMlfQEyVLasLoa+mF4O8N83tiDqa/GqyAzdoRLbfTAnnyTxfltkQ8UBgaMNyl5lcdAjodrqYqVWUVh4AD6dTvK+j3m3PRCyDKYS53oqbp4ZmLlQklq4tRDIEmeK+WbD5LUGga2iPp/3K8EzWw9gE1SBgEEDP3tqp4B17eF/ss44AzqqQRDsJWzYKeH+bPu4v5My0UmwKZomlj5aAmsAk0DUtWTTEhZymbLkfq9mAN2wZ1yA3Z+jwvVhGRmmiXMEYnVCBnBQB6bsK4tR1cGm+7c5KrZhqQuyBmxsDGKYeCFd7Nk2uZqaWDi3G1qVa63zPIoeYzupglj9cr+FEagxRAmkzG6TsHS+HnwM8o/0Zn34GG1sWTz5Qb1mYK3AoCqs5JuaaDQql32DMq0sddk36cpB33yzGrzkgyoZvyu63vCzucvQwrBV+sJyaoS1IffA9ltTvC7Mt+atE8RzMeMSLGmspU5iWWPCR2AqEjeDOo9NYmg2gMGEyQoxK2ut8iKoyJdMzWmg9gaaoKRK8kRUPLmOSaKd41S8kCyejdTG0xBI0MXNI5NdcylpsDDp45WoUJqrqPcV7zeJoMkcx3UdnoX8P7AvsdtRiO4kZFE2N2W8XYKIw8JsvUUWzl8uVzTOI/qgC0QEWJCsCcMsb+phdDtGA7VtIicq5wizqTivyqWnJwEK5I2dKgH63GUZvXup5rrRJQujMMqSopVsZG6GPY3gCRjGdVyRTI39G8HlqgU2vS3hdlzXzaswAnEjIVknQH2XdZOFoetWL+gQR0yD1Raocf4nXLh07kYvlLpU1Kd4YEsRKk9U+pNOIqyJjytefhtsN9GIC17O3BfXpaFbYpApbM91eN59ysnGpQWAy2+DDZGNuXDJRv0bRnAPdVd58lBHwPUeQWfyR2Ai+IQLl8wrBQ4jWIOKLKvIQQe7lbh+1uHpH4GD0p2Lw4GM4dUkYQUbhyzzRsCNuLyafoz+EEyIZQecOotkJ2ousK5CSKHnLKxaYPJm+ilX9O2xKVaDrYMQqllIpg7u/oXlUWV5lUWOYK88jJqkbMoqcsNpNPSh7a8FEw0Fqab6ZsM1c+q6SVNBJhFR0nLQF/5Oue4uya/gNQkEuR+XDwTTCTeavXezPGtKUH6EhHvC5OUo6ZKnL9ZlLtq2Fw3mzkQJ2pZdjHffdmBxZcnkbpyEO71LwM22zlzlGjBpFPhyadtZUEVN2SZTg+Y8ynM68Szem7PbOeou8m53WgO21DMBBE8jC68Je9g0hHiSZ4JObwW862aZ+qZT+uvBdg++jHI0ahFx0VYXcCHsTkmWRWh8TjP4C+7PUBKIPiF2UZKLPOoim6wGmwj++GjaIWdBSQIb8k4IBzbuNtsJnr29vfEME6NLAezQTEuC4LzMBhs4lf8tU7cf7aUdkjSlUSZE1iQOb8u2dBQjeksglQBJ7dbwHoQmDnwkp45zdU+qwSvWcQcehZa6TCTaKMzapsKMBRKieuBiEQHI7VSmbg6LeuQhx+VQc4lyTQIxWk2u5qkygb2Yt6BRiAxHgEPLROB66kmRKFQpko3BZOM3mLn42rwlbrI05bloYUlFEcRWxiF8IHXlWd6pGArdUUJJUupvYRLhdgfO14Kzm93BTUAh8DIHp0MYwzeg4IH0BS9eojBM5dDBSDF4iftrwRv9eA9SxSx/ZKo1lzi/y7D+gWC6QEzBOgbFdq6QXl8AQm3Qk90SNcb69j44RRdf2nxm6kTPgqFkr1+LzhwNRFkGeQYsXkpPDmCwNu9TjAVV+arl1INnpQdsvZqL4w1oUzhKK6ACqniaUCpOMQ5JTv2UpoBAcELIIOlZrARTDW5nu7/sn2WBIeWrUOMKKkTViACnB0fGAKofzajhXibAZmHjW9ZajQ/dZjxJ1VmhuzX1+AWu3z/fhZLB7o421RJtgXx1c7BnhhnHKmR/F2xTis+uO/CklMmLvg9HpU6jwxa2frpNKKwm6T15un9nBdQJXD+UtbCu/hIcCBySB77qYkiAlW0YdrWl7FtSJMfFqDPzu/aQnKVUEQYFvjyLNNmRTUAttSE33+okgqZbUpCneDcCUS0hexWTz9GhPBRqsC2vnaqf2uooX/Ot3snmPIc9aOdSAKv+UEUPK9rpLCnozxLggGh/nEzlbXWuxOKX79XVfiqAneduJrun8hJiBwJg2ooe6E1tPEz6CcXPkrT8bu8EsVbCqsWnPpCG8RxTkbZFOlsJh8Xsq78eDjj0/PaBybQVB5P6JsXxKM5kWwpLPZ2Na+jbnKk01krb6U+OOhHeiD0e491D1NbyfFaz8Ztn7DQYKbmZDZGsw0/OOpGyEaZ6TEJsv3syZKkuYXI6hh7mHiaTocMPTiAbQN6bxuyQzm2q1TobxuIp5/1PzktCAuh01toYSm4sQ5U9Pztc/aMz17BvCNMcDfGBrTATo1rjGCKkf0jZifWjI2z00qTD+N4yIbPShXixznZ3Pqt/QolDOxwoBQH94VG6pGlpR7YopXuL3IQSHufA1GyZgAWgvzeV0qZpAvjwwzOxJG8adYZg4i3o3fedZmpUtg8CYvo+bHJHejweU+gEBIctW7W8PzwvSHjV+OOIMmw/0MdQoSTYK0GioCm2WGpUiBVFA5Ue52me/PgUMOwwUE4Y+uFnAM7zwZKGATrjm7fuJBhs4/AH+1LYF+EzO9hhDfJnv0VgNaWAixh70BLuwDBRQS5Qr27+2V5wFNtyizz29xV2TcMtfDxED0laKlN+4NxVqGrP31n2IYEX9uN/S8IHCHhQTSk64AF4xuZ/LgcMm5Jr7z3aoF9XQwfftv6dXzj5K/8/8l9pxSKb1JpkQgAAAABJRU5ErkJggg==" alt="">
-      <p class="say">新大阪は「住む街」より「乗る街」。だからこそ、住み方にコツがあります!</p>
+      <p class="say">新大阪は<wbr>「住む<wbr>街」より<wbr>「乗る街」。<wbr>だからこそ、<wbr>住み方に<wbr>コツが<wbr>あります!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計(市区町村別)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">新大阪は「乗る街」。</span><span class="kp">住むなら東へ1駅</span></h2>
+    <h2 id="shikumi"><span class="kp">新大阪は<wbr>「乗る街」。</span><span class="kp">住むなら<wbr>東へ<wbr>1駅</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。6.3万は安い、東へ1駅はもっと安い!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>6.3万は<wbr>安い、<wbr>東へ<wbr>1駅は<wbr>もっと<wbr>安い!</p>
     </div>
     <div style="text-align:center"><svg viewBox="0 0 380 694" role="img" aria-label="新大阪と周辺駅の1K/1DK家賃相場の比較図。新大阪6.3万円、東淀川区側は4.0〜6.2万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>新大阪は乗る街。住むなら東へ1駅</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と通勤の目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">新大阪</text><text x="18" y="75" font-size="9" fill="#7A6752">梅田6分・大阪4分</text><rect x="168" y="52" width="143" height="20" rx="7" fill="#D96820"/><text x="317" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">6.3万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">梅田(参考)</text><text x="18" y="117" font-size="9" fill="#7A6752">—</text><rect x="168" y="94" width="159" height="20" rx="7" fill="#E6D8C8"/><text x="333" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">江坂</text><text x="18" y="159" font-size="9" fill="#7A6752">梅田11分</text><rect x="168" y="136" width="164" height="20" rx="7" fill="#F3D9BE"/><text x="338" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.7万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">東三国</text><text x="18" y="201" font-size="9" fill="#7A6752">梅田8分・新大阪2分</text><rect x="168" y="178" width="143" height="20" rx="7" fill="#F3D9BE"/><text x="317" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.3万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">西中島南方</text><text x="18" y="243" font-size="9" fill="#7A6752">梅田4分・新大阪2分</text><rect x="168" y="220" width="138" height="20" rx="7" fill="#F3D9BE"/><text x="312" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">東淀川(JR)</text><text x="18" y="285" font-size="9" fill="#7A6752">大阪6分・新大阪2分</text><rect x="168" y="262" width="138" height="20" rx="7" fill="#F3D9BE"/><text x="312" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">南吹田(吹田市)</text><text x="18" y="327" font-size="9" fill="#7A6752">新大阪2分</text><rect x="168" y="304" width="159" height="20" rx="7" fill="#F0C9A6"/><text x="333" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">十三</text><text x="18" y="369" font-size="9" fill="#7A6752">梅田3分</text><rect x="168" y="346" width="128" height="20" rx="7" fill="#F3D9BE"/><text x="302" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">塚本</text><text x="18" y="411" font-size="9" fill="#7A6752">大阪4分</text><rect x="168" y="388" width="122" height="20" rx="7" fill="#F3D9BE"/><text x="296" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">5.9万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">崇禅寺(東淀川区)</text><text x="18" y="453" font-size="9" fill="#7A6752">梅田9分</text><rect x="168" y="430" width="138" height="20" rx="7" fill="#F0C9A6"/><text x="312" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">淡路(東淀川区)</text><text x="18" y="495" font-size="9" fill="#7A6752">梅田7分</text><rect x="168" y="472" width="102" height="20" rx="7" fill="#F0C9A6"/><text x="276" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">5.5万</text><text x="18" y="523" font-size="11.5" font-weight="normal" fill="#4A392C">JR淡路(東淀川区)</text><text x="18" y="537" font-size="9" fill="#7A6752">新大阪4分・大阪9分</text><rect x="168" y="514" width="96" height="20" rx="7" fill="#F0C9A6"/><text x="270" y="529" font-size="11.5" font-weight="bold" fill="#C9611A">5.4万</text><text x="18" y="565" font-size="11.5" font-weight="normal" fill="#4A392C">上新庄(東淀川区)</text><text x="18" y="579" font-size="9" fill="#7A6752">梅田9分</text><rect x="168" y="556" width="24" height="20" rx="7" fill="#F0C9A6"/><text x="198" y="571" font-size="11.5" font-weight="bold" fill="#C9611A">4.0万</text><line x1="18" y1="598" x2="362" y2="598" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="622" font-size="11.5" font-weight="bold" fill="#4A392C">新大阪6.3万は梅田6分の駅として安い。東へ1駅で5.4〜5.5万</text><text x="18" y="640" font-size="10.5" fill="#4A392C">濃いめの色=東淀川区(5.5件/1万人・大阪市5位)と吹田市(2.5件)</text><text x="18" y="658" font-size="9.5" fill="#7A6752">分数は乗換なし・日中の目安。新大阪のある淀川区は8.1件(13位)</text></svg></div>
     <p class="note">図: 新大阪とまわりの駅の1K/1DK相場(SUUMO沿線・2026年7月)。濃い色が新大阪。分数は梅田(大阪)または新大阪まで乗換なしの目安。</p>
@@ -513,14 +522,14 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">「新大阪徒歩5分」より「どの改札から5分か」。新幹線派は東側です!</p>
+      <p class="say">「新大阪徒歩5分」より<wbr>「どの<wbr>改札から5分か」。<wbr>新幹線派は<wbr>東側です!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="josei-eki-ranking-shinosaka.html">新大阪・江坂勤務の女性におすすめの駅ランキング10選</a><span>新大阪に通う人の10駅を採点済み。北急4駅が上位を独占</span></div>
 
-    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の上限で駅を選ぶ)</span></h2>
+    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の<wbr>上限で<wbr>駅を<wbr>選ぶ)</span></h2>
     <p>家賃の上限を押すと、その予算で住める新大阪まわりの駅が、新大阪に近い順で出ます。</p>
-    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の上限が、</span><span class="ph">まだ分からない人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
+    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の<wbr>上限が、</span><span class="ph">まだ<wbr>分からない<wbr>人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で<wbr>出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
     <div class="checker">
       <div class="chips" id="chips"></div>
       <div class="count" id="cnt"></div>
@@ -529,16 +538,16 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 新大阪か、東淀川区側か。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。新大阪・北摂が候補に出たら、この記事の予算チェッカーで駅を。</p>
+      <p class="t">🔎 新大阪か、<wbr>東淀川区側か。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>新大阪・<wbr>北摂が<wbr>候補に<wbr>出たら、<wbr>この<wbr>記事の<wbr>予算チェッカーで<wbr>駅を。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="eki"><span class="kp">新大阪のどこに住む?</span><span class="kp">3つの選び方</span></h2>
-    <h3>① 新大阪に住む:東側(新幹線改札側)か、西側(御堂筋線側)か</h3>
+    <h2 id="eki"><span class="kp">新大阪の<wbr>どこに<wbr>住む?</span><span class="kp">3つの<wbr>選び方</span></h2>
+    <h3>① 新大阪に<wbr>住む:東側(新幹線改札側)か、<wbr>西側(御堂筋線側)か</h3>
     <p class="pt">出張が多いなら東側。毎日の通勤が御堂筋線なら西側。</p>
     <ul class="st-list">
       <li><b>東側(西宮原・宮原)</b><span class="m">新幹線改札に近い住宅地。朝の新幹線に歩いて乗れる。スーパーと公園もこちら側</span></li>
@@ -547,7 +556,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>向く人</b><span class="m">出張・帰省が多い人。関西全域(京都・神戸・奈良)に動く人</span></li>
     </ul>
     <p>新大阪は「どの改札を使うか」で住む側が決まる駅です。新幹線を月に何度も使う人は、東側の住宅地が圧倒的に楽。</p>
-    <h3>② 御堂筋線で1駅:西中島南方・東三国</h3>
+    <h3>② 御堂筋線で<wbr>1駅:西中島南方・<wbr>東三国</h3>
     <p class="pt">同じ淀川区・同じ相場帯で、街の顔が正反対。</p>
     <ul class="st-list">
       <li><b>西中島南方 6.2万</b><span class="m">飲食店街で夜までにぎやか。阪急の南方もあり梅田4分。住むなら北側の住宅地を</span></li>
@@ -556,7 +565,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>向く人</b><span class="m">「新大阪徒歩圏」にこだわらず、同じ淀川区で静かさ(東三国)かにぎわい(西中島南方)を選びたい人</span></li>
     </ul>
     <p>「新大阪徒歩圏」にこだわらなければ、この2駅で候補が倍になります。</p>
-    <h3>③ 東へ1駅・東淀川区側:JR淡路・淡路・崇禅寺・上新庄</h3>
+    <h3>③ 東へ<wbr>1駅・<wbr>東淀川区側:JR淡路・淡路・崇禅寺・上新庄</h3>
     <p class="pt">相場は4.0〜6.2万。安心の数字は淀川区より一段よく、新大阪へは4分。</p>
     <ul class="st-list">
       <li><b>JR淡路 5.4万</b><span class="m">おおさか東線で新大阪4分・大阪9分。阪急淡路と同じ場所で、商店街が使える</span></li>
@@ -566,7 +575,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </ul>
     <p>「新大阪の便利さは欲しいけど、家賃も安心も」の答えが、東淀川区の4駅です。</p>
 
-    <h2 id="josei"><span class="kp">女性の一人暮らしと、</span><span class="kp">新大阪の治安</span></h2>
+    <h2 id="josei"><span class="kp">女性の<wbr>一人暮らしと、</span><span class="kp">新大阪の<wbr>治安</span></h2>
     <p class="pt">淀川区は8.1件/1万人で平均より少ない側(13位)。東隣の東淀川区は5.5件で5位。</p>
     <p>大阪府警2025年の統計から、一人暮らしに関わる街頭・住居の6種を人口1万人あたりに直すと、新大阪のある<strong>淀川区は8.1件</strong>で、大阪市24区の平均(11.6件)より少ない側。東隣の<strong>東淀川区は5.5件で5位</strong>、北隣の吹田市(南吹田)は2.5件です。数字で選ぶなら、新大阪そのものより、東淀川区側か吹田市側に1駅寄せるほうが一段よくなります。</p>
     <p>新大阪は、駅のまわりがオフィスとホテルなので、<strong>平日の夜も人通りはある一方、週末は人が減ります</strong>。西中島南方は飲食店街があり、夜はにぎやか。住宅地は新大阪の東側(西宮原)と北側(東三国寄り)で、こちらは静かで街灯の整った道が多い。女性の一人暮らしなら、帰り道が「ホテル街・飲食店街を抜けるか、住宅地を通るか」で部屋の場所を決めてください。</p>
@@ -585,17 +594,17 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p>新大阪は「住んで楽しい街」ではなく「動くのが楽な街」。関西全域に動く人、東京と行き来する人、実家が遠い人には、家賃6.3万円以上の価値があります。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 「新大阪徒歩◯分」は、どの改札までかを確かめる</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 「新大阪徒歩◯分」は、<wbr>どの<wbr>改札までかを<wbr>確かめる</h3>
     <p>新大阪は新幹線・JR在来線・御堂筋線・おおさか東線で改札が離れています。物件の「徒歩5分」が自分の使う改札までかを確かめると、候補が入れ替わります。</p>
-    <h3>② 6.3万円が手取りの3.5割を超えるなら、淡路・JR淡路へ</h3>
+    <h3>② 6.3万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>淡路・JR淡路へ</h3>
     <p>6.3万円は手取り18万円(月給22〜23万円)の線。それを超えるなら、JR淡路(5.4万)・淡路(5.5万)。新大阪まで4分、相場は8,000〜9,000円下がり、安心の数字はよくなります。</p>
-    <h3>③ 内見は夕方1回。平日の夜を見る</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>平日の<wbr>夜を<wbr>見る</h3>
     <p>新大阪は平日と週末で人の量が変わります。候補が2〜3駅に絞れたら、内見は平日の夕方に1回、駅から部屋まで実際に歩いて。夜の雰囲気はご自身で一度歩いて確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="tokyo-osaka-hikkoshi.html">東京から大阪へ引っ越し、費用はいくら?</a><span>新幹線で来阪1回で決める段取り。新大阪に住む人の多くが通る道</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>新大阪は一人暮らしに向いていますか?</summary>
@@ -613,11 +622,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">使う改札と手取りを送ってくれたら、新大阪側か東淀川区側か、一緒に決めます!</p>
+      <p class="say">使う<wbr>改札と<wbr>手取りを<wbr>送ってくれたら、<wbr>新大阪側か<wbr>東淀川区側か、<wbr>一緒に<wbr>決めます!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 新大阪とその隣の空室、LINEで探します</p>
+      <p class="t">💬 新大阪と<wbr>その<wbr>隣の<wbr>空室、<wbr>LINEで<wbr>探します</p>
       <p class="s">通勤先(使う改札)・入居日・手取り(または月給)の3つを送ってもらえれば、新大阪・西中島南方・東三国・淡路・JR淡路から無理のない家賃の候補と、初期費用の総額をお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

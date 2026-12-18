@@ -368,6 +368,15 @@ table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-g
 table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 }
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tslim,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -386,7 +395,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 天王寺で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">天王寺で一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.0万円、</span><span class="kp">なんば5分・梅田16分・関空へも直通。阿倍野区側で安心を取り、南へ1〜3駅で4万円台に下げる方法</span></span></h1>
+    <h1><span class="kp">天王寺で<wbr>一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.0万円、</span><span class="kp"><wbr>なんば5分・梅田16分・関空へも<wbr>直通。<wbr>阿倍野区側で<wbr>安心を<wbr>取り、<wbr>南へ<wbr>1〜3駅で<wbr>4万円台に<wbr>下げる<wbr>方法</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -394,65 +403,65 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>なんば5分・梅田16分・関空へ直通</b><span class="t">1K/1DKの相場は6.0万円。梅田(6.6万)より6,000円安い</span></span></li>
-          <li><span class="n">2</span><span><b>住むなら、駅の南の阿倍野区側</b><span class="t">御堂筋線で南へ1駅ごとに、5,000円ずつ下がる</span></span></li>
-          <li><span class="n">3</span><span><b>阿倍野区は、街頭トラブルが少ない側</b><span class="t">1万人あたり7.8件(大阪市24区の平均は11.6件)</span></span></li>
+          <li><span class="n">1</span><span><b>なんば5分・梅田16分・関空へ<wbr>直通</b><span class="t">1K/1DKの<wbr>相場は<wbr>6.0万円。<wbr>梅田(6.6万)より<wbr>6,000円安い</span></span></li>
+          <li><span class="n">2</span><span><b>住むなら、<wbr>駅の<wbr>南の<wbr>阿倍野区側</b><span class="t">御堂筋線で<wbr>南へ<wbr>1駅ごとに、<wbr>5,000円ずつ<wbr>下がる</span></span></li>
+          <li><span class="n">3</span><span><b>阿倍野区は、<wbr>街頭トラブルが<wbr>少ない側</b><span class="t">1万人あたり7.8件(大阪市24区の<wbr>平均は<wbr>11.6件)</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の<wbr>上限を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.5">4.5万</button><button type="button" class="fr-chip" data-dest="5.0">5.0万</button><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button><button type="button" class="fr-chip" data-dest="6.5">6.5万</button></div>
-        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#shikumi">相場を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
-        <p class="fr-h">天王寺のどこに住む?</p>
+        <p class="fr-h">天王寺の<wbr>どこに<wbr>住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="天王寺駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.514!3d34.6472!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E7%8E%8B%E5%AF%BA%E9%A7%85" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E7%8E%8B%E5%AF%BA%E9%A7%85" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>天王寺・阿倍野の南側(阿倍野区)</b><span class="t">ターミナルに歩けて、区の数字は少ない側</span></span></li>
-          <li><span class="n">2</span><span><b>御堂筋線で南へ1〜3駅</b><span class="t">昭和町・西田辺・長居・あびこ(4.6〜5.8万)</span></span></li>
-          <li><span class="n">3</span><span><b>谷町線・近鉄で南東へ</b><span class="t">平野・針中野・今川(4.0〜4.5万)</span></span></li>
+          <li><span class="n">1</span><span><b>天王寺・阿倍野の<wbr>南側(阿倍野区)</b><span class="t">ターミナルに<wbr>歩けて、<wbr>区の<wbr>数字は<wbr>少ない側</span></span></li>
+          <li><span class="n">2</span><span><b>御堂筋線で<wbr>南へ<wbr>1〜3駅</b><span class="t">昭和町・西田辺・長居・<wbr>あびこ(4.6〜5.8万)</span></span></li>
+          <li><span class="n">3</span><span><b>谷町線・近鉄で<wbr>南東へ</b><span class="t">平野・針中野・<wbr>今川(4.0〜4.5万)</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>ハルカスから見て北か南か。それだけで区の数字も街の静けさも変わります!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>ハルカスから<wbr>見て<wbr>北か<wbr>南か。<wbr>それだけで<wbr>区の<wbr>数字も<wbr>街の<wbr>静けさも<wbr>変わります!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
-        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <p class="fr-h">家賃の<wbr>上限で<wbr>選ぶ<wbr>(+5,000円まで)</p>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.5" aria-pressed="false">4.5万</button><button type="button" class="fr-chip" data-dest="5.0" aria-pressed="false">5.0万</button><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="true">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="false">6.0万</button><button type="button" class="fr-chip" data-dest="6.5" aria-pressed="false">6.5万</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th>天王寺へ</th></tr></thead>
           <tbody data-dest="4.5" hidden><tr><td class="nm"><b>1. 平野</b></td><td class="y">4.3万</td><td class="to">天王寺5分</td></tr><tr><td class="nm"><b>2. 今川</b></td><td class="y">4.5万</td><td class="to">天王寺5分</td></tr><tr><td class="nm"><b>3. 長居</b></td><td class="y">4.8万<span class="up">+3千円</span></td><td class="to lg"><span>天王寺6分・なんば11分・梅田22分</span></td></tr><tr><td class="nm lg"><b>4. 針中野・駒川中野</b></td><td class="y">4.0万</td><td class="to">天王寺8分</td></tr><tr><td class="nm"><b>5. あびこ</b></td><td class="y">4.6万<span class="up">+1千円</span></td><td class="to lg"><span>天王寺8分・なんば13分・梅田24分</span></td></tr></tbody><tbody data-dest="5.0" hidden><tr><td class="nm"><b>1. 西田辺</b></td><td class="y">5.3万<span class="up">+3千円</span></td><td class="to lg"><span>天王寺4分・なんば9分・梅田20分</span></td></tr><tr><td class="nm"><b>2. 平野</b></td><td class="y">4.3万</td><td class="to">天王寺5分</td></tr><tr><td class="nm"><b>3. 今川</b></td><td class="y">4.5万</td><td class="to">天王寺5分</td></tr><tr><td class="nm"><b>4. 長居</b></td><td class="y">4.8万</td><td class="to lg"><span>天王寺6分・なんば11分・梅田22分</span></td></tr><tr><td class="nm lg"><b>5. 針中野・駒川中野</b></td><td class="y">4.0万</td><td class="to">天王寺8分</td></tr></tbody><tbody data-dest="5.5"><tr class="own"><td class="nm lg"><b>1. 天王寺・大阪阿部野橋</b></td><td class="y">6.0万<span class="up">+5千円</span></td><td class="to lg"><span>天王寺の駅・なんば5分・梅田16分</span></td></tr><tr><td class="nm"><b>2. 寺田町</b></td><td class="y">6.0万<span class="up">+5千円</span></td><td class="to">天王寺1分</td></tr><tr><td class="nm lg"><b>3. 昭和町・文の里</b></td><td class="y">5.8万<span class="up">+3千円</span></td><td class="to lg"><span>天王寺2分・なんば7分・梅田18分</span></td></tr><tr><td class="nm"><b>4. 桃谷</b></td><td class="y">5.8万<span class="up">+3千円</span></td><td class="to">天王寺3分</td></tr><tr><td class="nm"><b>5. 西田辺</b></td><td class="y">5.3万</td><td class="to lg"><span>天王寺4分・なんば9分・梅田20分</span></td></tr></tbody><tbody data-dest="6.0" hidden><tr class="own"><td class="nm lg"><b>1. 天王寺・大阪阿部野橋</b></td><td class="y">6.0万</td><td class="to lg"><span>天王寺の駅・なんば5分・梅田16分</span></td></tr><tr><td class="nm"><b>2. 寺田町</b></td><td class="y">6.0万</td><td class="to">天王寺1分</td></tr><tr><td class="nm lg"><b>3. 昭和町・文の里</b></td><td class="y">5.8万</td><td class="to lg"><span>天王寺2分・なんば7分・梅田18分</span></td></tr><tr><td class="nm"><b>4. 桃谷</b></td><td class="y">5.8万</td><td class="to">天王寺3分</td></tr><tr><td class="nm"><b>5. 西田辺</b></td><td class="y">5.3万</td><td class="to lg"><span>天王寺4分・なんば9分・梅田20分</span></td></tr></tbody><tbody data-dest="6.5" hidden><tr class="own"><td class="nm lg"><b>1. 天王寺・大阪阿部野橋</b></td><td class="y">6.0万</td><td class="to lg"><span>天王寺の駅・なんば5分・梅田16分</span></td></tr><tr><td class="nm"><b>2. 寺田町</b></td><td class="y">6.0万</td><td class="to">天王寺1分</td></tr><tr><td class="nm lg"><b>3. 昭和町・文の里</b></td><td class="y">5.8万</td><td class="to lg"><span>天王寺2分・なんば7分・梅田18分</span></td></tr><tr><td class="nm"><b>4. 桃谷</b></td><td class="y">5.8万</td><td class="to">天王寺3分</td></tr><tr><td class="nm"><b>5. 西田辺</b></td><td class="y">5.3万</td><td class="to lg"><span>天王寺4分・なんば9分・梅田20分</span></td></tr></tbody>
         </table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="4.5" hidden>住める駅は5駅です!</span><span data-dest="5.0" hidden>住める駅は6駅。近い順に、まず5駅です!</span><span data-dest="5.5">住める駅は12駅。近い順に、まず5駅です!</span><span data-dest="6.0" hidden>住める駅は12駅。近い順に、まず5駅です!</span><span data-dest="6.5" hidden>住める駅は12駅。近い順に、まず5駅です!</span></p></div>
-        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="4.5" hidden>住める<wbr>駅は<wbr>5駅です!</span><span data-dest="5.0" hidden>住める<wbr>駅は<wbr>6駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="5.5">住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.0" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.5" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
-        <p class="fr-h">女性の一人暮らしと、天王寺の治安</p>
+        <p class="fr-h">女性の<wbr>一人暮らしと、<wbr>天王寺の<wbr>治安</p>
         <div class="fr-tiles n3">
-          <div class="fr-tile"><span class="k">阿倍野区</span><span class="v">7.8<small>件</small></span><span class="d">駅の南側。平均より少ない側</span></div>
-          <div class="fr-tile"><span class="k">平野区</span><span class="v">4.9<small>件</small></span><span class="d">平野。大阪市で3番目に少ない</span></div>
-          <div class="fr-tile"><span class="k">24区の平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
+          <div class="fr-tile"><span class="k">阿倍野区</span><span class="v">7.8<small>件</small></span><span class="d">駅の<wbr>南側。<wbr>平均より<wbr>少ない側</span></div>
+          <div class="fr-tile"><span class="k">平野区</span><span class="v">4.9<small>件</small></span><span class="d">平野。<wbr>大阪市で<wbr>3番目に<wbr>少ない</span></div>
+          <div class="fr-tile"><span class="k">24区の<wbr>平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
         </div>
-        <p class="fr-foot">駅の北の天王寺区は平均を超えるため、数字を載せていません。数字を見るなら、南へ</p>
-        <p class="fr-cap">街頭トラブル=府警2025年の6種を、人口1万人あたりに直した数</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>駅から部屋までが、ハルカスの南側を抜けて住宅地に入る道の部屋を選びましょう!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">駅の<wbr>北の<wbr>天王寺区は<wbr>平均を<wbr>超える<wbr>ため、<wbr>数字を<wbr>載せていません。<wbr>数字を<wbr>見るなら、<wbr>南へ</p>
+        <p class="fr-cap">街頭トラブル=府警2025年の<wbr>6種を、<wbr>人口1万人あたりに<wbr>直した数</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>駅から<wbr>部屋までが、<wbr>ハルカスの<wbr>南側を<wbr>抜けて<wbr>住宅地に<wbr>入る<wbr>道の<wbr>部屋を<wbr>選びましょう!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>「天王寺徒歩◯分」は、ハルカスの北か南かを先に見る</b><span class="t">北側と南側で、区の数字も街の雰囲気も違います</span></span></li>
-          <li><span class="n">2</span><span><b>6.0万円が手取りの3.5割を超えるなら、御堂筋線で南へ</b><span class="t">6.0万円は、手取り17万円の線</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">ターミナルを抜けた先を歩く</span></span></li>
+          <li><span class="n">1</span><span><b>「天王寺徒歩◯分」は、<wbr>ハルカスの<wbr>北か<wbr>南かを<wbr>先に<wbr>見る</b><span class="t">北側と<wbr>南側で、<wbr>区の<wbr>数字も<wbr>街の<wbr>雰囲気も<wbr>違います</span></span></li>
+          <li><span class="n">2</span><span><b>6.0万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>御堂筋線で<wbr>南へ</b><span class="t">6.0万円は、<wbr>手取り17万円の線</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回</b><span class="t">ターミナルを<wbr>抜けた<wbr>先を<wbr>歩く</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>南に住むと、1駅ごとに5,000円下がります!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>南に<wbr>住むと、<wbr>1駅ごとに<wbr>5,000円下がります!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -464,11 +473,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -479,15 +488,15 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">天王寺は、御堂筋線の「北高南低」の境目。南に住むと、1駅ごとに5,000円下がります!</p>
+      <p class="say">天王寺は、<wbr>御堂筋線の<wbr>「北高南低」の<wbr>境目。<wbr>南に<wbr>住むと、<wbr>1駅ごとに<wbr>5,000円下がります!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計(市区町村別)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">天王寺は「大ターミナルで6.0万」。</span><span class="kp">住むなら南の阿倍野区側</span></h2>
+    <h2 id="shikumi"><span class="kp">天王寺は<wbr>「大ターミナルで<wbr>6.0万」。</span><span class="kp">住むなら<wbr>南の<wbr>阿倍野区側</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。ターミナルで6.0万、住むならハルカスの南側!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>ターミナルで<wbr>6.0万、<wbr>住むなら<wbr>ハルカスの<wbr>南側!</p>
     </div>
     <div style="text-align:center"><svg viewBox="0 0 380 694" role="img" aria-label="天王寺と周辺駅の1K/1DK家賃相場の比較図。天王寺6.0万円、南へ1〜3駅で5.8・5.3・4.8・4.6万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>天王寺は大ターミナルで6.0万。南へ1駅ごとに5,000円下がる</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と天王寺までの目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">天王寺</text><text x="18" y="75" font-size="9" fill="#7A6752">なんば5分・梅田16分</text><rect x="172" y="52" width="124" height="20" rx="7" fill="#D96820"/><text x="302" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">梅田(参考)</text><text x="18" y="117" font-size="9" fill="#7A6752">—</text><rect x="172" y="94" width="153" height="20" rx="7" fill="#E6D8C8"/><text x="331" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">なんば(参考)</text><text x="18" y="159" font-size="9" fill="#7A6752">—</text><rect x="172" y="136" width="139" height="20" rx="7" fill="#E6D8C8"/><text x="317" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.3万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">寺田町</text><text x="18" y="201" font-size="9" fill="#7A6752">天王寺1分</text><rect x="172" y="178" width="124" height="20" rx="7" fill="#F3D9BE"/><text x="302" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">昭和町(阿倍野区)</text><text x="18" y="243" font-size="9" fill="#7A6752">天王寺2分</text><rect x="172" y="220" width="113" height="20" rx="7" fill="#F0C9A6"/><text x="291" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">5.8万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">桃谷(生野区)</text><text x="18" y="285" font-size="9" fill="#7A6752">天王寺3分</text><rect x="172" y="262" width="113" height="20" rx="7" fill="#F0C9A6"/><text x="291" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">5.8万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">田辺(東住吉区)</text><text x="18" y="327" font-size="9" fill="#7A6752">谷町線 天王寺4分</text><rect x="172" y="304" width="103" height="20" rx="7" fill="#F0C9A6"/><text x="281" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">5.6万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">西田辺(阿倍野区)</text><text x="18" y="369" font-size="9" fill="#7A6752">天王寺4分</text><rect x="172" y="346" width="88" height="20" rx="7" fill="#F0C9A6"/><text x="266" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">5.3万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">長居(住吉区)</text><text x="18" y="411" font-size="9" fill="#7A6752">天王寺6分</text><rect x="172" y="388" width="63" height="20" rx="7" fill="#F0C9A6"/><text x="241" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">4.8万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">あびこ(住吉区)</text><text x="18" y="453" font-size="9" fill="#7A6752">天王寺8分</text><rect x="172" y="430" width="53" height="20" rx="7" fill="#F0C9A6"/><text x="231" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">4.6万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">今川(東住吉区)</text><text x="18" y="495" font-size="9" fill="#7A6752">近鉄 阿部野橋5分</text><rect x="172" y="472" width="49" height="20" rx="7" fill="#F0C9A6"/><text x="227" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">4.5万</text><text x="18" y="523" font-size="11.5" font-weight="normal" fill="#4A392C">平野(平野区)</text><text x="18" y="537" font-size="9" fill="#7A6752">谷町線 天王寺5分</text><rect x="172" y="514" width="38" height="20" rx="7" fill="#F0C9A6"/><text x="216" y="529" font-size="11.5" font-weight="bold" fill="#C9611A">4.3万</text><text x="18" y="565" font-size="11.5" font-weight="normal" fill="#4A392C">針中野(東住吉区)</text><text x="18" y="579" font-size="9" fill="#7A6752">近鉄 阿部野橋8分</text><rect x="172" y="556" width="24" height="20" rx="7" fill="#F0C9A6"/><text x="202" y="571" font-size="11.5" font-weight="bold" fill="#C9611A">4.0万</text><line x1="18" y1="598" x2="362" y2="598" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="622" font-size="11.5" font-weight="bold" fill="#4A392C">御堂筋線は北高南低。天王寺から南へ1駅ごとに5,000円下がる</text><text x="18" y="640" font-size="10.5" fill="#4A392C">濃いめの色=「少ない側」の区(阿倍野7.8・住吉6.1・平野4.9)</text><text x="18" y="658" font-size="9.5" fill="#7A6752">分数は乗換なし・日中の目安。天王寺区・浪速区は安心採点の対象外</text></svg></div>
     <p class="note">図: 天王寺とまわりの駅の1K/1DK相場(SUUMO沿線・2026年7月)。濃い色が天王寺。分数は天王寺まで乗換なしの目安。</p>
@@ -514,14 +523,14 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">ハルカスから見て北か南か。それだけで区の数字も街の静けさも変わります!</p>
+      <p class="say">ハルカスから<wbr>見て<wbr>北か<wbr>南か。<wbr>それだけで<wbr>区の<wbr>数字も<wbr>街の<wbr>静けさも<wbr>変わります!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="josei-eki-ranking-tennoji.html">天王寺・あべの勤務の女性におすすめの駅ランキング10選</a><span>平野1位・あびこ3位・長居4位・西田辺6位。天王寺の南の採点はこちら</span></div>
 
-    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の上限で駅を選ぶ)</span></h2>
+    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の<wbr>上限で<wbr>駅を<wbr>選ぶ)</span></h2>
     <p>家賃の上限を押すと、その予算で住める天王寺まわりの駅(御堂筋線・谷町線・JR環状線・阪和線・大和路線・近鉄南大阪線)が、天王寺に近い順で出ます。</p>
-    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の上限が、</span><span class="ph">まだ分からない人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
+    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の<wbr>上限が、</span><span class="ph">まだ<wbr>分からない<wbr>人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で<wbr>出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
     <div class="checker">
       <div class="chips" id="chips"></div>
       <div class="count" id="cnt"></div>
@@ -530,16 +539,16 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 天王寺か、南へ1〜3駅か。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。天王寺・阿倍野が候補に出たら、この記事の予算チェッカーで駅を。</p>
+      <p class="t">🔎 天王寺か、<wbr>南へ<wbr>1〜3駅か。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>天王寺・阿倍野が<wbr>候補に<wbr>出たら、<wbr>この<wbr>記事の<wbr>予算チェッカーで<wbr>駅を。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="eki"><span class="kp">天王寺のどこに住む?</span><span class="kp">3つの選び方</span></h2>
-    <h3>① 天王寺・阿倍野の南側(阿倍野区):ターミナルに歩けて、区の数字は少ない側</h3>
+    <h2 id="eki"><span class="kp">天王寺の<wbr>どこに<wbr>住む?</span><span class="kp">3つの<wbr>選び方</span></h2>
+    <h3>① 天王寺・阿倍野の<wbr>南側(阿倍野区):ターミナルに<wbr>歩けて、<wbr>区の<wbr>数字は<wbr>少ない側</h3>
     <p class="pt">相場6.0万。ハルカスの南、昭和町へ続く住宅地と商店街。</p>
     <ul class="st-list">
       <li><b>ハルカスの南(阿倍野・昭和町寄り)</b><span class="m">商業施設の南に商店街と住宅地が続く。一本入ると静か。阿倍野区</span></li>
@@ -548,7 +557,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>向く人</b><span class="m">天王寺・なんば・本町勤務。関空・奈良・和歌山方面に用がある人</span></li>
     </ul>
     <p>「天王寺に住む」の現実的な答えは、ほぼこの南側です。6路線に歩いて行けて、帰り道は住宅地。</p>
-    <h3>② 御堂筋線で南へ1〜3駅:昭和町・西田辺・長居・あびこ(4.6〜5.8万)</h3>
+    <h3>② 御堂筋線で<wbr>南へ<wbr>1〜3駅:昭和町・西田辺・長居・<wbr>あびこ(4.6〜5.8万)</h3>
     <p class="pt">1駅ごとに5,000円下がる。天王寺まで2〜8分、なんばへも乗換なし。</p>
     <ul class="st-list">
       <li><b>昭和町 5.8万(2分)</b><span class="m">天王寺の隣。文の里商店街と住宅地。谷町線の文の里も徒歩圏。阿倍野区</span></li>
@@ -557,7 +566,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>あびこ 4.6万(8分)</b><span class="m">4万円台で御堂筋線とJRの2駅が徒歩圏。朝は座りやすい。住吉区</span></li>
     </ul>
     <p>御堂筋線は北へ行くほど高く、南へ行くほど安い。天王寺勤務なら、南に住むだけで年6〜17万円の差になります。</p>
-    <h3>③ 谷町線・近鉄で南東へ:平野・針中野・今川(4.0〜4.5万)</h3>
+    <h3>③ 谷町線・近鉄で<wbr>南東へ:平野・針中野・<wbr>今川(4.0〜4.5万)</h3>
     <p class="pt">天王寺まで5〜8分で4万円台前半。平野区は大阪市3位の少なさ。</p>
     <ul class="st-list">
       <li><b>平野 4.3万(谷町線5分)</b><span class="m">天王寺勤務の女性ランキング1位。平野本町通商店街。平野区は大阪市3位の少なさ(4.9件)</span></li>
@@ -567,7 +576,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </ul>
     <p>天王寺勤務の女性ランキング1位の平野をはじめ、「安くて安心」はこの方向にまとまっています。</p>
 
-    <h2 id="josei"><span class="kp">女性の一人暮らしと、</span><span class="kp">天王寺の治安</span></h2>
+    <h2 id="josei"><span class="kp">女性の<wbr>一人暮らしと、</span><span class="kp">天王寺の<wbr>治安</span></h2>
     <p class="pt">駅の北(天王寺区)は数字では採点しない。南の阿倍野区は7.8件で少ない側。</p>
     <p>大阪府警2025年の統計から、一人暮らしに関わる街頭・住居の6種を人口1万人あたりに直すと、天王寺駅の北側・<strong>天王寺区は大阪市24区の平均(11.6)を超える</strong>ため、このレポートでは「少ない側だけ載せる」方針により採点していません。南側の<strong>阿倍野区は7.8件(11位)</strong>で少ない側。さらに南の住吉区(長居・あびこ)6.1件、東住吉区(針中野・今川)7.6件、平野区(平野)4.9件も少ない側です。<strong>天王寺で数字を見るなら、南へ</strong>——これが一番の近道です。</p>
     <p>天王寺駅のまわりはターミナルと商業施設で夜も明るく、人通りが多い。阿倍野区側は商店街から住宅地へ続き、一本入ると静かです。女性の一人暮らしなら、駅から部屋までがハルカスの南側を抜けて住宅地に入る道の部屋を選び、北側(上本町寄り)と新今宮側は避けて選ぶ、というのが店頭の分け方です。</p>
@@ -586,17 +595,17 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p>同じ御堂筋線なのに、新大阪6.3万→本町7.1万→なんば6.3万→天王寺6.0万→長居4.8万→あびこ4.6万。天王寺より南は、通勤時間が1駅延びるたびに家賃が5,000円下がる、大阪でいちばん分かりやすい「はしご」です。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 「天王寺徒歩◯分」は、ハルカスの北か南かを先に見る</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 「天王寺徒歩◯分」は、<wbr>ハルカスの<wbr>北か<wbr>南かを<wbr>先に<wbr>見る</h3>
     <p>北側(天王寺区)と南側(阿倍野区)で、区の数字も街の雰囲気も違います。物件の住所が「阿倍野区」か「天王寺区」かを見るだけで、候補が整理できます。</p>
-    <h3>② 6.0万円が手取りの3.5割を超えるなら、御堂筋線で南へ</h3>
+    <h3>② 6.0万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>御堂筋線で<wbr>南へ</h3>
     <p>6.0万円は手取り17万円(月給21万円)の線。それを超えるなら、昭和町(5.8万)・西田辺(5.3万)・長居(4.8万)。天王寺まで2〜6分、なんばへも乗換なしのままです。</p>
-    <h3>③ 内見は夕方1回。ターミナルを抜けた先を歩く</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>ターミナルを<wbr>抜けた<wbr>先を<wbr>歩く</h3>
     <p>候補が2〜3駅に絞れたら、内見は夕方に1回、駅から部屋まで実際に歩いて。ターミナルの明るさが切れたあとの道の明るさを見てください。夜の雰囲気はご自身で一度歩いて確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-tedori-nanwari.html">家賃は手取りの何割が目安?</a><span>6.0万円が3.5割に収まる手取りは17万円。あなたの数字をチェッカーで</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>天王寺は一人暮らしに向いていますか?</summary>
@@ -614,11 +623,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">通勤先と手取りを送ってくれたら、天王寺か南へ1〜3駅か、一緒に決めます!</p>
+      <p class="say">通勤先と<wbr>手取りを<wbr>送ってくれたら、<wbr>天王寺か<wbr>南へ<wbr>1〜3駅か、<wbr>一緒に<wbr>決めます!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 天王寺とその南の空室、LINEで探します</p>
+      <p class="t">💬 天王寺と<wbr>その<wbr>南の<wbr>空室、<wbr>LINEで<wbr>探します</p>
       <p class="s">通勤先(天王寺のどの路線か)・入居日・手取り(または月給)の3つを送ってもらえれば、天王寺・昭和町・西田辺・長居・平野から無理のない家賃の候補と、初期費用の総額をお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

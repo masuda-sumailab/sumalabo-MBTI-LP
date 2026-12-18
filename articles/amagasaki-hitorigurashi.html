@@ -368,6 +368,15 @@ table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-g
 table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 }
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tslim,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -386,7 +395,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 尼崎で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">尼崎で一人暮らし</span><span class="fr-sub"><span class="kp">家賃5.7万円、</span><span class="kp">JRで大阪6分・阪神で梅田10分。2つの尼崎の使い分けと、刑法犯の数字で見た「大阪の隣町」の実力</span></span></h1>
+    <h1><span class="kp">尼崎で<wbr>一人暮らし</span><span class="fr-sub"><span class="kp">家賃5.7万円、</span><span class="kp"><wbr>JRで<wbr>大阪6分・阪神で<wbr>梅田10分。<wbr>2つの<wbr>尼崎の<wbr>使い分けと、<wbr>刑法犯の<wbr>数字で<wbr>見た<wbr>「大阪の<wbr>隣町」の<wbr>実力</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -394,65 +403,65 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>JRで大阪6分、阪神で梅田10分</b><span class="t">1K/1DKの相場は5.7万円。梅田(6.6万)より9,000円安い</span></span></li>
-          <li><span class="n">2</span><span><b>駅は2つ。JR尼崎と阪神尼崎</b><span class="t">歩いて20分ほど離れている。通勤先の路線で決める</span></span></li>
-          <li><span class="n">3</span><span><b>刑法犯は、大阪市の平均より少ない</b><span class="t">人口1,000人あたり10.5件(大阪市の平均は14.4件)</span></span></li>
+          <li><span class="n">1</span><span><b>JRで<wbr>大阪6分、<wbr>阪神で<wbr>梅田10分</b><span class="t">1K/1DKの<wbr>相場は<wbr>5.7万円。<wbr>梅田(6.6万)より<wbr>9,000円安い</span></span></li>
+          <li><span class="n">2</span><span><b>駅は<wbr>2つ。<wbr>JR尼崎と<wbr>阪神尼崎</b><span class="t">歩いて20分ほど<wbr>離れている。<wbr>通勤先の<wbr>路線で<wbr>決める</span></span></li>
+          <li><span class="n">3</span><span><b>刑法犯は、<wbr>大阪市の<wbr>平均より<wbr>少ない</b><span class="t">人口1,000人あたり10.5件(大阪市の<wbr>平均は<wbr>14.4件)</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の<wbr>上限を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.5">4.5万</button><button type="button" class="fr-chip" data-dest="5.0">5.0万</button><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button><button type="button" class="fr-chip" data-dest="6.5">6.5万</button></div>
-        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#shikumi">相場を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
-        <p class="fr-h">尼崎のどこに住む?</p>
+        <p class="fr-h">尼崎の<wbr>どこに<wbr>住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="JR尼崎駅・阪神尼崎駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d13128!2d135.4247!3d34.726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%BC%E5%B4%8E%E9%A7%85%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%B0%BC%E5%B4%8E%E5%B8%82" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%BC%E5%B4%8E%E9%A7%85%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E5%B0%BC%E5%B4%8E%E5%B8%82" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>JR尼崎側(北・潮江)</b><span class="t">新快速で大阪6分、再開発の新しい街</span></span></li>
-          <li><span class="n">2</span><span><b>阪神尼崎側(南・中央商店街)</b><span class="t">梅田10分・なんば17分、商店街の街</span></span></li>
-          <li><span class="n">3</span><span><b>阪急沿線の尼崎市</b><span class="t">園田・塚口・武庫之荘(4.9〜5.7万)</span></span></li>
+          <li><span class="n">1</span><span><b>JR尼崎側(北・潮江)</b><span class="t">新快速で<wbr>大阪6分、<wbr>再開発の<wbr>新しい街</span></span></li>
+          <li><span class="n">2</span><span><b>阪神尼崎側(南・中央商店街)</b><span class="t">梅田10分・なんば17分、<wbr>商店街の街</span></span></li>
+          <li><span class="n">3</span><span><b>阪急沿線の<wbr>尼崎市</b><span class="t">園田・塚口・武庫之荘(4.9〜5.7万)</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>勤務先はJRの駅? 阪神の駅? 阪急? それで尼崎の駅が決まります!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>勤務先は<wbr>JRの<wbr>駅? 阪神の<wbr>駅? 阪急? それで<wbr>尼崎の<wbr>駅が<wbr>決まります!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
-        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <p class="fr-h">家賃の<wbr>上限で<wbr>選ぶ<wbr>(+5,000円まで)</p>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="4.5" aria-pressed="false">4.5万</button><button type="button" class="fr-chip" data-dest="5.0" aria-pressed="false">5.0万</button><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="true">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="false">6.0万</button><button type="button" class="fr-chip" data-dest="6.5" aria-pressed="false">6.5万</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th>大阪/梅田へ</th></tr></thead>
           <tbody data-dest="4.5" hidden><tr><td class="nm"><b>1. 園田</b></td><td class="y">4.9万<span class="up">+4千円</span></td><td class="to">大阪・梅田9分</td></tr></tbody><tbody data-dest="5.0" hidden><tr><td class="nm"><b>1. 園田</b></td><td class="y">4.9万</td><td class="to">大阪・梅田9分</td></tr><tr><td class="nm"><b>2. 武庫之荘</b></td><td class="y">5.5万<span class="up">+5千円</span></td><td class="to">大阪・梅田13分</td></tr><tr><td class="nm"><b>3. 出来島</b></td><td class="y">5.3万<span class="up">+3千円</span></td><td class="to">なんば14分</td></tr></tbody><tbody data-dest="5.5"><tr><td class="nm"><b>1. 塚本</b></td><td class="y">5.9万<span class="up">+4千円</span></td><td class="to">大阪・梅田4分</td></tr><tr class="own"><td class="nm"><b>2. 尼崎(JR)</b></td><td class="y">5.7万<span class="up">+2千円</span></td><td class="to">大阪・梅田6分</td></tr><tr><td class="nm"><b>3. 御幣島</b></td><td class="y">5.9万<span class="up">+4千円</span></td><td class="to">大阪・梅田6分</td></tr><tr><td class="nm"><b>4. 園田</b></td><td class="y">4.9万</td><td class="to">大阪・梅田9分</td></tr><tr><td class="nm"><b>5. 杭瀬</b></td><td class="y">5.6万<span class="up">+1千円</span></td><td class="to">大阪・梅田9分</td></tr></tbody><tbody data-dest="6.0" hidden><tr><td class="nm"><b>1. 塚本</b></td><td class="y">5.9万</td><td class="to">大阪・梅田4分</td></tr><tr class="own"><td class="nm"><b>2. 尼崎(JR)</b></td><td class="y">5.7万</td><td class="to">大阪・梅田6分</td></tr><tr><td class="nm"><b>3. 御幣島</b></td><td class="y">5.9万</td><td class="to">大阪・梅田6分</td></tr><tr><td class="nm"><b>4. 園田</b></td><td class="y">4.9万</td><td class="to">大阪・梅田9分</td></tr><tr><td class="nm"><b>5. 杭瀬</b></td><td class="y">5.6万</td><td class="to">大阪・梅田9分</td></tr></tbody><tbody data-dest="6.5" hidden><tr><td class="nm"><b>1. 塚本</b></td><td class="y">5.9万</td><td class="to">大阪・梅田4分</td></tr><tr class="own"><td class="nm"><b>2. 尼崎(JR)</b></td><td class="y">5.7万</td><td class="to">大阪・梅田6分</td></tr><tr><td class="nm"><b>3. 御幣島</b></td><td class="y">5.9万</td><td class="to">大阪・梅田6分</td></tr><tr><td class="nm"><b>4. 園田</b></td><td class="y">4.9万</td><td class="to">大阪・梅田9分</td></tr><tr><td class="nm"><b>5. 杭瀬</b></td><td class="y">5.6万</td><td class="to">大阪・梅田9分</td></tr></tbody>
         </table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="4.5" hidden>住める駅は1駅です!</span><span data-dest="5.0" hidden>住める駅は3駅です!</span><span data-dest="5.5">住める駅は10駅。近い順に、まず5駅です!</span><span data-dest="6.0" hidden>住める駅は11駅。近い順に、まず5駅です!</span><span data-dest="6.5" hidden>住める駅は11駅。近い順に、まず5駅です!</span></p></div>
-        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="4.5" hidden>住める<wbr>駅は<wbr>1駅です!</span><span data-dest="5.0" hidden>住める<wbr>駅は<wbr>3駅です!</span><span data-dest="5.5">住める<wbr>駅は<wbr>10駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.0" hidden>住める<wbr>駅は<wbr>11駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.5" hidden>住める<wbr>駅は<wbr>11駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
-        <p class="fr-h">女性の一人暮らしと、尼崎の治安</p>
+        <p class="fr-h">女性の<wbr>一人暮らしと、<wbr>尼崎の<wbr>治安</p>
         <div class="fr-tiles n3">
-          <div class="fr-tile"><span class="k">尼崎市</span><span class="v">10.5<small>件</small></span><span class="d">大阪市の平均より少ない</span></div>
-          <div class="fr-tile"><span class="k">西宮市(西隣)</span><span class="v">7.3<small>件</small></span><span class="d">尼崎市より少ない</span></div>
-          <div class="fr-tile"><span class="k">大阪市の平均</span><span class="v">14.4<small>件</small></span><span class="d">大阪市全体</span></div>
+          <div class="fr-tile"><span class="k">尼崎市</span><span class="v">10.5<small>件</small></span><span class="d">大阪市の<wbr>平均より<wbr>少ない</span></div>
+          <div class="fr-tile"><span class="k">西宮市(西隣)</span><span class="v">7.3<small>件</small></span><span class="d">尼崎市より<wbr>少ない</span></div>
+          <div class="fr-tile"><span class="k">大阪市の<wbr>平均</span><span class="v">14.4<small>件</small></span><span class="d">大阪市全体</span></div>
         </div>
-        <p class="fr-foot">大阪市の区で言えば、福島区(10.1件)と東淀川区(10.5件)の間です</p>
-        <p class="fr-cap">刑法犯の総数を、人口1,000人あたりに直した数(兵庫県警・大阪府警 令和7年)</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>駅から部屋までが、再開発エリアか商店街の中で終わる部屋を選びましょう!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">大阪市の<wbr>区で<wbr>言えば、<wbr>福島区(10.1件)と<wbr>東淀川区(10.5件)の<wbr>間です</p>
+        <p class="fr-cap">刑法犯の<wbr>総数を、<wbr>人口1,000人あたりに<wbr>直した<wbr>数(兵庫県警・大阪府警 令和7年)</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>駅から<wbr>部屋までが、<wbr>再開発エリアか<wbr>商店街の<wbr>中で<wbr>終わる<wbr>部屋を<wbr>選びましょう!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>「JRか阪神か阪急か」を先に決める</b><span class="t">大阪駅・北新地・神戸ならJR尼崎、阪神梅田・なんばなら阪神尼崎</span></span></li>
-          <li><span class="n">2</span><span><b>5.7万円は手取り16万円から射程</b><span class="t">余力は、築浅と2階以上に</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">再開発エリアの外も歩く</span></span></li>
+          <li><span class="n">1</span><span><b>「JRか<wbr>阪神か<wbr>阪急か」を<wbr>先に<wbr>決める</b><span class="t">大阪駅・北新地・神戸なら<wbr>JR尼崎、<wbr>阪神梅田・なんばなら<wbr>阪神尼崎</span></span></li>
+          <li><span class="n">2</span><span><b>5.7万円は<wbr>手取り16万円から<wbr>射程</b><span class="t">余力は、<wbr>築浅と<wbr>2階以上に</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回</b><span class="t">再開発エリアの<wbr>外も<wbr>歩く</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>尼崎は「大阪の隣町」。大阪駅まで6分で5.7万円です!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>尼崎は<wbr>「大阪の<wbr>隣町」。<wbr>大阪駅まで6分で<wbr>5.7万円です!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -464,11 +473,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -479,15 +488,15 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">尼崎は「大阪の隣町」。字面は兵庫県でも、大阪駅まで6分で5.7万円です!</p>
+      <p class="say">尼崎は<wbr>「大阪の<wbr>隣町」。<wbr>字面は<wbr>兵庫県でも、<wbr>大阪駅まで6分で<wbr>5.7万円です!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計(市区町村別)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">尼崎は「大阪の隣町で5.7万」。</span><span class="kp">数字は大阪市平均より少ない</span></h2>
+    <h2 id="shikumi"><span class="kp">尼崎は<wbr>「大阪の<wbr>隣町で<wbr>5.7万」。</span><span class="kp">数字は<wbr>大阪市平均より<wbr>少ない</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。数字は大阪市平均より少なく、港区・東淀川区と同じ水準!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>数字は<wbr>大阪市平均より<wbr>少なく、<wbr>港区・<wbr>東淀川区と<wbr>同じ<wbr>水準!</p>
     </div>
     <div style="text-align:center"><svg viewBox="0 0 380 652" role="img" aria-label="尼崎と周辺駅の1K/1DK家賃相場の比較図。JR尼崎・阪神尼崎とも5.7万円、園田4.9万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>尼崎は大阪の隣町で5.7万。数字は大阪市平均より少ない</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と大阪・梅田までの目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">尼崎(JR)</text><text x="18" y="75" font-size="9" fill="#7A6752">新快速 大阪6分</text><rect x="172" y="52" width="98" height="20" rx="7" fill="#D96820"/><text x="276" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">5.7万</text><text x="18" y="103" font-size="11.5" font-weight="bold" fill="#C9611A">尼崎(阪神)</text><text x="18" y="117" font-size="9" fill="#7A6752">特急 梅田10分</text><rect x="172" y="94" width="98" height="20" rx="7" fill="#D96820"/><text x="276" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">5.7万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">梅田(参考)</text><text x="18" y="159" font-size="9" fill="#7A6752">—</text><rect x="172" y="136" width="154" height="20" rx="7" fill="#E6D8C8"/><text x="332" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">福島・野田(福島区)</text><text x="18" y="201" font-size="9" fill="#7A6752">大阪2〜3分</text><rect x="172" y="178" width="141" height="20" rx="7" fill="#F3D9BE"/><text x="319" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.4万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">御幣島(西淀川区)</text><text x="18" y="243" font-size="9" fill="#7A6752">北新地6分</text><rect x="172" y="220" width="110" height="20" rx="7" fill="#F0C9A6"/><text x="288" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">5.9万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">塚本(淀川区)</text><text x="18" y="285" font-size="9" fill="#7A6752">大阪4分</text><rect x="172" y="262" width="110" height="20" rx="7" fill="#F3D9BE"/><text x="288" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">5.9万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">塚口(阪急)</text><text x="18" y="327" font-size="9" fill="#7A6752">急行 梅田10分</text><rect x="172" y="304" width="98" height="20" rx="7" fill="#F0C9A6"/><text x="276" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">5.7万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">大物(阪神)</text><text x="18" y="369" font-size="9" fill="#7A6752">梅田11分</text><rect x="172" y="346" width="92" height="20" rx="7" fill="#F0C9A6"/><text x="270" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">5.6万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">杭瀬(阪神)</text><text x="18" y="411" font-size="9" fill="#7A6752">梅田9分</text><rect x="172" y="388" width="92" height="20" rx="7" fill="#F0C9A6"/><text x="270" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">5.6万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">武庫之荘(阪急)</text><text x="18" y="453" font-size="9" fill="#7A6752">梅田13分</text><rect x="172" y="430" width="86" height="20" rx="7" fill="#F0C9A6"/><text x="264" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">5.5万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">出来島(西淀川区)</text><text x="18" y="495" font-size="9" fill="#7A6752">阪神 なんば14分</text><rect x="172" y="472" width="73" height="20" rx="7" fill="#F0C9A6"/><text x="251" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">5.3万</text><text x="18" y="523" font-size="11.5" font-weight="normal" fill="#4A392C">園田(阪急)</text><text x="18" y="537" font-size="9" fill="#7A6752">梅田9分</text><rect x="172" y="514" width="48" height="20" rx="7" fill="#F0C9A6"/><text x="226" y="529" font-size="11.5" font-weight="bold" fill="#C9611A">4.9万</text><line x1="18" y1="556" x2="362" y2="556" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="580" font-size="11.5" font-weight="bold" fill="#4A392C">尼崎市は刑法犯10.5件/1,000人。大阪市平均14.4より少ない</text><text x="18" y="598" font-size="10.5" fill="#4A392C">濃いめの色=尼崎市(阪急・阪神)と西淀川区の駅。どれも少ない側</text><text x="18" y="616" font-size="9.5" fill="#7A6752">分数は乗換なし・日中の目安。兵庫は刑法犯総数/1,000人で大阪と比較</text></svg></div>
     <p class="note">図: 尼崎とまわりの駅の1K/1DK相場(SUUMO沿線・2026年7月)。濃い色がJR尼崎と阪神尼崎。分数は大阪(梅田)まで乗換なしの目安。</p>
@@ -514,14 +523,14 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">勤務先はJRの駅? 阪神・地下鉄の駅? 阪急? それで尼崎の駅が決まります!</p>
+      <p class="say">勤務先は<wbr>JRの<wbr>駅? 阪神・地下鉄の<wbr>駅? 阪急? それで<wbr>尼崎の<wbr>駅が<wbr>決まります!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="nishikujo-hitorigurashi.html">西九条で一人暮らし</a><span>阪神なんば線で尼崎の東。出来島・西九条の側から見た同じ路線はこちら</span></div>
 
-    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の上限で駅を選ぶ)</span></h2>
+    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の<wbr>上限で<wbr>駅を<wbr>選ぶ)</span></h2>
     <p>家賃の上限を押すと、その予算で住める尼崎まわりの駅(JR・阪神・阪急・JR東西線)が、大阪・梅田に近い順で出ます。</p>
-    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の上限が、</span><span class="ph">まだ分からない人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
+    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の<wbr>上限が、</span><span class="ph">まだ<wbr>分からない<wbr>人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で<wbr>出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
     <div class="checker">
       <div class="chips" id="chips"></div>
       <div class="count" id="cnt"></div>
@@ -530,16 +539,16 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 尼崎か、隣の駅か。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。西淀川区・淀川区が候補に出たら、この記事の予算チェッカーで尼崎側も。</p>
+      <p class="t">🔎 尼崎か、<wbr>隣の<wbr>駅か。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>西淀川区・淀川区が<wbr>候補に<wbr>出たら、<wbr>この<wbr>記事の<wbr>予算チェッカーで<wbr>尼崎側も。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="eki"><span class="kp">尼崎のどこに住む?</span><span class="kp">3つの選び方</span></h2>
-    <h3>① JR尼崎側(北・潮江):新快速で大阪6分、再開発の新しい街</h3>
+    <h2 id="eki"><span class="kp">尼崎の<wbr>どこに<wbr>住む?</span><span class="kp">3つの<wbr>選び方</span></h2>
+    <h3>① JR尼崎側(北・潮江):新快速で<wbr>大阪6分、<wbr>再開発の<wbr>新しい街</h3>
     <p class="pt">相場5.7万。駅北側は再開発のマンション街と商業施設。大阪・北新地・神戸に強い。</p>
     <ul class="st-list">
       <li><b>北側(潮江)</b><span class="m">再開発のマンション街と商業施設。街灯と歩道が整い、夜も明るい</span></li>
@@ -548,7 +557,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>向く人</b><span class="m">大阪駅・北新地・京橋・神戸方面の勤務。新快速で動きたい人</span></li>
     </ul>
     <p>大阪駅・北新地・京橋・神戸方面に通う人はこちら。新快速停車駅で5.7万円は、高槻(5.2万)と並ぶお得な駅です。</p>
-    <h3>② 阪神尼崎側(南・中央商店街):梅田10分・なんば17分、商店街の街</h3>
+    <h3>② 阪神尼崎側(南・中央商店街):梅田10分・なんば17分、<wbr>商店街の街</h3>
     <p class="pt">相場5.7万。阪神の特急停車。中央商店街と寺町、尼崎城。</p>
     <ul class="st-list">
       <li><b>中央商店街</b><span class="m">アーケードで夜も店の灯り。総菜・八百屋・銭湯まで商店街で</span></li>
@@ -557,7 +566,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>向く人</b><span class="m">阪神梅田・なんば・西九条・USJの勤務。商店街で暮らしたい人</span></li>
     </ul>
     <p>阪神梅田・なんば・西九条・USJに通う人はこちら。商店街で買い物が済み、なんば線で大阪の西側に強い。</p>
-    <h3>③ 阪急沿線の尼崎市:園田・塚口・武庫之荘(4.9〜5.7万)</h3>
+    <h3>③ 阪急沿線の<wbr>尼崎市:園田・塚口・武庫之荘(4.9〜5.7万)</h3>
     <p class="pt">阪急神戸線で梅田9〜13分。同じ尼崎市で、園田は4.9万。</p>
     <ul class="st-list">
       <li><b>園田 4.9万(梅田9分)</b><span class="m">普通のみ。この圏で一番安い。十三の記事(No.031)の隣の駅</span></li>
@@ -567,7 +576,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </ul>
     <p>阪急梅田に通う人は、尼崎駅ではなく阪急の3駅で探すのが近道。十三の記事(No.031)の隣の駅でもあります。</p>
 
-    <h2 id="josei"><span class="kp">女性の一人暮らしと、</span><span class="kp">尼崎の治安</span></h2>
+    <h2 id="josei"><span class="kp">女性の<wbr>一人暮らしと、</span><span class="kp">尼崎の<wbr>治安</span></h2>
     <p class="pt">刑法犯/1,000人で10.5。大阪市平均14.4より少なく、福島区(10.1)と東淀川区(10.5)の間。</p>
     <p>兵庫県警と大阪府警の令和7年の統計から、刑法犯の総数を人口1,000人あたりに直すと、<strong>尼崎市は10.5件</strong>。大阪市全体(14.4件)より少なく、大阪市の「少ない側」の区で言えば福島区(10.1)と東淀川区(10.5)の間、港区(10.3)と同じ水準です。西隣の西宮市は7.3件(城東区・鶴見区と並ぶ大阪市最少級)、北隣の伊丹市は7.9件。<strong>「尼崎=数字が心配」というイメージは、令和7年の統計では当てはまりません</strong>。参考に、ひったくりは市全体で年3件、空き巣32件・忍込み19件(人口45万人)。</p>
     <p>JR尼崎の北側(潮江)は再開発で街灯と歩道が整い、夜も明るい。阪神尼崎の中央商店街はアーケードで夜も店の灯りがあります。一本入ると古い住宅地と工場の名残が混ざる通りもあるので、女性の一人暮らしなら、駅から部屋までが再開発エリアか商店街の中で完結する部屋を選ぶのが店頭の分け方です。</p>
@@ -586,17 +595,17 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p>尼崎は、地図では兵庫県でも、暮らしは大阪の隣町。変わるのは住所と住民票の手続き先、変わらないのは大阪への通勤時間と家賃の安さです。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 「JRか阪神か阪急か」を先に決める</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 「JRか<wbr>阪神か<wbr>阪急か」を<wbr>先に<wbr>決める</h3>
     <p>大阪駅・北新地・神戸ならJR尼崎、阪神梅田・なんば・USJなら阪神尼崎、阪急梅田なら園田・塚口・武庫之荘。通勤路線が決まれば、駅も住む側も決まります。</p>
-    <h3>② 5.7万円は手取り16万円から射程。余力は築浅と2階以上に</h3>
+    <h3>② 5.7万円は<wbr>手取り16万円から<wbr>射程。<wbr>余力は<wbr>築浅と<wbr>2階以上に</h3>
     <p>5.7万円は手取り16万円(月給20万円)で3.5割に収まる線。手取り18万円なら、同じ尼崎で築浅・2階以上・オートロックを選ぶ余力があります。大阪6分の駅で、この余力が出るのは尼崎くらいです。</p>
-    <h3>③ 内見は夕方1回。再開発エリアの外も歩く</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>再開発エリアの<wbr>外も<wbr>歩く</h3>
     <p>候補が2〜3駅に絞れたら、内見は夕方に1回、駅から部屋まで実際に歩いて。再開発エリアや商店街を抜けた先の道の明るさを見てください。夜の雰囲気はご自身で一度歩いて確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="hikkoshi-hojokin-osaka.html">引っ越し補助金は大阪で一人暮らしでも使える?</a><span>尼崎市の25万円の補助は単身対象外。中身はこちら</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>尼崎は一人暮らしに向いていますか?</summary>
@@ -614,11 +623,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">通勤先と手取りを送ってくれたら、JR側か阪神側か阪急か、一緒に決めます。尼崎の物件も扱っています!</p>
+      <p class="say">通勤先と<wbr>手取りを<wbr>送ってくれたら、<wbr>JR側か<wbr>阪神側か<wbr>阪急か、<wbr>一緒に<wbr>決めます。<wbr>尼崎の<wbr>物件も<wbr>扱っています!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 尼崎とその隣の空室、LINEで探します</p>
+      <p class="t">💬 尼崎と<wbr>その<wbr>隣の<wbr>空室、<wbr>LINEで<wbr>探します</p>
       <p class="s">通勤先(JRか阪神か阪急か)・入居日・手取り(または月給)の3つを送ってもらえれば、JR尼崎・阪神尼崎・塚口・園田・武庫之荘から無理のない家賃の候補と、初期費用の総額をお返事します。尼崎・西宮の物件も扱っています。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

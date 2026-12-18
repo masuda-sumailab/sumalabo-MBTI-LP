@@ -421,6 +421,19 @@ table.t-cards.hd1 td.ttl{font-weight:700}
 }
 @media(max-width:359px){table.t-cards.tk td[data-th]{grid-template-columns:96px minmax(0,1fr);column-gap:8px;font-size:13px}table.t-cards.tk td[data-th]::before{font-size:11.5px}}
 </style>
+<style>
+/* 見出しを、言葉のまとまりで折る(ほかの記事と同じ決まり。この記事には無かった。2026-12-18 表示チェック) */
+h1,h2,h3{word-break:auto-phrase}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.fr-p,h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -439,7 +452,7 @@ table.t-cards.hd1 td.ttl{font-weight:700}
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 一人暮らしに向いているMBTI</p>
 
   <div class="article-head fr-head">
-    <h1>一人暮らしに向いているMBTIは?<span class="fr-sub">16タイプ別の向き・不向きと部屋選び</span></h1>
+    <h1>一人暮らしに<wbr>向いている<wbr>MBTIは?<span class="fr-sub">16タイプ別の<wbr>向き・<wbr>不向きと<wbr>部屋選び</span></h1>
   </div>
 
   <div class="article-body">
@@ -447,65 +460,65 @@ table.t-cards.hd1 td.ttl{font-weight:700}
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">タイプ別</a><a class="fr-tab" href="#fr-3">グループ</a><a class="fr-tab" href="#fr-4">部屋選び</a><a class="fr-tab" href="#fr-5">よくある質問</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
-        <p class="fr-lead">「向いてない」は無い。<span class="ib">あるのは「合う部屋の違い」</span></p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
+        <p class="fr-lead">「向いてない」は<wbr>無い。<span class="ib">あるのは<wbr>「合う<wbr>部屋の<wbr>違い」</span></p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>内向型(I)か、外向型(E)か</b><span class="t">内向型は、一人暮らしの適性がとても高い。外向型は、人とつながりやすい立地を</span></span></li>
-          <li><span class="n">2</span><span><b>計画型(J)か、柔軟型(P)か</b><span class="t">計画型は、家事やお金の管理の仕組み化が得意。柔軟型は、家事がラクな設備で先回り</span></span></li>
+          <li><span class="n">1</span><span><b>内向型(I)か、<wbr>外向型(E)か</b><span class="t">内向型は、<wbr>一人暮らしの<wbr>適性が<wbr>とても<wbr>高い。<wbr>外向型は、<wbr>人と<wbr>つながりやすい<wbr>立地を</span></span></li>
+          <li><span class="n">2</span><span><b>計画型(J)か、<wbr>柔軟型(P)か</b><span class="t">計画型は、<wbr>家事や<wbr>お金の<wbr>管理の<wbr>仕組み化が<wbr>得意。<wbr>柔軟型は、<wbr>家事が<wbr>ラクな<wbr>設備で<wbr>先回り</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>どのタイプも、<span class="ib">部屋選びでつまずきを消せます!</span></p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>どの<wbr>タイプも、<span class="ib">部屋選びで<wbr>つまずきを<wbr>消せます!</span></p></div>
         <p class="fr-more"><a href="#kekka">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="タイプ別(2枚目/5枚)">
-        <p class="fr-h">あなたのタイプを押してください</p>
+        <p class="fr-h">あなたの<wbr>タイプを<wbr>押してください</p>
         <div class="fr-chips g16" role="group" aria-label="タイプをえらぶ"><button type="button" class="fr-chip" data-dest="intj" aria-pressed="true">INTJ</button><button type="button" class="fr-chip" data-dest="intp" aria-pressed="false">INTP</button><button type="button" class="fr-chip" data-dest="entj" aria-pressed="false">ENTJ</button><button type="button" class="fr-chip" data-dest="entp" aria-pressed="false">ENTP</button><button type="button" class="fr-chip" data-dest="infj" aria-pressed="false">INFJ</button><button type="button" class="fr-chip" data-dest="infp" aria-pressed="false">INFP</button><button type="button" class="fr-chip" data-dest="enfj" aria-pressed="false">ENFJ</button><button type="button" class="fr-chip" data-dest="enfp" aria-pressed="false">ENFP</button><button type="button" class="fr-chip" data-dest="istj" aria-pressed="false">ISTJ</button><button type="button" class="fr-chip" data-dest="isfj" aria-pressed="false">ISFJ</button><button type="button" class="fr-chip" data-dest="estj" aria-pressed="false">ESTJ</button><button type="button" class="fr-chip" data-dest="esfj" aria-pressed="false">ESFJ</button><button type="button" class="fr-chip" data-dest="istp" aria-pressed="false">ISTP</button><button type="button" class="fr-chip" data-dest="isfp" aria-pressed="false">ISFP</button><button type="button" class="fr-chip" data-dest="estp" aria-pressed="false">ESTP</button><button type="button" class="fr-chip" data-dest="esfp" aria-pressed="false">ESFP</button></div>
         <div class="fr-st fr-res">
-          <div class="ri" data-dest="intj"><p class="nm t">INTJ</p><dl><div><dt>向いている点</dt><dd>環境を計画的に最適化できる</dd></div><div><dt>つまずきポイント</dt><dd>こだわりすぎて決めきれない</dd></div><div><dt>合う部屋のヒント</dt><dd>静かに集中できる遮音性・書斎になる1K</dd></div></dl></div>
-          <div class="ri" data-dest="intp" hidden><p class="nm t">INTP</p><dl><div><dt>向いている点</dt><dd>一人時間で思考が深まる</dd></div><div><dt>つまずきポイント</dt><dd>生活リズムが後回しに</dd></div><div><dt>合う部屋のヒント</dt><dd>散らかりにくい省スペース+快適なネット環境</dd></div></dl></div>
-          <div class="ri" data-dest="entj" hidden><p class="nm t">ENTJ</p><dl><div><dt>向いている点</dt><dd>家計も手続きも仕切れる</dd></div><div><dt>つまずきポイント</dt><dd>働きすぎて家が寝るだけに</dd></div><div><dt>合う部屋のヒント</dt><dd>職住近接で時間効率のいい駅</dd></div></dl></div>
-          <div class="ri" data-dest="entp" hidden><p class="nm t">ENTP</p><dl><div><dt>向いている点</dt><dd>新生活を実験として楽しめる</dd></div><div><dt>つまずきポイント</dt><dd>飽きると片付けが停滞</dd></div><div><dt>合う部屋のヒント</dt><dd>刺激のある繁華街近く・模様替えしやすい間取り</dd></div></dl></div>
-          <div class="ri" data-dest="infj" hidden><p class="nm t">INFJ</p><dl><div><dt>向いている点</dt><dd>丁寧な暮らしを育てられる</dd></div><div><dt>つまずきポイント</dt><dd>外の気疲れを持ち帰りがち</dd></div><div><dt>合う部屋のヒント</dt><dd>日当たりと静けさで回復できる部屋</dd></div></dl></div>
-          <div class="ri" data-dest="infp" hidden><p class="nm t">INFP</p><dl><div><dt>向いている点</dt><dd>自分だけの世界をつくれる</dd></div><div><dt>つまずきポイント</dt><dd>寂しさの波が来ることも</dd></div><div><dt>合う部屋のヒント</dt><dd>好きなものに囲まれる内装自由度・実家と行き来しやすい沿線</dd></div></dl></div>
-          <div class="ri" data-dest="enfj" hidden><p class="nm t">ENFJ</p><dl><div><dt>向いている点</dt><dd>人を招く暮らしが得意</dd></div><div><dt>つまずきポイント</dt><dd>自分のことを後回しに</dd></div><div><dt>合う部屋のヒント</dt><dd>友人を呼びやすいアクセスと間取り</dd></div></dl></div>
-          <div class="ri" data-dest="enfp" hidden><p class="nm t">ENFP</p><dl><div><dt>向いている点</dt><dd>ワクワクの行動力で即なじむ</dd></div><div><dt>つまずきポイント</dt><dd>契約やお金の詰めが甘め</dd></div><div><dt>合う部屋のヒント</dt><dd>駅近で夜道も安心・手続きはプロに相談</dd></div></dl></div>
-          <div class="ri" data-dest="istj" hidden><p class="nm t">ISTJ</p><dl><div><dt>向いている点</dt><dd>家事もお金も安定運用</dd></div><div><dt>つまずきポイント</dt><dd>慎重すぎて決めきれない</dd></div><div><dt>合う部屋のヒント</dt><dd>実績のある定番エリアの手堅い物件</dd></div></dl></div>
-          <div class="ri" data-dest="isfj" hidden><p class="nm t">ISFJ</p><dl><div><dt>向いている点</dt><dd>暮らしを整える達人</dd></div><div><dt>つまずきポイント</dt><dd>不満を我慢しがち</dd></div><div><dt>合う部屋のヒント</dt><dd>治安と管理体制のいい物件</dd></div></dl></div>
-          <div class="ri" data-dest="estj" hidden><p class="nm t">ESTJ</p><dl><div><dt>向いている点</dt><dd>段取り力で新生活を即構築</dd></div><div><dt>つまずきポイント</dt><dd>コスパ重視で妥協しすぎ注意</dd></div><div><dt>合う部屋のヒント</dt><dd>通勤効率のいい駅・設備のバランス型</dd></div></dl></div>
-          <div class="ri" data-dest="esfj" hidden><p class="nm t">ESFJ</p><dl><div><dt>向いている点</dt><dd>ご近所付き合いも上手</dd></div><div><dt>つまずきポイント</dt><dd>一人の夜が寂しくなる</dd></div><div><dt>合う部屋のヒント</dt><dd>にぎわいのある商店街エリア</dd></div></dl></div>
-          <div class="ri" data-dest="istp" hidden><p class="nm t">ISTP</p><dl><div><dt>向いている点</dt><dd>自炊もDIYもこなす器用さ</dd></div><div><dt>つまずきポイント</dt><dd>連絡や手続きが後回しに</dd></div><div><dt>合う部屋のヒント</dt><dd>自転車で動きやすい下町</dd></div></dl></div>
-          <div class="ri" data-dest="isfp" hidden><p class="nm t">ISFP</p><dl><div><dt>向いている点</dt><dd>心地よい空間づくりの名人</dd></div><div><dt>つまずきポイント</dt><dd>決断に時間がかかる</dd></div><div><dt>合う部屋のヒント</dt><dd>内見で「ここだ」と思える部屋をじっくり</dd></div></dl></div>
-          <div class="ri" data-dest="estp" hidden><p class="nm t">ESTP</p><dl><div><dt>向いている点</dt><dd>即決の行動力で新生活も速い</dd></div><div><dt>つまずきポイント</dt><dd>勢いで契約しがち・要ひと呼吸</dd></div><div><dt>合う部屋のヒント</dt><dd>市内中心部へのアクセスでフットワークが活きる駅</dd></div></dl></div>
-          <div class="ri" data-dest="esfp" hidden><p class="nm t">ESFP</p><dl><div><dt>向いている点</dt><dd>新生活を全力で楽しめる</dd></div><div><dt>つまずきポイント</dt><dd>出費が楽しい方へ流れがち</dd></div><div><dt>合う部屋のヒント</dt><dd>家賃を抑えて「楽しみ予算」を確保できる駅</dd></div></dl></div>
+          <div class="ri" data-dest="intj"><p class="nm t">INTJ</p><dl><div><dt>向いている点</dt><dd>環境を<wbr>計画的に<wbr>最適化できる</dd></div><div><dt>つまずきポイント</dt><dd>こだわりすぎて<wbr>決めきれない</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>静かに<wbr>集中できる<wbr>遮音性・書斎に<wbr>なる<wbr>1K</dd></div></dl></div>
+          <div class="ri" data-dest="intp" hidden><p class="nm t">INTP</p><dl><div><dt>向いている点</dt><dd>一人<wbr>時間で<wbr>思考が<wbr>深まる</dd></div><div><dt>つまずきポイント</dt><dd>生活リズムが<wbr>後回しに</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>散らかりにくい省スペース+快適な<wbr>ネット環境</dd></div></dl></div>
+          <div class="ri" data-dest="entj" hidden><p class="nm t">ENTJ</p><dl><div><dt>向いている点</dt><dd>家計も<wbr>手続きも<wbr>仕切れる</dd></div><div><dt>つまずきポイント</dt><dd>働きすぎて<wbr>家が<wbr>寝るだけに</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>職住近接で<wbr>時間効率の<wbr>いい駅</dd></div></dl></div>
+          <div class="ri" data-dest="entp" hidden><p class="nm t">ENTP</p><dl><div><dt>向いている点</dt><dd>新生活を<wbr>実験と<wbr>して<wbr>楽しめる</dd></div><div><dt>つまずきポイント</dt><dd>飽きると<wbr>片付けが<wbr>停滞</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>刺激の<wbr>ある<wbr>繁華街近く・模様替えしやすい<wbr>間取り</dd></div></dl></div>
+          <div class="ri" data-dest="infj" hidden><p class="nm t">INFJ</p><dl><div><dt>向いている点</dt><dd>丁寧な<wbr>暮らしを<wbr>育てられる</dd></div><div><dt>つまずきポイント</dt><dd>外の<wbr>気疲れを<wbr>持ち帰りがち</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>日当たりと<wbr>静けさで<wbr>回復できる<wbr>部屋</dd></div></dl></div>
+          <div class="ri" data-dest="infp" hidden><p class="nm t">INFP</p><dl><div><dt>向いている点</dt><dd>自分だけの<wbr>世界を<wbr>つくれる</dd></div><div><dt>つまずきポイント</dt><dd>寂しさの<wbr>波が<wbr>来ることも</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>好きな<wbr>ものに<wbr>囲まれる<wbr>内装自由度・実家と<wbr>行き来しやすい<wbr>沿線</dd></div></dl></div>
+          <div class="ri" data-dest="enfj" hidden><p class="nm t">ENFJ</p><dl><div><dt>向いている点</dt><dd>人を<wbr>招く<wbr>暮らしが<wbr>得意</dd></div><div><dt>つまずきポイント</dt><dd>自分の<wbr>ことを<wbr>後回しに</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>友人を<wbr>呼びやすい<wbr>アクセスと<wbr>間取り</dd></div></dl></div>
+          <div class="ri" data-dest="enfp" hidden><p class="nm t">ENFP</p><dl><div><dt>向いている点</dt><dd>ワクワクの<wbr>行動力で<wbr>即なじむ</dd></div><div><dt>つまずきポイント</dt><dd>契約や<wbr>お金の<wbr>詰めが<wbr>甘め</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>駅近で<wbr>夜道も<wbr>安心・手続きは<wbr>プロに<wbr>相談</dd></div></dl></div>
+          <div class="ri" data-dest="istj" hidden><p class="nm t">ISTJ</p><dl><div><dt>向いている点</dt><dd>家事も<wbr>お金も<wbr>安定運用</dd></div><div><dt>つまずきポイント</dt><dd>慎重すぎて<wbr>決めきれない</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>実績の<wbr>ある<wbr>定番エリアの<wbr>手堅い<wbr>物件</dd></div></dl></div>
+          <div class="ri" data-dest="isfj" hidden><p class="nm t">ISFJ</p><dl><div><dt>向いている点</dt><dd>暮らしを<wbr>整える<wbr>達人</dd></div><div><dt>つまずきポイント</dt><dd>不満を<wbr>我慢しがち</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>治安と<wbr>管理体制の<wbr>いい<wbr>物件</dd></div></dl></div>
+          <div class="ri" data-dest="estj" hidden><p class="nm t">ESTJ</p><dl><div><dt>向いている点</dt><dd>段取り力で<wbr>新生活を<wbr>即構築</dd></div><div><dt>つまずきポイント</dt><dd>コスパ重視で<wbr>妥協しすぎ注意</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>通勤効率の<wbr>いい駅・設備の<wbr>バランス型</dd></div></dl></div>
+          <div class="ri" data-dest="esfj" hidden><p class="nm t">ESFJ</p><dl><div><dt>向いている点</dt><dd>ご近所付き合いも<wbr>上手</dd></div><div><dt>つまずきポイント</dt><dd>一人の<wbr>夜が<wbr>寂しくなる</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>にぎわいの<wbr>ある<wbr>商店街エリア</dd></div></dl></div>
+          <div class="ri" data-dest="istp" hidden><p class="nm t">ISTP</p><dl><div><dt>向いている点</dt><dd>自炊も<wbr>DIYも<wbr>こなす<wbr>器用さ</dd></div><div><dt>つまずきポイント</dt><dd>連絡や<wbr>手続きが<wbr>後回しに</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>自転車で<wbr>動きやすい<wbr>下町</dd></div></dl></div>
+          <div class="ri" data-dest="isfp" hidden><p class="nm t">ISFP</p><dl><div><dt>向いている点</dt><dd>心地よい<wbr>空間づくりの<wbr>名人</dd></div><div><dt>つまずきポイント</dt><dd>決断に<wbr>時間が<wbr>かかる</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>内見で<wbr>「ここだ」と<wbr>思える<wbr>部屋を<wbr>じっくり</dd></div></dl></div>
+          <div class="ri" data-dest="estp" hidden><p class="nm t">ESTP</p><dl><div><dt>向いている点</dt><dd>即決の<wbr>行動力で<wbr>新生活も<wbr>速い</dd></div><div><dt>つまずきポイント</dt><dd>勢いで<wbr>契約しが<wbr>ち・要ひと呼吸</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>市内中心部への<wbr>アクセスで<wbr>フットワークが<wbr>活きる駅</dd></div></dl></div>
+          <div class="ri" data-dest="esfp" hidden><p class="nm t">ESFP</p><dl><div><dt>向いている点</dt><dd>新生活を<wbr>全力で<wbr>楽しめる</dd></div><div><dt>つまずきポイント</dt><dd>出費が<wbr>楽しい<wbr>方へ<wbr>流れがち</dd></div><div><dt>合う<wbr>部屋の<wbr>ヒント</dt><dd>家賃を<wbr>抑えて<wbr>「楽しみ予算」を<wbr>確保できる駅</dd></div></dl></div>
         </div>
-        <p class="fr-nojs">下の早見表で、あなたのタイプの行を見てください。</p>
+        <p class="fr-nojs">下の<wbr>早見表で、<wbr>あなたの<wbr>タイプの<wbr>行を<wbr>見てください。</p>
         <p class="fr-more"><a href="#types">16タイプ早見表へ ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="グループ(3枚目/5枚)">
-        <p class="fr-h">4つのグループで見ると</p>
+        <p class="fr-h">4つの<wbr>グループで<wbr>見ると</p>
         <ol class="fr-ol s4">
-          <li><span class="n">1</span><span><b>分析家(INTJ・INTP・ENTJ・ENTP)</b><span class="t">考えることが好きな研究者肌。一人の空間を「自分の基地」にできる</span></span></li>
-          <li><span class="n">2</span><span><b>外交官(INFJ・INFP・ENFJ・ENFP)</b><span class="t">感受性ゆたかな理想家。部屋が「心の充電器」になるかどうかが鍵</span></span></li>
-          <li><span class="n">3</span><span><b>番人(ISTJ・ISFJ・ESTJ・ESFJ)</b><span class="t">コツコツ堅実な安定派。一人暮らしの立ち上げがいちばん上手</span></span></li>
-          <li><span class="n">4</span><span><b>探検家(ISTP・ISFP・ESTP・ESFP)</b><span class="t">今を楽しむ行動派。フットワークが活きる街を選ぶ</span></span></li>
+          <li><span class="n">1</span><span><b>分析家(INTJ・INTP・ENTJ・ENTP)</b><span class="t">考える<wbr>ことが<wbr>好きな<wbr>研究者肌。<wbr>一人の<wbr>空間を<wbr>「自分の<wbr>基地」に<wbr>できる</span></span></li>
+          <li><span class="n">2</span><span><b>外交官(INFJ・INFP・ENFJ・ENFP)</b><span class="t">感受性ゆたかな<wbr>理想家。<wbr>部屋が<wbr>「心の<wbr>充電器」に<wbr>なるかどうかが鍵</span></span></li>
+          <li><span class="n">3</span><span><b>番人(ISTJ・ISFJ・ESTJ・ESFJ)</b><span class="t">コツコツ堅実な<wbr>安定派。<wbr>一人暮らしの<wbr>立ち上げが<wbr>いちばん上手</span></span></li>
+          <li><span class="n">4</span><span><b>探検家(ISTP・ISFP・ESTP・ESFP)</b><span class="t">今を<wbr>楽しむ<wbr>行動派。<wbr>フットワークが<wbr>活きる<wbr>街を<wbr>選ぶ</span></span></li>
         </ol>
         <p class="fr-more"><a href="#types">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="部屋選び(4枚目/5枚)">
-        <p class="fr-h">失敗しない部屋選び、3つの視点</p>
+        <p class="fr-h">失敗しない<wbr>部屋選び、<wbr>3つの<wbr>視点</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>内向型(I)は「回復できる部屋」を最優先</b><span class="t">静かさと日当たりに、予算を寄せる</span></span></li>
-          <li><span class="n">2</span><span><b>外向型(E)は「出かけやすさ」と「呼びやすさ」</b><span class="t">駅からの近さ、繁華街へのアクセス、友人が来やすい立地</span></span></li>
-          <li><span class="n">3</span><span><b>柔軟型(P)は「仕組み」、計画型(J)は「設計」で勝つ</b><span class="t">柔軟型は、がんばらなくても回る部屋を。計画型は、家計簿から逆算</span></span></li>
+          <li><span class="n">1</span><span><b>内向型(I)は<wbr>「回復できる<wbr>部屋」を<wbr>最優先</b><span class="t">静かさと<wbr>日当たりに、<wbr>予算を<wbr>寄せる</span></span></li>
+          <li><span class="n">2</span><span><b>外向型(E)は<wbr>「出かけやすさ」と<wbr>「呼びやすさ」</b><span class="t">駅からの<wbr>近さ、<wbr>繁華街への<wbr>アクセス、<wbr>友人が<wbr>来やすい<wbr>立地</span></span></li>
+          <li><span class="n">3</span><span><b>柔軟型(P)は<wbr>「仕組み」、<wbr>計画型(J)は<wbr>「設計」で<wbr>勝つ</b><span class="t">柔軟型は、<wbr>がんばらなくても<wbr>回る<wbr>部屋を。<wbr>計画型は、<wbr>家計簿から<wbr>逆算</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>あとは、あなたに向いている部屋を<span class="ib">見つけるだけです!</span></p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>あとは、<wbr>あなたに<wbr>向いている<wbr>部屋を<span class="ib">見つけるだけです!</span></p></div>
         <p class="fr-more"><a href="#heya">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="よくある質問(5枚目/5枚)">
-        <p class="fr-h">よくある質問</p>
+        <p class="fr-h">よく<wbr>ある<wbr>質問</p>
         <dl class="fr-qa">
-          <div><dt>MBTIって、部屋探しの参考になるんですか?</dt><dd>「自分の傾向を言葉にする道具」として使うのがおすすめです</dd></div>
-          <div><dt>内向型は一人暮らしのほうが向いていますか?</dt><dd>とても快適です。ただし孤立しやすい面もあるので、行き来しやすい立地を</dd></div>
-          <div><dt>自分のタイプと違うタイプ向けの部屋を選んだらダメですか?</dt><dd>まったく問題ありません。最後に信じるべきは、あなた自身の感覚です</dd></div>
+          <div><dt>MBTIって、<wbr>部屋探しの<wbr>参考に<wbr>なるんですか?</dt><dd>「自分の<wbr>傾向を<wbr>言葉に<wbr>する<wbr>道具」と<wbr>して<wbr>使うのが<wbr>おすすめです</dd></div>
+          <div><dt>内向型は<wbr>一人暮らしの<wbr>ほうが<wbr>向いていますか?</dt><dd>とても<wbr>快適です。<wbr>ただし孤立しやすい<wbr>面も<wbr>あるので、<wbr>行き来しやすい<wbr>立地を</dd></div>
+          <div><dt>自分の<wbr>タイプと<wbr>違う<wbr>タイプ向けの<wbr>部屋を<wbr>選んだら<wbr>ダメですか?</dt><dd>まったく<wbr>問題ありません。<wbr>最後に<wbr>信じるべきは、<wbr>あなた<wbr>自身の<wbr>感覚です</dd></div>
         </dl>
         <p class="fr-more"><a href="#faq">くわしく読む ↓</a></p>
       </div>
@@ -519,11 +532,11 @@ table.t-cards.hd1 td.ttl{font-weight:700}
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う街を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる街は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う<wbr>街を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>街は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談する</a></div>
     </div>
@@ -539,12 +552,12 @@ table.t-cards.hd1 td.ttl{font-weight:700}
     <p>この記事では、MBTI×通勤×家賃の部屋探し診断を運営する住まらぼが、<strong>16タイプそれぞれの「向いている点・つまずきやすい点・合う部屋のヒント」</strong>を早見表で解説。読み終わるころには、「向いてるかな?」の不安が「こういう部屋を探せばいいのか」に変わっているはずです。</p>
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者・AS-PARTNERS株式会社)。MBTIは性格の傾向を知るための道具で、優劣や適性を決めるものではありません。</p>
 
-    <h2 id="kekka">結論|「向いてない」は無い。あるのは「合う部屋の違い」</h2>
+    <h2 id="kekka">結論|<wbr>「向いてない」は<wbr>無い。<wbr>あるのは<wbr>「合う<wbr>部屋の<wbr>違い」</h2>
     <p>一人暮らしの快適さを左右するのは、大きく2つの軸です。ひとつは<strong>内向型(I)か外向型(E)か</strong>。内向型は一人の時間でエネルギーを回復するタイプなので、実は一人暮らしの適性はとても高い。外向型は人との時間が元気の源なので、<strong>人とつながりやすい立地</strong>を選ぶのがコツです。</p>
     <p>もうひとつは<strong>計画型(J)か柔軟型(P)か</strong>。計画型は家事やお金の管理を仕組み化するのが得意。柔軟型は自由な発想が強みな一方、片付けや自炊が続かない…という声も多いので、<strong>散らかりにくい部屋・家事がラクな設備</strong>で先回りしておくと快適です。つまりどのタイプも、<strong>部屋選びでつまずきを消せる</strong>——これがこの記事の結論です。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="josei-hitorigurashi-anshin.html">女性の一人暮らし、安心な駅と部屋の選び方</a><span>向いていないタイプでも大丈夫。「駅からの道」で安心を作る選び方</span></div>
-    <h2 id="types">16タイプ早見表|向いている点・つまずき・合う部屋</h2>
+    <h2 id="types">16タイプ早見表|向いている<wbr>点・つまずき・合う<wbr>部屋</h2>
 
     <h3>分析家タイプ(INTJ・INTP・ENTJ・ENTP)</h3>
     <p>考えることが好きな研究者肌。一人の空間を「自分の基地」にできる人たちです。</p>
@@ -607,26 +620,26 @@ table.t-cards.hd1 td.ttl{font-weight:700}
     </div>
     <p class="note">→ タイプ別のおすすめエリアと家賃目安は<a href="mbti-osaka-area.html" style="color:var(--orange);font-weight:700">レポートNo.001「MBTI別・大阪一人暮らしのおすすめエリア」</a>で16タイプ全部解説しています。</p>
 
-    <h2 id="heya">失敗しない部屋選び|タイプ別・3つの視点</h2>
-    <h3>① 内向型(I)は「回復できる部屋」を最優先</h3>
+    <h2 id="heya">失敗しない<wbr>部屋選び|タイプ別・<wbr>3つの<wbr>視点</h2>
+    <h3>① 内向型(I)は<wbr>「回復できる<wbr>部屋」を<wbr>最優先</h3>
     <p>家はエネルギーの充電器。<strong>静かさ(壁の厚さ・線路や大通りとの距離)と日当たり</strong>に予算を寄せると、暮らしの満足度が大きく上がります。</p>
-    <h3>② 外向型(E)は「出かけやすさ」と「呼びやすさ」</h3>
+    <h3>② 外向型(E)は<wbr>「出かけやすさ」と<wbr>「呼びやすさ」</h3>
     <p>駅からの近さ、繁華街へのアクセス、友人が来やすい立地。家そのものより<strong>街とのつながり</strong>が快適さを決めます。にぎわいと家賃のバランスは<a href="osaka-yasui-eki.html" style="color:var(--orange);font-weight:700">「家賃が安い駅5選」</a>が参考になります。</p>
-    <h3>③ 柔軟型(P)は「仕組み」、計画型(J)は「設計」で勝つ</h3>
+    <h3>③ 柔軟型(P)は<wbr>「仕組み」、<wbr>計画型(J)は<wbr>「設計」で<wbr>勝つ</h3>
     <p>片付けが苦手なら収納の多いコンパクトな部屋を、自炊が不安なら商店街や飲食店の近くを——<strong>がんばらなくても回る部屋</strong>を選ぶのが柔軟型のコツ。計画型は得意の設計力で、<a href="osaka-seikatsuhi.html" style="color:var(--orange);font-weight:700">生活費の家計簿</a>から逆算すると強いです。</p>
 
     <div class="cta-band tools2">
-      <p class="t">🔬 あなたのタイプに合う「大阪の街」まで、3分でわかります</p>
-      <p class="s">MBTI×通勤先×家賃の無料診断で、タイプに合うエリアとお部屋の条件をその場でご提案。相談はLINEでどうぞ。</p>
+      <p class="t">🔬 あなたの<wbr>タイプに<wbr>合う<wbr>「大阪の<wbr>街」まで、<wbr>3分で<wbr>わかります</p>
+      <p class="s">MBTI×通勤先×家賃の<wbr>無料診断で、<wbr>タイプに<wbr>合う<wbr>エリアと<wbr>お部屋の<wbr>条件を<wbr>その<wbr>場で<wbr>ご提案。<wbr>相談は<wbr>LINEで<wbr>どうぞ。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談する</a></div>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-tedori-nanwari.html">家賃は手取りの何割が目安?</a><span>タイプより先に決めるのは家賃の上限——「3割」はもう古い</span></div>
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <details>
       <summary>MBTIって、部屋探しの参考になるんですか?</summary>
       <div class="a">科学的に性格を確定させるものではなく、「自分の傾向を言葉にする道具」として使うのがおすすめです。何にストレスを感じ、どんな環境で回復するかが言語化できると、部屋探しの条件がぐっと具体的になります。</div>

@@ -410,6 +410,15 @@ table.t-fit.nw1 td:nth-child(1),table.t-fit.nw2 td:nth-child(2),table.t-fit.nw3 
 table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」の所でだけ折り返す(水道・/光熱費) */
 }
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -428,7 +437,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 引っ越し補助金はもらえる?</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">引っ越し補助金は</span><span class="kp">もらえる?</span><span class="fr-sub"><span class="kp">大阪で一人暮らし・新社会人が</span><span class="kp">使える制度と、現実解</span></span></h1>
+    <h1><span class="kp">引っ越し補助金は</span><span class="kp">もらえる?</span><span class="fr-sub"><span class="kp">大阪で<wbr>一人暮らし・<wbr>新社会人が</span><span class="kp"><wbr>使える<wbr>制度と、<wbr>現実解</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -436,55 +445,55 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">出どころ</a><a class="fr-tab" href="#fr-3">下げ方</a><a class="fr-tab" href="#fr-4">注意点</a><a class="fr-tab" href="#fr-5">よくある質問</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <div class="fr-tiles g2">
-          <div class="fr-tile"><span class="k">単身向けの引っ越し補助</span><span class="v">なし<small></small></span><span class="d"><span>大阪市・2026年10月時点</span></span></div>
-          <div class="fr-tile"><span class="k">会社の住宅手当(平均)</span><span class="v">月1.87<small>万円</small></span><span class="d"><span>支給企業は約47%</span></span></div>
+          <div class="fr-tile"><span class="k">単身向けの<wbr>引っ越し補助</span><span class="v">なし<small></small></span><span class="d"><span>大阪市・2026年10月時点</span></span></div>
+          <div class="fr-tile"><span class="k">会社の<wbr>住宅手当<wbr>(平均)</span><span class="v">月1.87<small>万円</small></span><span class="d"><span>支給企業は<wbr>約47%</span></span></div>
         </div>
-        <div class="fr-sum"><span class="k">補助が無くても動く額</span><span class="v">10〜20<small>万円</small></span><span class="d">会社の制度+初期費用+運ぶ費用を下げる</span></div>
-        <p class="fr-ft">国と自治体の補助は「移住・困窮・新婚・子育て」向け。<span class="ib">普通の一人暮らしは、枠の外です</span></p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>補助金を探す時間より、<span class="ib">人事に聞く5分のほうが効きます!</span></p></div>
+        <div class="fr-sum"><span class="k">補助が無くても動く額</span><span class="v">10〜20<small>万円</small></span><span class="d">会社の<wbr>制度+初期費用+運ぶ<wbr>費用を<wbr>下げる</span></div>
+        <p class="fr-ft">国と<wbr>自治体の<wbr>補助は<wbr>「移住・困窮・新婚・子育て」向け。<span class="ib">普通の<wbr>一人暮らしは、<wbr>枠の<wbr>外です</span></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>補助金を<wbr>探す<wbr>時間より、<span class="ib">人事に<wbr>聞く5分の<wbr>ほうが<wbr>効きます!</span></p></div>
         <p class="fr-more"><a href="#shikumi">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="出どころ(2枚目/5枚)">
-        <p class="fr-h">補助金の出どころは3つ</p>
+        <p class="fr-h">補助金の<wbr>出どころは<wbr>3つ</p>
         <table class="fr-t kv"><colgroup><col style="width:18%"><col style="width:41%"><col style="width:41%"></colgroup>
-          <thead><tr><th class="l">出どころ</th><th class="l">代表的な制度</th><th class="l">一人暮らしは?</th></tr></thead>
+          <thead><tr><th class="l">出どころ</th><th class="l">代表的な<wbr>制度</th><th class="l">一人暮らしは?</th></tr></thead>
           <tbody>
-          <tr><td class="k">国</td><td class="l"><span class="ib">移住支援金/</span><span class="ib">住居確保給付金/</span><span class="ib">結婚新生活支援</span></td><td class="l"><span class="ib">移住(町村部)・</span><span class="ib">離職時・新婚のみ</span></td></tr>
-          <tr><td class="k">自治体</td><td class="l"><span class="ib">住宅取得・空き家・</span><span class="ib">三世代近居・特優賃</span></td><td class="l"><span class="ib">大阪市は</span><span class="ib">単身向け無し。</span><span class="ib">一部市に例外</span></td></tr>
-          <tr class="me"><td class="k">会社</td><td class="l"><span class="ib">住宅手当/</span><span class="ib">引越費用負担/</span><span class="ib">借上げ社宅</span></td><td class="l"><span class="ib">本命。</span><span class="ib">支給企業は約47%</span></td></tr>
+          <tr><td class="k">国</td><td class="l"><span class="ib">移住支援金/</span><span class="ib">住居確保給付金/</span><span class="ib">結婚<wbr>新生活支援</span></td><td class="l"><span class="ib">移住(町村部)・</span><span class="ib">離職時・新婚のみ</span></td></tr>
+          <tr><td class="k">自治体</td><td class="l"><span class="ib">住宅取得・<wbr>空き家・</span><span class="ib">三世代近居・<wbr>特優賃</span></td><td class="l"><span class="ib">大阪市は</span><span class="ib">単身向け無し。</span><span class="ib">一部市に<wbr>例外</span></td></tr>
+          <tr class="me"><td class="k">会社</td><td class="l"><span class="ib">住宅手当/</span><span class="ib">引越費用負担/</span><span class="ib">借上げ社宅</span></td><td class="l"><span class="ib">本命。</span><span class="ib">支給企業は<wbr>約47%</span></td></tr>
           </tbody></table>
-        <p class="fr-cap">「助成金」「給付金」「支援金」——名前が違っても、出どころは同じ3つです</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>「自分の状況」から逆引きするのが、<span class="ib">いちばん早い探し方です</span></p></div>
+        <p class="fr-cap">「助成金」<wbr>「給付金」<wbr>「支援金」<wbr>——名前が<wbr>違っても、<wbr>出どころは<wbr>同じ<wbr>3つです</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>「自分の<wbr>状況」から<wbr>逆引きするのが、<span class="ib">いちばん早い<wbr>探し方です</span></p></div>
         <p class="fr-more"><a href="#checker">状況別チェッカーへ ↓</a><a href="#shikumi">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="下げ方(3枚目/5枚)">
-        <p class="fr-h">もらえないときの現実解3つ</p>
+        <p class="fr-h">もらえない<wbr>ときの<wbr>現実解3つ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>会社の制度を使い切る</b><span class="t">住宅手当(平均1.87万円/月)・借上げ社宅・入社時の引越費用。年間20万円超の差</span></span></li>
-          <li><span class="n">2</span><span><b>初期費用を下げる</b><span class="t">敷金礼金ゼロ・フリーレント(家賃1か月無料)・仲介会社の特典。1項目で5〜7万円動く</span></span></li>
-          <li><span class="n">3</span><span><b>運ぶ費用を下げる</b><span class="t">3〜4月を避ける(5〜7万円差)。荷物を減らして単身パック(3万〜4万円)。見積もりは2〜3社</span></span></li>
+          <li><span class="n">1</span><span><b>会社の<wbr>制度を<wbr>使い切る</b><span class="t">住宅手当<wbr>(平均1.87万円/月)・借上げ社宅・入社時の<wbr>引越費用。<wbr>年間20万円超の差</span></span></li>
+          <li><span class="n">2</span><span><b>初期費用を<wbr>下げる</b><span class="t">敷金礼金ゼロ・フリーレント(家賃1か<wbr>月無料)・仲介会社の<wbr>特典。<wbr>1項目で<wbr>5〜7万<wbr>円動く</span></span></li>
+          <li><span class="n">3</span><span><b>運ぶ<wbr>費用を<wbr>下げる</b><span class="t">3〜4月を<wbr>避ける<wbr>(5〜7万円差)。<wbr>荷物を<wbr>減らして<wbr>単身パック(3万〜4万円)。<wbr>見積もりは<wbr>2〜3社</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>無いなら、下げる。<span class="ib">それが一人暮らしの補助金です!</span></p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>無いなら、<wbr>下げる。<span class="ib">それが<wbr>一人暮らしの<wbr>補助金です!</span></p></div>
         <p class="fr-more"><a href="#genjitsu">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="注意点(4枚目/5枚)">
-        <p class="fr-h">先に知っておきたい注意点</p>
+        <p class="fr-h">先に<wbr>知って<wbr>おきたい<wbr>注意点</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>申請は「契約・入居の前」が原則</b><span class="t">引っ越した後では対象外になるものが多い。制度を使うなら、物件を決める前に窓口へ</span></span></li>
-          <li><span class="n">2</span><span><b>会社の規定は、内定・辞令の直後に聞く</b><span class="t">引越費用の負担は「入社日より前の引っ越し」が条件のことが多い。業者指定や領収書も必要</span></span></li>
-          <li><span class="n">3</span><span><b>住民票を移す日と、領収書を残す</b><span class="t">自治体の制度は「転入日」で判定されます。領収書と契約書は捨てずに</span></span></li>
+          <li><span class="n">1</span><span><b>申請は<wbr>「契約・入居の<wbr>前」が<wbr>原則</b><span class="t">引っ越した<wbr>後では<wbr>対象外に<wbr>なる<wbr>ものが<wbr>多い。<wbr>制度を<wbr>使うなら、<wbr>物件を<wbr>決める<wbr>前に<wbr>窓口へ</span></span></li>
+          <li><span class="n">2</span><span><b>会社の<wbr>規定は、<wbr>内定・辞令の<wbr>直後に<wbr>聞く</b><span class="t">引越費用の<wbr>負担は<wbr>「入社日より<wbr>前の<wbr>引っ越し」が<wbr>条件の<wbr>ことが<wbr>多い。<wbr>業者指定や<wbr>領収書も<wbr>必要</span></span></li>
+          <li><span class="n">3</span><span><b>住民票を<wbr>移す日と、<wbr>領収書を<wbr>残す</b><span class="t">自治体の<wbr>制度は<wbr>「転入日」で<wbr>判定されます。<wbr>領収書と<wbr>契約書は<wbr>捨てずに</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>金額・要件は年度で変わります。<span class="ib">申請前に公式ページで確認を</span></p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>金額・要件は<wbr>年度で<wbr>変わります。<span class="ib">申請前に<wbr>公式ページで<wbr>確認を</span></p></div>
         <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="よくある質問(5枚目/5枚)">
-        <p class="fr-h">よくある質問</p>
+        <p class="fr-h">よく<wbr>ある<wbr>質問</p>
         <dl class="fr-qa">
-          <div><dt>大阪市に、一人暮らし向けの引っ越し補助金はありますか?</dt><dd>通常の引っ越しで使える単身者向けの補助金は、ありません(2026年10月時点)。対象になるのは、離職や収入減のときの「住居確保給付金」のみ</dd></div>
-          <div><dt>東京から大阪へ転勤・転職します。移住支援金はもらえますか?</dt><dd>大阪市・堺市など都市部への移住は対象外です。転勤なら、会社の引越費用負担と住宅手当の規定を人事へ</dd></div>
-          <div><dt>尼崎市の助成金は、一人暮らしでも使えますか?</dt><dd>「民間賃貸住宅住替え補助」(一律25万円)は、兵庫県外から移る若年夫婦・子育て世帯向け。単身者は対象外です</dd></div>
+          <div><dt>大阪市に、<wbr>一人暮らし向けの<wbr>引っ越し補助金は<wbr>ありますか?</dt><dd>通常の<wbr>引っ越しで<wbr>使える<wbr>単身者向けの<wbr>補助金は、<wbr>ありません<wbr>(2026年10月時点)。<wbr>対象に<wbr>なるのは、<wbr>離職や<wbr>収入減の<wbr>ときの<wbr>「住居確保給付金」のみ</dd></div>
+          <div><dt>東京から<wbr>大阪へ<wbr>転勤・転職します。<wbr>移住支援金は<wbr>もらえますか?</dt><dd>大阪市・堺市など<wbr>都市部への<wbr>移住は<wbr>対象外です。<wbr>転勤なら、<wbr>会社の<wbr>引越費用負担と<wbr>住宅手当の<wbr>規定を<wbr>人事へ</dd></div>
+          <div><dt>尼崎市の<wbr>助成金は、<wbr>一人暮らしでも<wbr>使えますか?</dt><dd>「民間賃貸住宅住替え補助」<wbr>(一律25万円)は、<wbr>兵庫県外から<wbr>移る<wbr>若年夫婦・子育て<wbr>世帯向け。<wbr>単身者は<wbr>対象外です</dd></div>
         </dl>
         <p class="fr-more"><a href="#faq">よくある質問を読む ↓</a></p>
       </div>
@@ -498,11 +507,11 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分の数字で確かめる</p>
-      <p class="s">手取りを入れると、家賃の上限・月の内訳・住める駅が出ます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分の<wbr>数字で<wbr>確かめる</p>
+      <p class="s">手取りを<wbr>入れると、<wbr>家賃の<wbr>上限・月の<wbr>内訳・<wbr>住める<wbr>駅が<wbr>出ます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
       </div>
     </div>
 
@@ -513,15 +522,15 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEUeIiKgXg7nlwlXX2GWm5trlaHn4thheIY6VWTi0q1cNAttShTOdQORZ1p7scWxyM/Ft7D4yGubjXcdNkHurVGKOg62hglriHSftcHKvMT+0hy4wrGXfYM9QDj9/fz8ogT3mwKJuMnq6egxR0/W1tRQZnCSw9TIyMhsdndGW2u2trVwho0mO0SsqaiVl5V3prUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvqwfgAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAANQklEQVR42u2biZKjSA5AyYPbxkfXNdWzBhKS05j//7uVMgEDpsrYU7ETG9GKbpftonnoSKUkaOP0L4nxB/wH/Af8/wC2xL8CFpyQ/F8AN4REm+2PgQXfcmvNcVuyCaPo9a+fAm9fyeuWi3uHpew1Am5E+A+BLRLRkJIt//6wyiMRSviNrR8D5wT0CMMN2X5n78pHMysh1s+AOYBDkIh8Y0SuufQAr1/H9WPg40aDw5C+8i/DmSqzuBYFcPMjYLEFMGiilH5dNjf3qLLz4XSiNNr8/SNgi2yAe3K1zouOrjyqnPsC71+ib1ay8VhswVndU0/eEFimVt5wzv/mKE3exxXFazr8HPhVga2eTMl+S15fXwnIBl9evU7hAx7uwgWQHwH/9RppcEeGdUU2NOqugoLjNyqyohdrAFs/AiaQj8DUFpox7CS6yvDZVYe7EIlfrqenwCgvoVpZ0a2g+gdU1IrAGdVPgUMNtuicNlYbbIwxiODmMXDOi+Ybja1D9KX0DjhojR8D5waIvbCcNNilS6xwCo5eXPoYWOQpM8qCGVWaLoLd8CstpyGGl0f2a8ApSs4YM9SfM2NcgIx3xTA6uOGtsrcqdx/WRHValCVjZWIUgIZ3TCK+ALmIHgyrlNIFrnq/dClr1rF9ds4gRgJICVBEo6+N85n3m4RKD+GCtpHakcI5mK5JmUUim91HzsHIoHqp4U1VVXXCRrtTFE7PPai89P068LlQJmUjUapekqIvuTZhtIS9qjyXNVHdgwWGmNBymoL3c/Do07IlvtyermABUbwcCfUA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" alt="">
-      <p class="say">もらえる人・もらえない人を、先にはっきりさせます。期待させる記事ではありません!</p>
+      <p class="say">もらえる<wbr>人・もらえない<wbr>人を、<wbr>先にはっきりさせます。<wbr>期待させる<wbr>記事ではありません!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。制度の内容は内閣府・厚生労働省・こども家庭庁・大阪府・大阪市・各市町村・尼崎市の公式ページ(2026年10月閲覧)にもとづきます。金額・要件は年度で変わるため、申請前に必ず公式ページで確認してください。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">補助金の出どころは3つ。</span><span class="kp">一人暮らしの本命は「会社」</span></h2>
+    <h2 id="shikumi"><span class="kp">補助金の<wbr>出どころは<wbr>3つ。</span><span class="kp">一人暮らしの<wbr>本命は<wbr>「会社」</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEUeIiKgXg7nlwlXX2GWm5trlaHn4thheIY6VWTi0q1cNAttShTOdQORZ1p7scWxyM/Ft7D4yGubjXcdNkHurVGKOg62hglriHSftcHKvMT+0hy4wrGXfYM9QDj9/fz8ogT3mwKJuMnq6egxR0/W1tRQZnCSw9TIyMhsdndGW2u2trVwho0mO0SsqaiVl5V3prUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvqwfgAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAANQklEQVR42u2biZKjSA5AyYPbxkfXNdWzBhKS05j//7uVMgEDpsrYU7ETG9GKbpftonnoSKUkaOP0L4nxB/wH/Af8/wC2xL8CFpyQ/F8AN4REm+2PgQXfcmvNcVuyCaPo9a+fAm9fyeuWi3uHpew1Am5E+A+BLRLRkJIt//6wyiMRSviNrR8D5wT0CMMN2X5n78pHMysh1s+AOYBDkIh8Y0SuufQAr1/H9WPg40aDw5C+8i/DmSqzuBYFcPMjYLEFMGiilH5dNjf3qLLz4XSiNNr8/SNgi2yAe3K1zouOrjyqnPsC71+ib1ay8VhswVndU0/eEFimVt5wzv/mKE3exxXFazr8HPhVga2eTMl+S15fXwnIBl9evU7hAx7uwgWQHwH/9RppcEeGdUU2NOqugoLjNyqyohdrAFs/AiaQj8DUFpox7CS6yvDZVYe7EIlfrqenwCgvoVpZ0a2g+gdU1IrAGdVPgUMNtuicNlYbbIwxiODmMXDOi+Ybja1D9KX0DjhojR8D5waIvbCcNNilS6xwCo5eXPoYWOQpM8qCGVWaLoLd8CstpyGGl0f2a8ApSs4YM9SfM2NcgIx3xTA6uOGtsrcqdx/WRHValCVjZWIUgIZ3TCK+ALmIHgyrlNIFrnq/dClr1rF9ds4gRgJICVBEo6+N85n3m4RKD+GCtpHakcI5mK5JmUUim91HzsHIoHqp4U1VVXXCRrtTFE7PPai89P068LlQJmUjUapekqIvuTZhtIS9qjyXNVHdgwWGmNBymoL3c/Do07IlvtyermABUbwcCfUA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" alt="">
-      <p class="say">まず、この1枚が今日の結論。出どころで分けると、自分の枠がすぐ分かります!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>出どころで<wbr>分けると、<wbr>自分の<wbr>枠が<wbr>すぐ<wbr>分かります!</p>
     </div>
     <div style="text-align:center"><svg viewBox="0 0 380 470" role="img" aria-label="引っ越し補助金の3つの出どころ(国・自治体・会社)と、一人暮らしが対象になる枠を示した図" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>引っ越し補助金の3つの出どころ</title>
 <text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">出どころ別に見る「一人暮らしが当てはまる枠」</text>
@@ -556,7 +565,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
       <tr><td>会社</td><td>住宅手当/引越費用負担/借上げ社宅</td><td><strong>本命。支給企業は約47%</strong></td></tr>
     </table>
     </div>
-    <h3>「助成金」「給付金」「支援金」——名前が違っても、出どころは同じ3つ</h3>
+    <h3>「助成金」<wbr>「給付金」<wbr>「支援金」<wbr>——名前が<wbr>違っても、<wbr>出どころは<wbr>同じ<wbr>3つ</h3>
     <p class="pt">検索では言葉がばらけるが、制度は上の表のどれかに収まる。</p>
     <ul class="st-list">
       <li><b>引っ越し助成金・補助金</b><span class="m">主に自治体の制度の呼び方。大阪府内は新婚・子育て・住宅取得向けが中心で、単身向けはほぼ無い。隣の尼崎市の「民間賃貸住宅住替え補助」(25万円)も、兵庫県外からの若年夫婦・子育て世帯向けで単身は対象外</span></li>
@@ -568,11 +577,11 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEUeIiKgXg7nlwlXX2GWm5trlaHn4thheIY6VWTi0q1cNAttShTOdQORZ1p7scWxyM/Ft7D4yGubjXcdNkHurVGKOg62hglriHSftcHKvMT+0hy4wrGXfYM9QDj9/fz8ogT3mwKJuMnq6egxR0/W1tRQZnCSw9TIyMhsdndGW2u2trVwho0mO0SsqaiVl5V3prUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvqwfgAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAANQklEQVR42u2biZKjSA5AyYPbxkfXNdWzBhKS05j//7uVMgEDpsrYU7ETG9GKbpftonnoSKUkaOP0L4nxB/wH/Af8/wC2xL8CFpyQ/F8AN4REm+2PgQXfcmvNcVuyCaPo9a+fAm9fyeuWi3uHpew1Am5E+A+BLRLRkJIt//6wyiMRSviNrR8D5wT0CMMN2X5n78pHMysh1s+AOYBDkIh8Y0SuufQAr1/H9WPg40aDw5C+8i/DmSqzuBYFcPMjYLEFMGiilH5dNjf3qLLz4XSiNNr8/SNgi2yAe3K1zouOrjyqnPsC71+ib1ay8VhswVndU0/eEFimVt5wzv/mKE3exxXFazr8HPhVga2eTMl+S15fXwnIBl9evU7hAx7uwgWQHwH/9RppcEeGdUU2NOqugoLjNyqyohdrAFs/AiaQj8DUFpox7CS6yvDZVYe7EIlfrqenwCgvoVpZ0a2g+gdU1IrAGdVPgUMNtuicNlYbbIwxiODmMXDOi+Ybja1D9KX0DjhojR8D5waIvbCcNNilS6xwCo5eXPoYWOQpM8qCGVWaLoLd8CstpyGGl0f2a8ApSs4YM9SfM2NcgIx3xTA6uOGtsrcqdx/WRHValCVjZWIUgIZ3TCK+ALmIHgyrlNIFrnq/dClr1rF9ds4gRgJICVBEo6+N85n3m4RKD+GCtpHakcI5mK5JmUUim91HzsHIoHqp4U1VVXXCRrtTFE7PPai89P068LlQJmUjUapekqIvuTZhtIS9qjyXNVHdgwWGmNBymoL3c/Do07IlvtyermABUbwcCfUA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" alt="">
-      <p class="say">補助金を探す時間より、人事に聞く5分のほうが効きます!</p>
+      <p class="say">補助金を<wbr>探す<wbr>時間より、<wbr>人事に<wbr>聞く5分の<wbr>ほうが<wbr>効きます!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-tedori-nanwari.html">家賃は手取りの何割が目安?</a><span>補助が無い分、家賃をどこで止める?手取り別の上限と残る生活費</span></div>
-    <h2 id="checker"><span class="kp">状況別チェッカー</span><span class="kp">(自分に当てはまる制度は?)</span></h2>
+    <h2 id="checker"><span class="kp">状況別チェッカー</span><span class="kp">(自分に<wbr>当てはまる<wbr>制度は?)</span></h2>
     <p>いまの状況を押すと、使える可能性のある制度だけが出ます。金額・要件は公式ページで最終確認を。</p>
     <div class="checker">
       <div class="chips" id="chips"></div>
@@ -582,15 +591,15 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 補助が無くても、家賃で調整できる</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。</p>
+      <p class="t">🔎 補助が<wbr>無くても、<wbr>家賃で<wbr>調整できる</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="genjitsu"><span class="kp">もらえないときの</span><span class="kp">現実解3つ</span></h2>
+    <h2 id="genjitsu"><span class="kp">もらえない<wbr>ときの</span><span class="kp">現実解3つ</span></h2>
     <p class="pt">補助金が無い一人暮らしの"補助金"は、この3つ。</p>
     <ul class="st-list">
       <li><b>① 会社の制度を使い切る</b><span class="m">住宅手当(平均1.87万円/月)・借上げ社宅・入社時の引越費用。年間20万円超の差</span></li>
@@ -610,16 +619,16 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     <p>名前が似ていても、対象が違う。「自分の状況」から逆引きするのが、いちばん早い探し方です。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 申請は「契約・入居の前」が原則</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 申請は<wbr>「契約・入居の<wbr>前」が<wbr>原則</h3>
     <p>住居確保給付金の転居費用補助も、結婚新生活支援も、引っ越した後では対象外になるものが多い。制度を使うなら、物件を決める前に窓口へ。</p>
-    <h3>② 会社の規定は、内定・辞令の直後に聞く</h3>
+    <h3>② 会社の<wbr>規定は、<wbr>内定・辞令の<wbr>直後に<wbr>聞く</h3>
     <p>引越費用の負担は「入社日より前の引っ越し」が条件のことが多く、業者指定や領収書も必要。入社後に遡って請求できないケースがほとんどです。</p>
-    <h3>③ 住民票を移す日と、領収書を残す</h3>
+    <h3>③ 住民票を<wbr>移す日と、<wbr>領収書を<wbr>残す</h3>
     <p>自治体の制度は「転入日」で判定されます。移住支援金は申請が転入3か月後〜1年以内、5年以内に転出すると返還。領収書と契約書は捨てずに。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="osaka-hitorigurashi-hiyou.html">大阪で一人暮らし、費用は全部でいくら?</a><span>補助金ゼロでも1年目はいくら?最初に38〜50万円、毎月は家賃込みで15.5〜16.5万円</span></div>
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>大阪市に、一人暮らし向けの引っ越し補助金はありますか?</summary>
@@ -641,11 +650,11 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEUeIiKgXg7nlwlXX2GWm5trlaHn4thheIY6VWTi0q1cNAttShTOdQORZ1p7scWxyM/Ft7D4yGubjXcdNkHurVGKOg62hglriHSftcHKvMT+0hy4wrGXfYM9QDj9/fz8ogT3mwKJuMnq6egxR0/W1tRQZnCSw9TIyMhsdndGW2u2trVwho0mO0SsqaiVl5V3prUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvqwfgAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAANQklEQVR42u2biZKjSA5AyYPbxkfXNdWzBhKS05j//7uVMgEDpsrYU7ETG9GKbpftonnoSKUkaOP0L4nxB/wH/Af8/wC2xL8CFpyQ/F8AN4REm+2PgQXfcmvNcVuyCaPo9a+fAm9fyeuWi3uHpew1Am5E+A+BLRLRkJIt//6wyiMRSviNrR8D5wT0CMMN2X5n78pHMysh1s+AOYBDkIh8Y0SuufQAr1/H9WPg40aDw5C+8i/DmSqzuBYFcPMjYLEFMGiilH5dNjf3qLLz4XSiNNr8/SNgi2yAe3K1zouOrjyqnPsC71+ib1ay8VhswVndU0/eEFimVt5wzv/mKE3exxXFazr8HPhVga2eTMl+S15fXwnIBl9evU7hAx7uwgWQHwH/9RppcEeGdUU2NOqugoLjNyqyohdrAFs/AiaQj8DUFpox7CS6yvDZVYe7EIlfrqenwCgvoVpZ0a2g+gdU1IrAGdVPgUMNtuicNlYbbIwxiODmMXDOi+Ybja1D9KX0DjhojR8D5waIvbCcNNilS6xwCo5eXPoYWOQpM8qCGVWaLoLd8CstpyGGl0f2a8ApSs4YM9SfM2NcgIx3xTA6uOGtsrcqdx/WRHValCVjZWIUgIZ3TCK+ALmIHgyrlNIFrnq/dClr1rF9ds4gRgJICVBEo6+N85n3m4RKD+GCtpHakcI5mK5JmUUim91HzsHIoHqp4U1VVXXCRrtTFE7PPai89P068LlQJmUjUapekqIvuTZhtIS9qjyXNVHdgwWGmNBymoL3c/Do07IlvtyermABUbwcCfUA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" alt="">
-      <p class="say">無いなら、下げる。それが一人暮らしの補助金です!</p>
+      <p class="say">無いなら、<wbr>下げる。<wbr>それが<wbr>一人暮らしの<wbr>補助金です!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 「補助が無い分、どう下げる?」をLINEで</p>
+      <p class="t">💬 「補助が<wbr>無い分、<wbr>どう<wbr>下げる?」を<wbr>LINEで</p>
       <p class="s">予算と入居日を送ってもらえれば、敷金礼金ゼロ・フリーレント・特典(お引越し無料 or 家電3点プレゼント/適用条件あり)を組み合わせた総額をお返事します。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

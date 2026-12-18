@@ -360,6 +360,15 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 #fr-3 .fr-foot{font-size:13px;margin-top:9px}
 @media(min-width:680px){#fr-2 .fr-t.bud tbody td{height:34px}.fr-t.bud td.to{font-size:14px}#fr-3 .fr-tile{padding:14px 6px 13px}#fr-3 .fr-tile .v{font-size:32px}#fr-3 .fr-foot{font-size:14.5px}}
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -378,7 +387,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 梅田勤務の女性におすすめの駅(第3弾)</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">梅田勤務の女性に</span><span class="kp">おすすめの街・駅ランキング10選</span><span class="fr-sub"><span class="kp">治安・家賃・通勤・人通りで</span><span class="kp">採点</span></span></h1>
+    <h1><span class="kp">梅田勤務の<wbr>女性に</span><span class="kp">おすすめの<wbr>街・駅ランキング10選</span><span class="fr-sub"><span class="kp">治安・家賃・通勤・<wbr>人通りで</span><span class="kp"><wbr>採点</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -386,57 +395,57 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">ランキング</a><a class="fr-tab" href="#fr-3">しくみ</a><a class="fr-tab" href="#fr-4">注目の駅</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>1位は上新庄(16点)</b><span class="t">梅田9分・家賃4.0万円。安いのに人がいる駅</span></span></li>
-          <li><span class="n">2</span><span><b>15点で並ぶ、相川・淡路・吹田</b><span class="t">安さの相川、近さの淡路、吹田は街頭トラブルが少ない</span></span></li>
-          <li><span class="n">3</span><span><b>淀川を越えると、点数が上がる</b><span class="t">上位は東淀川区・西淀川区と北摂に集中</span></span></li>
+          <li><span class="n">1</span><span><b>1位は<wbr>上新庄(16点)</b><span class="t">梅田9分・家賃4.0万円。<wbr>安いのに<wbr>人が<wbr>いる駅</span></span></li>
+          <li><span class="n">2</span><span><b>15点で<wbr>並ぶ、<wbr>相川・淡路・吹田</b><span class="t">安さの<wbr>相川、<wbr>近さの<wbr>淡路、<wbr>吹田は<wbr>街頭トラブルが<wbr>少ない</span></span></li>
+          <li><span class="n">3</span><span><b>淀川を<wbr>越えると、<wbr>点数が<wbr>上がる</b><span class="t">上位は<wbr>東淀川区・西淀川区と<wbr>北摂に<wbr>集中</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>重視する条件を選ぶと、順番が変わります!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>重視する<wbr>条件を<wbr>選ぶと、<wbr>順番が<wbr>変わります!</p></div>
         <div class="fr-chips" role="group" aria-label="重視する条件をえらぶ"><button type="button" class="fr-chip" data-dest="tot">総合</button><button type="button" class="fr-chip" data-dest="a">治安</button><button type="button" class="fr-chip" data-dest="b">家賃</button><button type="button" class="fr-chip" data-dest="c">通勤</button><button type="button" class="fr-chip" data-dest="p">人通り</button></div>
-        <p class="fr-more"><a href="#rank">10駅の解説を読む ↓</a></p>
+        <p class="fr-more"><a href="#rank">10駅の<wbr>解説を<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="ランキング(2枚目/5枚)">
-        <p class="fr-h">何を優先するかで、順位は変わる</p>
+        <p class="fr-h">何を<wbr>優先するかで、<wbr>順位は<wbr>変わる</p>
         <div class="fr-chips" role="group" aria-label="重視する条件をえらぶ"><button type="button" class="fr-chip" data-dest="tot" aria-pressed="true">総合</button><button type="button" class="fr-chip" data-dest="a" aria-pressed="false">治安</button><button type="button" class="fr-chip" data-dest="b" aria-pressed="false">家賃</button><button type="button" class="fr-chip" data-dest="c" aria-pressed="false">通勤</button><button type="button" class="fr-chip" data-dest="p" aria-pressed="false">人通り</button></div>
         <div class="fr-bud"><table class="fr-t bud b4">
           <thead><tr><th>駅</th><th>家賃</th><th>梅田まで</th><th>点数</th></tr></thead>
           <tbody data-dest="tot"><tr><td class="nm"><b>1. 上新庄</b></td><td class="y">4.0万</td><td class="to">9分</td><td class="df">16点</td></tr><tr><td class="nm"><b>2. 相川</b></td><td class="y">4.5万</td><td class="to">12分</td><td class="df">15点</td></tr><tr><td class="nm"><b>3. 淡路</b></td><td class="y">5.5万</td><td class="to">7分</td><td class="df">15点</td></tr><tr><td class="nm"><b>4. 吹田</b></td><td class="y">5.5万</td><td class="to">10分</td><td class="df">15点</td></tr><tr><td class="nm"><b>5. 茨木</b></td><td class="y">5.7万</td><td class="to">15分</td><td class="df">14点</td></tr></tbody><tbody data-dest="a" hidden><tr><td class="nm"><b>1. 吹田</b></td><td class="y">5.5万</td><td class="to">10分</td><td class="df">5/5</td></tr><tr><td class="nm"><b>2. 御幣島</b></td><td class="y">5.9万</td><td class="to">6分</td><td class="df">5/5</td></tr><tr><td class="nm"><b>3. 江坂</b></td><td class="y">6.7万</td><td class="to">11分</td><td class="df">5/5</td></tr><tr><td class="nm"><b>4. 岸辺</b></td><td class="y">5.9万</td><td class="to">12分</td><td class="df">5/5</td></tr><tr><td class="nm"><b>5. 茨木</b></td><td class="y">5.7万</td><td class="to">15分</td><td class="df">5/5</td></tr></tbody><tbody data-dest="b" hidden><tr><td class="nm"><b>1. 上新庄</b></td><td class="y">4.0万</td><td class="to">9分</td><td class="df">5/5</td></tr><tr><td class="nm"><b>2. 相川</b></td><td class="y">4.5万</td><td class="to">12分</td><td class="df">5/5</td></tr><tr><td class="nm"><b>3. 淡路</b></td><td class="y">5.5万</td><td class="to">7分</td><td class="df">3/5</td></tr><tr><td class="nm"><b>4. 吹田</b></td><td class="y">5.5万</td><td class="to">10分</td><td class="df">3/5</td></tr><tr><td class="nm"><b>5. 曽根</b></td><td class="y">5.2万</td><td class="to">14分</td><td class="df">3/5</td></tr></tbody><tbody data-dest="c" hidden><tr><td class="nm"><b>1. 淡路</b></td><td class="y">5.5万</td><td class="to">7分</td><td class="df">4/5</td></tr><tr><td class="nm"><b>2. 御幣島</b></td><td class="y">5.9万</td><td class="to">6分</td><td class="df">4/5</td></tr><tr><td class="nm"><b>3. 上新庄</b></td><td class="y">4.0万</td><td class="to">9分</td><td class="df">3/5</td></tr><tr><td class="nm"><b>4. 吹田</b></td><td class="y">5.5万</td><td class="to">10分</td><td class="df">3/5</td></tr><tr><td class="nm"><b>5. 相川</b></td><td class="y">4.5万</td><td class="to">12分</td><td class="df">3/5</td></tr></tbody><tbody data-dest="p" hidden><tr><td class="nm"><b>1. 江坂</b></td><td class="y">6.7万</td><td class="to">11分</td><td class="df">5/5</td></tr><tr><td class="nm"><b>2. 茨木</b></td><td class="y">5.7万</td><td class="to">15分</td><td class="df">5/5</td></tr><tr><td class="nm"><b>3. 上新庄</b></td><td class="y">4.0万</td><td class="to">9分</td><td class="df">4/5</td></tr><tr><td class="nm"><b>4. 淡路</b></td><td class="y">5.5万</td><td class="to">7分</td><td class="df">4/5</td></tr><tr><td class="nm"><b>5. 吹田</b></td><td class="y">5.5万</td><td class="to">10分</td><td class="df">4/5</td></tr></tbody></table></div>
-        <p class="fr-cap">通勤は、梅田(大阪・大阪梅田・北新地)までの分。点数は各5点満点</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="tot">4つの点数を足した順です(20点満点)</span><span data-dest="a" hidden>治安は、区・市ごとの統計の数字です</span><span data-dest="b" hidden>家賃は、1K/1DKの相場で採点しています</span><span data-dest="c" hidden>通勤は、梅田までの分です</span><span data-dest="p" hidden>人通りは、駅の1日の乗降客数です</span></p></div>
-        <p class="fr-more"><a href="#checker">10駅ぜんぶを並べ替える ↓</a></p>
+        <p class="fr-cap">通勤は、<wbr>梅田(大阪・<wbr>大阪梅田・北新地)までの分。<wbr>点数は<wbr>各5点満点</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="tot">4つの<wbr>点数を<wbr>足した<wbr>順です(20点満点)</span><span data-dest="a" hidden>治安は、<wbr>区・市ごとの<wbr>統計の<wbr>数字です</span><span data-dest="b" hidden>家賃は、<wbr>1K/1DKの<wbr>相場で<wbr>採点しています</span><span data-dest="c" hidden><wbr>通勤は、<wbr>梅田までの<wbr>分です</span><span data-dest="p" hidden><wbr>人通りは、<wbr>駅の<wbr>1日の<wbr>乗降客数です</span></p></div>
+        <p class="fr-more"><a href="#checker">10駅ぜんぶを<wbr>並べ替える ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="しくみ(3枚目/5枚)">
-        <p class="fr-h">「おすすめ」を、4つの点数で決める</p>
+        <p class="fr-h">「おすすめ」を、<wbr>4つの<wbr>点数で<wbr>決める</p>
         <div class="fr-tiles">
-          <div class="fr-tile"><span class="k">治安</span><span class="v">5<small>件以下</small></span><span class="d">区の街頭トラブル(1万人あたり)</span></div>
-          <div class="fr-tile"><span class="k">家賃</span><span class="v">4.5<small>万円以下</small></span><span class="d">1K/1DKの相場</span></div>
+          <div class="fr-tile"><span class="k">治安</span><span class="v">5<small>件以下</small></span><span class="d">区の<wbr>街頭トラブル(1万人あたり)</span></div>
+          <div class="fr-tile"><span class="k">家賃</span><span class="v">4.5<small>万円以下</small></span><span class="d">1K/1DKの<wbr>相場</span></div>
           <div class="fr-tile"><span class="k">通勤</span><span class="v">5<small>分以内</small></span><span class="d">梅田まで</span></div>
-          <div class="fr-tile"><span class="k">人通り</span><span class="v">5<small>万人/日</small></span><span class="d">駅の乗降客数</span></div>
+          <div class="fr-tile"><span class="k">人通り</span><span class="v">5<small>万人/日</small></span><span class="d">駅の<wbr>乗降客数</span></div>
         </div>
-        <p class="fr-foot">どれも、これで満点(各5点)。4つを足して20点満点</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃を上げても、安心は買えない。買えるのは「区」と「道」です!</p></div>
-        <p class="fr-more"><a href="#shikumi">くわしく読む ↓</a></p>
+        <p class="fr-foot">どれも、<wbr>これで<wbr>満点(各5点)。<wbr>4つを<wbr>足して<wbr>20点満点</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃を<wbr>上げても、<wbr>安心は<wbr>買えない。<wbr>買えるのは<wbr>「区」と<wbr>「道」です!</p></div>
+        <p class="fr-more"><a href="#shikumi">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="注目の駅(4枚目/5枚)">
-        <p class="fr-h">条件別の、注目の駅</p>
+        <p class="fr-h">条件別の、<wbr>注目の駅</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>安さなら、上新庄・相川</b><span class="t">4.0万円と4.5万円。特急が止まらない「各停ゾーン」だから安い</span></span></li>
-          <li><span class="n">2</span><span><b>近さなら、淡路・御幣島</b><span class="t">淡路は急行で7分。御幣島は北新地まで6分</span></span></li>
-          <li><span class="n">3</span><span><b>人通りなら、江坂・茨木</b><span class="t">江坂は人通り最多、茨木は乗降8.3万人。江坂は家賃が一番高い</span></span></li>
+          <li><span class="n">1</span><span><b>安さなら、<wbr>上新庄・相川</b><span class="t">4.0万円と<wbr>4.5万円。<wbr>特急が<wbr>止まらない<wbr>「各停ゾーン」だから<wbr>安い</span></span></li>
+          <li><span class="n">2</span><span><b>近さなら、<wbr>淡路・御幣島</b><span class="t">淡路は<wbr>急行で7分。<wbr>御幣島は<wbr>北新地まで6分</span></span></li>
+          <li><span class="n">3</span><span><b>人通りなら、<wbr>江坂・茨木</b><span class="t">江坂は<wbr>人通り<wbr>最多、<wbr>茨木は<wbr>乗降8.3万人。<wbr>江坂は<wbr>家賃が<wbr>一番<wbr>高い</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>安いのに安心。梅田圏では、上新庄と相川が例外的な存在です!</p></div>
-        <p class="fr-more"><a href="#rank">10駅の解説を読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>安いのに<wbr>安心。<wbr>梅田圏では、<wbr>上新庄と<wbr>相川が<wbr>例外的な<wbr>存在です!</p></div>
+        <p class="fr-more"><a href="#rank">10駅の<wbr>解説を<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>区の数字で足切りしない</b><span class="t">同じ区でも、駅・出口で空気は違う。最後は歩いて決める</span></span></li>
-          <li><span class="n">2</span><span><b>「大阪市内」にこだわらない</b><span class="t">吹田市・豊中市・茨木市は、街頭トラブルが少ない</span></span></li>
-          <li><span class="n">3</span><span><b>部屋は「2階以上+モニターホン」から</b><span class="t">2階以上・モニター付きインターホン・宅配ボックスの3点</span></span></li>
+          <li><span class="n">1</span><span><b>区の<wbr>数字で<wbr>足切りしない</b><span class="t">同じ<wbr>区でも、<wbr>駅・出口で<wbr>空気は<wbr>違う。<wbr>最後は<wbr>歩いて<wbr>決める</span></span></li>
+          <li><span class="n">2</span><span><b>「大阪市内」に<wbr>こだわらない</b><span class="t">吹田市・豊中市・茨木市は、<wbr>街頭トラブルが<wbr>少ない</span></span></li>
+          <li><span class="n">3</span><span><b>部屋は<wbr>「2階以上<wbr>+モニターホン」から</b><span class="t">2階以上・モニター付きインターホン・宅配ボックスの<wbr>3点</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>候補が決まったら、夜に自分で駅から歩いて確かめてください!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>候補が<wbr>決まったら、<wbr>夜に<wbr>自分で<wbr>駅から<wbr>歩いて<wbr>確かめてください!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -448,11 +457,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -463,28 +472,28 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEWfWx3tnWfsnhNbYSdgMhdvYVero5uca2GdkGvx0qMnFwdsjzPq4dnYrph2jFbHaAT7xWuJNxA3TR7Dc2DKu8GBpz2QfoS8vcNKPUH9/fz5mwL8ogT3mofu6uWxd0P7ppFwV1HY1tTQyMjv59ayp6aql5SOdnDMeAXriwOViIfIubWrZlSQWE2PZViyZwdzRysAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC4hoxJAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAAKSklEQVR42u2aC3OiyhKAhxkYQEFjsnvOBZzI+yXg//93t2cGkFcUNbV7b1W6dk2CiZ/d029Ezl8S9AP+Af+A/2fBzLbZ3wCH1eGg/wUwRXvPReUfB+so91w30/8w2KqQC1w3R+yPgtllz7EgiH4PmKJzEt53qwtquR7SvwWcHPJ8f6jvoC20F1RTcb3994CrvQeyR+fyNlfoqzim6+Uo+AYw0zNPSHZDa1a1XIuD3ebXN4AtPRdceD2Eki/8NUXiV3DkOBEcchN/BxhJMJDBhtWi0lQVT7sm/30M3pV8AzjkSeHNxJK+R60yzApLm1JqGDShl0xwFfEM9y7jW8DcV53ordUbpXCNVgihfSZk3yDp0V4k/uDN9bIzex38S4ItpyfX1QHtc9drf+5FKsy9C9936/vgsgM7psB47j5zO+oAC9cUswXnaMEVgmc15kaUgB43IbvuWyTA7hzMivRxsHTXK/mGeG/LYKYnTzgXeHV7fN6cNL2kCPCvKbdwngVbjqUs6ji1OP9+2gskyePOFfA4VoAbKcvGdeduNgWXKXsiV/M0DJES4S9OdYl8GIP1+JkiUUFawpaFZxYe+PaYPC1PZfFUWaxBY89UZoqOomrEnsZxEj8F1nkgK7MzHes4tvWkB0nM5zoQ5C7oNtGRC8bdz543jCeWWE+BKRJargCjPqrxsMUNCvYUmPF46iqyFNxjB4aHetV0thnlrqB4TmPHyDrlWiy0It74Uvu2lk+ZJcFzYDO/eo5QjSCEparu3OqdyupVzaXmeBV4HLMuar1o8bT730Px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" alt="">
-      <p class="say">梅田勤務は、淀川を越えた先に答えがあります。数字で見ていきましょう!</p>
+      <p class="say">梅田勤務は、<wbr>淀川を<wbr>越えた<wbr>先に<wbr>答えが<wbr>あります。<wbr>数字で<wbr>見ていきましょう!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。治安は府警2025年統計、家賃はSUUMO沿線1K/1DK(7月更新)、人通りは各社の乗降客数(Osaka Metro・阪急・国交省)。出典は記事末尾に。</p>
 
     <div class="series">
-      <b>👩 <span class="kp">シリーズ</span><span class="kp">「女性の一人暮らし|安心×家賃で選ぶ駅ランキング」</span><span class="kp">全4弾</span></b><br>
-      <a href="josei-eki-ranking-tennoji.html">第1弾:天王寺・あべの勤務編</a><br>
+      <b>👩 <span class="kp">シリーズ</span><span class="kp">「女性の<wbr>一人暮らし|安心×家賃で<wbr>選ぶ駅ランキング」</span><span class="kp">全4弾</span></b><br>
+      <a href="josei-eki-ranking-tennoji.html">第1弾:天王寺・<wbr>あべの<wbr>勤務編</a><br>
       <a href="josei-eki-ranking-namba.html">第2弾:なんば・本町勤務編</a><br>
-      <span class="now">第3弾:梅田勤務編(この記事)</span><br>
+      <span class="now">第3弾:梅田勤務編(この<wbr>記事)</span><br>
       <a href="josei-eki-ranking-shinosaka.html">第4弾:新大阪・江坂勤務編</a>
     </div>
 
-    <h2 id="shikumi"><span class="kp">「おすすめ」を、</span><span class="kp">4つの点数で決める</span></h2>
+    <h2 id="shikumi"><span class="kp">「おすすめ」を、</span><span class="kp">4つの<wbr>点数で<wbr>決める</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEWfWx3tnWfsnhNbYSdgMhdvYVero5uca2GdkGvx0qMnFwdsjzPq4dnYrph2jFbHaAT7xWuJNxA3TR7Dc2DKu8GBpz2QfoS8vcNKPUH9/fz5mwL8ogT3mofu6uWxd0P7ppFwV1HY1tTQyMjv59ayp6aql5SOdnDMeAXriwOViIfIubWrZlSQWE2PZViyZwdzRysAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC4hoxJAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAAKSklEQVR42u2aC3OiyhKAhxkYQEFjsnvOBZzI+yXg//93t2cGkFcUNbV7b1W6dk2CiZ/d029Ezl8S9AP+Af+A/2fBzLbZ3wCH1eGg/wUwRXvPReUfB+so91w30/8w2KqQC1w3R+yPgtllz7EgiH4PmKJzEt53qwtquR7SvwWcHPJ8f6jvoC20F1RTcb3994CrvQeyR+fyNlfoqzim6+Uo+AYw0zNPSHZDa1a1XIuD3ebXN4AtPRdceD2Eki/8NUXiV3DkOBEcchN/BxhJMJDBhtWi0lQVT7sm/30M3pV8AzjkSeHNxJK+R60yzApLm1JqGDShl0xwFfEM9y7jW8DcV53ordUbpXCNVgihfSZk3yDp0V4k/uDN9bIzex38S4ItpyfX1QHtc9drf+5FKsy9C9936/vgsgM7psB47j5zO+oAC9cUswXnaMEVgmc15kaUgB43IbvuWyTA7hzMivRxsHTXK/mGeG/LYKYnTzgXeHV7fN6cNL2kCPCvKbdwngVbjqUs6ji1OP9+2gskyePOFfA4VoAbKcvGdeduNgWXKXsiV/M0DJES4S9OdYl8GIP1+JkiUUFawpaFZxYe+PaYPC1PZfFUWaxBY89UZoqOomrEnsZxEj8F1nkgK7MzHes4tvWkB0nM5zoQ5C7oNtGRC8bdz543jCeWWE+BKRJargCjPqrxsMUNCvYUmPF46iqyFNxjB4aHetV0thnlrqB4TmPHyDrlWiy0It74Uvu2lk+ZJcFzYDO/eo5QjSCEparu3OqdyupVzaXmeBV4HLMuar1o8bT730Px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" alt="">
-      <p class="say">まず、この1枚が今日の結論。4つの点数を足すと、おすすめの順番が見えてきます!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>4つの<wbr>点数を<wbr>足すと、<wbr>おすすめの<wbr>順番が<wbr>見えてきます!</p>
     </div>
-    <div style="text-align:center"><svg viewBox="0 0 380 460" role="img" aria-label="梅田勤務の女性におすすめの駅ランキング10選の図" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>梅田勤務の女性におすすめの駅ランキング(治安・家賃・通勤・人通りの20点満点)</title>
+    <div style="text-align:center"><svg viewBox="0 0 380 474" role="img" aria-label="梅田勤務の女性におすすめの駅ランキング10選の図" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>梅田勤務の女性におすすめの駅ランキング(治安・家賃・通勤・人通りの20点満点)</title>
 <text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">総合点(20点満点)</text><text x="318" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場</text>
 <text x="18" y="66" font-size="12" font-weight="bold" fill="#4A392C">1位</text><text x="48" y="66" font-size="12" font-weight="bold" fill="#4A392C">上新庄</text><rect x="130" y="52" width="112" height="20" rx="6" fill="#D96820"/><text x="248" y="66" font-size="11" font-weight="bold" fill="#C9611A">16点</text><text x="318" y="66" font-size="10.5" fill="#7A6752">4.0万</text><text x="18" y="104" font-size="12" font-weight="bold" fill="#4A392C">2位</text><text x="48" y="104" font-size="12" font-weight="bold" fill="#4A392C">相川</text><rect x="130" y="90" width="105" height="20" rx="6" fill="#D96820"/><text x="241" y="104" font-size="11" font-weight="bold" fill="#C9611A">15点</text><text x="318" y="104" font-size="10.5" fill="#7A6752">4.5万</text><text x="18" y="142" font-size="12" font-weight="bold" fill="#4A392C">3位</text><text x="48" y="142" font-size="12" font-weight="bold" fill="#4A392C">淡路</text><rect x="130" y="128" width="105" height="20" rx="6" fill="#D96820"/><text x="241" y="142" font-size="11" font-weight="bold" fill="#C9611A">15点</text><text x="318" y="142" font-size="10.5" fill="#7A6752">5.5万</text><text x="18" y="180" font-size="12" font-weight="bold" fill="#4A392C">4位</text><text x="48" y="180" font-size="12" font-weight="bold" fill="#4A392C">吹田</text><rect x="130" y="166" width="105" height="20" rx="6" fill="#F3D9BE"/><text x="241" y="180" font-size="11" font-weight="bold" fill="#C9611A">15点</text><text x="318" y="180" font-size="10.5" fill="#7A6752">5.5万</text><text x="18" y="218" font-size="12" font-weight="bold" fill="#4A392C">5位</text><text x="48" y="218" font-size="12" font-weight="bold" fill="#4A392C">茨木</text><rect x="130" y="204" width="98" height="20" rx="6" fill="#F3D9BE"/><text x="234" y="218" font-size="11" font-weight="bold" fill="#C9611A">14点</text><text x="318" y="218" font-size="10.5" fill="#7A6752">5.7万</text><text x="18" y="256" font-size="12" font-weight="bold" fill="#4A392C">6位</text><text x="48" y="256" font-size="12" font-weight="bold" fill="#4A392C">御幣島</text><rect x="130" y="242" width="98" height="20" rx="6" fill="#F3D9BE"/><text x="234" y="256" font-size="11" font-weight="bold" fill="#C9611A">14点</text><text x="318" y="256" font-size="10.5" fill="#7A6752">5.9万</text><text x="18" y="294" font-size="12" font-weight="bold" fill="#4A392C">7位</text><text x="48" y="294" font-size="12" font-weight="bold" fill="#4A392C">岸辺</text><rect x="130" y="280" width="98" height="20" rx="6" fill="#F3D9BE"/><text x="234" y="294" font-size="11" font-weight="bold" fill="#C9611A">14点</text><text x="318" y="294" font-size="10.5" fill="#7A6752">5.9万</text><text x="18" y="332" font-size="12" font-weight="bold" fill="#4A392C">8位</text><text x="48" y="332" font-size="12" font-weight="bold" fill="#4A392C">江坂</text><rect x="130" y="318" width="98" height="20" rx="6" fill="#F3D9BE"/><text x="234" y="332" font-size="11" font-weight="bold" fill="#C9611A">14点</text><text x="318" y="332" font-size="10.5" fill="#7A6752">6.7万</text><text x="18" y="370" font-size="12" font-weight="bold" fill="#4A392C">9位</text><text x="48" y="370" font-size="12" font-weight="bold" fill="#4A392C">曽根</text><rect x="130" y="356" width="91" height="20" rx="6" fill="#F3D9BE"/><text x="227" y="370" font-size="11" font-weight="bold" fill="#C9611A">13点</text><text x="318" y="370" font-size="10.5" fill="#7A6752">5.2万</text><text x="18" y="408" font-size="12" font-weight="bold" fill="#4A392C">10位</text><text x="48" y="408" font-size="12" font-weight="bold" fill="#4A392C">千里丘</text><rect x="130" y="394" width="91" height="20" rx="6" fill="#F3D9BE"/><text x="227" y="408" font-size="11" font-weight="bold" fill="#C9611A">13点</text><text x="318" y="408" font-size="10.5" fill="#7A6752">5.5万</text>
-<text x="18" y="446" font-size="10" fill="#7A6752">採点=治安(区・市の統計)+家賃+梅田までの時間+人通り(乗降客数)、各5点</text>
+<text x="18" y="446" font-size="10" fill="#7A6752">採点=治安(区・市の統計)+家賃+梅田までの時間</text><text x="18" y="460" font-size="10" fill="#7A6752">+人通り(乗降客数)、各5点</text>
 </svg></div>
     <p class="note">図: 治安(区・市の6種の件数)・家賃(1K/1DK相場)・通勤(梅田までの分)・人通り(駅の1日乗降客数。徒歩5分圏の隣駅は合算)を各5点で採点。</p>
     <p class="pt">梅田勤務は、淀川を越えると点数が上がる。</p>
@@ -500,11 +509,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEWfWx3tnWfsnhNbYSdgMhdvYVero5uca2GdkGvx0qMnFwdsjzPq4dnYrph2jFbHaAT7xWuJNxA3TR7Dc2DKu8GBpz2QfoS8vcNKPUH9/fz5mwL8ogT3mofu6uWxd0P7ppFwV1HY1tTQyMjv59ayp6aql5SOdnDMeAXriwOViIfIubWrZlSQWE2PZViyZwdzRysAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC4hoxJAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAAKSklEQVR42u2aC3OiyhKAhxkYQEFjsnvOBZzI+yXg//93t2cGkFcUNbV7b1W6dk2CiZ/d029Ezl8S9AP+Af+A/2fBzLbZ3wCH1eGg/wUwRXvPReUfB+so91w30/8w2KqQC1w3R+yPgtllz7EgiH4PmKJzEt53qwtquR7SvwWcHPJ8f6jvoC20F1RTcb3994CrvQeyR+fyNlfoqzim6+Uo+AYw0zNPSHZDa1a1XIuD3ebXN4AtPRdceD2Eki/8NUXiV3DkOBEcchN/BxhJMJDBhtWi0lQVT7sm/30M3pV8AzjkSeHNxJK+R60yzApLm1JqGDShl0xwFfEM9y7jW8DcV53ordUbpXCNVgihfSZk3yDp0V4k/uDN9bIzex38S4ItpyfX1QHtc9drf+5FKsy9C9936/vgsgM7psB47j5zO+oAC9cUswXnaMEVgmc15kaUgB43IbvuWyTA7hzMivRxsHTXK/mGeG/LYKYnTzgXeHV7fN6cNL2kCPCvKbdwngVbjqUs6ji1OP9+2gskyePOFfA4VoAbKcvGdeduNgWXKXsiV/M0DJES4S9OdYl8GIP1+JkiUUFawpaFZxYe+PaYPC1PZfFUWaxBY89UZoqOomrEnsZxEj8F1nkgK7MzHes4tvWkB0nM5zoQ5C7oNtGRC8bdz543jCeWWE+BKRJargCjPqrxsMUNCvYUmPF46iqyFNxjB4aHetV0thnlrqB4TmPHyDrlWiy0It74Uvu2lk+ZJcFzYDO/eo5QjSCEparu3OqdyupVzaXmeBV4HLMuar1o8bT730Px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" alt="">
-      <p class="say">家賃を上げても、安心は買えない。買えるのは「区」と「道」です!</p>
+      <p class="say">家賃を<wbr>上げても、<wbr>安心は<wbr>買えない。<wbr>買えるのは<wbr>「区」と<wbr>「道」です!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="juso-yachin-yasui-naze.html">十三の家賃はなぜ安い?</a><span>ランキング圏外の十三——梅田3分なのに安い理由</span></div>
-    <h2 id="checker"><span class="kp">女性向け駅チェッカー</span><span class="kp">(重視する条件で並べ替え)</span></h2>
+    <h2 id="checker"><span class="kp">女性向け駅チェッカー</span><span class="kp">(重視する<wbr>条件で<wbr>並べ替え)</span></h2>
     <p>何を優先するかで順位は変わります。「治安重視」「家賃重視」「通勤重視」「人通り重視」を押すと、その軸で並べ替えます。</p>
     <div class="checker">
       <div class="chips" id="chips"></div>
@@ -516,15 +525,15 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="note">🚃 阪急3線・阪神・JR・御堂筋線・谷町線・JR東西線が梅田に集まります。JRの「大阪」、阪急・阪神の「大阪梅田」、地下鉄の「梅田・東梅田・西梅田」、JR東西線の「北新地」は地下でつながっていて徒歩5〜10分。勤務先がどの出口に近いかで路線を選ぶと、通勤が楽になります。</p>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 あなたの性格と通勤先で、どの街が合う?</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、大阪のエリアをその場で絞り込めます。</p>
+      <p class="t">🔎 あなたの<wbr>性格と<wbr>通勤先で、<wbr>どの<wbr>街が<wbr>合う?</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="rank"><span class="kp">10駅の解説</span><span class="kp">(1位から順に)</span></h2>
+    <h2 id="rank"><span class="kp">10駅の<wbr>解説</span><span class="kp">(1位から<wbr>順に)</span></h2>
     <p class="note">●の数が点数(各5点)。治安は区の統計、人通りは駅の1日乗降客数(徒歩5分圏の隣駅は合算)。</p>
     <div class="sc-grid">
       <div class="sc">
@@ -655,16 +664,16 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>区・市の6種の件数が大阪市24区の平均(11.6件)並みか、それより多い区(北・都島・此花・中央など)の駅、兵庫県の駅(園田・塚口・尼崎など)は今回の対象外です。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 区の数字で足切りしない</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 区の<wbr>数字で<wbr>足切りしない</h3>
     <p>区の統計は平均。同じ区でも駅・出口で空気は違うので、最後は歩いて決める。</p>
-    <h3>② 「大阪市内」にこだわらない</h3>
+    <h3>② 「大阪市内」に<wbr>こだわらない</h3>
     <p>吹田市・豊中市・茨木市は、統計上は大阪市のどの区より街頭トラブルが少ない。市外というだけで候補から外すのはもったいない。</p>
-    <h3>③ 部屋の条件は「2階以上+モニターホン」から</h3>
+    <h3>③ 部屋の<wbr>条件は<wbr>「2階以上<wbr>+モニターホン」から</h3>
     <p>2階以上・モニター付きインターホン・宅配ボックスの3点から。1階上がるごとに+500〜1,000円が相場。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="kaisoku-tomaranai-eki.html">梅田まで10分で家賃が安い駅9選</a><span>上新庄・相川が安い仕組みを路線図で——梅田10分圏の各停ゾーン</span></div>
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>ランキングの「治安」はどう決めていますか?</summary>
@@ -682,11 +691,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEWfWx3tnWfsnhNbYSdgMhdvYVero5uca2GdkGvx0qMnFwdsjzPq4dnYrph2jFbHaAT7xWuJNxA3TR7Dc2DKu8GBpz2QfoS8vcNKPUH9/fz5mwL8ogT3mofu6uWxd0P7ppFwV1HY1tTQyMjv59ayp6aql5SOdnDMeAXriwOViIfIubWrZlSQWE2PZViyZwdzRysAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC4hoxJAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAAKSklEQVR42u2aC3OiyhKAhxkYQEFjsnvOBZzI+yXg//93t2cGkFcUNbV7b1W6dk2CiZ/d029Ezl8S9AP+Af+A/2fBzLbZ3wCH1eGg/wUwRXvPReUfB+so91w30/8w2KqQC1w3R+yPgtllz7EgiH4PmKJzEt53qwtquR7SvwWcHPJ8f6jvoC20F1RTcb3994CrvQeyR+fyNlfoqzim6+Uo+AYw0zNPSHZDa1a1XIuD3ebXN4AtPRdceD2Eki/8NUXiV3DkOBEcchN/BxhJMJDBhtWi0lQVT7sm/30M3pV8AzjkSeHNxJK+R60yzApLm1JqGDShl0xwFfEM9y7jW8DcV53ordUbpXCNVgihfSZk3yDp0V4k/uDN9bIzex38S4ItpyfX1QHtc9drf+5FKsy9C9936/vgsgM7psB47j5zO+oAC9cUswXnaMEVgmc15kaUgB43IbvuWyTA7hzMivRxsHTXK/mGeG/LYKYnTzgXeHV7fN6cNL2kCPCvKbdwngVbjqUs6ji1OP9+2gskyePOFfA4VoAbKcvGdeduNgWXKXsiV/M0DJES4S9OdYl8GIP1+JkiUUFawpaFZxYe+PaYPC1PZfFUWaxBY89UZoqOomrEnsZxEj8F1nkgK7MzHes4tvWkB0nM5zoQ5C7oNtGRC8bdz543jCeWWE+BKRJargCjPqrxsMUNCvYUmPF46iqyFNxjB4aHetV0thnlrqB4TmPHyDrlWiy0It74Uvu2lk+ZJcFzYDO/eo5QjSCEparu3OqdyupVzaXmeBV4HLMuar1o8bT730Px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" alt="">
-      <p class="say">優先したい1つを決めれば、駅は自動で絞れます。あとは——その駅を、夕方に歩いてみるだけです!</p>
+      <p class="say">優先したい<wbr>1つを<wbr>決めれば、<wbr>駅は<wbr>自動で<wbr>絞れます。<wbr>あとは<wbr>——<wbr>その<wbr>駅を、<wbr>夕方に<wbr>歩いてみるだけです!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 候補の駅、LINEで一緒に絞り込みます</p>
+      <p class="t">💬 候補の駅、<wbr>LINEで<wbr>一緒に<wbr>絞り込みます</p>
       <p class="s">勤務地・予算・優先したいこと(治安/家賃/通勤時間)を送ってもらえれば、候補の駅と物件をお返事します。内見にも同行しますし、特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>
@@ -704,6 +713,16 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <a href="takatsuki-hitorigurashi.html"><span class="nr-cat">レポート No.029</span><b>高槻で一人暮らし|家賃5.2万円、新快速で大阪15分・京都12分。JRと阪急の2駅をどう使い分けるか</b><p>新快速停車駅でいちばん安い5.2万。高槻市は3.2件/1万人で大阪市のどの区より少ない。予算チェッカーつき。</p></a>
       </div>
     </div>
+
+    <div class="author">
+      <b>この記事について</b><br>
+      執筆・運営:住まらぼ 大阪福島店(AS-PARTNERS株式会社)<br>
+      宅地建物取引業免許:国土交通大臣(1)第10816号<br>
+      所在地:〒553-0003 大阪府大阪市福島区福島5丁目3-7 エスティ西梅田ビル1F/TEL:06-4950-5432<br>
+      ※ランキングは公開データにもとづく目安で、個別の物件・エリアの安全を保証するものではありません。最新の物件情報はLINEで無料でお調べします。
+    </div>
+  </div>
+</div>
 <footer class="footer">
   <div class="footer-in">
     <span>© AS-PARTNERS株式会社|住まらぼ 大阪福島店(大阪・関西の部屋探し研究所)</span>

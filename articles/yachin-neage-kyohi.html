@@ -414,6 +414,15 @@ table.t-fit.nw1 td:nth-child(1),table.t-fit.nw2 td:nth-child(2),table.t-fit.nw3 
 table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」の所でだけ折り返す(水道・/光熱費) */
 }
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p,.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -432,7 +441,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 家賃の値上げ通知が来た。断れる?</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">家賃の値上げ通知が来た。</span><span class="kp">断れる?断ったらどうなる?</span><span class="fr-sub"><span class="kp">大阪の賃貸のプロが答える、拒否のリスクと</span><span class="kp">"更新のタイミングで引っ越す"という選択</span></span></h1>
+    <h1><span class="kp">家賃の<wbr>値上げ通知が<wbr>来た。</span><span class="kp">断れる?<wbr>断ったら<wbr>どうなる?</span><span class="fr-sub"><span class="kp">大阪の<wbr>賃貸の<wbr>プロが<wbr>答える、<wbr>拒否の<wbr>リスクと</span><span class="kp"><wbr>"更新の<wbr>タイミングで<wbr>引っ越す"と<wbr>いう<wbr>選択</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -440,64 +449,64 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">やること</a><a class="fr-tab" href="#fr-3">相場</a><a class="fr-tab" href="#fr-4">断り方</a><a class="fr-tab" href="#fr-5">断ったら</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
-        <p class="fr-lead">断れる。払い続ければ追い出されない。<span class="ib">でも「タダ」ではない</span></p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
+        <p class="fr-lead">断れる。<wbr>払い続ければ<wbr>追い<wbr>出されない。<span class="ib">でも<wbr>「タダ」ではない</span></p>
         <table class="fr-t kv tt"><colgroup><col style="width:60%"><col style="width:40%"></colgroup>
-          <thead><tr><th class="l">家賃7万円で3,000円の値上げなら</th><th class="r">2年間で</th></tr></thead>
+          <thead><tr><th class="l">家賃7万円で<wbr>3,000円の<wbr>値上げなら</th><th class="r">2年間で</th></tr></thead>
           <tbody>
           <tr><td class="k">受け入れる</td><td class="v2">+7.2万円</td></tr>
-          <tr><td class="k">交渉して半分に</td><td class="v2">+3.6万円</td></tr>
-          <tr><td class="k">満了に合わせて引っ越す<span class="sm">違約金0円。更新料も払わずに済む</span></td><td class="v2">約31〜39万円</td></tr>
-          <tr><td class="k">1年目に引っ越す<span class="sm">上に加えて、短期解約違約金</span></td><td class="v2">+14万円</td></tr>
+          <tr><td class="k">交渉して<wbr>半分に</td><td class="v2">+3.6万円</td></tr>
+          <tr><td class="k">満了に<wbr>合わせて<wbr>引っ越す<span class="sm">違約金0円。<wbr>更新料も<wbr>払わずに<wbr>済む</span></td><td class="v2">約31〜39万円</td></tr>
+          <tr><td class="k">1年目に<wbr>引っ越す<span class="sm">上に<wbr>加えて、<wbr>短期解約違約金</span></td><td class="v2">+14万円</td></tr>
           </tbody></table>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>値上げ分と引っ越し代は、ケタが違います!</p></div>
-        <p class="fr-cap">法律の部分は一般的な解釈です。個別の事案は、弁護士や自治体の住宅相談窓口にご相談ください</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>値上げ分と<wbr>引っ越し代は、<wbr>ケタが<wbr>違います!</p></div>
+        <p class="fr-cap">法律の<wbr>部分は<wbr>一般的な<wbr>解釈です。<wbr>個別の<wbr>事案は、<wbr>弁護士や<wbr>自治体の<wbr>住宅相談窓口に<wbr>ご相談ください</p>
         <p class="fr-more"><a href="#ketsuron">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="やること(2枚目/5枚)">
-        <p class="fr-h">通知が来たら、やること3つ</p>
+        <p class="fr-h">通知が<wbr>来たら、<wbr>やる<wbr>こと<wbr>3つ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>その場で返事をしない</b><span class="t">「確認してお返事します」でいい</span></span></li>
-          <li><span class="n">2</span><span><b>相場と、手取りの上限を確かめる</b><span class="t">値上げ後の家賃が相場内か、手取りの3.5割に収まるか</span></span></li>
-          <li><span class="n">3</span><span><b>契約の満了日から逆算して決める</b><span class="t">交渉か、満了に合わせた住み替えか</span></span></li>
+          <li><span class="n">1</span><span><b>その<wbr>場で<wbr>返事を<wbr>しない</b><span class="t">「確認してお返事します」で<wbr>いい</span></span></li>
+          <li><span class="n">2</span><span><b>相場と、<wbr>手取りの<wbr>上限を<wbr>確かめる</b><span class="t">値上げ後の<wbr>家賃が<wbr>相場内か、<wbr>手取りの<wbr>3.5割に<wbr>収まるか</span></span></li>
+          <li><span class="n">3</span><span><b>契約の<wbr>満了日から<wbr>逆算して<wbr>決める</b><span class="t">交渉か、<wbr>満了に<wbr>合わせた<wbr>住み替えか</span></span></li>
         </ol>
-        <p class="fr-ft">満了(更新)に合わせて出れば、<span class="ib">短期解約違約金は0円です</span></p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>「断るか受け入れるか」より、<span class="ib">「満了日はいつ?」から考えましょう!</span></p></div>
+        <p class="fr-ft">満了(更新)に<wbr>合わせて<wbr>出れば、<span class="ib">短期解約違約金は<wbr>0円です</span></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>「断るか<wbr>受け入れるか」より、<span class="ib">「満了日は<wbr>いつ?」から<wbr>考えましょう!</span></p></div>
         <p class="fr-more"><a href="#tedori">手取りの上限を見る ↓</a><a href="#manryo">満了の話を読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="相場(3枚目/5枚)">
-        <p class="fr-h">相場の動きと比べる(判断表)</p>
+        <p class="fr-h">相場の<wbr>動きと<wbr>比べる<wbr>(判断表)</p>
         <table class="fr-t kv"><colgroup><col style="width:24%"><col style="width:24%"><col style="width:52%"></colgroup>
-          <thead><tr><th class="l">値上げ額(月)</th><th>2年間の負担</th><th class="l">どう考える?</th></tr></thead>
+          <thead><tr><th class="l">値上げ額(月)</th><th>2年間の<wbr>負担</th><th class="l">どう<wbr>考える?</th></tr></thead>
           <tbody>
-          <tr><td class="k">1,000円</td><td class="v">2.4万円</td><td class="l">交渉はしつつ受け入れ</td></tr>
-          <tr><td class="k">2,000円</td><td class="v">4.8万円</td><td class="l">相場内なら受け入れ。相場超えなら交渉</td></tr>
-          <tr><td class="k">3,000円</td><td class="v">7.2万円</td><td class="l">根拠を聞く。相場より上なら半額を提案</td></tr>
-          <tr><td class="k">5,000円</td><td class="v">12万円</td><td class="l">根拠の書面を求め、満了で動く準備も</td></tr>
+          <tr><td class="k">1,000円</td><td class="v">2.4万円</td><td class="l">交渉は<wbr>しつつ受け入れ</td></tr>
+          <tr><td class="k">2,000円</td><td class="v">4.8万円</td><td class="l">相場内なら<wbr>受け入れ。<wbr>相場超えなら<wbr>交渉</td></tr>
+          <tr><td class="k">3,000円</td><td class="v">7.2万円</td><td class="l">根拠を<wbr>聞く。<wbr>相場より<wbr>上なら<wbr>半額を<wbr>提案</td></tr>
+          <tr><td class="k">5,000円</td><td class="v">12万円</td><td class="l">根拠の<wbr>書面を<wbr>求め、<wbr>満了で<wbr>動く<wbr>準備も</td></tr>
           </tbody></table>
-        <p class="fr-cap">大阪市内の相場の動きは、2026年7月→10月の3か月で+1,000円が標準(SUUMO沿線1K/1DK)</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>相場が+1,000円のときの+5,000円は、<span class="ib">根拠を聞いていい値上げです</span></p></div>
+        <p class="fr-cap">大阪市内の<wbr>相場の<wbr>動きは、<wbr>2026年7月→10月の<wbr>3か<wbr>月で<wbr>+1,000円が<wbr>標準(SUUMO沿線1K/1DK)</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>相場が<wbr>+1,000円の<wbr>ときの<wbr>+5,000円は、<span class="ib">根拠を<wbr>聞いていい値上げです</span></p></div>
         <p class="fr-more"><a href="#handan">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="断り方(4枚目/5枚)">
-        <p class="fr-h">断り方(やってはいけない3つ)</p>
+        <p class="fr-h">断り方<wbr>(やってはいけない<wbr>3つ)</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>× 値上げ分を引いて払う・払わない</b><span class="t">「いまの家賃は全額」が鉄則。減らして払うと、こちらが契約違反になる</span></span></li>
-          <li><span class="n">2</span><span><b>× 無視する</b><span class="t">「黙って応じた」と扱われかねない。同意しないことを、文字で残す</span></span></li>
-          <li><span class="n">3</span><span><b>× 口約束で決める</b><span class="t">返事はメールか書面で。日時・相手の名前・内容をメモ</span></span></li>
+          <li><span class="n">1</span><span><b>× 値上げ分を<wbr>引いて<wbr>払う・払わない</b><span class="t">「いまの<wbr>家賃は<wbr>全額」が<wbr>鉄則。<wbr>減らして<wbr>払うと、<wbr>こちらが<wbr>契約違反に<wbr>なる</span></span></li>
+          <li><span class="n">2</span><span><b>× 無視する</b><span class="t">「黙って<wbr>応じた」と<wbr>扱われかねない。<wbr>同意しない<wbr>ことを、<wbr>文字で<wbr>残す</span></span></li>
+          <li><span class="n">3</span><span><b>× 口約束で<wbr>決める</b><span class="t">返事は<wbr>メールか<wbr>書面で。<wbr>日時・相手の<wbr>名前・<wbr>内容を<wbr>メモ</span></span></li>
         </ol>
-        <p class="fr-ft">返事に入れるのは3点:<span class="ib">同意しない・根拠を書面で・いまの家賃は払う</span></p>
+        <p class="fr-ft">返事に<wbr>入れるのは<wbr>3点:<span class="ib">同意しない・根拠を<wbr>書面で・いまの<wbr>家賃は<wbr>払う</span></p>
         <p class="fr-more"><a href="#kotowarikata">文例を見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="断ったら(5枚目/5枚)">
-        <p class="fr-h">断ったら、どうなる?</p>
+        <p class="fr-h">断ったら、<wbr>どうなる?</p>
         <ol class="fr-ol s4">
-          <li><span class="n">1</span><span><b>話し合い→調停→裁判</b><span class="t">数千円の値上げでそこまで進む例は多くないが、ゼロではない</span></span></li>
-          <li><span class="n">2</span><span><b>裁判で認められたら、差額+年1割の利息</b><span class="t">通知を受けた時点からの差額を、まとめて払うことになる</span></span></li>
-          <li><span class="n">3</span><span><b>関係がぎくしゃくする</b><span class="t">修繕の相談や更新の手続きで、気まずさは残る</span></span></li>
-          <li><span class="n">4</span><span><b>定期借家なら、再契約されない</b><span class="t">満了で終わる契約。断れば次はない前提で</span></span></li>
+          <li><span class="n">1</span><span><b>話し合い<wbr>→調停→裁判</b><span class="t">数千円の<wbr>値上げで<wbr>そこまで<wbr>進む例は<wbr>多くないが、<wbr>ゼロではない</span></span></li>
+          <li><span class="n">2</span><span><b>裁判で<wbr>認められたら、<wbr>差額+年1割の<wbr>利息</b><span class="t">通知を<wbr>受けた<wbr>時点からの<wbr>差額を、<wbr>まとめて<wbr>払うことになる</span></span></li>
+          <li><span class="n">3</span><span><b>関係が<wbr>ぎくしゃくする</b><span class="t">修繕の<wbr>相談や<wbr>更新の<wbr>手続きで、<wbr>気まずさは<wbr>残る</span></span></li>
+          <li><span class="n">4</span><span><b>定期借家なら、<wbr>再契約されない</b><span class="t">満了で<wbr>終わる<wbr>契約。<wbr>断れば<wbr>次は<wbr>ない<wbr>前提で</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>成功とは「0円」ではなく、<span class="ib">「納得できる額と時期」です</span></p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>成功とは<wbr>「0円」ではなく、<span class="ib">「納得できる<wbr>額と<wbr>時期」です</span></p></div>
         <p class="fr-more"><a href="#risk">くわしく読む ↓</a></p>
       </div>
       </div>
@@ -510,11 +519,11 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分の数字で確かめる</p>
-      <p class="s">手取りを入れると、家賃の上限・月の内訳・住める駅が出ます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分の<wbr>数字で<wbr>確かめる</p>
+      <p class="s">手取りを<wbr>入れると、<wbr>家賃の<wbr>上限・月の<wbr>内訳・<wbr>住める<wbr>駅が<wbr>出ます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
       </div>
     </div>
 
@@ -525,7 +534,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">断れます。でも"ゼロ回答"にこだわるより、"いつ動くか"を決めるほうが得になります!</p>
+      <p class="say">断れます。<wbr>でも<wbr>"ゼロ回答"に<wbr>こだわるより、<wbr>"いつ<wbr>動くか"を<wbr>決める<wbr>ほうが<wbr>得に<wbr>なります!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。法律の部分は借地借家法の条文と一般的な解釈で、個別の事案は弁護士や自治体の住宅相談窓口にご相談ください。家賃相場はSUUMO沿線1K/1DK(2026年10月10日更新)、初期費用・違約金・更新料は当店の店頭の目安です。</p>
@@ -535,13 +544,13 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
       <p style="margin:6px 0 0;font-size:1.05em;line-height:1.7"><strong>① その場で返事をしない</strong>(「確認してお返事します」でいい)<br><strong>② 相場と、手取りの上限を確かめる</strong>(値上げ後の家賃が相場内か、手取りの3.5割に収まるか)<br><strong>③ 契約の満了日から逆算して決める</strong>(交渉か、満了に合わせた住み替えか)</p>
     </div>
 
-    <h2 id="ketsuron"><span class="kp">結論:断れる。払い続ければ追い出されない。</span><span class="kp">でも「タダ」ではない</span></h2>
+    <h2 id="ketsuron"><span class="kp">結論:断れる。<wbr>払い続ければ<wbr>追い<wbr>出されない。</span><span class="kp">でも<wbr>「タダ」ではない</span></h2>
     <p class="pt">家賃7万円で3,000円の値上げ。選択肢ごとに、2年間でいくら出ていくかを並べるとこうなる。</p>
     <svg viewBox="0 0 380 386" role="img" aria-label="家賃7万円で3,000円の値上げを言われたときの、選択肢ごとの2年間の出費" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>値上げ3,000円・家賃7万円・2年契約:選択肢ごとの出費</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">家賃7万円で「3,000円上げます」と言われたら(2年間の出費・万円)</text><text x="18" y="56" font-size="11.5" font-weight="bold" fill="#4A392C">受け入れる</text><text x="362" y="56" font-size="11" font-weight="bold" fill="#C9611A" text-anchor="end">+7.2万円</text><rect x="18.0" y="62" width="47.6" height="22" fill="#D96820"/><text x="18" y="118" font-size="11.5" font-weight="bold" fill="#4A392C">交渉して半分に</text><text x="362" y="118" font-size="11" font-weight="bold" fill="#C9611A" text-anchor="end">+3.6万円</text><rect x="18.0" y="124" width="23.8" height="22" fill="#F2A65A"/><text x="18" y="180" font-size="11.5" font-weight="bold" fill="#4A392C">満了に合わせて引っ越す</text><text x="362" y="180" font-size="11" font-weight="bold" fill="#C9611A" text-anchor="end">約31〜39万円・違約金0</text><rect x="18.0" y="186" width="208.4" height="22" fill="#C9A27A"/><text x="122.2" y="201" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">初期費用</text><rect x="226.4" y="186" width="23.2" height="22" fill="#E8B98A"/><text x="18" y="242" font-size="11.5" font-weight="bold" fill="#4A392C">1年目に引っ越す</text><text x="362" y="242" font-size="11" font-weight="bold" fill="#C9611A" text-anchor="end">約45〜53万円</text><rect x="18.0" y="248" width="208.4" height="22" fill="#C9A27A"/><text x="122.2" y="263" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">初期費用</text><rect x="226.4" y="248" width="23.2" height="22" fill="#E8B98A"/><rect x="249.5" y="248" width="92.6" height="22" fill="#B5473A"/><text x="295.8" y="263" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">違約金</text><line x1="18" y1="292" x2="362" y2="292" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="314" font-size="11.5" font-weight="bold" fill="#4A392C">値上げだけが理由の引っ越しは、たいてい損。</text><text x="18" y="332" font-size="11.5" font-weight="bold" fill="#4A392C">引っ越すなら「満了に合わせる」だけで最大14万円の差。</text><text x="18" y="350" font-size="9.5" fill="#7A6752">初期費用は家賃×4〜5か月、引っ越し代は単身パック3〜4万円</text><text x="18" y="365" font-size="9.5" fill="#7A6752">違約金は、入居1年未満の解約で家賃2か月分(当店の店頭の目安)</text></svg>
     <p class="note">図: 初期費用は家賃×4〜5か月(礼金なし〜礼金1か月)、引っ越し代は単身パック3〜4万円、違約金は当店の店頭の目安。</p>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。値上げ分の7.2万円と、引っ越しの30万円台は、ケタが違います!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>値上げ分の<wbr>7.2万円と、<wbr>引っ越しの<wbr>30万円台は、<wbr>ケタが<wbr>違います!</p>
     </div>
     <ul class="st-list">
       <li><b>受け入れる</b><span class="m">2年で+7.2万円。いちばん安いが、「言えば上がる相手」と思われない工夫は要る</span></li>
@@ -551,7 +560,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     </ul>
     <p>お金だけ見れば、<strong>値上げ3,000円を理由に引っ越すのは損</strong>です。2年分でも7.2万円、引っ越しは30万円台。だから店頭の答えは「断る・断らない」の二択ではなく、<strong>①相場内なら交渉して受け入れる ②相場超えなら根拠を聞く ③それでも納得できなければ、満了に合わせて動く</strong>の三段構えです。以下、順に見ていきます。</p>
 
-    <h2 id="naze"><span class="kp">なぜ今、値上げ通知が</span><span class="kp">増えているのか</span></h2>
+    <h2 id="naze"><span class="kp">なぜ今、<wbr>値上げ通知が</span><span class="kp">増えているのか</span></h2>
     <p class="pt">全国でも大阪でも、数字が「上げやすい局面」を示している。</p>
     <ul class="st-list">
       <li><b>全国</b><span class="m">総務省の消費者物価指数で、2026年1月の民営家賃は前年同月比+0.7%。小さく見えて、1998年3月以来の高さ。東京都では家賃引き上げの消費者相談が2023年度677件→2024年度1,366件と約2倍</span></li>
@@ -562,7 +571,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="detour">🐾 <b>寄り道</b><a href="osaka-yachin-souba.html">大阪の一人暮らし、家賃相場はどれくらい?</a><span>月給別の目安と狙える街。値上げ後の家賃が相場内かを見るならここから</span></div>
 
-    <h2 id="houritsu"><span class="kp">法律の話をやさしく</span><span class="kp">(借地借家法32条)</span></h2>
+    <h2 id="houritsu"><span class="kp">法律の<wbr>話を<wbr>やさしく</span><span class="kp">(借地借家法32条)</span></h2>
     <p class="pt">値上げ通知は「決定のお知らせ」ではなく、「上げてほしいというお願いの権利」。</p>
     <p>家賃は契約で決めた約束なので、片方だけで勝手に変えることはできません。大家さんに認められているのは、<strong>「事情が変わったので家賃を変えてほしい」と請求する権利</strong>(借地借家法32条)。ここを押さえると、やるべきことがはっきりします。</p>
     <ul class="st-list">
@@ -575,10 +584,10 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     </ul>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">「お願いの権利」と「決定」は違う。同意するまで、家賃は変わりません!</p>
+      <p class="say">「お願いの<wbr>権利」と<wbr>「決定」は<wbr>違う。<wbr>同意するまで、<wbr>家賃は<wbr>変わりません!</p>
     </div>
 
-    <h2 id="kotowarikata"><span class="kp">断り方——</span><span class="kp">やってはいけない3つと、文例</span></h2>
+    <h2 id="kotowarikata"><span class="kp">断り方——</span><span class="kp">やってはいけない<wbr>3つと、<wbr>文例</span></h2>
     <p class="pt">断ること自体は簡単。こじらせるのは、たいてい「断り方」のほう。</p>
     <ul class="st-list">
       <li><b>× 値上げ分を引いて払う・払わない</b><span class="m">いちばん危ない。「いまの家賃は全額」が鉄則。減らして払うと、こちらが契約違反になる</span></li>
@@ -591,7 +600,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     </div>
     <p>この3点(同意しない・根拠を書面で・いまの家賃は払う)が入っていれば十分です。ケンカ腰は要りません。そのうえで、<strong>落とし所</strong>を自分の中に持っておくと交渉が楽になります——半額にする、来年の更新からにする、エアコンや給湯器の交換とセットにする、更新料なしとセットにする。「ゼロか値上げか」より、「いくらなら納得か」で話すほうが、まとまりやすいからです。</p>
 
-    <h2 id="risk"><span class="kp">断ったら、どうなる?——</span><span class="kp">拒否のリスクを正直に</span></h2>
+    <h2 id="risk"><span class="kp">断ったら、<wbr>どうなる?<wbr>——</span><span class="kp">拒否の<wbr>リスクを<wbr>正直に</span></h2>
     <p class="pt">「拒否できる」と「拒否してもノーリスク」は別。起きうることを先に知っておく。</p>
     <ul class="st-list">
       <li><b>話し合い→調停→裁判</b><span class="m">大家さんが本気なら、まず簡易裁判所の調停、まとまらなければ裁判。時間も手間もかかるのは双方同じで、数千円の値上げでそこまで進む例は多くないが、ゼロではない</span></li>
@@ -603,7 +612,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     </ul>
     <p><strong>プロの気づき:</strong>検索では「値上げ 拒否 成功」がよく調べられていますが、店頭で見る限り、<strong>成功とは「0円にすること」ではなく「納得できる額と時期に落ち着けること」</strong>です。0円にこだわって裁判まで行くより、半額で関係を保つほうが、2年トータルでは得なことがほとんど。そして「どうしても納得できない」なら、拒否を続けるより、次の章の判断表で住み替えを検討するほうが前向きです。</p>
 
-    <h2 id="handan"><span class="kp">受け入れる・交渉する・引っ越す——</span><span class="kp">判断表</span></h2>
+    <h2 id="handan"><span class="kp">受け入れる・交渉する・<wbr>引っ越す<wbr>——</span><span class="kp">判断表</span></h2>
     <p class="pt">値上げ額を2年分にして、引っ越し費用と相場の差と比べる。</p>
     <div class="table-scroll"><table class="t-fit nw1 nw2"><tr><th>値上げ額(月)</th><th>2年間の負担</th><th>どう考える?</th></tr>
       <tr><td><strong>1,000円</strong></td><td>2.4万円</td><td style="font-size:.9em">ほぼ気にならない。交渉はしつつ受け入れ</td></tr>
@@ -618,12 +627,12 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
       <li><b>元々の不満があるなら</b><span class="m">狭い・遠い・古い・寒い——値上げは「動く理由」になる。値上げ分のためではなく、暮らしを良くするための引っ越しなら、30万円台は無駄にならない</span></li>
     </ul>
     <div class="cta-band">
-      <p class="t">🔎 値上げ後の家賃で、貯金はいくら残る?</p>
+      <p class="t">🔎 値上げ後の<wbr>家賃で、<wbr>貯金は<wbr>いくら<wbr>残る?</p>
       <p class="s">手取りと値上げ後の家賃を入れるだけ。生活費を引いた貯金の余力と、同じ家賃で住める駅まで出ます。</p>
       <div class="btns"><a class="btn btn-primary" href="../seikatsuhi.html">生活費シミュレーションで確かめる</a></div>
     </div>
 
-    <h2 id="manryo"><span class="kp">契約満了のタイミングが、</span><span class="kp">いちばん引っ越しやすい理由</span></h2>
+    <h2 id="manryo"><span class="kp">契約満了の<wbr>タイミングが、</span><span class="kp">いちばん<wbr>引っ越しやすい<wbr>理由</span></h2>
     <p class="pt">同じ引っ越しでも、「いつ出るか」で最大14万円変わる。</p>
     <div class="table-scroll"><table class="t-cards"><tr class="hd"><th>出るタイミング</th><th>短期解約違約金</th><th>引っ越しの総額(家賃7万円)</th></tr>
       <tr><td class="ttl"><strong>入居1年未満</strong></td><td data-th="短期解約違約金">家賃2か月分=14万円</td><td data-th="引っ越しの総額(家賃7万円)" class="sum"><strong>約45〜53万円</strong></td></tr>
@@ -641,10 +650,10 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     </ul>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">「断るか受け入れるか」じゃなく、「満了日はいつ?」から考える。それだけで損をしません!</p>
+      <p class="say">「断るか<wbr>受け入れるか」じゃなく、<wbr>「満了日は<wbr>いつ?」から<wbr>考える。<wbr>それだけで<wbr>損を<wbr>しません!</p>
     </div>
 
-    <h2 id="osaka"><span class="kp">大阪ならではの事情</span><span class="kp">(更新料・違約金・値上げ幅)</span></h2>
+    <h2 id="osaka"><span class="kp">大阪ならではの<wbr>事情</span><span class="kp">(更新料・違約金・値上げ幅)</span></h2>
     <p class="pt">大阪は「更新料なし」が当たり前だった。それが、少し変わってきている。</p>
     <ul class="st-list">
       <li><b>更新料</b><span class="m">もともと大阪は更新料のない契約が主流。ただ、関東系の管理会社が増えたことで、<strong>関東基準の「家賃1か月分・1.5か月分」の物件も出てきた</strong>。それでも、かからない物件はまだ多い</span></li>
@@ -655,7 +664,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     </ul>
     <p>大阪で部屋を借りている人の多くは、関東の「更新料2年ごとに1か月分」の感覚を持っていません。だからこそ、更新の案内で初めて「更新料」や「事務手数料」の文字を見て驚く人がいます。<strong>値上げの額だけでなく、更新時にかかるお金を全部足して</strong>、受け入れるか住み替えるかを判断してください。</p>
 
-    <h2 id="tedori"><span class="kp">値上げ後の家賃は、</span><span class="kp">手取りの3.5割に収まる?</span></h2>
+    <h2 id="tedori"><span class="kp">値上げ後の<wbr>家賃は、</span><span class="kp">手取りの<wbr>3.5割に<wbr>収まる?</span></h2>
     <p class="pt">相場と並ぶもう1つの物差し。上限を超えるなら、値上げは「動く理由」になる。</p>
     <div class="table-scroll"><table><tr><th>手取り</th><th>家賃の上限(3.5割)</th><th>背伸びしても</th></tr>
       <tr><td><a href="tedori-15man-hitorigurashi.html"><strong>手取り15万円</strong></a></td><td><strong>5.2万円</strong></td><td>5.7万円</td></tr>
@@ -671,7 +680,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-tedori-nanwari.html">家賃は手取りの何割が目安?</a><span>「3.5割」の根拠と、手取り別の上限早見表。値上げ後の家賃を当ててみて</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <details>
       <summary>管理会社から値上げの通知が来ました。大家さん本人からでなくても同じですか?</summary>
       <div class="a">同じです。管理会社は大家さんの代わりに連絡しているだけなので、法律上の扱いは大家さんからの請求と変わりません。返事も管理会社あてで大丈夫です。「同意しかねること」「根拠を書面でほしいこと」「従来の家賃は払い続けること」の3点を、メールか書面で伝えて記録を残してください。</div>
@@ -687,11 +696,11 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">断れる。でも一番の武器は、法律より「満了日」と「相場」。この2つを持って返事をすれば大丈夫!</p>
+      <p class="say">断れる。<wbr>でも<wbr>一番の<wbr>武器は、<wbr>法律より<wbr>「満了日」と<wbr>「相場」。<wbr>この<wbr>2つを<wbr>持って<wbr>返事を<wbr>すれば<wbr>大丈夫!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 値上げ通知の金額が、相場より高いか無料で見ます</p>
+      <p class="t">💬 値上げ通知の<wbr>金額が、<wbr>相場より<wbr>高いか<wbr>無料で<wbr>見ます</p>
       <p class="s">駅名・間取り・いまの家賃・値上げ後の家賃・更新日をLINEで送ってもらえれば、SUUMOの最新相場(10月10日更新)と比べて「受け入れ・交渉・住み替え」のどれが得かをお返事します。引っ越すなら、同じ家賃で住める駅も一緒に。(無料・しつこい営業なし)</p>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談する</a></div>
     </div>

@@ -339,6 +339,45 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards td.ttl{width:auto}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tslim,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -357,7 +396,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 天満橋で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">天満橋で一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.4万円、</span><span class="kp">谷町線で東梅田4分・京阪で淀屋橋2分、京都へも直通。大川沿いのオフィス街と、谷町線・京阪で東へ下げる駅</span></span></h1>
+    <h1><span class="kp">天満橋で<wbr>一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.4万円、</span><span class="kp"><wbr>谷町線で<wbr>東梅田4分・京阪で<wbr>淀屋橋2分、<wbr>京都へも<wbr>直通。<wbr>大川沿いの<wbr>オフィス街と、<wbr>谷町線・京阪で<wbr>東へ<wbr>下げる駅</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -365,65 +404,65 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>谷町線で東梅田4分、京阪で淀屋橋2分</b><span class="t">1K/1DKの相場は6.4万円。梅田(6.6万)より2,000円安い</span></span></li>
-          <li><span class="n">2</span><span><b>京阪の特急で、京都へも乗換なし</b><span class="t">大川沿いにオフィスと商業施設。東に大阪城</span></span></li>
-          <li><span class="n">3</span><span><b>数字で選ぶなら、谷町線・京阪で東へ</b><span class="t">城東区は4.4件、旭区は6.4件(大阪市24区の平均は11.6件)</span></span></li>
+          <li><span class="n">1</span><span><b>谷町線で<wbr>東梅田4分、<wbr>京阪で<wbr>淀屋橋2分</b><span class="t">1K/1DKの<wbr>相場は<wbr>6.4万円。<wbr>梅田(6.6万)より<wbr>2,000円安い</span></span></li>
+          <li><span class="n">2</span><span><b>京阪の<wbr>特急で、<wbr>京都へも<wbr>乗換なし</b><span class="t">大川沿いに<wbr>オフィスと<wbr>商業施設。<wbr>東に<wbr>大阪城</span></span></li>
+          <li><span class="n">3</span><span><b>数字で<wbr>選ぶなら、<wbr>谷町線・京阪で<wbr>東へ</b><span class="t">城東区は<wbr>4.4件、<wbr>旭区は<wbr>6.4件(大阪市24区の<wbr>平均は<wbr>11.6件)</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の<wbr>上限を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.0">5.0万</button><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button><button type="button" class="fr-chip" data-dest="6.5">6.5万</button><button type="button" class="fr-chip" data-dest="7.0">7.0万</button></div>
-        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#shikumi">相場を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
-        <p class="fr-h">天満橋のどこに住む?</p>
+        <p class="fr-h">天満橋の<wbr>どこに<wbr>住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="天満橋駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.5168!3d34.6895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E6%BA%80%E6%A9%8B%E9%A7%85" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E6%BA%80%E6%A9%8B%E9%A7%85" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>大川沿い・大阪城側(中央区)</b><span class="t">眺めと公園を取る</span></span></li>
-          <li><span class="n">2</span><span><b>谷町線で東へ4〜6駅</b><span class="t">野江内代・関目高殿・千林大宮(5.3〜6.1万)</span></span></li>
-          <li><span class="n">3</span><span><b>京阪の各停駅</b><span class="t">野江・関目・森小路(5.3〜6.1万)</span></span></li>
+          <li><span class="n">1</span><span><b>大川沿い・大阪城側(中央区)</b><span class="t">眺めと<wbr>公園を<wbr>取る</span></span></li>
+          <li><span class="n">2</span><span><b>谷町線で<wbr>東へ<wbr>4〜6駅</b><span class="t">野江内代・関目高殿・千林大宮(5.3〜6.1万)</span></span></li>
+          <li><span class="n">3</span><span><b>京阪の<wbr>各停駅</b><span class="t">野江・関目・森小路(5.3〜6.1万)</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>谷町線でも京阪でも、東へ行くほど安くて数字がよくなります!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>谷町線でも<wbr>京阪でも、<wbr>東へ<wbr>行く<wbr>ほど<wbr>安くて<wbr>数字が<wbr>よくなります!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
-        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <p class="fr-h">家賃の<wbr>上限で<wbr>選ぶ<wbr>(+5,000円まで)</p>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.0" aria-pressed="false">5.0万</button><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="false">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="true">6.0万</button><button type="button" class="fr-chip" data-dest="6.5" aria-pressed="false">6.5万</button><button type="button" class="fr-chip" data-dest="7.0" aria-pressed="false">7.0万</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th>天満橋へ</th></tr></thead>
           <tbody data-dest="5.0" hidden><tr><td class="nm"><b>1. 森小路</b></td><td class="y">5.3万<span class="up">+3千円</span></td><td class="to lg"><span>天満橋9分・京橋6分</span></td></tr><tr><td class="nm"><b>2. 千林大宮</b></td><td class="y">5.3万<span class="up">+3千円</span></td><td class="to lg"><span>天満橋12分・梅田14分</span></td></tr></tbody><tbody data-dest="5.5" hidden><tr><td class="nm"><b>1. 関目</b></td><td class="y">5.6万<span class="up">+1千円</span></td><td class="to lg"><span>天満橋7分・京橋4分</span></td></tr><tr><td class="nm"><b>2. 森小路</b></td><td class="y">5.3万</td><td class="to lg"><span>天満橋9分・京橋6分</span></td></tr><tr><td class="nm"><b>3. 関目高殿</b></td><td class="y">5.6万<span class="up">+1千円</span></td><td class="to lg"><span>天満橋10分・梅田12分・京橋5分</span></td></tr><tr><td class="nm"><b>4. 千林大宮</b></td><td class="y">5.3万</td><td class="to lg"><span>天満橋12分・梅田14分</span></td></tr></tbody><tbody data-dest="6.0"><tr class="own"><td class="nm"><b>1. 天満橋</b></td><td class="y">6.4万<span class="up">+4千円</span></td><td class="to lg"><span>天満橋の駅・梅田4分・京橋3分</span></td></tr><tr><td class="nm"><b>2. 京橋</b></td><td class="y">6.2万<span class="up">+2千円</span></td><td class="to lg"><span>天満橋3分・梅田7分・京橋の駅</span></td></tr><tr><td class="nm lg"><b>3. 谷町六丁目</b></td><td class="y">6.5万<span class="up">+5千円</span></td><td class="to lg"><span>天満橋3分・梅田7分</span></td></tr><tr><td class="nm"><b>4. 野江</b></td><td class="y">6.1万<span class="up">+1千円</span></td><td class="to lg"><span>天満橋5分・京橋2分</span></td></tr><tr><td class="nm"><b>5. 関目</b></td><td class="y">5.6万</td><td class="to lg"><span>天満橋7分・京橋4分</span></td></tr></tbody><tbody data-dest="6.5" hidden><tr class="own"><td class="nm"><b>1. 天満橋</b></td><td class="y">6.4万</td><td class="to lg"><span>天満橋の駅・梅田4分・京橋3分</span></td></tr><tr><td class="nm lg"><b>2. 谷町四丁目</b></td><td class="y">6.8万<span class="up">+3千円</span></td><td class="to lg"><span>天満橋1分・梅田5分</span></td></tr><tr><td class="nm"><b>3. 南森町</b></td><td class="y">6.6万<span class="up">+1千円</span></td><td class="to lg"><span>天満橋2分・梅田2分</span></td></tr><tr><td class="nm"><b>4. 京橋</b></td><td class="y">6.2万</td><td class="to lg"><span>天満橋3分・梅田7分・京橋の駅</span></td></tr><tr><td class="nm lg"><b>5. 谷町六丁目</b></td><td class="y">6.5万</td><td class="to lg"><span>天満橋3分・梅田7分</span></td></tr></tbody><tbody data-dest="7.0" hidden><tr class="own"><td class="nm"><b>1. 天満橋</b></td><td class="y">6.4万</td><td class="to lg"><span>天満橋の駅・梅田4分・京橋3分</span></td></tr><tr><td class="nm lg"><b>2. 谷町四丁目</b></td><td class="y">6.8万</td><td class="to lg"><span>天満橋1分・梅田5分</span></td></tr><tr><td class="nm"><b>3. 南森町</b></td><td class="y">6.6万</td><td class="to lg"><span>天満橋2分・梅田2分</span></td></tr><tr><td class="nm"><b>4. 京橋</b></td><td class="y">6.2万</td><td class="to lg"><span>天満橋3分・梅田7分・京橋の駅</span></td></tr><tr><td class="nm lg"><b>5. 谷町六丁目</b></td><td class="y">6.5万</td><td class="to lg"><span>天満橋3分・梅田7分</span></td></tr></tbody>
         </table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.0" hidden>住める駅は2駅です!</span><span data-dest="5.5" hidden>住める駅は4駅です!</span><span data-dest="6.0">住める駅は10駅。近い順に、まず5駅です!</span><span data-dest="6.5" hidden>住める駅は13駅。近い順に、まず5駅です!</span><span data-dest="7.0" hidden>住める駅は13駅。近い順に、まず5駅です!</span></p></div>
-        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.0" hidden>住める<wbr>駅は<wbr>2駅です!</span><span data-dest="5.5" hidden>住める<wbr>駅は<wbr>4駅です!</span><span data-dest="6.0">住める<wbr>駅は<wbr>10駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.5" hidden>住める<wbr>駅は<wbr>13駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="7.0" hidden>住める<wbr>駅は<wbr>13駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
-        <p class="fr-h">女性の一人暮らしと、天満橋の治安</p>
+        <p class="fr-h">女性の<wbr>一人暮らしと、<wbr>天満橋の<wbr>治安</p>
         <div class="fr-tiles n3">
           <div class="fr-tile"><span class="k">城東区</span><span class="v">4.4<small>件</small></span><span class="d">野江内代・関目高殿・野江・関目</span></div>
           <div class="fr-tile"><span class="k">旭区</span><span class="v">6.4<small>件</small></span><span class="d">千林大宮・森小路</span></div>
-          <div class="fr-tile"><span class="k">24区の平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
+          <div class="fr-tile"><span class="k">24区の<wbr>平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
         </div>
-        <p class="fr-foot">天満橋のある中央区は平均を超えるため、数字は少ない側の区だけ載せています</p>
-        <p class="fr-cap">街頭トラブル=府警2025年の6種を、人口1万人あたりに直した数</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>川沿いの遊歩道は、夜の帰り道にしないようにしましょう!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">天満橋の<wbr>ある<wbr>中央区は<wbr>平均を<wbr>超える<wbr>ため、<wbr>数字は<wbr>少ない<wbr>側の<wbr>区だけ載せています</p>
+        <p class="fr-cap">街頭トラブル=府警2025年の<wbr>6種を、<wbr>人口1万人あたりに<wbr>直した数</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>川沿いの<wbr>遊歩道は、<wbr>夜の<wbr>帰り道にしないようにしましょう!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>「京阪に乗るか」を先に決める</b><span class="t">乗る人は京阪の各停駅、乗らない人は谷町線で東へ</span></span></li>
-          <li><span class="n">2</span><span><b>6.4万円が手取りの3.5割を超えるなら、東へ</b><span class="t">6.4万円は、手取り18万円の線</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">平日と休日の顔を知る</span></span></li>
+          <li><span class="n">1</span><span><b>「京阪に<wbr>乗るか」を<wbr>先に<wbr>決める</b><span class="t">乗る<wbr>人は<wbr>京阪の<wbr>各停駅、<wbr>乗らない<wbr>人は<wbr>谷町線で<wbr>東へ</span></span></li>
+          <li><span class="n">2</span><span><b>6.4万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>東へ</b><span class="t">6.4万円は、<wbr>手取り18万円の線</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回</b><span class="t">平日と<wbr>休日の<wbr>顔を<wbr>知る</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>大川沿いで6.4万、東へ行けば5万円台と城東区・旭区!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>大川沿いで<wbr>6.4万、<wbr>東へ<wbr>行けば<wbr>5万円台と<wbr>城東区・旭区!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -435,11 +474,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -450,15 +489,15 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">天満橋は「起点」の駅。谷町線でも京阪でも、東へ行くほど安くて数字がよくなります!</p>
+      <p class="say">天満橋は<wbr>「起点」の駅。<wbr>谷町線でも<wbr>京阪でも、<wbr>東へ<wbr>行く<wbr>ほど<wbr>安くて<wbr>数字が<wbr>よくなります!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計(市区町村別)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">天満橋は「大川沿いで6.4万」。</span><span class="kp">数字で選ぶなら谷町線・京阪で東へ</span></h2>
+    <h2 id="shikumi"><span class="kp">天満橋は<wbr>「大川沿いで<wbr>6.4万」。</span><span class="kp">数字で<wbr>選ぶなら<wbr>谷町線・京阪で<wbr>東へ</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。大川沿いで6.4万、東へ行けば5万円台と城東区・旭区!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>大川沿いで<wbr>6.4万、<wbr>東へ<wbr>行けば<wbr>5万円台と<wbr>城東区・旭区!</p>
     </div>
     <div style="text-align:center"><svg viewBox="0 0 380 694" role="img" aria-label="天満橋と周辺駅の1K/1DK家賃相場の比較図。天満橋6.4万円、谷町線・京阪で東へ6.1・5.6・5.3万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>天満橋は大川沿いで6.4万。数字で選ぶなら谷町線・京阪で東へ</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と天満橋までの目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">天満橋</text><text x="18" y="75" font-size="9" fill="#7A6752">東梅田4分・淀屋橋2分</text><rect x="172" y="52" width="124" height="20" rx="7" fill="#D96820"/><text x="302" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">6.4万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">梅田(参考)</text><text x="18" y="117" font-size="9" fill="#7A6752">—</text><rect x="172" y="94" width="139" height="20" rx="7" fill="#E6D8C8"/><text x="317" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">谷町四丁目</text><text x="18" y="159" font-size="9" fill="#7A6752">天満橋1分</text><rect x="172" y="136" width="153" height="20" rx="7" fill="#F3D9BE"/><text x="331" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.8万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">南森町</text><text x="18" y="201" font-size="9" fill="#7A6752">天満橋2分</text><rect x="172" y="178" width="139" height="20" rx="7" fill="#F3D9BE"/><text x="317" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">谷町六丁目</text><text x="18" y="243" font-size="9" fill="#7A6752">天満橋3分</text><rect x="172" y="220" width="132" height="20" rx="7" fill="#F3D9BE"/><text x="310" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">6.5万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">京橋</text><text x="18" y="285" font-size="9" fill="#7A6752">京阪3分</text><rect x="172" y="262" width="110" height="20" rx="7" fill="#F3D9BE"/><text x="288" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">都島</text><text x="18" y="327" font-size="9" fill="#7A6752">谷町線7分</text><rect x="172" y="304" width="103" height="20" rx="7" fill="#F3D9BE"/><text x="281" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">6.1万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">野江内代(城東区)</text><text x="18" y="369" font-size="9" fill="#7A6752">谷町線8分</text><rect x="172" y="346" width="103" height="20" rx="7" fill="#F0C9A6"/><text x="281" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">6.1万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">野江(城東区)</text><text x="18" y="411" font-size="9" fill="#7A6752">京阪各停5分</text><rect x="172" y="388" width="103" height="20" rx="7" fill="#F0C9A6"/><text x="281" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">6.1万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">関目高殿(城東区)</text><text x="18" y="453" font-size="9" fill="#7A6752">谷町線10分</text><rect x="172" y="430" width="67" height="20" rx="7" fill="#F0C9A6"/><text x="245" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">5.6万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">関目(城東区)</text><text x="18" y="495" font-size="9" fill="#7A6752">京阪各停7分</text><rect x="172" y="472" width="67" height="20" rx="7" fill="#F0C9A6"/><text x="245" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">5.6万</text><text x="18" y="523" font-size="11.5" font-weight="normal" fill="#4A392C">千林大宮(旭区)</text><text x="18" y="537" font-size="9" fill="#7A6752">谷町線12分</text><rect x="172" y="514" width="45" height="20" rx="7" fill="#F0C9A6"/><text x="223" y="529" font-size="11.5" font-weight="bold" fill="#C9611A">5.3万</text><text x="18" y="565" font-size="11.5" font-weight="normal" fill="#4A392C">森小路(旭区)</text><text x="18" y="579" font-size="9" fill="#7A6752">京阪各停9分</text><rect x="172" y="556" width="45" height="20" rx="7" fill="#F0C9A6"/><text x="223" y="571" font-size="11.5" font-weight="bold" fill="#C9611A">5.3万</text><line x1="18" y1="598" x2="362" y2="598" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="622" font-size="11.5" font-weight="bold" fill="#4A392C">天満橋は「起点」。東へ行くほど安く、数字もよい</text><text x="18" y="640" font-size="10.5" fill="#4A392C">濃いめの色=城東区4.4・旭区6.4(少ない側)。京阪各停は谷町線の値で代表</text><text x="18" y="658" font-size="9.5" fill="#7A6752">分数は乗換なし・日中の目安。中央区・北区・都島区は採点対象外</text></svg></div>
     <p class="note">図: 天満橋とまわりの駅の1K/1DK相場(SUUMO沿線・2026年7月)。濃い色が天満橋。分数は天満橋まで乗換なしの目安。</p>
@@ -466,18 +505,18 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>天満橋の相場6.4万円は、谷町線で隣の南森町(6.6万)・谷町四丁目(6.8万)より安く、梅田(6.6万)より2,000円安い。<strong>東梅田4分・淀屋橋2分の駅で、大川と大阪城が歩ける</strong>ことを考えると、場所の割に上がっていない側です。理由は、駅のまわりがオフィスと官公庁で、住宅地としての顔が薄いこと。住む人が少ない駅は、相場が静かです。</p>
     <p>中央区は採点しませんが、天満橋からは<strong>谷町線と京阪が、どちらも東の「少ない側」へ伸びています</strong>。谷町線で東へ<strong>野江内代6.1万(8分)・関目高殿5.6万(10分)=城東区4.4件(大阪市2位)、千林大宮5.3万(12分)=旭区6.4件(8位)</strong>。京阪の各停で<strong>野江・関目(城東区)・森小路(旭区)</strong>も、天満橋まで5〜10分。京橋・なんばまで10分の記事(No.009)で書いた「京阪の各停ゾーン」が、そのまま天満橋の住める駅です。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>天満橋</th><th>梅田</th><th>京橋</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>天満橋</strong></td><td style="font-size:.85em">谷町線・京阪本線</td><td><strong>6.4万</strong></td><td>—</td><td>4分</td><td>3分</td><td style="font-size:.85em">中央区 平均超(対象外)</td></tr>
-      <tr><td><strong>南森町</strong></td><td style="font-size:.85em">谷町線・堺筋線・JR東西線</td><td><strong>6.6万</strong></td><td>2分</td><td>2分</td><td>乗換</td><td style="font-size:.85em">北区 平均超(対象外)</td></tr>
-      <tr><td><strong>谷町四丁目</strong></td><td style="font-size:.85em">谷町線・中央線</td><td><strong>6.8万</strong></td><td>1分</td><td>5分</td><td>乗換</td><td style="font-size:.85em">中央区 平均超(対象外)</td></tr>
-      <tr><td><strong>谷町六丁目</strong></td><td style="font-size:.85em">谷町線・長堀鶴見緑地線</td><td><strong>6.5万</strong></td><td>3分</td><td>7分</td><td>乗換</td><td style="font-size:.85em">中央区 平均超(対象外)</td></tr>
-      <tr><td><strong>都島</strong></td><td style="font-size:.85em">谷町線</td><td><strong>6.1万</strong></td><td>7分</td><td>9分</td><td>乗換</td><td style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
-      <tr><td><strong>野江内代</strong></td><td style="font-size:.85em">谷町線</td><td><strong>6.1万</strong></td><td>8分</td><td>10分</td><td>3分</td><td style="font-size:.85em">城東区 4.4</td></tr>
-      <tr><td><strong>関目高殿</strong></td><td style="font-size:.85em">谷町線</td><td><strong>5.6万</strong></td><td>10分</td><td>12分</td><td>5分</td><td style="font-size:.85em">城東区 4.4</td></tr>
-      <tr><td><strong>千林大宮</strong></td><td style="font-size:.85em">谷町線</td><td><strong>5.3万</strong></td><td>12分</td><td>14分</td><td>乗換</td><td style="font-size:.85em">旭区 6.4</td></tr>
-      <tr><td><strong>京橋</strong></td><td style="font-size:.85em">京阪・JR環状線ほか</td><td><strong>6.2万</strong></td><td>3分</td><td>7分</td><td>—</td><td style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
-      <tr><td><strong>野江</strong></td><td style="font-size:.85em">京阪本線(各停)</td><td><strong>6.1万</strong></td><td>5分</td><td>乗換</td><td>2分</td><td style="font-size:.85em">城東区 4.4</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>天満橋</th><th>梅田</th><th>京橋</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>天満橋</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・京阪本線</td><td data-th="1K/1DK"><strong>6.4万</strong></td><td data-th="天満橋">—</td><td data-th="梅田">4分</td><td data-th="京橋">3分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">中央区 平均超(対象外)</td></tr>
+      <tr><td class="ttl"><strong>南森町</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・堺筋線・JR東西線</td><td data-th="1K/1DK"><strong>6.6万</strong></td><td data-th="天満橋">2分</td><td data-th="梅田">2分</td><td data-th="京橋">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">北区 平均超(対象外)</td></tr>
+      <tr><td class="ttl"><strong>谷町四丁目</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・中央線</td><td data-th="1K/1DK"><strong>6.8万</strong></td><td data-th="天満橋">1分</td><td data-th="梅田">5分</td><td data-th="京橋">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">中央区 平均超(対象外)</td></tr>
+      <tr><td class="ttl"><strong>谷町六丁目</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・長堀鶴見緑地線</td><td data-th="1K/1DK"><strong>6.5万</strong></td><td data-th="天満橋">3分</td><td data-th="梅田">7分</td><td data-th="京橋">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">中央区 平均超(対象外)</td></tr>
+      <tr><td class="ttl"><strong>都島</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK"><strong>6.1万</strong></td><td data-th="天満橋">7分</td><td data-th="梅田">9分</td><td data-th="京橋">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
+      <tr><td class="ttl"><strong>野江内代</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK"><strong>6.1万</strong></td><td data-th="天満橋">8分</td><td data-th="梅田">10分</td><td data-th="京橋">3分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">城東区 4.4</td></tr>
+      <tr><td class="ttl"><strong>関目高殿</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK"><strong>5.6万</strong></td><td data-th="天満橋">10分</td><td data-th="梅田">12分</td><td data-th="京橋">5分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">城東区 4.4</td></tr>
+      <tr><td class="ttl"><strong>千林大宮</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK"><strong>5.3万</strong></td><td data-th="天満橋">12分</td><td data-th="梅田">14分</td><td data-th="京橋">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">旭区 6.4</td></tr>
+      <tr><td class="ttl"><strong>京橋</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪・JR環状線ほか</td><td data-th="1K/1DK"><strong>6.2万</strong></td><td data-th="天満橋">3分</td><td data-th="梅田">7分</td><td data-th="京橋">—</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
+      <tr><td class="ttl"><strong>野江</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(各停)</td><td data-th="1K/1DK"><strong>6.1万</strong></td><td data-th="天満橋">5分</td><td data-th="梅田">乗換</td><td data-th="京橋">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">城東区 4.4</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年7月10日更新)。分数は乗換なし・日中の目安(谷町線、京阪は普通/準急)。街頭トラブルは大阪府警2025年統計の路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入を人口1万人あたりに換算(大阪市24区の平均11.6)。中央区・北区は平均超、都島区は平均並みのため対象外。</p>
@@ -485,14 +524,14 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">「京阪に乗りますか?」——店頭で最初に聞く一言です。乗るなら各停駅へ!</p>
+      <p class="say">「京阪に<wbr>乗りますか?」<wbr>——店頭で<wbr>最初に<wbr>聞く<wbr>一言です。<wbr>乗るなら<wbr>各停駅へ!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="kyobashi-namba-eki.html">京橋・なんばまで10分で家賃が安い駅9選</a><span>野江・関目・森小路。京阪の各停ゾーンの全体像はこちら</span></div>
 
-    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の上限で駅を選ぶ)</span></h2>
+    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の<wbr>上限で<wbr>駅を<wbr>選ぶ)</span></h2>
     <p>家賃の上限を押すと、その予算で住める天満橋まわりの駅(谷町線・京阪・JR環状線・JR東西線)が、天満橋に近い順で出ます。</p>
-    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の上限が、</span><span class="ph">まだ分からない人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
+    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の<wbr>上限が、</span><span class="ph">まだ<wbr>分からない<wbr>人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で<wbr>出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
     <div class="checker">
       <div class="chips" id="chips"></div>
       <div class="count" id="cnt"></div>
@@ -501,16 +540,16 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 天満橋か、谷町線・京阪で東へか。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。城東区・旭区が候補に出たら、この記事の予算チェッカーで駅を。</p>
+      <p class="t">🔎 天満橋か、<wbr>谷町線・京阪で<wbr>東へか。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>城東区・旭区が<wbr>候補に<wbr>出たら、<wbr>この<wbr>記事の<wbr>予算チェッカーで<wbr>駅を。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="eki"><span class="kp">天満橋のどこに住む?</span><span class="kp">3つの選び方</span></h2>
-    <h3>① 大川沿い・大阪城側(中央区):眺めと公園を取る</h3>
+    <h2 id="eki"><span class="kp">天満橋の<wbr>どこに<wbr>住む?</span><span class="kp">3つの<wbr>選び方</span></h2>
+    <h3>① 大川沿い・大阪城側(中央区):眺めと<wbr>公園を<wbr>取る</h3>
     <p class="pt">相場6.4万。八軒家浜と桜之宮公園の対岸。大阪城公園が庭。</p>
     <ul class="st-list">
       <li><b>八軒家浜・大川沿い</b><span class="m">水上バス乗り場と遊歩道。対岸は桜之宮公園の桜並木</span></li>
@@ -519,7 +558,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <li><b>向く人</b><span class="m">淀屋橋・北浜・天満橋勤務で歩いて通いたい人。川と城の景色を毎日見たい人</span></li>
     </ul>
     <p>「川と城が見える一人暮らし」の値段が6.4万円。数字では採点しないので、最後は夕方に歩いて判断を。</p>
-    <h3>② 谷町線で東へ4〜6駅:野江内代・関目高殿・千林大宮(5.3〜6.1万)</h3>
+    <h3>② 谷町線で<wbr>東へ<wbr>4〜6駅:野江内代・関目高殿・千林大宮(5.3〜6.1万)</h3>
     <p class="pt">天満橋まで8〜12分。城東区・旭区の少ない側で、最大1.1万円下がる。</p>
     <ul class="st-list">
       <li><b>野江内代 6.1万(8分)</b><span class="m">静かな住宅地。JR野江で新大阪へ直通。城東区(4.4件・大阪市2位)</span></li>
@@ -528,7 +567,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <li><b>向く人</b><span class="m">天満橋・東梅田・天王寺に谷町線で通う人。商店街派</span></li>
     </ul>
     <p>谷町線1本で天満橋にも東梅田にも。「天満橋の便利さを、数字つきで安く」の答えです。</p>
-    <h3>③ 京阪の各停駅:野江・関目・森小路(5.3〜6.1万)</h3>
+    <h3>③ 京阪の<wbr>各停駅:野江・関目・森小路(5.3〜6.1万)</h3>
     <p class="pt">天満橋まで5〜10分、京都にも直通。城東区・旭区。</p>
     <ul class="st-list">
       <li><b>野江 6.1万(各停5分)</b><span class="m">京阪の各停駅。城東区。谷町線の野江内代と徒歩圏</span></li>
@@ -538,7 +577,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </ul>
     <p>京阪で通う人はこちら。各停しか止まらないぶん相場が静かで、天満橋・淀屋橋・京都へ1本です。</p>
 
-    <h2 id="josei"><span class="kp">女性の一人暮らしと、</span><span class="kp">天満橋の治安</span></h2>
+    <h2 id="josei"><span class="kp">女性の<wbr>一人暮らしと、</span><span class="kp">天満橋の<wbr>治安</span></h2>
     <p class="pt">中央区は数字で採点しない。谷町線・京阪で東へ行くと、城東区4.4・旭区6.4。</p>
     <p>大阪府警2025年の統計から、一人暮らしに関わる街頭・住居の6種を人口1万人あたりに直すと、天満橋のある<strong>中央区は大阪市24区の平均(11.6)を超える</strong>ため、このレポートでは「少ない側だけ載せる」方針により採点していません。隣の北区(南森町・天六)も平均超、都島区(都島・京橋)は平均並み。<strong>天満橋から数字で選べる方向は、東</strong>です。城東区(野江内代・関目高殿・野江・関目)4.4件は大阪市2位、旭区(千林大宮・森小路)6.4件は8位。</p>
     <p>天満橋の駅前はオフィスと商業施設で、平日の夜は人通りがあり、休日は静か。大川沿いの遊歩道は街灯が整っていますが、夜は人が少ない。女性の一人暮らしなら、駅から部屋までが大通り(谷町筋・土佐堀通)沿いで完結する部屋を選び、川沿いの遊歩道を夜の帰り道にはしないのが店頭の分け方です。</p>
@@ -557,17 +596,17 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>京阪は、天満橋から東へ行くほど各停駅が増えて、家賃が下がり、区の数字がよくなる。京都に通う人は、天満橋に住むより、京阪の各停駅に住んで天満橋を通り過ぎるほうが、たいてい得です。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 「京阪に乗るか」を先に決める</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 「京阪に<wbr>乗るか」を<wbr>先に<wbr>決める</h3>
     <p>乗る人は京阪の各停駅(野江・関目・森小路)、乗らない人は谷町線で東へ(野江内代・関目高殿・千林大宮)。大川沿いに住みたい人だけ、天満橋の駅前で。</p>
-    <h3>② 6.4万円が手取りの3.5割を超えるなら、東へ</h3>
+    <h3>② 6.4万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>東へ</h3>
     <p>6.4万円は手取り18万円(月給22〜23万円)の線。それを超えるなら、関目高殿(5.6万)・千林大宮(5.3万)。天満橋まで10〜12分、東梅田へも乗換なしのままで、城東区・旭区の数字がつきます。</p>
-    <h3>③ 内見は夕方1回。平日と休日の顔を知る</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>平日と<wbr>休日の<wbr>顔を<wbr>知る</h3>
     <p>天満橋まわりは平日と休日で人の量が変わります。候補が2〜3駅に絞れたら、内見は夕方に1回、駅から部屋まで実際に歩いて。大通りを離れた先の道の明るさを見てください。夜の雰囲気はご自身で一度歩いて確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="miyakojima-hitorigurashi.html">都島で一人暮らし</a><span>同じ大川沿い・谷町線で3駅。生活インフラを取るなら都島</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>天満橋は一人暮らしに向いていますか?</summary>
@@ -585,11 +624,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">通勤先(京阪か谷町線か)と手取りを送ってくれたら、天満橋か東の駅か、一緒に決めます!</p>
+      <p class="say">通勤先(京阪か<wbr>谷町線か)と<wbr>手取りを<wbr>送ってくれたら、<wbr>天満橋か<wbr>東の<wbr>駅か、<wbr>一緒に<wbr>決めます!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 天満橋とその東の空室、LINEで探します</p>
+      <p class="t">💬 天満橋と<wbr>その<wbr>東の<wbr>空室、<wbr>LINEで<wbr>探します</p>
       <p class="s">通勤先・入居日・手取り(または月給)の3つを送ってもらえれば、天満橋・野江内代・関目高殿・千林大宮・京橋から無理のない家賃の候補と、初期費用の総額をお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

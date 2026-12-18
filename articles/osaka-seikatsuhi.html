@@ -380,6 +380,19 @@ table.t-fit.nw1 td:nth-child(1),table.t-fit.nw2 td:nth-child(2),table.t-fit.nw3 
 table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」の所でだけ折り返す(水道・/光熱費) */
 }
 </style>
+<style>
+/* 見出しを、言葉のまとまりで折る(ほかの記事と同じ決まり。この記事には無かった。2026-12-18 表示チェック) */
+h1,h2,h3{word-break:auto-phrase}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tdoor,.fr-p,h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -398,7 +411,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 大阪の一人暮らし・生活費</p>
 
   <div class="article-head fr-head">
-    <h1>大阪の一人暮らし、生活費は月いくら?<span class="fr-sub">家賃込みのリアル家計簿</span></h1>
+    <h1>大阪の<wbr>一人暮らし、<wbr>生活費は<wbr>月いくら?<span class="fr-sub">家賃込みの<wbr>リアル家計簿</span></h1>
   </div>
 
   <div class="article-body">
@@ -406,20 +419,20 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">内訳</a><a class="fr-tab" href="#fr-3">下げ方</a><a class="fr-tab" href="#fr-4">注意点</a><a class="fr-tab" href="#fr-5">よくある質問</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <div class="fr-tiles g2">
           <div class="fr-tile"><span class="k">生活費(家賃込み)</span><span class="v">月16<small>万円前後〜</small></span><span class="d"><span>手取り約16万円の例</span></span></div>
-          <div class="fr-tile"><span class="k">そのうち家賃</span><span class="v">5.0<small>万円</small></span><span class="d"><span>目安は手取りの3割まで</span></span></div>
+          <div class="fr-tile"><span class="k">そのうち家賃</span><span class="v">5.0<small>万円</small></span><span class="d"><span>目安は<wbr>手取りの<wbr>3割まで</span></span></div>
         </div>
-        <div class="fr-sum"><span class="k">このうち貯金・予備</span><span class="v">2.0<small>万円</small></span><span class="d">まずは月1〜2万円から</span></div>
-        <p class="fr-ft">国のデータでは、34歳以下の一人暮らしの支出は<span class="ib">平均約18万円(総務省「家計調査」2025年)</span></p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>残ったお金が、あなたの「楽しみ予算」です!</p></div>
+        <div class="fr-sum"><span class="k">このうち貯金・予備</span><span class="v">2.0<small>万円</small></span><span class="d">まずは<wbr>月1〜2万円から</span></div>
+        <p class="fr-ft">国の<wbr>データでは、<wbr>34歳以下の<wbr>一人暮らしの<wbr>支出は<span class="ib">平均約18万円(総務省<wbr>「家計調査」<wbr>2025年)</span></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>残った<wbr>お金が、<wbr>あなたの<wbr>「楽しみ予算」です!</p></div>
         <p class="fr-more"><a href="#kakeibo">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="内訳(2枚目/5枚)">
-        <p class="fr-h">月給20万円(手取り約16万円)の家計簿</p>
+        <p class="fr-h">月給20万円(手取り約16万円)の<wbr>家計簿</p>
         <table class="fr-t kv tt"><colgroup><col style="width:37%"><col style="width:22%"><col style="width:41%"></colgroup>
-          <thead><tr><th class="l">費目</th><th>月額の目安</th><th class="l">ひとこと</th></tr></thead>
+          <thead><tr><th class="l">費目</th><th>月額の<wbr>目安</th><th class="l">ひとこと</th></tr></thead>
           <tbody>
           <tr><td class="k">家賃</td><td class="v">5.0万円</td><td class="s">手取りの3割まで</td></tr>
           <tr><td class="k">食費</td><td class="v">4.0万円</td><td class="s">自炊まぜ</td></tr>
@@ -433,31 +446,31 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
         <p class="fr-more"><a href="#kakeibo">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="下げ方(3枚目/5枚)">
-        <p class="fr-h">費目ごとの下げ方</p>
+        <p class="fr-h">費目ごとの<wbr>下げ方</p>
         <ol class="fr-ol s4">
-          <li><span class="n">1</span><span><b>家賃:いちばん工夫できる</b><span class="t">目安は手取りの3割まで<span class="ib">(手取り16万円なら5万円前後)</span></span></span></li>
-          <li><span class="n">2</span><span><b>スマホ・ネット:簡単に下げられる</b><span class="t">格安プランに変えるだけで、月数千円下がります</span></span></li>
-          <li><span class="n">3</span><span><b>食費:自炊「まぜ」でちょうどいい</b><span class="t">週の半分くらいの自炊で、月4万円が現実的</span></span></li>
-          <li><span class="n">4</span><span><b>会社に家賃補助(住宅手当)があるか確認</b><span class="t">あるかないかで、選べる家賃がワンランク変わります</span></span></li>
+          <li><span class="n">1</span><span><b>家賃:いちばん工夫できる</b><span class="t">目安は<wbr>手取りの<wbr>3割まで<span class="ib">(手取り16万円なら<wbr>5万円前後)</span></span></span></li>
+          <li><span class="n">2</span><span><b>スマホ・ネット:簡単に<wbr>下げられる</b><span class="t">格安プランに<wbr>変えるだけで、<wbr>月数千円下がります</span></span></li>
+          <li><span class="n">3</span><span><b>食費:自炊<wbr>「まぜ」で<wbr>ちょうど<wbr>いい</b><span class="t">週の<wbr>半分くらいの<wbr>自炊で、<wbr>月4万円が<wbr>現実的</span></span></li>
+          <li><span class="n">4</span><span><b>会社に<wbr>家賃補助(住宅手当)が<wbr>あるか<wbr>確認</b><span class="t">あるかないかで、<wbr>選べる<wbr>家賃が<wbr>ワンランク変わります</span></span></li>
         </ol>
         <p class="fr-more"><a href="#himoku">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="注意点(4枚目/5枚)">
-        <p class="fr-h">先に知っておきたい注意点</p>
+        <p class="fr-h">先に<wbr>知って<wbr>おきたい<wbr>注意点</p>
         <ol class="fr-ol s4">
-          <li><span class="n">1</span><span><b>生活費は「部屋を決めた日」に決まる</b><span class="t">家賃と、部屋に紐づく条件は、引っ越さない限り変えられません</span></span></li>
-          <li><span class="n">2</span><span><b>入居前に、ガスの種類と料金を確認する</b><span class="t">都市ガスかプロパンガスかは、物件ごとに決まっています</span></span></li>
-          <li><span class="n">3</span><span><b>ネット無料の物件かどうかも見る</b><span class="t">ネット無料なら、通信費がほぼゼロになります</span></span></li>
-          <li><span class="n">4</span><span><b>引っ越し直後は、出費がふくらみがち</b><span class="t">最初の1〜2ヶ月は、日用品の買いそろえなど。予備費を厚めに</span></span></li>
+          <li><span class="n">1</span><span><b>生活費は<wbr>「部屋を<wbr>決めた<wbr>日」に<wbr>決まる</b><span class="t">家賃と、<wbr>部屋に<wbr>紐づく<wbr>条件は、<wbr>引っ越さない<wbr>限り<wbr>変えられません</span></span></li>
+          <li><span class="n">2</span><span><b>入居前に、<wbr>ガスの<wbr>種類と<wbr>料金を<wbr>確認する</b><span class="t">都市ガスか<wbr>プロパンガスかは、<wbr>物件ごとに<wbr>決まっています</span></span></li>
+          <li><span class="n">3</span><span><b>ネット無料の<wbr>物件か<wbr>どうかも<wbr>見る</b><span class="t">ネット無料なら、<wbr>通信費が<wbr>ほぼゼロに<wbr>なります</span></span></li>
+          <li><span class="n">4</span><span><b>引っ越し直後は、<wbr>出費が<wbr>ふくらみがち</b><span class="t">最初の<wbr>1〜2ヶ月は、<wbr>日用品の<wbr>買いそろえなど。<wbr>予備費を<wbr>厚めに</span></span></li>
         </ol>
         <p class="fr-more"><a href="#kizuki">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="よくある質問(5枚目/5枚)">
-        <p class="fr-h">よくある質問</p>
+        <p class="fr-h">よく<wbr>ある<wbr>質問</p>
         <dl class="fr-qa">
-          <div><dt>月16万円の手取りで、貯金はできますか?</dt><dd>できます。家賃を5万円前後に抑えられれば、月1〜2万円の貯金枠を作れます</dd></div>
-          <div><dt>入社までに、いくら用意しておけばいいですか?</dt><dd>初期費用(敷金・礼金ゼロの物件なら家賃の<span class="nw">約4ヶ月分</span>)に、引っ越し代と家具・家電代を足した金額が目安です</dd></div>
-          <div><dt>実家から通うか、<span class="ib">一人暮らしするか迷っています</span></dt><dd>まず家計簿で「一人暮らしした場合の月の金額」をイメージ。通勤時間・自由な時間・お金の3つを並べて比べましょう</dd></div>
+          <div><dt>月16万円の<wbr>手取りで、<wbr>貯金は<wbr>できますか?</dt><dd>できます。<wbr>家賃を<wbr>5万円前後に<wbr>抑えられれば、<wbr>月1〜2万円の<wbr>貯金枠を<wbr>作れます</dd></div>
+          <div><dt>入社までに、<wbr>いくら用意しておけばいいですか?</dt><dd>初期費用(敷金・礼金ゼロの<wbr>物件なら<wbr>家賃の<span class="nw">約4ヶ月分</span>)に、引っ越し代と<wbr>家具・家電代を<wbr>足した<wbr>金額が<wbr>目安です</dd></div>
+          <div><dt>実家から<wbr>通うか、<span class="ib">一人暮らしするか<wbr>迷っています</span></dt><dd>まず<wbr>家計簿で<wbr>「一人暮らしした<wbr>場合の<wbr>月の<wbr>金額」を<wbr>イメージ。<wbr>通勤時間・<wbr>自由な<wbr>時間・<wbr>お金の<wbr>3つを<wbr>並べて<wbr>比べましょう</dd></div>
         </dl>
         <p class="fr-more"><a href="#faq">よくある質問を読む ↓</a></p>
       </div>
@@ -471,11 +484,11 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分の数字で確かめる</p>
-      <p class="s">手取りを入れると、家賃の上限・月の内訳・住める駅が出ます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分の<wbr>数字で<wbr>確かめる</p>
+      <p class="s">手取りを<wbr>入れると、<wbr>家賃の<wbr>上限・月の<wbr>内訳・<wbr>住める<wbr>駅が<wbr>出ます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
       </div>
     </div>
 
@@ -490,7 +503,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     <p>この記事では、<strong>月給20万円(手取り約16万円)のリアルな家計簿</strong>を1円単位ではなく「ざっくり月いくら」で見せて、費目ごとのやさしい解説、内定から春までの準備スケジュールまで、大阪の賃貸のプロ(宅建業者)が順番に案内します。</p>
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者・AS-PARTNERS株式会社)。金額はおおよその目安で、暮らし方により変わります。</p>
 
-    <h2 id="kakeibo">月給20万円のリアル家計簿|手取り約16万円の内訳</h2>
+    <h2 id="kakeibo">月給20万円の<wbr>リアル家計簿|手取り約16万円の<wbr>内訳</h2>
     <p>求人票の月給20万円なら、手取りはざっくり<strong>約16万円</strong>(月給×0.8)。それをこう配分すると、無理なく暮らせます。</p>
     <div class="table-scroll">
     <table class="t-fit nw2 ka1">
@@ -512,7 +525,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     <p class="note">※国のデータでも、34歳以下の一人暮らし(勤労者)の1ヶ月の支出は平均約18万円(<a href="https://www.stat.go.jp/data/kakei/" style="color:var(--orange)" rel="noopener">総務省「家計調査」</a>2025年)。平均の「住居費」は持ち家の人も含むため安く見えますが、家賃を大阪の実勢に置き換えると、上の表くらいが現実的なラインです。</p>
     <a class="tdoor" href="../seikatsuhi.html">
       <span class="tdoor-head"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="r"><span class="q">いくらかかる?</span><span class="tm">1分・無料</span></span><b>生活費シミュレーション</b></span></span>
-      <span class="tdoor-body"><span class="t"><span class="ph">あなたの手取りだと、</span><span class="ph">いくら?</span></span><span class="s"><span class="ph">上の表は「手取り16万円」の例です。</span><span class="ph">あなたの手取りをえらぶと、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">その家賃で住める駅まで</span><span class="ph">出ます。</span></span><span class="tdoor-go">あなたの手取りで計算する →</span></span>
+      <span class="tdoor-body"><span class="t"><span class="ph">あなたの<wbr>手取りだと、</span><span class="ph">いくら?</span></span><span class="s"><span class="ph">上の<wbr>表は<wbr>「手取り16万円」の<wbr>例です。</span><span class="ph">あなたの<wbr>手取りを<wbr>えらぶと、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">その<wbr>家賃で<wbr>住める<wbr>駅まで</span><span class="ph">出ます。</span></span><span class="tdoor-go">あなたの手取りで計算する →</span></span>
     </a>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
@@ -520,17 +533,17 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="osaka-hitorigurashi-hiyou.html">大阪で一人暮らし、費用は全部でいくら?</a><span>この家計簿で1年暮らすと総額いくら?初期費用も足した数字</span></div>
-    <h2 id="himoku">費目のやさしい解説</h2>
-    <h3>家賃|いちばん大きく、いちばん工夫できる</h3>
+    <h2 id="himoku">費目の<wbr>やさしい<wbr>解説</h2>
+    <h3>家賃|いちばん<wbr>大きく、<wbr>いちばん工夫できる</h3>
     <p>生活費の主役です。目安は手取りの3割まで(手取り16万円なら5万円前後)。大阪は敷金・礼金ゼロで家賃控えめな駅が多いので、選び方しだいで無理なく収まります。月給別の詳しい目安は<a href="osaka-yachin-souba.html" style="color:var(--orange);font-weight:700">レポートNo.004「家賃相場はどれくらい?」</a>へ。</p>
-    <h3>食費|自炊「まぜ」でちょうどいい</h3>
+    <h3>食費|自炊<wbr>「まぜ」で<wbr>ちょうど<wbr>いい</h3>
     <p>毎日自炊はハードルが高いので、「自炊まぜ(週の半分くらい)」で月4万円が現実的。大阪は安くておいしい店も商店街も多いので、外食を楽しみつつ調整できます。</p>
-    <h3>水道・光熱費|季節で波がある</h3>
+    <h3>水道・光熱費|季節で<wbr>波が<wbr>ある</h3>
     <p>ふだんは月1万円弱、エアコンを使う夏と冬は数千円上がります。「夏冬は上がるもの」と知っておくだけで慌てません。</p>
-    <h3>スマホ・ネット|いちばん簡単に下げられる</h3>
+    <h3>スマホ・ネット|いちばん簡単に<wbr>下げられる</h3>
     <p>格安プランに変えるだけで月数千円下がる、コスパ最強の見直しポイント。新生活のタイミングはプラン変更のチャンスです。</p>
 
-    <h2 id="kizuki">プロの気づき|生活費の勝負は「部屋を決めた日」についている</h2>
+    <h2 id="kizuki">プロの<wbr>気づき|生活費の<wbr>勝負は<wbr>「部屋を<wbr>決めた<wbr>日」に<wbr>ついている</h2>
     <p>ここで、店頭でお伝えしている一番大事な気づきをひとつ。生活費には<strong>「あとから変えられる費目」と「変えられない費目」</strong>があります。食費・交際費・スマホ代は、暮らしながらいくらでも調整できます。でも<strong>家賃と、部屋に紐づく条件は、引っ越さない限り変えられません</strong>。</p>
     <p>たとえばガス。都市ガスかプロパンガス(LPガス)かは、物件ごとに決まっています。以前は「プロパンは月数千円高い」が定説でしたが、<strong>2024〜2025年の法改正で、ガスと関係ない設備費を料金に上乗せする慣行が禁止され、差が小さい物件も増えてきました</strong>。とはいえ料金は物件・契約ごとにまだ幅があるのが実情。だから正解は「プロパンだから避ける」ではなく、<strong>入居前にガスの種類と料金を確認すること</strong>です——この確認も、法改正で入居前にしやすくなりました。ほかにも、ネット無料の物件なら通信費がほぼゼロになり、エアコンが新しければ電気代も変わる。つまり——<strong>毎月の生活費の大枠は、部屋を決めた日にほぼ決まる</strong>のです。</p>
     <p class="note">※LPガスの新ルール(設備費用の上乗せ禁止など)は、<a href="https://www.meti.go.jp/press/2025/04/20250402001/20250402001-1.pdf" style="color:var(--orange)" rel="noopener">経済産業省の省令改正(2025年4月施行)</a>によるものです。</p>
@@ -540,7 +553,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
       <p class="say">変えられないもの(家賃・ガス)は部屋選びでしっかり。変えられるもの(食費・スマホ)は、暮らしながら気楽に。この順番さえ知っていれば大丈夫!</p>
     </div>
 
-    <h2 id="schedule">内定者はいつから動く?|春までのスケジュール</h2>
+    <h2 id="schedule">内定者は<wbr>いつから<wbr>動く?<wbr>|春までの<wbr>スケジュール</h2>
     <p><strong>秋〜冬(いま)</strong>は、情報収集と貯金スタートの季節。この記事のような相場感を知って、初期費用の準備額(<a href="osaka-shokihiyou.html" style="color:var(--orange);font-weight:700">レポートNo.002「初期費用はいくら?」</a>)をイメージしておくと、あとがラクです。あわせて、<strong>会社に家賃補助(住宅手当)があるかも入社前に確認</strong>を。あるかないかで、選べる家賃がワンランク変わります。</p>
     <p><strong>1〜3月</strong>が部屋探しの本番。ただしこの時期は大阪中の新生活組が動くので、いい部屋の争奪戦になります。<strong>早めにLINEで条件を相談しておくと、解禁と同時に動けて有利</strong>です。</p>
     <p class="note">※引っ越し直後の1〜2ヶ月は、日用品の買いそろえなどで出費がふくらみがち。最初だけ予備費を厚めに見ておくと安心です。3ヶ月目からは、この記事の家計簿のペースに落ち着いてきます。</p>
@@ -550,17 +563,17 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     </div>
 
     <div class="cta-band tools2">
-      <p class="t"><span class="ph">🏠 新生活、</span><span class="ph">いまから一緒に</span><span class="ph">設計しませんか?</span></p>
-      <p class="s"><span class="ph">部屋さがしの前に、</span><span class="ph">「街」と「お金」を。</span><br><span class="ph">研究所の</span><span class="ph">2つの無料ツールで</span><span class="ph">わかります。</span></p>
+      <p class="t"><span class="ph">🏠 新生活、</span><span class="ph">いまから<wbr>一緒に</span><span class="ph">設計しませんか?</span></p>
+      <p class="s"><span class="ph">部屋さが<wbr>しの<wbr>前に、</span><span class="ph">「街」と<wbr>「お金」を。</span><br><span class="ph">研究所の</span><span class="ph">2つの<wbr>無料ツールで</span><span class="ph">わかります。</span></p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談する</a></div>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-tedori-nanwari.html">家賃は手取りの何割が目安?</a><span>生活費9万円を引いて貯金が残る家賃は?手取り別の上限</span></div>
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <details>
       <summary>月16万円の手取りで、貯金はできますか?</summary>
       <div class="a">できます。ポイントは家賃です。家賃を5万円前後に抑えられれば、月1〜2万円の貯金枠を作れます。ボーナスがある会社なら、月々は無理せずボーナスで貯める作戦も現実的です。</div>

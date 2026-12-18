@@ -262,6 +262,45 @@ details.col[open] summary{margin-bottom:6px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "一人暮らしの生活費シミュレーション【大阪版】", "url": "https://sumalabo-mbti-lp.vercel.app/seikatsuhi.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "author": {"@type": "Organization", "name": "住まらぼ 大阪福島店"}, "description": "一人暮らしの生活費を1分でシミュレーション。手取り(または額面)・自炊か外食か・奨学金などの固定費を選ぶだけで、家賃の上限(手取りの3.5割)・食費/光熱費/通信費/交際費/貯金の内訳・初期費用の目安を計算。大阪版だけの機能として、その家賃で住める駅を相場(SUUMO 2026年10月)・梅田までの分数・区の街頭トラブル件数つきで一覧にし、各駅のレポートへつなげます。数字は大阪の賃貸のプロ(宅建業者)の家計簿モデル。(生活費シュミレーションと検索された方もこちら)"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "一人暮らしの生活費は、月いくらが平均ですか?", "acceptedAnswer": {"@type": "Answer", "text": "総務省の家計調査では家賃を除く単身世帯の支出が月13〜14万円前後ですが、全年齢・持ち家を含む平均です。このサイトでは大阪の賃貸店の家計簿モデルとして、家賃を除く生活費を月9万円(食費4.0・水道光熱1.0・通信0.8・日用品0.5・交際2.7)と置き、自炊派8万円・外食派10.5万円に調整しています。"}}, {"@type": "Question", "name": "家賃は手取りの何割にすればいいですか?", "acceptedAnswer": {"@type": "Answer", "text": "店頭で見ている現実的な線は3〜3.5割、背伸びは5,000円まで。判定は「手取り − 家賃 − 生活費9万 − 固定費 = 貯金の余力」で、2万円以上残れば◎。手取り18万円なら家賃6.3万円で貯金2.7万円です。"}}, {"@type": "Question", "name": "大阪で生活費を抑えるなら、何から見直すべきですか?", "acceptedAnswer": {"@type": "Answer", "text": "家賃です。駅を1〜2駅ずらすだけで月1万円変わり、大阪は梅田から10〜15分の圏に5万円台、北摂・東大阪・京阪沿線に4万円台の駅があります。引っ越し後はネット無料物件と都市ガスの物件が効きます。"}}]}</script>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+h1,h2,h3,.cat-note .say,.cta-band .t,.series,.xdoor,.carry{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards td.ttl{width:auto}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 
@@ -282,7 +321,7 @@ details.col[open] summary{margin-bottom:6px}
 
   <div class="article-head" style="text-align:center">
     <span class="cat">ツール|大阪版</span>
-    <h1><span class="kp">一人暮らしの生活費シミュレーション</span><br><span class="kp" style="font-size:.78em">手取りを入れると、家賃の上限・月の内訳・住める駅まで1分で</span></h1>
+    <h1><span class="kp">一人暮らしの<wbr>生活費シミュレーション</span><br><span class="kp" style="font-size:.78em">手取りを<wbr>入れると、<wbr>家賃の<wbr>上限・月の<wbr>内訳・<wbr>住める<wbr>駅まで1分で</span></h1>
   </div>
 
   <div class="app" id="app">
@@ -294,19 +333,19 @@ details.col[open] summary{margin-bottom:6px}
   <div class="article-body">
     <p class="note" style="text-align:center">執筆:住まらぼ 大阪福島店(宅建業者)。家賃相場はSUUMO沿線1K/1DK(2026年10月10日更新)、生活費の内訳は当店の家計簿モデル(No.005)、家賃の割合はNo.021、治安は大阪府警2025年統計(市区町村別)と兵庫県警(令和7年)。通勤時間は乗換なし・日中の目安。</p>
 
-    <h2 id="model"><span class="kp">この道具の数字は、</span><span class="kp">どこから来ているか</span></h2>
+    <h2 id="model"><span class="kp">この<wbr>道具の<wbr>数字は、</span><span class="kp">どこから<wbr>来ているか</span></h2>
     <p class="pt">平均ではなく、大阪の賃貸店が店頭で使っている家計簿モデル。51本のレポートと同じ物差しです。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>項目</th><th>月額</th><th>中身・調整のしかた</th></tr>
-      <tr><td><strong>家賃</strong></td><td>手取りの<strong>3.5割</strong></td><td>「3割」は目安、「3.5割」が現実、背伸びは5,000円まで。管理費・共益費込みで考える(No.021)</td></tr>
-      <tr><td>食費</td><td>3.0〜5.5万</td><td>自炊派3.0・半々4.0・外食派5.5。半々=自炊7割+外食。週1の外食を2回にすると+1万</td></tr>
-      <tr><td>水道・光熱</td><td>1.0万</td><td>電気4,500〜6,000・ガス3,000〜4,000・水道1,500。冬は+5,000</td></tr>
-      <tr><td>スマホ・ネット</td><td>0.8万</td><td>格安プラン+固定回線。ネット無料の物件なら0.5万に</td></tr>
-      <tr><td>日用品</td><td>0.5万</td><td>洗剤・紙類・消耗品</td></tr>
-      <tr><td>交際・娯楽</td><td>2.7万</td><td>ここが調整弁。ゼロにはできないが、1.7万まで絞る人も</td></tr>
-      <tr><td>固定の支払い</td><td>任意</td><td>奨学金・ローン・仕送り。家賃より先に引く</td></tr>
-      <tr><td><strong>貯金の余力</strong></td><td>=残り</td><td><strong>2万円以上残れば◎</strong>。0〜2万は○(家賃か交際費を調整)、マイナスは△</td></tr>
+    <table class="t-cards c2 bt">
+      <tr class="hd"><th>項目</th><th>月額</th><th>中身・調整のしかた</th></tr>
+      <tr><td class="ttl"><strong>家賃</strong></td><td data-th="月額" class="w2"><span>手取りの<strong>3.5割</strong></span></td><td data-th="中身・調整のしかた" class="w2 long">「3割」は目安、「3.5割」が現実、背伸びは5,000円まで。管理費・共益費込みで考える(No.021)</td></tr>
+      <tr><td class="ttl">食費</td><td data-th="月額" class="w2">3.0〜5.5万</td><td data-th="中身・調整のしかた" class="w2 long">自炊派3.0・半々4.0・外食派5.5。半々=自炊7割+外食。週1の外食を2回にすると+1万</td></tr>
+      <tr><td class="ttl">水道・光熱</td><td data-th="月額" class="w2">1.0万</td><td data-th="中身・調整のしかた" class="w2 long">電気4,500〜6,000・ガス3,000〜4,000・水道1,500。冬は+5,000</td></tr>
+      <tr><td class="ttl">スマホ・ネット</td><td data-th="月額" class="w2">0.8万</td><td data-th="中身・調整のしかた" class="w2 long">格安プラン+固定回線。ネット無料の物件なら0.5万に</td></tr>
+      <tr><td class="ttl">日用品</td><td data-th="月額" class="w2">0.5万</td><td data-th="中身・調整のしかた" class="w2 long">洗剤・紙類・消耗品</td></tr>
+      <tr><td class="ttl">交際・娯楽</td><td data-th="月額" class="w2">2.7万</td><td data-th="中身・調整のしかた" class="w2 long">ここが調整弁。ゼロにはできないが、1.7万まで絞る人も</td></tr>
+      <tr><td class="ttl">固定の支払い</td><td data-th="月額" class="w2">任意</td><td data-th="中身・調整のしかた" class="w2 long">奨学金・ローン・仕送り。家賃より先に引く</td></tr>
+      <tr><td class="ttl"><strong>貯金の余力</strong></td><td data-th="月額" class="w2">=残り</td><td data-th="中身・調整のしかた" class="w2 long"><strong>2万円以上残れば◎</strong>。0〜2万は○(家賃か交際費を調整)、マイナスは△</td></tr>
     </table>
     </div>
     <p class="note">額面(総支給)しか分からない人は「額面で」を押せば、手取り=額面×約8割で換算します。初期費用は敷金礼金ゼロ〜礼金1か月の物件で家賃の4.5〜5か月分(No.002)。法人契約・ペット可は6〜6.5か月分になることも。住める駅は、このサイトのレポートで扱った100駅(大阪市内・北摂・東大阪・京阪沿線・阪神間)から選んでいます。</p>
@@ -324,22 +363,22 @@ details.col[open] summary{margin-bottom:6px}
     <p class="note">駅の相場はSUUMO沿線1K/1DK(2026年10月)。例は「半々・固定費なし・通勤先こだわらない」の場合。</p>
 
     <div class="cta-band">
-      <p class="t">🔎 家賃の上限が出たら、MBTI×通勤でエリアも3分で</p>
+      <p class="t">🔎 家賃の<wbr>上限が<wbr>出たら、<wbr>MBTI×通勤で<wbr>エリアも3分で</p>
       <p class="s">性格と通勤先から、大阪のおすすめエリアをその場で絞り込む診断です。</p>
       <div class="btns"><a class="btn btn-primary" href="https://sumalabo-line.vercel.app" rel="noopener">無料エリア診断をする</a></div>
     </div>
 
-    <h2 id="osaka"><span class="kp">大阪の一人暮らしの生活費は、</span><span class="kp">東京より安いのか</span></h2>
+    <h2 id="osaka"><span class="kp">大阪の<wbr>一人暮らしの<wbr>生活費は、</span><span class="kp">東京より<wbr>安いのか</span></h2>
     <p class="pt">家賃以外はほぼ同じ。差がつくのは家賃だけ——だから大阪では「駅選び」が生活費の勝負です。</p>
     <p>食費・光熱費・通信費は、大阪と東京でほとんど変わりません。変わるのは家賃で、東京23区の1K/1DKが7〜9万円台なのに対し、大阪の主要駅は6〜7万円台、1駅ずらすと5万円台、北摂・東大阪・京阪沿線なら4万円台があります。<strong>手取り18万円なら、東京では家賃で手一杯でも、大阪では貯金2.7万円が残る</strong>——この差は、暮らし方ではなく駅選びで生まれます。</p>
     <p>もうひとつ、大阪ならではの話。大阪市内の区は街頭トラブルの数字(府警の6種/1万人)が公表されていて、このサイトでは「平均より少ない側の区」だけを採点しています。同じ家賃でも、トラブルが少ない区と対象外の区がある。STEP 5で「はい」を押すと、その順で並び替わります。</p>
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">大阪は、家賃で生活費が決まる街。だから駅の候補まで出すのが、この道具の仕事です!</p>
+      <p class="say">大阪は、<wbr>家賃で<wbr>生活費が<wbr>決まる街。<wbr>だから<wbr>駅の<wbr>候補まで<wbr>出すのが、<wbr>この<wbr>道具の<wbr>仕事です!</p>
     </div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <details>
       <summary>一人暮らしの生活費は、月いくらが平均ですか?</summary>
       <div class="a">総務省の家計調査では、家賃を除く単身世帯の支出が月13〜14万円前後とされますが、これは全年齢・持ち家を含む平均で、20代の一人暮らしの実感より大きめです。このサイトでは、大阪の賃貸店の店頭で使っている家計簿モデルとして、家賃を除く生活費を月9万円(食費4.0・水道光熱1.0・通信0.8・日用品0.5・交際2.7)と置いています。自炊派なら8万円、外食派なら10.5万円。この道具は、その内訳を手取りと暮らし方に合わせて動かします。</div>
@@ -355,11 +394,11 @@ details.col[open] summary{margin-bottom:6px}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">結果をコピーしてLINEに貼ってくれたら、その条件で空室と初期費用の総額をお返事します!</p>
+      <p class="say">結果を<wbr>コピーして<wbr>LINEに<wbr>貼ってくれたら、<wbr>その<wbr>条件で<wbr>空室と<wbr>初期費用の<wbr>総額を<wbr>お返事します!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 この条件で、空室を探します</p>
+      <p class="t">💬 この<wbr>条件で、<wbr>空室を<wbr>探します</p>
       <p class="s">結果画面の「結果をコピー」→LINEに貼るだけ。通勤先・入居日・手取りがそろっていれば、無理のない家賃の候補と初期費用の総額をまとめてお返事します。尼崎・西宮・伊丹の物件も扱っています。</p>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで空室を探してもらう</a></div>
     </div>

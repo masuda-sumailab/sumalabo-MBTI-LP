@@ -396,6 +396,15 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 @media(max-width:599px){table.t-cards.tx td[data-th]{display:block;white-space:normal;text-align:left;padding:4px 0}
 table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:1px}}
 </style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -414,7 +423,7 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 家具家電付き賃貸は本当にお得?</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">家具家電付き賃貸は、</span><span class="kp">本当にお得?</span><span class="fr-sub"><span class="kp">大阪で一人暮らし、</span><span class="kp">分かれ目は「1年」</span></span></h1>
+    <h1><span class="kp">家具家電付き賃貸は、</span><span class="kp">本当に<wbr>お得?</span><span class="fr-sub"><span class="kp">大阪で<wbr>一人暮らし、</span><span class="kp"><wbr>分かれ目は<wbr>「1年」</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -422,53 +431,53 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">何がつく</a><a class="fr-tab" href="#fr-3">比べる</a><a class="fr-tab" href="#fr-4">特典</a><a class="fr-tab" href="#fr-5">よくある質問</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <div class="fr-tiles g2">
-          <div class="fr-tile"><span class="k">1年より短く住む</span><span class="v">家具家電付き<small>の部屋</small></span><span class="d"><span>家賃の上乗せより、</span><span>そろえる費用が大きい</span></span></div>
-          <div class="fr-tile"><span class="k">1年以上住む</span><span class="v">自分でそろえる<small>+特典</small></span><span class="d"><span>上乗せの合計が、</span><span>そろえる費用を追いこす</span></span></div>
+          <div class="fr-tile"><span class="k">1年より<wbr>短く<wbr>住む</span><span class="v">家具家電付き<small>の部屋</small></span><span class="d"><span>家賃の<wbr>上乗せより、</span><span>そろえる<wbr>費用が<wbr>大きい</span></span></div>
+          <div class="fr-tile"><span class="k">1年以上<wbr>住む</span><span class="v">自分で<wbr>そろえる<small>+特典</small></span><span class="d"><span>上乗せの<wbr>合計が、</span><span>そろえる<wbr>費用を<wbr>追いこす</span></span></div>
         </div>
-        <div class="fr-sum"><span class="k">逆転するのは</span><span class="v">約9か月〜1年5か月</span><span class="d">ここから先は、自分でそろえるほうが安い。上乗せ月1万円なら9か月、月5,000円なら1年5か月</span></div>
-        <p class="fr-foot">上乗せは月5,000〜10,000円が多い。家具家電一式は約8.5万円で計算</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>上乗せを選ぶと、期間ごとの総額が出ます!</p></div>
+        <div class="fr-sum"><span class="k">逆転するのは</span><span class="v">約9か月〜1年5か月</span><span class="d">ここから<wbr>先は、<wbr>自分で<wbr>そろえる<wbr>ほうが<wbr>安い。<wbr>上乗せ月1万円なら<wbr>9か月、<wbr>月5,000円なら<wbr>1年5か月</span></div>
+        <p class="fr-foot">上乗せは<wbr>月5,000〜10,000円が<wbr>多い。<wbr>家具家電一式は<wbr>約8.5万円で<wbr>計算</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>上乗せを<wbr>選ぶと、<wbr>期間ごとの<wbr>総額が<wbr>出ます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上乗せをえらぶ"><span class="fr-chips-l">上乗せは?</span><button type="button" class="fr-chip" data-dest="0.5">月5,000円</button><button type="button" class="fr-chip" data-dest="1">月1万円</button></div>
         <p class="fr-more"><a href="#ketsuron">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="何がつく(2枚目/5枚)">
-        <p class="fr-h">家具家電付きって、何がついてる?</p>
+        <p class="fr-h">家具家電付きって、<wbr>何が<wbr>ついてる?</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>家電</b><span class="t">冷蔵庫・洗濯機・電子レンジが中心。<span class="ib">テレビやエアコンがつく部屋も</span></span></span></li>
+          <li><span class="n">1</span><span><b>家電</b><span class="t">冷蔵庫・洗濯機・電子レンジが<wbr>中心。<span class="ib">テレビや<wbr>エアコンが<wbr>つく<wbr>部屋も</span></span></span></li>
           <li><span class="n">2</span><span><b>家具</b><span class="t">ベッド・机・いす・カーテンなど</span></span></li>
-          <li><span class="n">3</span><span><b>ついていないことが多いもの</b><span class="t">布団・食器・調理道具・掃除機など、<span class="ib">毎日使う小物は自分で</span></span></span></li>
+          <li><span class="n">3</span><span><b>ついていないことが<wbr>多い<wbr>もの</b><span class="t">布団・食器・調理道具・掃除機など、<span class="ib">毎日<wbr>使う<wbr>小物は<wbr>自分で</span></span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>中身は物件ごと。<span class="ib">図面か店頭で確かめよう</span></p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>中身は<wbr>物件ごと。<span class="ib">図面か<wbr>店頭で<wbr>確かめよう</span></p></div>
         <p class="fr-more"><a href="#naiyou">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="比べる(3枚目/5枚)">
-        <p class="fr-h">住む期間ごとの総額</p>
+        <p class="fr-h">住む<wbr>期間ごとの<wbr>総額</p>
         <div class="fr-chips" role="group" aria-label="家賃の上乗せをえらぶ"><span class="fr-chips-l">上乗せは?</span><button type="button" class="fr-chip" data-dest="0.5" aria-pressed="false">月5,000円</button><button type="button" class="fr-chip" data-dest="1" aria-pressed="true">月1万円</button></div>
         <table class="fr-t hi">
           <thead><tr><th></th><th>付き(上乗せ)</th><th>自分で</th></tr></thead>
           <tbody data-dest="0.5" hidden><tr><td class="k">半年</td><td class="n">3万</td><td class="n">8.5万</td></tr><tr><td class="k">1年</td><td class="n">6万</td><td class="n">8.5万</td></tr><tr class="sum"><td class="k">2年</td><td class="n">12万</td><td class="n">8.5万</td></tr><tr><td class="k">3年</td><td class="n">18万</td><td class="n">8.5万</td></tr><tr><td class="k">安くなるのは</td><td class="n c" colspan="2">1年5か月から自分で</td></tr></tbody><tbody data-dest="1"><tr><td class="k">半年</td><td class="n">6万</td><td class="n">8.5万</td></tr><tr><td class="k">1年</td><td class="n">12万</td><td class="n">8.5万</td></tr><tr class="sum"><td class="k">2年</td><td class="n">24万</td><td class="n">8.5万</td></tr><tr><td class="k">3年</td><td class="n">36万</td><td class="n">8.5万</td></tr><tr><td class="k">安くなるのは</td><td class="n c" colspan="2">9か月から自分で</td></tr></tbody></table>
-        <p class="fr-cap">「自分で」は家具家電一式の目安8.5万円(最初に一度だけ)</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>長く住むほど、<span class="ib">特典が効いてくるにゃ</span></p></div>
+        <p class="fr-cap">「自分で」は<wbr>家具家電一式の<wbr>目安8.5万円(最初に<wbr>一度だけ)</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>長く<wbr>住む<wbr>ほど、<span class="ib">特典が<wbr>効いてくるにゃ</span></p></div>
         <p class="fr-more"><a href="#checker">チェッカーへ ↓</a><a href="#hikaku">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="特典(4枚目/5枚)">
-        <p class="fr-h">3つ目の選び方:住まらぼの特典</p>
+        <p class="fr-h">3つ目の<wbr>選び方:住まらぼの<wbr>特典</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>家電3点プレゼント</b><span class="t">冷蔵庫・洗濯機・電子レンジ。<span class="ib">実家を出て、一からそろえる人に</span></span></span></li>
-          <li><span class="n">2</span><span><b>お引越し無料</b><span class="t">今の家具家電を、そのまま新しい部屋へ。<span class="ib">近畿圏内からのお引越しが対象。</span><span class="ib">他のエリアからは割引・詳細はご相談</span></span></span></li>
+          <li><span class="n">1</span><span><b>家電3点プレゼント</b><span class="t">冷蔵庫・洗濯機・電子レンジ。<span class="ib">実家を<wbr>出て、<wbr>一から<wbr>そろえる<wbr>人に</span></span></span></li>
+          <li><span class="n">2</span><span><b>お引越し無料</b><span class="t">今の<wbr>家具家電を、<wbr>そのまま<wbr>新しい<wbr>部屋へ。<span class="ib">近畿圏内からの<wbr>お引越しが<wbr>対象。</span><span class="ib">他の<wbr>エリアからは<wbr>割引・詳細は<wbr>ご相談</span></span></span></li>
         </ol>
-        <p class="fr-foot">どちらか1つを選べます。適用条件あり</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>もらうか、運ぶか。<span class="ib">選べるのがうれしいにゃ!</span></p></div>
+        <p class="fr-foot">どちらか<wbr>1つを<wbr>選べます。<wbr>適用条件あり</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>もらうか、<wbr>運ぶか。<span class="ib">選べるのが<wbr>うれしいにゃ!</span></p></div>
         <p class="fr-more"><a href="#tokuten">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="よくある質問(5枚目/5枚)">
-        <p class="fr-h">よくある質問</p>
+        <p class="fr-h">よく<wbr>ある<wbr>質問</p>
         <dl class="fr-qa">
-          <div><dt>家具家電付きは、家賃が高いですか?</dt><dd>同じくらいの部屋より、月5,000〜10,000円ほど高いことが多いです</dd></div>
-          <div><dt>いらない家電があったら?</dt><dd>外してもらうよう頼めます。自分のを使いたいときは、まず相談を</dd></div>
-          <div><dt>ついている家電が壊れたら?</dt><dd>部屋の「設備」なら大家さん側で直すのが一般的。契約の前に、設備かどうかを確かめます</dd></div>
+          <div><dt>家具家電付きは、<wbr>家賃が<wbr>高いですか?</dt><dd>同じ<wbr>くらいの<wbr>部屋より、<wbr>月5,000〜10,000円ほど<wbr>高いことが<wbr>多いです</dd></div>
+          <div><dt>いらない<wbr>家電が<wbr>あったら?</dt><dd>外して<wbr>もらうよう<wbr>頼めます。<wbr>自分のを<wbr>使いたい<wbr>ときは、<wbr>まず<wbr>相談を</dd></div>
+          <div><dt>ついている<wbr>家電が<wbr>壊れたら?</dt><dd>部屋の<wbr>「設備」なら<wbr>大家さん側で<wbr>直すのが<wbr>一般的。<wbr>契約の<wbr>前に、<wbr>設備か<wbr>どうかを<wbr>確かめます</dd></div>
         </dl>
         <p class="fr-more"><a href="#faq">よくある質問を読む ↓</a></p>
       </div>
@@ -482,11 +491,11 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分の数字で確かめる</p>
-      <p class="s">手取りを入れると、家賃の上限・月の内訳・住める駅が出ます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分の<wbr>数字で<wbr>確かめる</p>
+      <p class="s">手取りを<wbr>入れると、<wbr>家賃の<wbr>上限・月の<wbr>内訳・<wbr>住める<wbr>駅が<wbr>出ます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
       </div>
     </div>
 
@@ -501,20 +510,20 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">今日の答えは「何年住むか」。それだけ決めれば、迷いません!</p>
+      <p class="say">今日の<wbr>答えは<wbr>「何年住むか」。<wbr>それだけ<wbr>決めれば、<wbr>迷いません!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃の上乗せ(月5,000〜10,000円)は当店の店頭での目安、家具家電一式の約8.5万円はレポートNo.019と同じ数字です。金額は目安で、物件ごとに変わります。</p>
 
     <div class="cta-band">
-      <p class="t">💬 LINEで条件に合う部屋を送ります</p>
+      <p class="t">💬 LINEで<wbr>条件に<wbr>合う<wbr>部屋を<wbr>送ります</p>
       <p class="s">家具家電付きの部屋も、自分でそろえる部屋も、まとめて探せます。希望の駅と家賃(または手取り)を送ってもらえれば、条件に合う部屋をお返事します。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>
       </div>
     </div>
 
-    <h2 id="ketsuron"><span class="kp">結論:短く住むなら「付き」、</span><span class="kp">長く住むなら「自分でそろえる+特典」</span></h2>
+    <h2 id="ketsuron"><span class="kp">結論:短く<wbr>住むなら<wbr>「付き」、</span><span class="kp">長く<wbr>住むなら<wbr>「自分で<wbr>そろえる<wbr>+特典」</span></h2>
     <p class="pt">目安は1年。それより短く住むなら家具家電付き、1年以上住むなら自分でそろえて、家電は特典を使うのがお得です。</p>
     <div style="text-align:center"><svg viewBox="0 0 340 276" role="img" aria-label="住む期間ごとの、家具家電付きの上乗せの合計と、自分でそろえる費用のくらべ" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>家具家電付きは1年が分かれ目(上乗せ月5,000〜10,000円、家具家電一式8.5万円の場合)</title>
 <text x="4" y="20" font-size="13" font-weight="bold" fill="#7A6752">かかったお金の合計(万円)</text>
@@ -556,10 +565,10 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">1年が分かれ道。長く住むなら、自分らしく!</p>
+      <p class="say">1年が<wbr>分かれ道。<wbr>長く<wbr>住むなら、<wbr>自分らしく!</p>
     </div>
 
-    <h2 id="naiyou"><span class="kp">家具家電付き賃貸って、</span><span class="kp">何がついてる?</span></h2>
+    <h2 id="naiyou"><span class="kp">家具家電付き賃貸って、</span><span class="kp">何が<wbr>ついてる?</span></h2>
     <p>よくついているのは、一人暮らしに最初から必要なものです。中身は物件ごとに違うので、募集の図面か、店頭でかならず確かめましょう。</p>
     <ul class="st-list">
       <li><b>家電</b><span class="m">冷蔵庫・洗濯機・電子レンジが中心。テレビやエアコンがつく部屋もあります</span></li>
@@ -568,24 +577,24 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
     </ul>
     <p>つまり、家具家電付きでも「手ぶらで暮らせる」わけではありません。持っていく物のリストは、部屋が決まってから作ると安心です。</p>
 
-    <h2 id="naze"><span class="kp">なぜ家具家電付きの部屋が</span><span class="kp">あるの?</span></h2>
+    <h2 id="naze"><span class="kp">なぜ家具家電付きの<wbr>部屋が</span><span class="kp">あるの?</span></h2>
     <p>もともとは、短い期間だけ住む人のための部屋です。転勤や単身赴任で来る人、学生さんなど、「数か月〜1年ほどでまた引っ越す」人に向けて用意されています。</p>
     <p>会社が社宅として借りる場合も、家具家電付きが選ばれることがあります。だから、家賃は「便利さの分」上乗せされているのがふつうです。</p>
 
     <h2 id="merit"><span class="kp">家具家電付きの</span><span class="kp">メリット3つ</span></h2>
-    <h3>① 最初のお金が少ない</h3>
+    <h3>① 最初の<wbr>お金が<wbr>少ない</h3>
     <p>家具家電を買う約8.5万円が、入居時にかかりません。初期費用と重なる時期に、助かります。</p>
-    <h3>② 引っ越しが身軽</h3>
+    <h3>② 引っ越しが<wbr>身軽</h3>
     <p>大きな家電を運ばないので、入るときも出るときも荷物が少なくて済みます。</p>
-    <h3>③ すぐ住める</h3>
+    <h3>③ すぐ<wbr>住める</h3>
     <p>入居した日から洗濯も自炊もできます。家電の配送を待つ日がありません。</p>
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">カバンひとつで、新生活スタート!</p>
+      <p class="say">カバンひとつで、<wbr>新生活スタート!</p>
     </div>
 
-    <h2 id="demerit"><span class="kp">デメリットと、</span><span class="kp">その対策</span></h2>
+    <h2 id="demerit"><span class="kp">デメリットと、</span><span class="kp">その<wbr>対策</span></h2>
     <p>デメリットも、先に知っておけばこわくありません。</p>
     <ul class="st-list">
       <li><b>① 家賃に上乗せされている</b><span class="m">同じくらいの部屋と比べて、月5,000〜10,000円ほど高いことが多いです。長く住むほど差が大きくなります(次の章で比べます)</span></li>
@@ -596,12 +605,12 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">いらない家電は、言っていいんだにゃ。</p>
+      <p class="say">いらない<wbr>家電は、<wbr>言っていいんだにゃ。</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="osaka-hitorigurashi-hiyou.html">大阪で一人暮らし、費用は全部でいくら?</a><span>家具家電だけじゃない。引っ越しの年にかかるお金を「全部足すといくら?」を一枚にしています</span></div>
 
-    <h2 id="hikaku"><span class="kp">比べてみた:</span><span class="kp">住む期間ごとの総額</span></h2>
+    <h2 id="hikaku"><span class="kp">比べてみた:</span><span class="kp">住む<wbr>期間ごとの<wbr>総額</span></h2>
     <p class="pt">自分でそろえると、約9か月〜1年5か月で家具家電付きより安くなります。</p>
     <p>上乗せが月1万円なら9か月ほど、月5,000円なら1年5か月ほどです。</p>
     <div class="table-scroll">
@@ -616,7 +625,7 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
     <p class="note">上乗せは月5,000〜10,000円で計算。自分でそろえる約8.5万円は、冷蔵庫・洗濯機・電子レンジなど一式7〜10万円のまん中の値(レポートNo.019と同じ数字)です。</p>
     <p>ここで、住まらぼの特典で<strong>家電3点プレゼント(冷蔵庫・洗濯機・電子レンジ)</strong>を選ぶと、さらに差が開きます。自分で買うのは、ベッドやカーテンなど残りの家具だけになるからです。元が取れるのも、もっと早くなります。</p>
 
-    <h2 id="checker"><span class="kp">家具家電チェッカー</span><span class="kp">(住む年数×上乗せ)</span></h2>
+    <h2 id="checker"><span class="kp">家具家電チェッカー</span><span class="kp">(住む<wbr>年数×上乗せ)</span></h2>
     <p>住む予定の年数と、家賃の上乗せ額を選ぶと、3つの選び方が並んで出ます。</p>
     <div class="checker">
       <div id="chips"></div>
@@ -627,12 +636,12 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">長く住むほど、特典が効いてくるにゃ。</p>
+      <p class="say">長く<wbr>住む<wbr>ほど、<wbr>特典が<wbr>効いてくるにゃ。</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="../seikatsuhi.html">一人暮らしの生活費シミュレーション</a><span>家賃が月5,000円変わると、毎月の暮らしはどう変わる?手取りと家賃を入れるだけで確かめられます</span></div>
 
-    <h2 id="tokuten"><span class="kp">3つ目の選び方:</span><span class="kp">住まらぼの特典を使う</span></h2>
+    <h2 id="tokuten"><span class="kp">3つ目の<wbr>選び方:</span><span class="kp">住まらぼの<wbr>特典を<wbr>使う</span></h2>
     <p>住まらぼでお部屋を決めると、次の2つの特典からどちらかを選べます。自分でそろえる人の、最初の出費をぐっと小さくできます。</p>
     <div class="table-scroll">
     <table class="t-cards tx">
@@ -647,10 +656,10 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">もらうか、運ぶか。選べるのがうれしいにゃ!</p>
+      <p class="say">もらうか、<wbr>運ぶか。<wbr>選べるのが<wbr>うれしいにゃ!</p>
     </div>
 
-    <h2 id="docchi"><span class="kp">あなたに合うのは</span><span class="kp">どっち?</span></h2>
+    <h2 id="docchi"><span class="kp">あなたに<wbr>合うのは</span><span class="kp">どっち?</span></h2>
     <p class="pt">家具家電付きが合う人</p>
     <ul class="st-list">
       <li><b>1年より短い期間だけ住む予定が決まっている</b></li>
@@ -666,7 +675,7 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
     </ul>
     <p>迷ったら、「何年住むか」だけ考えれば大丈夫です。どちらを選んでも、新しい部屋での暮らしはきっと楽しくなります。</p>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>家具家電付きの部屋には、何がついていますか?</summary>
@@ -684,11 +693,11 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">付きの部屋も、自分でそろえる部屋も。まとめて一緒に探しましょう!</p>
+      <p class="say">付きの<wbr>部屋も、<wbr>自分で<wbr>そろえる<wbr>部屋も。<wbr>まとめて<wbr>一緒に<wbr>探しましょう!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 付きの部屋も、自分でそろえる部屋も、まとめて探します</p>
+      <p class="t">💬 付きの<wbr>部屋も、<wbr>自分で<wbr>そろえる<wbr>部屋も、<wbr>まとめて<wbr>探します</p>
       <p class="s">家具家電付きにするかどうかは、「何年住むか」で決まります。希望の駅と家賃をLINEで送ってくださいね。特典(家電3点プレゼント or お引越し無料/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

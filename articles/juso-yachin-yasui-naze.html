@@ -393,6 +393,24 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 .fr-mw .fr-neko{margin-top:8px}
 @media(max-width:679px){#fr-2 .fr-mw .fr-neko{display:none}}      /* スマホでは、地図の1枚のねこは出さない(駅の記事と同じ。地図を大きく見せるため) */
 </style>
+<style>
+/* 本文の図を、スマホでは 本文の字の左右とそろう大きさで出す(2026-12-18 表示チェックの直し③)。
+   図は横380の広さで描いてあり、字や棒は 18〜362 の間にある。その両はしが本文の左右のはしに来るように、少し大きく出す
+   (図の中の字も同じだけ大きくなる)。本文の幅×1.10465 = 図の幅、左へ 本文の幅×5.2326% ずらす。
+   大きいスマホでは 画面の幅まで(100%+左右の余白40px)、どんなに大きくても 433px まで(それより広い画面では まん中に置く)。
+   幅473pxより広い画面(タブレット・パソコン)は 今までどおり(390pxまで)。
+   zu-wide は tools/hyoji_fix/fix_zu_ji.py が、左右に空きのある図にだけ付ける */
+@media (max-width:473px){.article-body svg.zu-wide{width:min(110.465%,calc(100% + 40px),433px)!important;max-width:none!important;margin-left:max(-5.2326%,-20px,calc((100% - 433px)/2))}}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -411,7 +429,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 十三の家賃はなぜ安い?</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">十三の家賃は</span><span class="kp">なぜ安い?</span><span class="fr-sub"><span class="kp">梅田3分・全列車停車なのに</span><span class="kp">6.0万円の理由</span></span></h1>
+    <h1><span class="kp">十三の<wbr>家賃は</span><span class="kp">なぜ<wbr>安い?</span><span class="fr-sub"><span class="kp">梅田3分・全列車停車なのに</span><span class="kp"><wbr>6.0万円の<wbr>理由</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -419,46 +437,46 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">地図</a><a class="fr-tab" href="#fr-3">理由</a><a class="fr-tab" href="#fr-4">近くの駅</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <div class="fr-tiles g2">
-          <div class="fr-tile"><span class="k">十三の1K/1DK</span><span class="v">6.0<small>万円</small></span><span class="d"><span>梅田3分・全列車停車</span></span></div>
-          <div class="fr-tile"><span class="k">中津の1K/1DK</span><span class="v">6.3<small>万円</small></span><span class="d"><span>梅田2分・各停のみ</span></span></div>
+          <div class="fr-tile"><span class="k">十三の<wbr>1K/1DK</span><span class="v">6.0<small>万円</small></span><span class="d"><span>梅田3分・全列車停車</span></span></div>
+          <div class="fr-tile"><span class="k">中津の<wbr>1K/1DK</span><span class="v">6.3<small>万円</small></span><span class="d"><span>梅田2分・各停のみ</span></span></div>
         </div>
-        <div class="fr-sum"><span class="k">住むなら</span><span class="v">東口<small>側</small></span><span class="d">商店街と住宅地。生活はこちらで完結</span></div>
-        <p class="fr-ft">近いのに安い理由は3つ。<span class="ib">西口のイメージ・築古の多さ・淀川を渡る心理</span></p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>理由が消える前が、いちばんお得です!</p></div>
+        <div class="fr-sum"><span class="k">住むなら</span><span class="v">東口<small>側</small></span><span class="d">商店街と<wbr>住宅地。<wbr>生活は<wbr>こちらで<wbr>完結</span></div>
+        <p class="fr-ft">近いのに<wbr>安い<wbr>理由は<wbr>3つ。<span class="ib">西口の<wbr>イメージ・築古の<wbr>多さ・<wbr>淀川を<wbr>渡る<wbr>心理</span></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>理由が<wbr>消える<wbr>前が、<wbr>いちばん<wbr>お得です!</p></div>
         <p class="fr-more"><a href="#naze">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="地図(2枚目/5枚)">
-        <p class="fr-h">十三に住むなら、東口か西口か</p>
+        <p class="fr-h">十三に<wbr>住むなら、<wbr>東口か<wbr>西口か</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="十三駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3282!2d135.4822!3d34.7203!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%81%E4%B8%89%E9%A7%85" target="_blank" rel="noopener">Googleマップで十三駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%81%E4%B8%89%E9%A7%85" target="_blank" rel="noopener">Googleマップで<wbr>十三駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>東口側</b><span class="t">商店街と住宅地。スーパー・ドラッグストアがそろい、生活はこちらで完結</span></span></li>
-          <li><span class="n">2</span><span><b>東口の先(十三東)</b><span class="t">落ち着いた住宅地。駅から5〜10分で、便利さと静けさの両取り</span></span></li>
-          <li><span class="n">3</span><span><b>西口側</b><span class="t">飲食店が密集する夜の街。昼は活気、夜は賑やか</span></span></li>
+          <li><span class="n">1</span><span><b>東口側</b><span class="t">商店街と<wbr>住宅地。<wbr>スーパー・ドラッグストアが<wbr>そろい、<wbr>生活は<wbr>こちらで<wbr>完結</span></span></li>
+          <li><span class="n">2</span><span><b>東口の<wbr>先(十三東)</b><span class="t">落ち着いた<wbr>住宅地。<wbr>駅から<wbr>5〜10分で、<wbr>便利さと<wbr>静けさの<wbr>両取り</span></span></li>
+          <li><span class="n">3</span><span><b>西口側</b><span class="t">飲食店が<wbr>密集する<wbr>夜の街。<wbr>昼は<wbr>活気、<wbr>夜は<wbr>賑やか</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>答えは東口。<span class="ib">「街の顔」が違うからです</span></p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>答えは<wbr>東口。<span class="ib">「街の<wbr>顔」が<wbr>違うからです</span></p></div>
           </div>
         </div>
         <p class="fr-more"><a href="#higashi">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="理由(3枚目/5枚)">
-        <p class="fr-h">近いのに安い、3つの理由</p>
+        <p class="fr-h">近いのに<wbr>安い、<wbr>3つの<wbr>理由</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>西口の「夜の街」のイメージ</b><span class="t">候補から外す人が一定数いるため、便利さの割に競争がゆるい</span></span></li>
-          <li><span class="n">2</span><span><b>築古の部屋が多い</b><span class="t">相場(掲載物件の平均)が低めに出る。築浅を選ぶと、相場より高い</span></span></li>
-          <li><span class="n">3</span><span><b>「淀川を渡る」心理的な距離</b><span class="t">同じ梅田3分でも、川の南側(中津)と北側(十三)では感覚が違う</span></span></li>
+          <li><span class="n">1</span><span><b>西口の<wbr>「夜の<wbr>街」の<wbr>イメージ</b><span class="t">候補から<wbr>外す人が<wbr>一定<wbr>数いる<wbr>ため、<wbr>便利さの<wbr>割に<wbr>競争が<wbr>ゆるい</span></span></li>
+          <li><span class="n">2</span><span><b>築古の<wbr>部屋が<wbr>多い</b><span class="t">相場(掲載物件の<wbr>平均)が<wbr>低めに<wbr>出る。<wbr>築浅を<wbr>選ぶと、<wbr>相場より<wbr>高い</span></span></li>
+          <li><span class="n">3</span><span><b>「淀川を<wbr>渡る」<wbr>心理的な<wbr>距離</b><span class="t">同じ<wbr>梅田3分でも、<wbr>川の<wbr>南側(中津)と<wbr>北側(十三)では<wbr>感覚が<wbr>違う</span></span></li>
         </ol>
-        <p class="fr-ft">いまは、変わり始めています。<span class="ib">「住みたい街ランキング2025(近畿圏)」で初の上位20位内</span></p>
+        <p class="fr-ft">いまは、<wbr>変わり始めています。<span class="ib">「住みたい<wbr>街ランキング2025(近畿圏)」で<wbr>初の<wbr>上位20位内</span></p>
         <p class="fr-more"><a href="#naze">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="近くの駅(4枚目/5枚)">
-        <p class="fr-h">十三の近くの駅と比べる</p>
+        <p class="fr-h">十三の<wbr>近くの<wbr>駅と<wbr>比べる</p>
         <table class="fr-t kv tt"><colgroup><col style="width:18%"><col style="width:17%"><col style="width:19%"><col style="width:46%"></colgroup>
           <thead><tr><th class="l">駅</th><th>相場</th><th>梅田まで</th><th class="l">ひとこと</th></tr></thead>
           <tbody>
@@ -470,17 +488,17 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
           <tr><td class="k">三国</td><td class="v">6.2万</td><td class="c">8分</td><td class="s">急行が止まらない</td></tr>
           <tr><td class="k">上新庄</td><td class="v">4.0万</td><td class="c">9分</td><td class="s">準急停車</td></tr>
           </tbody></table>
-        <p class="fr-cap">相場はSUUMO沿線1K/1DK(2026年7月10日更新)</p>
+        <p class="fr-cap">相場は<wbr>SUUMO沿線1K/1DK(2026年7月10日更新)</p>
         <p class="fr-more"><a href="#checker">駅チェッカーへ ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>内見は「東口から歩いて」行く</b><span class="t">東口から住宅地へ歩くルートで内見すると、十三の実態が見えます</span></span></li>
-          <li><span class="n">2</span><span><b>築年数で「6.0万円」の意味が変わる</b><span class="t">築10年以内なら6.5万円前後、築20年超なら5万円台。同じ十三でも1万円動きます</span></span></li>
-          <li><span class="n">3</span><span><b>2階以上・オートロック・大通り沿い</b><span class="t">1階上がるごとに+500〜1,000円が相場。安心を買う値段としては現実的</span></span></li>
+          <li><span class="n">1</span><span><b>内見は<wbr>「東口から<wbr>歩いて」<wbr>行く</b><span class="t">東口から<wbr>住宅地へ<wbr>歩く<wbr>ルートで<wbr>内見すると、<wbr>十三の<wbr>実態が<wbr>見えます</span></span></li>
+          <li><span class="n">2</span><span><b>築年数で<wbr>「6.0万円」の<wbr>意味が<wbr>変わる</b><span class="t">築10年以内なら<wbr>6.5万円前後、<wbr>築20年超なら<wbr>5万円台。<wbr>同じ<wbr>十三でも<wbr>1万円動きます</span></span></li>
+          <li><span class="n">3</span><span><b>2階以上・オートロック・<wbr>大通り<wbr>沿い</b><span class="t">1階上がるごとに<wbr>+500〜1,000円が<wbr>相場。<wbr>安心を<wbr>買う<wbr>値段と<wbr>しては<wbr>現実的</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>十三は「東口から歩く」。<span class="ib">これだけ覚えて帰ってください!</span></p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>十三は<wbr>「東口から<wbr>歩く」。<span class="ib">これだけ<wbr>覚えて<wbr>帰ってください!</span></p></div>
         <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
       </div>
       </div>
@@ -493,11 +511,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -508,20 +526,20 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEWamZmhWw1cXV7c4eAnIRxjmLApTGvpmxHt0aapzdoONVjNdAKVbF5YNBTJt6puSRtWcov2sFekt8UsZoubiHY0jbH7xnB0sceNOhGVfoHRb0zNvME+QzdAPUK9gAX/wQz9/f36mwL9owXr6ujW1tU1Zo2tqKfz59PKyMmOuMxpqsTxiwO2tbOtytZWpcJTVVMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwBxmaAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAALoElEQVR42u2aaZuiuhKAsxgB2dTWts85dwHCsAjo//93tyohgIiCTj8z98PkmWmXtnmpvSqRRL9pkT/gP+A/4D/g/x9wmv4esEdp9hvA3KNxRfkvB6fUTeLE9X41WHFh0eLXgiW1FDdeIvI3gqXnWnGC6CVW/kawh/aNLRvoCxybfGMcKT3b0W6Re30bmHwp835GkR0nFU2/BSyzrJAzDv1VocBWDrGMuibfAZYedWnoETljYKVoWIt0vQT8zxf4auVS6gWP2NkXcBMlMOp66NcyLYpUvgXOtNskMbDJbaDw4p+AwILMAQstrMEmh6QZYytYV5alb4MBDV7To9PsL6gIerkxghNb340FYAyoGqmMXa/qUb4PRnRMv9DYkgDUdatYExP9CWun0FaFyStH2hWpTD28DiYU8wIkBiO1p6hxxxsu6zOPPiswcsEAqyRm+nE52OnAcD2O3hprY7tfNJ6Ctlr5tEERFJHwX8ehrNlqMZg73KgaLof+2gr9BKp/CQqyfBSTDTwqWwxumkaTA7SxMh7fxQsWpmzksuzNOHZakQtqUoMOlQXocHW9rsgLCeQmSnlj6juIYMDJEi71wYupJ5eDjZCjAg95ePeCwLG/vq5D62nCXgJWiRjdeoabdAJDpvKhG/GL5armDypAhbq2lzlWAgJvwCETyn6yLGIgV5+LuAn+Awv7qv0Ki58Do1tXu2i3gItkywcLq9dPRF7WCFDIgdbnPFNp2gKf3gDYgnQT7n+u9WnL/DOnSrqUloT/ZisKIbXyn4g8CXbKU3P7KTdZoOK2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" alt="">
-      <p class="say">近いのに安い駅には、必ず理由があります。十三のそれを、順番に見ていきましょう!</p>
+      <p class="say">近いのに<wbr>安い駅には、<wbr>必ず<wbr>理由が<wbr>あります。<wbr>十三の<wbr>それを、<wbr>順番に<wbr>見ていきましょう!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計、乗降客数は阪急・Osaka Metro・JRの公表値。出典は記事末尾に。</p>
 
-    <h2 id="naze"><span class="kp">全列車停車なのに、</span><span class="kp">中津より安い</span></h2>
+    <h2 id="naze"><span class="kp">全列車停車なのに、</span><span class="kp">中津より<wbr>安い</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEWamZmhWw1cXV7c4eAnIRxjmLApTGvpmxHt0aapzdoONVjNdAKVbF5YNBTJt6puSRtWcov2sFekt8UsZoubiHY0jbH7xnB0sceNOhGVfoHRb0zNvME+QzdAPUK9gAX/wQz9/f36mwL9owXr6ujW1tU1Zo2tqKfz59PKyMmOuMxpqsTxiwO2tbOtytZWpcJTVVMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwBxmaAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAALoElEQVR42u2aaZuiuhKAsxgB2dTWts85dwHCsAjo//93tyohgIiCTj8z98PkmWmXtnmpvSqRRL9pkT/gP+A/4D/g/x9wmv4esEdp9hvA3KNxRfkvB6fUTeLE9X41WHFh0eLXgiW1FDdeIvI3gqXnWnGC6CVW/kawh/aNLRvoCxybfGMcKT3b0W6Re30bmHwp835GkR0nFU2/BSyzrJAzDv1VocBWDrGMuibfAZYedWnoETljYKVoWIt0vQT8zxf4auVS6gWP2NkXcBMlMOp66NcyLYpUvgXOtNskMbDJbaDw4p+AwILMAQstrMEmh6QZYytYV5alb4MBDV7To9PsL6gIerkxghNb340FYAyoGqmMXa/qUb4PRnRMv9DYkgDUdatYExP9CWun0FaFyStH2hWpTD28DiYU8wIkBiO1p6hxxxsu6zOPPiswcsEAqyRm+nE52OnAcD2O3hprY7tfNJ6Ctlr5tEERFJHwX8ehrNlqMZg73KgaLof+2gr9BKp/CQqyfBSTDTwqWwxumkaTA7SxMh7fxQsWpmzksuzNOHZakQtqUoMOlQXocHW9rsgLCeQmSnlj6juIYMDJEi71wYupJ5eDjZCjAg95ePeCwLG/vq5D62nCXgJWiRjdeoabdAJDpvKhG/GL5armDypAhbq2lzlWAgJvwCETyn6yLGIgV5+LuAn+Awv7qv0Ki58Do1tXu2i3gItkywcLq9dPRF7WCFDIgdbnPFNp2gKf3gDYgnQT7n+u9WnL/DOnSrqUloT/ZisKIbXyn4g8CXbKU3P7KTdZoOK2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" alt="">
-      <p class="say">まず、この1枚が今日の結論。梅田に近いのに、十三だけ凹んでいます!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>梅田に<wbr>近いのに、<wbr>十三だけ<wbr>凹んでいます!</p>
     </div>
-    <div style="text-align:center"><svg viewBox="0 0 380 420" role="img" aria-label="梅田周辺の駅の1K/1DK家賃相場の比較図。十三だけが低い" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>梅田3分の十三が、梅田2分の中津より安い</title>
-<text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)</text>
-<text x="18" y="68" font-size="12" font-weight="bold" fill="#4A392C">大阪梅田</text><text x="18" y="82" font-size="9.5" fill="#7A6752">梅田まで0分</text><rect x="110" y="56" width="183" height="22" rx="7" fill="#F3D9BE"/><text x="299" y="72" font-size="12" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="116" font-size="12" font-weight="bold" fill="#4A392C">中津</text><text x="18" y="130" font-size="9.5" fill="#7A6752">梅田まで2分</text><rect x="110" y="104" width="149" height="22" rx="7" fill="#F3D9BE"/><text x="265" y="120" font-size="12" font-weight="bold" fill="#C9611A">6.3万</text><text x="18" y="164" font-size="12" font-weight="bold" fill="#C9611A">十三</text><text x="18" y="178" font-size="9.5" fill="#7A6752">梅田まで3分</text><rect x="110" y="152" width="115" height="22" rx="7" fill="#D96820"/><text x="231" y="168" font-size="12" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="212" font-size="12" font-weight="bold" fill="#4A392C">南方</text><text x="18" y="226" font-size="9.5" fill="#7A6752">梅田まで4分</text><rect x="110" y="200" width="138" height="22" rx="7" fill="#F3D9BE"/><text x="254" y="216" font-size="12" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="260" font-size="12" font-weight="bold" fill="#4A392C">三国</text><text x="18" y="274" font-size="9.5" fill="#7A6752">梅田まで8分</text><rect x="110" y="248" width="138" height="22" rx="7" fill="#F3D9BE"/><text x="254" y="264" font-size="12" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="308" font-size="12" font-weight="bold" fill="#4A392C">神崎川</text><text x="18" y="322" font-size="9.5" fill="#7A6752">梅田まで6分</text><rect x="110" y="296" width="103" height="22" rx="7" fill="#F3D9BE"/><text x="219" y="312" font-size="12" font-weight="bold" fill="#C9611A">5.9万</text><text x="18" y="356" font-size="12" font-weight="bold" fill="#4A392C">塚本(JR)</text><text x="18" y="370" font-size="9.5" fill="#7A6752">梅田まで4分</text><rect x="110" y="344" width="103" height="22" rx="7" fill="#F3D9BE"/><text x="219" y="360" font-size="12" font-weight="bold" fill="#C9611A">5.9万</text>
-<text x="18" y="402" font-size="10" fill="#7A6752">全列車停車の十三(6.0万)が、各停しか停まらない中津(6.3万)より安い</text>
+    <div style="text-align:center"><svg class="zu-wide" viewBox="0 0 380 435" role="img" aria-label="梅田周辺の駅の1K/1DK家賃相場の比較図。十三だけが低い" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>梅田3分の十三が、梅田2分の中津より安い</title>
+<text x="18" y="26" font-size="11.5" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)</text>
+<text x="18" y="68" font-size="12" font-weight="bold" fill="#4A392C">大阪梅田</text><text x="18" y="82" font-size="11.5" fill="#7A6752">梅田まで0分</text><rect x="110" y="56" width="183" height="22" rx="7" fill="#F3D9BE"/><text x="299" y="72" font-size="12" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="116" font-size="12" font-weight="bold" fill="#4A392C">中津</text><text x="18" y="130" font-size="11.5" fill="#7A6752">梅田まで2分</text><rect x="110" y="104" width="149" height="22" rx="7" fill="#F3D9BE"/><text x="265" y="120" font-size="12" font-weight="bold" fill="#C9611A">6.3万</text><text x="18" y="164" font-size="12" font-weight="bold" fill="#C9611A">十三</text><text x="18" y="178" font-size="11.5" fill="#7A6752">梅田まで3分</text><rect x="110" y="152" width="115" height="22" rx="7" fill="#D96820"/><text x="231" y="168" font-size="12" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="212" font-size="12" font-weight="bold" fill="#4A392C">南方</text><text x="18" y="226" font-size="11.5" fill="#7A6752">梅田まで4分</text><rect x="110" y="200" width="138" height="22" rx="7" fill="#F3D9BE"/><text x="254" y="216" font-size="12" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="260" font-size="12" font-weight="bold" fill="#4A392C">三国</text><text x="18" y="274" font-size="11.5" fill="#7A6752">梅田まで8分</text><rect x="110" y="248" width="138" height="22" rx="7" fill="#F3D9BE"/><text x="254" y="264" font-size="12" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="308" font-size="12" font-weight="bold" fill="#4A392C">神崎川</text><text x="18" y="322" font-size="11.5" fill="#7A6752">梅田まで6分</text><rect x="110" y="296" width="103" height="22" rx="7" fill="#F3D9BE"/><text x="219" y="312" font-size="12" font-weight="bold" fill="#C9611A">5.9万</text><text x="18" y="356" font-size="12" font-weight="bold" fill="#4A392C">塚本(JR)</text><text x="18" y="370" font-size="11.5" fill="#7A6752">梅田まで4分</text><rect x="110" y="344" width="103" height="22" rx="7" fill="#F3D9BE"/><text x="219" y="360" font-size="12" font-weight="bold" fill="#C9611A">5.9万</text>
+<text x="18" y="402" font-size="11.5" fill="#7A6752"><tspan x="18">全列車停車の十三(6.0万)が、</tspan><tspan x="18" dy="15">各停しか停まらない中津(6.3万)より安い</tspan></text>
 </svg></div>
     <p class="note">図: 梅田周辺の駅の1K/1DK相場。梅田から離れるほど下がるのが普通なのに、十三だけ「近いのに安い」。</p>
     <p class="pt">理由① 西口の「夜の街」のイメージで、借り手が割れる。</p>
@@ -534,11 +552,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEWamZmhWw1cXV7c4eAnIRxjmLApTGvpmxHt0aapzdoONVjNdAKVbF5YNBTJt6puSRtWcov2sFekt8UsZoubiHY0jbH7xnB0sceNOhGVfoHRb0zNvME+QzdAPUK9gAX/wQz9/f36mwL9owXr6ujW1tU1Zo2tqKfz59PKyMmOuMxpqsTxiwO2tbOtytZWpcJTVVMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwBxmaAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAALoElEQVR42u2aaZuiuhKAsxgB2dTWts85dwHCsAjo//93tyohgIiCTj8z98PkmWmXtnmpvSqRRL9pkT/gP+A/4D/g/x9wmv4esEdp9hvA3KNxRfkvB6fUTeLE9X41WHFh0eLXgiW1FDdeIvI3gqXnWnGC6CVW/kawh/aNLRvoCxybfGMcKT3b0W6Re30bmHwp835GkR0nFU2/BSyzrJAzDv1VocBWDrGMuibfAZYedWnoETljYKVoWIt0vQT8zxf4auVS6gWP2NkXcBMlMOp66NcyLYpUvgXOtNskMbDJbaDw4p+AwILMAQstrMEmh6QZYytYV5alb4MBDV7To9PsL6gIerkxghNb340FYAyoGqmMXa/qUb4PRnRMv9DYkgDUdatYExP9CWun0FaFyStH2hWpTD28DiYU8wIkBiO1p6hxxxsu6zOPPiswcsEAqyRm+nE52OnAcD2O3hprY7tfNJ6Ctlr5tEERFJHwX8ehrNlqMZg73KgaLof+2gr9BKp/CQqyfBSTDTwqWwxumkaTA7SxMh7fxQsWpmzksuzNOHZakQtqUoMOlQXocHW9rsgLCeQmSnlj6juIYMDJEi71wYupJ5eDjZCjAg95ePeCwLG/vq5D62nCXgJWiRjdeoabdAJDpvKhG/GL5armDypAhbq2lzlWAgJvwCETyn6yLGIgV5+LuAn+Awv7qv0Ki58Do1tXu2i3gItkywcLq9dPRF7WCFDIgdbnPFNp2gKf3gDYgnQT7n+u9WnL/DOnSrqUloT/ZisKIbXyn4g8CXbKU3P7KTdZoOK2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" alt="">
-      <p class="say">理由が消える前が、いちばんお得。狙うなら今です!</p>
+      <p class="say">理由が<wbr>消える<wbr>前が、<wbr>いちばん<wbr>お得。<wbr>狙うなら<wbr>今です!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="kaisoku-tomaranai-eki.html">梅田まで10分で家賃が安い駅9選</a><span>十三の隣の神崎川・三国は、逆に「止まらないから安い」</span></div>
-    <h2 id="checker"><span class="kp">十三の近くで比べる</span><span class="kp">駅チェッカー</span></h2>
+    <h2 id="checker"><span class="kp">十三の<wbr>近くで<wbr>比べる</span><span class="kp">駅チェッカー</span></h2>
     <p>十三と、同じ阪急・JRで梅田10分圏の8駅。家賃・近さ・人通りで並べ替えると、十三の立ち位置が見えます。</p>
     <div class="checker">
       <div class="chips" id="chips"></div>
@@ -550,15 +568,15 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="note">🚃 十三は神戸線・宝塚線・京都線の全列車が停車。梅田3分のほか、神戸三宮・宝塚・京都河原町へ乗換なし。新大阪へは南方(1駅)から御堂筋線で1駅です。</p>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 十三が合うかどうか、3分で診断</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、十三を含む大阪のエリアをその場で絞り込めます。</p>
+      <p class="t">🔎 十三が<wbr>合うか<wbr>どうか、<wbr>3分で<wbr>診断</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>十三を<wbr>含む<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="higashi"><span class="kp">十三に住むなら、</span><span class="kp">東口か西口か</span></h2>
+    <h2 id="higashi"><span class="kp">十三に<wbr>住むなら、</span><span class="kp">東口か<wbr>西口か</span></h2>
     <p class="pt">答えは東口。理由は「街の顔」が違うから。</p>
     <ul class="st-list">
       <li><b>西口側</b><span class="m">飲食店が密集する夜の街。昼は活気、夜は賑やか。女性の一人暮らしの帰り道には向かない</span></li>
@@ -576,16 +594,16 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>共通点は「全列車が止まる」か「ターミナルの隣」なのに、イメージか川のどちらかで損をしていること。この型を知っておくと、他の街でも割安な駅が見つけやすくなります。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 内見は「東口から歩いて」行く</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 内見は<wbr>「東口から<wbr>歩いて」<wbr>行く</h3>
     <p>西口から案内されると、駅前の飲食店街の印象で判断してしまいがち。東口から住宅地へ歩くルートで内見すると、十三の実態が見えます。</p>
-    <h3>② 築年数で「6.0万円」の意味が変わる</h3>
+    <h3>② 築年数で<wbr>「6.0万円」の<wbr>意味が<wbr>変わる</h3>
     <p>相場6.0万円は築古を含む平均。築10年以内に絞ると6.5万円前後、築20年超なら5万円台が見えてきます。何を優先するかで、同じ十三でも1万円動きます。</p>
-    <h3>③ 2階以上・オートロック・大通り沿い</h3>
+    <h3>③ 2階以上・オートロック・<wbr>大通り<wbr>沿い</h3>
     <p>繁華街のある駅ほど、部屋の条件で安心を足す。1階上がるごとに+500〜1,000円が相場で、安心を買う値段としては現実的です。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="josei-eki-ranking-umeda.html">梅田勤務の女性におすすめの駅10選</a><span>梅田勤務の女性ランキングで、十三はなぜ圏外になったか</span></div>
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>十三の治安は悪いですか?</summary>
@@ -603,11 +621,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEWamZmhWw1cXV7c4eAnIRxjmLApTGvpmxHt0aapzdoONVjNdAKVbF5YNBTJt6puSRtWcov2sFekt8UsZoubiHY0jbH7xnB0sceNOhGVfoHRb0zNvME+QzdAPUK9gAX/wQz9/f36mwL9owXr6ujW1tU1Zo2tqKfz59PKyMmOuMxpqsTxiwO2tbOtytZWpcJTVVMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwBxmaAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAALoElEQVR42u2aaZuiuhKAsxgB2dTWts85dwHCsAjo//93tyohgIiCTj8z98PkmWmXtnmpvSqRRL9pkT/gP+A/4D/g/x9wmv4esEdp9hvA3KNxRfkvB6fUTeLE9X41WHFh0eLXgiW1FDdeIvI3gqXnWnGC6CVW/kawh/aNLRvoCxybfGMcKT3b0W6Re30bmHwp835GkR0nFU2/BSyzrJAzDv1VocBWDrGMuibfAZYedWnoETljYKVoWIt0vQT8zxf4auVS6gWP2NkXcBMlMOp66NcyLYpUvgXOtNskMbDJbaDw4p+AwILMAQstrMEmh6QZYytYV5alb4MBDV7To9PsL6gIerkxghNb340FYAyoGqmMXa/qUb4PRnRMv9DYkgDUdatYExP9CWun0FaFyStH2hWpTD28DiYU8wIkBiO1p6hxxxsu6zOPPiswcsEAqyRm+nE52OnAcD2O3hprY7tfNJ6Ctlr5tEERFJHwX8ehrNlqMZg73KgaLof+2gr9BKp/CQqyfBSTDTwqWwxumkaTA7SxMh7fxQsWpmzksuzNOHZakQtqUoMOlQXocHW9rsgLCeQmSnlj6juIYMDJEi71wYupJ5eDjZCjAg95ePeCwLG/vq5D62nCXgJWiRjdeoabdAJDpvKhG/GL5armDypAhbq2lzlWAgJvwCETyn6yLGIgV5+LuAn+Awv7qv0Ki58Do1tXu2i3gItkywcLq9dPRF7WCFDIgdbnPFNp2gKf3gDYgnQT7n+u9WnL/DOnSrqUloT/ZisKIbXyn4g8CXbKU3P7KTdZoOK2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" alt="">
-      <p class="say">十三は「東口から歩く」。これだけ覚えて帰ってください!</p>
+      <p class="say">十三は<wbr>「東口から<wbr>歩く」。<wbr>これだけ<wbr>覚えて<wbr>帰ってください!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 十三の「東口側の部屋」、LINEでお探しします</p>
+      <p class="t">💬 十三の<wbr>「東口側の<wbr>部屋」、<wbr>LINEで<wbr>お探しします</p>
       <p class="s">予算と入居日を送ってもらえれば、東口側・大通り沿い・2階以上に絞った候補をお返事します。内見にも同行しますし、特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

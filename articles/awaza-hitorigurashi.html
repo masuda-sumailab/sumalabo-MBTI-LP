@@ -339,6 +339,54 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards td.ttl{width:auto}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
+<style>
+/* 本文の図を、スマホでは 本文の字の左右とそろう大きさで出す(2026-12-18 表示チェックの直し③)。
+   図は横380の広さで描いてあり、字や棒は 18〜362 の間にある。その両はしが本文の左右のはしに来るように、少し大きく出す
+   (図の中の字も同じだけ大きくなる)。本文の幅×1.10465 = 図の幅、左へ 本文の幅×5.2326% ずらす。
+   大きいスマホでは 画面の幅まで(100%+左右の余白40px)、どんなに大きくても 433px まで(それより広い画面では まん中に置く)。
+   幅473pxより広い画面(タブレット・パソコン)は 今までどおり(390pxまで)。
+   zu-wide は tools/hyoji_fix/fix_zu_ji.py が、左右に空きのある図にだけ付ける */
+@media (max-width:473px){.article-body svg.zu-wide{width:min(110.465%,calc(100% + 40px),433px)!important;max-width:none!important;margin-left:max(-5.2326%,-20px,calc((100% - 433px)/2))}}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tslim,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -357,7 +405,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 阿波座で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">阿波座で一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.5万円、</span><span class="kp">本町2分・なんば6分・靭公園が庭。西区の「少ない側」で、九条・弁天町なら5万円台後半</span></span></h1>
+    <h1><span class="kp">阿波座で<wbr>一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.5万円、</span><span class="kp"><wbr>本町2分・なんば6分・靭公園が庭。<wbr>西区の<wbr>「少ない<wbr>側」で、<wbr>九条・弁天町なら<wbr>5万円台後半</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -365,65 +413,65 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>中央線で本町2分、千日前線でなんば6分</b><span class="t">1K/1DKの相場は6.5万円。本町(7.1万)より6,000円安い</span></span></li>
-          <li><span class="n">2</span><span><b>歩いて5分で靭公園</b><span class="t">東へ歩けば本町のオフィス街、南へ歩けば堀江</span></span></li>
-          <li><span class="n">3</span><span><b>西区は、街頭トラブルが少ない側</b><span class="t">1万人あたり10.2件(大阪市24区の平均は11.6件)</span></span></li>
+          <li><span class="n">1</span><span><b>中央線で<wbr>本町2分、<wbr>千日前線で<wbr>なんば6分</b><span class="t">1K/1DKの<wbr>相場は<wbr>6.5万円。<wbr>本町(7.1万)より<wbr>6,000円安い</span></span></li>
+          <li><span class="n">2</span><span><b>歩いて5分で<wbr>靭公園</b><span class="t">東へ<wbr>歩けば<wbr>本町の<wbr>オフィス街、<wbr>南へ<wbr>歩けば<wbr>堀江</span></span></li>
+          <li><span class="n">3</span><span><b>西区は、<wbr>街頭トラブルが<wbr>少ない側</b><span class="t">1万人あたり10.2件(大阪市24区の<wbr>平均は<wbr>11.6件)</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の<wbr>上限を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button><button type="button" class="fr-chip" data-dest="6.5">6.5万</button><button type="button" class="fr-chip" data-dest="7.0">7.0万</button><button type="button" class="fr-chip" data-dest="7.5">7.5万</button></div>
-        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#shikumi">相場を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
-        <p class="fr-h">阿波座のどこに住む?</p>
+        <p class="fr-h">阿波座の<wbr>どこに<wbr>住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="阿波座駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.4873!3d34.6822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%98%BF%E6%B3%A2%E5%BA%A7%E9%A7%85" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%98%BF%E6%B3%A2%E5%BA%A7%E9%A7%85" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>靭公園側(駅の北東)</b><span class="t">公園が庭、本町に歩ける</span></span></li>
-          <li><span class="n">2</span><span><b>駅の南側(中央大通の南〜西長堀)</b><span class="t">マンションが多く、堀江に近い</span></span></li>
-          <li><span class="n">3</span><span><b>中央線で西へ1〜2駅</b><span class="t">九条・弁天町(5.9〜6.0万)</span></span></li>
+          <li><span class="n">1</span><span><b>靭公園側(駅の<wbr>北東)</b><span class="t">公園が庭、<wbr>本町に<wbr>歩ける</span></span></li>
+          <li><span class="n">2</span><span><b>駅の<wbr>南側(中央大通の<wbr>南〜西長堀)</b><span class="t">マンションが<wbr>多く、<wbr>堀江に<wbr>近い</span></span></li>
+          <li><span class="n">3</span><span><b>中央線で<wbr>西へ<wbr>1〜2駅</b><span class="t">九条・弁天町(5.9〜6.0万)</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>公園を毎日使うか、週末だけか。それで靭公園側か南側かが決まります!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>公園を<wbr>毎日<wbr>使うか、<wbr>週末だけか。<wbr>それで<wbr>靭公園側か<wbr>南側かが<wbr>決まります!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
-        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <p class="fr-h">家賃の<wbr>上限で<wbr>選ぶ<wbr>(+5,000円まで)</p>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="false">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="false">6.0万</button><button type="button" class="fr-chip" data-dest="6.5" aria-pressed="true">6.5万</button><button type="button" class="fr-chip" data-dest="7.0" aria-pressed="false">7.0万</button><button type="button" class="fr-chip" data-dest="7.5" aria-pressed="false">7.5万</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th>本町/なんばへ</th></tr></thead>
           <tbody data-dest="5.5" hidden><tr><td class="nm"><b>1. 九条</b></td><td class="y">6.0万<span class="up">+5千円</span></td><td class="to lg"><span>本町4分・なんば4分</span></td></tr><tr><td class="nm"><b>2. 弁天町</b></td><td class="y">5.9万<span class="up">+4千円</span></td><td class="to">本町5分</td></tr><tr><td class="nm"><b>3. 朝潮橋</b></td><td class="y">6.0万<span class="up">+5千円</span></td><td class="to">本町7分</td></tr><tr><td class="nm"><b>4. 緑橋</b></td><td class="y">6.0万<span class="up">+5千円</span></td><td class="to">本町8分</td></tr></tbody><tbody data-dest="6.0" hidden><tr><td class="nm"><b>1. 桜川</b></td><td class="y">6.2万<span class="up">+2千円</span></td><td class="to">なんば2分</td></tr><tr class="own"><td class="nm"><b>2. 阿波座</b></td><td class="y">6.5万<span class="up">+5千円</span></td><td class="to lg"><span>本町2分・なんば6分</span></td></tr><tr><td class="nm"><b>3. 九条</b></td><td class="y">6.0万</td><td class="to lg"><span>本町4分・なんば4分</span></td></tr><tr><td class="nm"><b>4. 西長堀</b></td><td class="y">6.4万<span class="up">+4千円</span></td><td class="to">なんば4分</td></tr><tr><td class="nm"><b>5. 弁天町</b></td><td class="y">5.9万</td><td class="to">本町5分</td></tr></tbody><tbody data-dest="6.5"><tr><td class="nm"><b>1. 桜川</b></td><td class="y">6.2万</td><td class="to">なんば2分</td></tr><tr class="own"><td class="nm"><b>2. 阿波座</b></td><td class="y">6.5万</td><td class="to lg"><span>本町2分・なんば6分</span></td></tr><tr><td class="nm"><b>3. 四ツ橋</b></td><td class="y">6.8万<span class="up">+3千円</span></td><td class="to lg"><span>本町2分・なんば2分</span></td></tr><tr><td class="nm"><b>4. 肥後橋</b></td><td class="y">6.9万<span class="up">+4千円</span></td><td class="to lg"><span>本町2分・なんば6分</span></td></tr><tr><td class="nm"><b>5. 九条</b></td><td class="y">6.0万</td><td class="to lg"><span>本町4分・なんば4分</span></td></tr></tbody><tbody data-dest="7.0" hidden><tr><td class="nm"><b>1. 本町</b></td><td class="y">7.1万<span class="up">+1千円</span></td><td class="to lg"><span>本町の駅・なんば4分</span></td></tr><tr><td class="nm"><b>2. 桜川</b></td><td class="y">6.2万</td><td class="to">なんば2分</td></tr><tr class="own"><td class="nm"><b>3. 阿波座</b></td><td class="y">6.5万</td><td class="to lg"><span>本町2分・なんば6分</span></td></tr><tr><td class="nm"><b>4. 四ツ橋</b></td><td class="y">6.8万</td><td class="to lg"><span>本町2分・なんば2分</span></td></tr><tr><td class="nm"><b>5. 肥後橋</b></td><td class="y">6.9万</td><td class="to lg"><span>本町2分・なんば6分</span></td></tr></tbody><tbody data-dest="7.5" hidden><tr><td class="nm"><b>1. 本町</b></td><td class="y">7.1万</td><td class="to lg"><span>本町の駅・なんば4分</span></td></tr><tr><td class="nm"><b>2. 桜川</b></td><td class="y">6.2万</td><td class="to">なんば2分</td></tr><tr class="own"><td class="nm"><b>3. 阿波座</b></td><td class="y">6.5万</td><td class="to lg"><span>本町2分・なんば6分</span></td></tr><tr><td class="nm"><b>4. 四ツ橋</b></td><td class="y">6.8万</td><td class="to lg"><span>本町2分・なんば2分</span></td></tr><tr><td class="nm"><b>5. 肥後橋</b></td><td class="y">6.9万</td><td class="to lg"><span>本町2分・なんば6分</span></td></tr></tbody>
         </table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.5" hidden>住める駅は4駅です!</span><span data-dest="6.0" hidden>住める駅は9駅。近い順に、まず5駅です!</span><span data-dest="6.5">住める駅は11駅。近い順に、まず5駅です!</span><span data-dest="7.0" hidden>住める駅は12駅。近い順に、まず5駅です!</span><span data-dest="7.5" hidden>住める駅は12駅。近い順に、まず5駅です!</span></p></div>
-        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.5" hidden>住める<wbr>駅は<wbr>4駅です!</span><span data-dest="6.0" hidden>住める<wbr>駅は<wbr>9駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.5">住める<wbr>駅は<wbr>11駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="7.0" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="7.5" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
-        <p class="fr-h">女性の一人暮らしと、阿波座の治安</p>
+        <p class="fr-h">女性の<wbr>一人暮らしと、<wbr>阿波座の<wbr>治安</p>
         <div class="fr-tiles n3">
-          <div class="fr-tile"><span class="k">西区(阿波座)</span><span class="v">10.2<small>件</small></span><span class="d">平均より少ない側</span></div>
+          <div class="fr-tile"><span class="k">西区(阿波座)</span><span class="v">10.2<small>件</small></span><span class="d">平均より<wbr>少ない側</span></div>
           <div class="fr-tile"><span class="k">港区(弁天町)</span><span class="v">8.3<small>件</small></span><span class="d">西隣の区</span></div>
-          <div class="fr-tile"><span class="k">24区の平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
+          <div class="fr-tile"><span class="k">24区の<wbr>平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
         </div>
-        <p class="fr-foot">北隣の福島区(玉川・野田阪神)は8.1件で、こちらも少ない側です</p>
-        <p class="fr-cap">街頭トラブル=府警2025年の6種を、人口1万人あたりに直した数</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>大通りの高架下を長く歩く帰り道は、避けましょう!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">北隣の<wbr>福島区(玉川・野田阪神)は<wbr>8.1件で、<wbr>こちらも<wbr>少ない<wbr>側です</p>
+        <p class="fr-cap">街頭トラブル=府警2025年の<wbr>6種を、<wbr>人口1万人あたりに<wbr>直した数</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>大通りの<wbr>高架下を<wbr>長く<wbr>歩く<wbr>帰り道は、<wbr>避けましょう!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>「公園を毎日使うか、週末だけか」で側を決める</b><span class="t">毎日なら靭公園側、週末だけなら駅の南側</span></span></li>
-          <li><span class="n">2</span><span><b>6.5万円が手取りの3.5割を超えるなら、九条・弁天町へ</b><span class="t">6.5万円は、手取り19万円の線</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">大通りの音と、公園側の暗さを確かめる</span></span></li>
+          <li><span class="n">1</span><span><b>「公園を<wbr>毎日<wbr>使うか、<wbr>週末だけか」で<wbr>側を<wbr>決める</b><span class="t">毎日なら<wbr>靭公園側、<wbr>週末だけなら<wbr>駅の<wbr>南側</span></span></li>
+          <li><span class="n">2</span><span><b>6.5万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>九条・弁天町へ</b><span class="t">6.5万円は、<wbr>手取り19万円の線</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回</b><span class="t">大通りの<wbr>音と、<wbr>公園側の<wbr>暗さを<wbr>確かめる</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>本町より6,000円安くて、靭公園つき!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>本町より<wbr>6,000円安くて、<wbr>靭公園つき!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -435,11 +483,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -450,34 +498,34 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">阿波座は「本町の隣の公園の街」。本町に住みたい人の、数字で選べる答えです!</p>
+      <p class="say">阿波座は<wbr>「本町の<wbr>隣の<wbr>公園の街」。<wbr>本町に<wbr>住みたい<wbr>人の、<wbr>数字で<wbr>選べる<wbr>答えです!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計(市区町村別)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">阿波座は「本町の隣の公園の街」。</span><span class="kp">西区は数字で選べる区</span></h2>
+    <h2 id="shikumi"><span class="kp">阿波座は<wbr>「本町の<wbr>隣の<wbr>公園の街」。</span><span class="kp">西区は<wbr>数字で<wbr>選べる区</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。本町より6,000円安くて、靭公園つき!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>本町より<wbr>6,000円安くて、<wbr>靭公園つき!</p>
     </div>
-    <div style="text-align:center"><svg viewBox="0 0 380 652" role="img" aria-label="阿波座と周辺駅の1K/1DK家賃相場の比較図。阿波座6.5万円、九条6.0万円、弁天町5.9万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>阿波座は本町の隣の公園の街。西区は数字で選べる区</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と通勤の目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">阿波座</text><text x="18" y="75" font-size="9" fill="#7A6752">本町2分・なんば6分</text><rect x="172" y="52" width="94" height="20" rx="7" fill="#D96820"/><text x="272" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">6.5万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">本町(参考)</text><text x="18" y="117" font-size="9" fill="#7A6752">—</text><rect x="172" y="94" width="135" height="20" rx="7" fill="#E6D8C8"/><text x="313" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">7.1万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">肥後橋(西区)</text><text x="18" y="159" font-size="9" fill="#7A6752">西梅田2分</text><rect x="172" y="136" width="122" height="20" rx="7" fill="#F0C9A6"/><text x="300" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.9万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">四ツ橋(西区)</text><text x="18" y="201" font-size="9" fill="#7A6752">なんば2分</text><rect x="172" y="178" width="114" height="20" rx="7" fill="#F0C9A6"/><text x="292" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.8万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">玉川(福島区)</text><text x="18" y="243" font-size="9" fill="#7A6752">阿波座2分</text><rect x="172" y="220" width="94" height="20" rx="7" fill="#F0C9A6"/><text x="272" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">6.5万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">西長堀(西区)</text><text x="18" y="285" font-size="9" fill="#7A6752">なんば4分</text><rect x="172" y="262" width="87" height="20" rx="7" fill="#F0C9A6"/><text x="265" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">6.4万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">野田阪神(福島区)</text><text x="18" y="327" font-size="9" fill="#7A6752">阿波座4分</text><rect x="172" y="304" width="87" height="20" rx="7" fill="#F0C9A6"/><text x="265" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">6.4万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">桜川</text><text x="18" y="369" font-size="9" fill="#7A6752">なんば2分</text><rect x="172" y="346" width="73" height="20" rx="7" fill="#F3D9BE"/><text x="251" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">九条(西区)</text><text x="18" y="411" font-size="9" fill="#7A6752">本町4分</text><rect x="172" y="388" width="59" height="20" rx="7" fill="#F0C9A6"/><text x="237" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">朝潮橋(港区)</text><text x="18" y="453" font-size="9" fill="#7A6752">本町7分</text><rect x="172" y="430" width="59" height="20" rx="7" fill="#F0C9A6"/><text x="237" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">緑橋(東成区)</text><text x="18" y="495" font-size="9" fill="#7A6752">本町8分</text><rect x="172" y="472" width="59" height="20" rx="7" fill="#F0C9A6"/><text x="237" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="523" font-size="11.5" font-weight="normal" fill="#4A392C">弁天町(港区)</text><text x="18" y="537" font-size="9" fill="#7A6752">本町5分</text><rect x="172" y="514" width="52" height="20" rx="7" fill="#F0C9A6"/><text x="230" y="529" font-size="11.5" font-weight="bold" fill="#C9611A">5.9万</text><line x1="18" y1="556" x2="362" y2="556" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="580" font-size="11.5" font-weight="bold" fill="#4A392C">本町に住みたい人が、数字を見て住める一番近い駅</text><text x="18" y="598" font-size="10.5" fill="#4A392C">濃いめの色=「少ない側」の区(西区10.2・港8.3・福島8.1・東成6.4)</text><text x="18" y="616" font-size="9.5" fill="#7A6752">分数は乗換なし・日中の目安。中央区・浪速区は安心採点の対象外</text></svg></div>
+    <div style="text-align:center"><svg class="zu-wide" viewBox="0 0 380 652" role="img" aria-label="阿波座と周辺駅の1K/1DK家賃相場の比較図。阿波座6.5万円、九条6.0万円、弁天町5.9万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>阿波座は本町の隣の公園の街。西区は数字で選べる区</title><text x="18" y="26" font-size="11.5" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と通勤の目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">阿波座</text><text x="18" y="75" font-size="11.5" fill="#7A6752">本町2分・なんば6分</text><rect x="172" y="52" width="94" height="20" rx="7" fill="#D96820"/><text x="272" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">6.5万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">本町(参考)</text><text x="18" y="117" font-size="11.5" fill="#7A6752">—</text><rect x="172" y="94" width="135" height="20" rx="7" fill="#E6D8C8"/><text x="313" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">7.1万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">肥後橋(西区)</text><text x="18" y="159" font-size="11.5" fill="#7A6752">西梅田2分</text><rect x="172" y="136" width="122" height="20" rx="7" fill="#F0C9A6"/><text x="300" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.9万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">四ツ橋(西区)</text><text x="18" y="201" font-size="11.5" fill="#7A6752">なんば2分</text><rect x="172" y="178" width="114" height="20" rx="7" fill="#F0C9A6"/><text x="292" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.8万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">玉川(福島区)</text><text x="18" y="243" font-size="11.5" fill="#7A6752">阿波座2分</text><rect x="172" y="220" width="94" height="20" rx="7" fill="#F0C9A6"/><text x="272" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">6.5万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">西長堀(西区)</text><text x="18" y="285" font-size="11.5" fill="#7A6752">なんば4分</text><rect x="172" y="262" width="87" height="20" rx="7" fill="#F0C9A6"/><text x="265" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">6.4万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">野田阪神(福島区)</text><text x="18" y="327" font-size="11.5" fill="#7A6752">阿波座4分</text><rect x="172" y="304" width="87" height="20" rx="7" fill="#F0C9A6"/><text x="265" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">6.4万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">桜川</text><text x="18" y="369" font-size="11.5" fill="#7A6752">なんば2分</text><rect x="172" y="346" width="73" height="20" rx="7" fill="#F3D9BE"/><text x="251" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">九条(西区)</text><text x="18" y="411" font-size="11.5" fill="#7A6752">本町4分</text><rect x="172" y="388" width="59" height="20" rx="7" fill="#F0C9A6"/><text x="237" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">朝潮橋(港区)</text><text x="18" y="453" font-size="11.5" fill="#7A6752">本町7分</text><rect x="172" y="430" width="59" height="20" rx="7" fill="#F0C9A6"/><text x="237" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">緑橋(東成区)</text><text x="18" y="495" font-size="11.5" fill="#7A6752">本町8分</text><rect x="172" y="472" width="59" height="20" rx="7" fill="#F0C9A6"/><text x="237" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">6.0万</text><text x="18" y="523" font-size="11.5" font-weight="normal" fill="#4A392C">弁天町(港区)</text><text x="18" y="537" font-size="11.5" fill="#7A6752">本町5分</text><rect x="172" y="514" width="52" height="20" rx="7" fill="#F0C9A6"/><text x="230" y="529" font-size="11.5" font-weight="bold" fill="#C9611A">5.9万</text><line x1="18" y1="556" x2="362" y2="556" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="580" font-size="11.5" font-weight="bold" fill="#4A392C">本町に住みたい人が、数字を見て住める一番近い駅</text><text x="18" y="598" font-size="11.5" fill="#4A392C">濃いめの色=「少ない側」の区(西区10.2・港8.3・福島8.1・東成6.4)</text><text x="18" y="616" font-size="11.5" fill="#7A6752">分数は乗換なし・日中の目安。中央区・浪速区は安心採点の対象外</text></svg></div>
     <p class="note">図: 阿波座とまわりの駅の1K/1DK相場(SUUMO沿線・2026年7月)。濃い色が阿波座。分数は本町またはなんばまで乗換なしの目安。</p>
     <p class="pt">阿波座6.5万は、本町(7.1万)より6,000円安く、靭公園つき。中央線で1駅の九条6.0万・2駅の弁天町5.9万なら、さらに5,000〜6,000円下がる。</p>
     <p>阿波座の相場6.5万円は、同じ西区の西長堀(6.4万)・肥後橋(6.9万)・四ツ橋(6.8万)の間で、本町(7.1万)・堺筋本町(6.9万)より安い。<strong>本町に2分で着く駅として、靭公園つきでこの値段</strong>は、オフィス街の隣としては得です。西区は街頭トラブル(府警2025年・6種/1万人)が10.2件で、大阪市24区の平均(11.6)より少ない側。本町のある中央区は平均超のため採点しませんが、<strong>阿波座は「本町に住みたい人が、数字を見て住める一番近い駅」</strong>です。</p>
     <p>さらに下げるなら、中央線で西へ<strong>九条6.0万(2分・西区)→弁天町5.9万(3分・港区8.3件)→朝潮橋6.0万(5分・港区)</strong>。なんば・本町勤務の女性ランキング(No.014)で弁天町5位・九条9位。千日前線で北へ<strong>玉川6.5万(2分)・野田阪神6.4万(4分)</strong>は福島区(8.1件)で、JR野田・阪神野田も使えて梅田に近い。どれも本町まで乗換なし10分以内です。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>本町</th><th>なんば</th><th>阿波座</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>阿波座</strong></td><td style="font-size:.85em">中央線・千日前線</td><td><strong>6.5万</strong></td><td>2分</td><td>6分</td><td>—</td><td style="font-size:.85em">西区 10.2</td></tr>
-      <tr><td><strong>西長堀</strong></td><td style="font-size:.85em">千日前線・長堀鶴見緑地線</td><td><strong>6.4万</strong></td><td>乗換</td><td>4分</td><td>2分</td><td style="font-size:.85em">西区 10.2</td></tr>
-      <tr><td><strong>九条</strong></td><td style="font-size:.85em">中央線・阪神なんば線</td><td><strong>6.0万</strong></td><td>4分</td><td>4分</td><td>2分</td><td style="font-size:.85em">西区 10.2</td></tr>
-      <tr><td><strong>弁天町</strong></td><td style="font-size:.85em">中央線・JR環状線</td><td><strong>5.9万</strong></td><td>5分</td><td>乗換</td><td>3分</td><td style="font-size:.85em">港区 8.3</td></tr>
-      <tr><td><strong>朝潮橋</strong></td><td style="font-size:.85em">中央線</td><td><strong>6.0万</strong></td><td>7分</td><td>乗換</td><td>5分</td><td style="font-size:.85em">港区 8.3</td></tr>
-      <tr><td><strong>玉川</strong></td><td style="font-size:.85em">千日前線・JR環状線(野田)</td><td><strong>6.5万</strong></td><td>乗換</td><td>8分</td><td>2分</td><td style="font-size:.85em">福島区 8.1</td></tr>
-      <tr><td><strong>野田阪神</strong></td><td style="font-size:.85em">千日前線・阪神本線・JR東西線(海老江)</td><td><strong>6.4万</strong></td><td>乗換</td><td>10分</td><td>4分</td><td style="font-size:.85em">福島区 8.1</td></tr>
-      <tr><td><strong>肥後橋</strong></td><td style="font-size:.85em">四つ橋線</td><td><strong>6.9万</strong></td><td>2分</td><td>6分</td><td>乗換</td><td style="font-size:.85em">西区 10.2</td></tr>
-      <tr><td><strong>四ツ橋</strong></td><td style="font-size:.85em">四つ橋線</td><td><strong>6.8万</strong></td><td>2分</td><td>2分</td><td>乗換</td><td style="font-size:.85em">西区 10.2</td></tr>
-      <tr><td><strong>本町</strong></td><td style="font-size:.85em">御堂筋線・四つ橋線・中央線</td><td><strong>7.1万</strong></td><td>—</td><td>4分</td><td>2分</td><td style="font-size:.85em">西区側(10.2)のみ採点可</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>本町</th><th>なんば</th><th>阿波座</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>阿波座</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線・千日前線</td><td data-th="1K/1DK"><strong>6.5万</strong></td><td data-th="本町">2分</td><td data-th="なんば">6分</td><td data-th="阿波座">—</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">西区 10.2</td></tr>
+      <tr><td class="ttl"><strong>西長堀</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">千日前線・長堀鶴見緑地線</td><td data-th="1K/1DK"><strong>6.4万</strong></td><td data-th="本町">乗換</td><td data-th="なんば">4分</td><td data-th="阿波座">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">西区 10.2</td></tr>
+      <tr><td class="ttl"><strong>九条</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線・阪神なんば線</td><td data-th="1K/1DK"><strong>6.0万</strong></td><td data-th="本町">4分</td><td data-th="なんば">4分</td><td data-th="阿波座">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">西区 10.2</td></tr>
+      <tr><td class="ttl"><strong>弁天町</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線・JR環状線</td><td data-th="1K/1DK"><strong>5.9万</strong></td><td data-th="本町">5分</td><td data-th="なんば">乗換</td><td data-th="阿波座">3分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">港区 8.3</td></tr>
+      <tr><td class="ttl"><strong>朝潮橋</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線</td><td data-th="1K/1DK"><strong>6.0万</strong></td><td data-th="本町">7分</td><td data-th="なんば">乗換</td><td data-th="阿波座">5分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">港区 8.3</td></tr>
+      <tr><td class="ttl"><strong>玉川</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">千日前線・JR環状線(野田)</td><td data-th="1K/1DK"><strong>6.5万</strong></td><td data-th="本町">乗換</td><td data-th="なんば">8分</td><td data-th="阿波座">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">福島区 8.1</td></tr>
+      <tr><td class="ttl"><strong>野田阪神</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">千日前線・阪神本線・JR東西線(海老江)</td><td data-th="1K/1DK"><strong>6.4万</strong></td><td data-th="本町">乗換</td><td data-th="なんば">10分</td><td data-th="阿波座">4分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">福島区 8.1</td></tr>
+      <tr><td class="ttl"><strong>肥後橋</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">四つ橋線</td><td data-th="1K/1DK"><strong>6.9万</strong></td><td data-th="本町">2分</td><td data-th="なんば">6分</td><td data-th="阿波座">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">西区 10.2</td></tr>
+      <tr><td class="ttl"><strong>四ツ橋</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">四つ橋線</td><td data-th="1K/1DK"><strong>6.8万</strong></td><td data-th="本町">2分</td><td data-th="なんば">2分</td><td data-th="阿波座">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">西区 10.2</td></tr>
+      <tr><td class="ttl"><strong>本町</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・四つ橋線・中央線</td><td data-th="1K/1DK"><strong>7.1万</strong></td><td data-th="本町">—</td><td data-th="なんば">4分</td><td data-th="阿波座">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">西区側(10.2)のみ採点可</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年7月10日更新)。分数は乗換なし・日中の目安。街頭トラブルは大阪府警2025年統計の路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入を人口1万人あたりに換算(大阪市24区の平均11.6)。中央区・浪速区は平均超のため対象外。</p>
@@ -485,14 +533,14 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">公園を毎日使うか、週末だけか。それで靭公園側か南側かが決まります!</p>
+      <p class="say">公園を<wbr>毎日<wbr>使うか、<wbr>週末だけか。<wbr>それで<wbr>靭公園側か<wbr>南側かが<wbr>決まります!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="honmachi-hitorigurashi.html">本町で一人暮らし</a><span>「本町に通う人が本町に住む必要はない」。その第一候補が阿波座</span></div>
 
-    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の上限で駅を選ぶ)</span></h2>
+    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の<wbr>上限で<wbr>駅を<wbr>選ぶ)</span></h2>
     <p>家賃の上限を押すと、その予算で住める阿波座まわりの駅(中央線・千日前線・四つ橋線)が、本町・なんばに近い順で出ます。</p>
-    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の上限が、</span><span class="ph">まだ分からない人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
+    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の<wbr>上限が、</span><span class="ph">まだ<wbr>分からない<wbr>人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で<wbr>出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
     <div class="checker">
       <div class="chips" id="chips"></div>
       <div class="count" id="cnt"></div>
@@ -501,16 +549,16 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 阿波座か、中央線で1〜2駅か。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。本町・西区が候補に出たら、この記事の予算チェッカーで駅を。</p>
+      <p class="t">🔎 阿波座か、<wbr>中央線で<wbr>1〜2駅か。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>本町・西区が<wbr>候補に<wbr>出たら、<wbr>この<wbr>記事の<wbr>予算チェッカーで<wbr>駅を。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="eki"><span class="kp">阿波座のどこに住む?</span><span class="kp">3つの選び方</span></h2>
-    <h3>① 靭公園側(駅の北東):公園が庭、本町に歩ける</h3>
+    <h2 id="eki"><span class="kp">阿波座の<wbr>どこに<wbr>住む?</span><span class="kp">3つの<wbr>選び方</span></h2>
+    <h3>① 靭公園側(駅の<wbr>北東):公園が庭、<wbr>本町に<wbr>歩ける</h3>
     <p class="pt">相場6.5〜6.9万。静かで、休日は公園。本町・肥後橋に歩いて通える。</p>
     <ul class="st-list">
       <li><b>靭公園まわり(京町堀・江戸堀・靭本町)</b><span class="m">公園・テニスコート・カフェ。平日はオフィス、休日は散歩の人。本町・肥後橋に歩ける</span></li>
@@ -519,7 +567,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <li><b>注意</b><span class="m">築浅のマンションが多いが、人気があるので空室は早く埋まる</span></li>
     </ul>
     <p>本町に住みたい人の現実的な答えがここ。公園を散歩コースにできる一人暮らしは、大阪市内の中心部では貴重です。</p>
-    <h3>② 駅の南側(中央大通の南〜西長堀):マンションが多く、堀江に近い</h3>
+    <h3>② 駅の<wbr>南側(中央大通の<wbr>南〜西長堀):マンションが<wbr>多く、<wbr>堀江に<wbr>近い</h3>
     <p class="pt">相場6.4〜6.5万。千日前線・長堀鶴見緑地線でなんば・心斎橋へ。</p>
     <ul class="st-list">
       <li><b>中央大通の南〜西長堀</b><span class="m">マンションが多く、靭公園側より少し安い。西長堀から長堀鶴見緑地線で心斎橋4分</span></li>
@@ -528,7 +576,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <li><b>向く人</b><span class="m">なんば・心斎橋勤務。休日に堀江・アメ村で過ごす人</span></li>
     </ul>
     <p>堀江のカフェ・雑貨の街が歩いて行ける距離。若い一人暮らしに人気の側です。</p>
-    <h3>③ 中央線で西へ1〜2駅:九条・弁天町(5.9〜6.0万)</h3>
+    <h3>③ 中央線で<wbr>西へ<wbr>1〜2駅:九条・弁天町(5.9〜6.0万)</h3>
     <p class="pt">本町まで4〜5分で、5,000〜6,000円下がる。港区は8.3件で少ない側。</p>
     <ul class="st-list">
       <li><b>九条 6.0万(本町4分)</b><span class="m">中央線と阪神なんば線。なんばへ4分。九条商店街と京セラドーム。西区</span></li>
@@ -538,7 +586,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </ul>
     <p>「阿波座がいいけど予算が」の答え。九条は商店街と京セラドーム、弁天町はJR環状線も使える。</p>
 
-    <h2 id="josei"><span class="kp">女性の一人暮らしと、</span><span class="kp">阿波座の治安</span></h2>
+    <h2 id="josei"><span class="kp">女性の<wbr>一人暮らしと、</span><span class="kp">阿波座の<wbr>治安</span></h2>
     <p class="pt">西区は10.2件/1万人で、平均より少ない側。市内中心部の駅で数字を見て選べる。</p>
     <p>大阪府警2025年の統計から、一人暮らしに関わる街頭・住居の6種を人口1万人あたりに直すと、阿波座のある<strong>西区は10.2件</strong>で、大阪市24区の平均(11.6件)より少ない側(17位)。本町・心斎橋のある中央区や、なんばのある浪速区は平均を超えるため採点しませんが、<strong>その隣の西区は採点できる</strong>。市内中心部に近い区で数字を見て選べるのが、阿波座の強みです。西隣の港区(弁天町・朝潮橋)は8.3件、北隣の福島区(玉川・野田阪神)は8.1件で、こちらも少ない側。</p>
     <p>靭公園のまわりは街灯が整い、夜も散歩の人がいます。中央大通沿いはオフィスとマンションで、平日の夜は人通りがあり、休日は減ります。女性の一人暮らしなら、駅から部屋までが公園側か住宅地で完結する部屋を選び、大通りの高架下を長く歩く帰り道は避けるのが店頭の分け方です。</p>
@@ -557,17 +605,17 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>大阪市内の中心部で公園が庭になる駅は、梅田まわりにはほとんどありません。阿波座の6.5万円のうち、いくらかは「公園代」。それを高いと思うか安いと思うかで、この駅との相性が決まります。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 「公園を毎日使うか、週末だけか」で側を決める</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 「公園を<wbr>毎日<wbr>使うか、<wbr>週末だけか」で<wbr>側を<wbr>決める</h3>
     <p>毎日なら靭公園側、週末だけなら駅の南側。同じ阿波座徒歩5分でも、側で5,000円変わります。</p>
-    <h3>② 6.5万円が手取りの3.5割を超えるなら、九条・弁天町へ</h3>
+    <h3>② 6.5万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>九条・弁天町へ</h3>
     <p>6.5万円は手取り19万円(月給23万円)の線。手取り17万円なら、3.5割=6.0万円に収まる九条(6.0万)・弁天町(5.9万)。本町まで4〜5分、乗換なしのままです。</p>
-    <h3>③ 内見は夕方1回。大通りの音と、公園側の暗さを確かめる</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>大通りの<wbr>音と、<wbr>公園側の<wbr>暗さを<wbr>確かめる</h3>
     <p>中央大通・阪神高速の沿道は窓を開けて音を、公園側は夕方の明るさを。候補が2〜3駅に絞れたら、内見は夕方に1回、駅から部屋まで実際に歩いて。夜の雰囲気はご自身で一度歩いて確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="josei-eki-ranking-namba.html">なんば・本町勤務の女性におすすめの駅ランキング10選</a><span>弁天町5位・九条9位。阿波座から中央線で行ける駅の採点はこちら</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>阿波座は一人暮らしに向いていますか?</summary>
@@ -585,11 +633,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">通勤先と手取りを送ってくれたら、公園側か南側か九条か、一緒に決めます!</p>
+      <p class="say">通勤先と<wbr>手取りを<wbr>送ってくれたら、<wbr>公園側か<wbr>南側か<wbr>九条か、<wbr>一緒に<wbr>決めます!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 阿波座とその隣の空室、LINEで探します</p>
+      <p class="t">💬 阿波座と<wbr>その<wbr>隣の<wbr>空室、<wbr>LINEで<wbr>探します</p>
       <p class="s">通勤先・入居日・手取り(または月給)の3つを送ってもらえれば、阿波座・西長堀・九条・弁天町・玉川から無理のない家賃の候補と、初期費用の総額をお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

@@ -339,6 +339,54 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards td.ttl{width:auto}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
+<style>
+/* 本文の図を、スマホでは 本文の字の左右とそろう大きさで出す(2026-12-18 表示チェックの直し③)。
+   図は横380の広さで描いてあり、字や棒は 18〜362 の間にある。その両はしが本文の左右のはしに来るように、少し大きく出す
+   (図の中の字も同じだけ大きくなる)。本文の幅×1.10465 = 図の幅、左へ 本文の幅×5.2326% ずらす。
+   大きいスマホでは 画面の幅まで(100%+左右の余白40px)、どんなに大きくても 433px まで(それより広い画面では まん中に置く)。
+   幅473pxより広い画面(タブレット・パソコン)は 今までどおり(390pxまで)。
+   zu-wide は tools/hyoji_fix/fix_zu_ji.py が、左右に空きのある図にだけ付ける */
+@media (max-width:473px){.article-body svg.zu-wide{width:min(110.465%,calc(100% + 40px),433px)!important;max-width:none!important;margin-left:max(-5.2326%,-20px,calc((100% - 433px)/2))}}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tslim,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -357,7 +405,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 江坂で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">江坂で一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.7万円は高い?</span><span class="kp">梅田11分・新大阪4分の実力と、隣の駅で下げる方法</span></span></h1>
+    <h1><span class="kp">江坂で<wbr>一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.7万円は<wbr>高い?</span><span class="kp"><wbr>梅田11分・新大阪4分の<wbr>実力と、<wbr>隣の<wbr>駅で<wbr>下げる<wbr>方法</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -365,65 +413,65 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>御堂筋線で梅田11分・新大阪4分</b><span class="t">乗換なしで、本町も15分</span></span></li>
-          <li><span class="n">2</span><span><b>相場6.7万円は、北摂で一番高い</b><span class="t">同じ路線で1〜2駅ずらすと、5,000円〜1.4万円下がる</span></span></li>
-          <li><span class="n">3</span><span><b>街頭トラブルは、大阪府内でも最少級</b><span class="t">吹田市は1万人あたり2.5件(大阪市24区の平均は11.6件)</span></span></li>
+          <li><span class="n">1</span><span><b>御堂筋線で<wbr>梅田11分・新大阪4分</b><span class="t">乗換なしで、<wbr>本町も15分</span></span></li>
+          <li><span class="n">2</span><span><b>相場6.7万円は、<wbr>北摂で<wbr>一番<wbr>高い</b><span class="t">同じ<wbr>路線で<wbr>1〜2駅ずらすと、<wbr>5,000円〜1.4万円下がる</span></span></li>
+          <li><span class="n">3</span><span><b>街頭トラブルは、<wbr>大阪府内でも<wbr>最少級</b><span class="t">吹田市は<wbr>1万人あたり2.5件(大阪市24区の<wbr>平均は<wbr>11.6件)</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の<wbr>上限を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.0">5.0万</button><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button><button type="button" class="fr-chip" data-dest="6.5">6.5万</button><button type="button" class="fr-chip" data-dest="7.0">7.0万</button></div>
-        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#shikumi">相場を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
-        <p class="fr-h">江坂のどこに住む?</p>
+        <p class="fr-h">江坂の<wbr>どこに<wbr>住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="江坂駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.497!3d34.7586!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E5%9D%82%E9%A7%85" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E5%9D%82%E9%A7%85" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>江坂に住む</b><span class="t">駅前の東側か、住宅地の西側か</span></span></li>
-          <li><span class="n">2</span><span><b>北急で1〜2駅ずらす</b><span class="t">緑地公園・桃山台・千里中央</span></span></li>
-          <li><span class="n">3</span><span><b>阪急・JRに変える</b><span class="t">豊津・関大前・吹田・岸辺</span></span></li>
+          <li><span class="n">1</span><span><b>江坂に<wbr>住む</b><span class="t">駅前の<wbr>東側か、<wbr>住宅地の<wbr>西側か</span></span></li>
+          <li><span class="n">2</span><span><b>北急で<wbr>1〜2駅ずらす</b><span class="t">緑地公園・桃山台・千里中央</span></span></li>
+          <li><span class="n">3</span><span><b>阪急・JRに<wbr>変える</b><span class="t">豊津・関大前・<wbr>吹田・岸辺</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>御堂筋線に乗らない人なら、阪急・JRでもう一段。路線を疑うのが近道です!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>御堂筋線に<wbr>乗らない<wbr>人なら、<wbr>阪急・JRで<wbr>もう<wbr>一段。<wbr>路線を<wbr>疑うのが<wbr>近道です!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
-        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <p class="fr-h">家賃の<wbr>上限で<wbr>選ぶ<wbr>(+5,000円まで)</p>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.0" aria-pressed="false">5.0万</button><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="false">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="true">6.0万</button><button type="button" class="fr-chip" data-dest="6.5" aria-pressed="false">6.5万</button><button type="button" class="fr-chip" data-dest="7.0" aria-pressed="false">7.0万</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th>梅田へ</th></tr></thead>
           <tbody data-dest="5.0" hidden><tr><td class="nm"><b>1. 吹田(JR)</b></td><td class="y">5.5万<span class="up">+5千円</span></td><td class="to">梅田10分</td></tr><tr><td class="nm"><b>2. 桃山台</b></td><td class="y">5.3万<span class="up">+3千円</span></td><td class="to">梅田15分</td></tr><tr><td class="nm"><b>3. 千里中央</b></td><td class="y">5.2万<span class="up">+2千円</span></td><td class="to">梅田18分</td></tr><tr><td class="nm lg"><b>4. 箕面船場阪大前</b></td><td class="y">5.3万<span class="up">+3千円</span></td><td class="to">梅田21分</td></tr><tr><td class="nm"><b>5. 関大前</b></td><td class="y">5.5万<span class="up">+5千円</span></td><td class="to">梅田22分</td></tr></tbody><tbody data-dest="5.5" hidden><tr><td class="nm"><b>1. 吹田(JR)</b></td><td class="y">5.5万</td><td class="to">梅田10分</td></tr><tr><td class="nm"><b>2. 岸辺</b></td><td class="y">5.9万<span class="up">+4千円</span></td><td class="to">梅田12分</td></tr><tr><td class="nm"><b>3. 緑地公園</b></td><td class="y">5.9万<span class="up">+4千円</span></td><td class="to">梅田13分</td></tr><tr><td class="nm"><b>4. 桃山台</b></td><td class="y">5.3万</td><td class="to">梅田15分</td></tr><tr><td class="nm"><b>5. 千里中央</b></td><td class="y">5.2万</td><td class="to">梅田18分</td></tr></tbody><tbody data-dest="6.0"><tr><td class="nm"><b>1. 新大阪</b></td><td class="y">6.3万<span class="up">+3千円</span></td><td class="to">梅田6分</td></tr><tr><td class="nm"><b>2. 東三国</b></td><td class="y">6.3万<span class="up">+3千円</span></td><td class="to">梅田8分</td></tr><tr><td class="nm"><b>3. 吹田(JR)</b></td><td class="y">5.5万</td><td class="to">梅田10分</td></tr><tr><td class="nm"><b>4. 岸辺</b></td><td class="y">5.9万</td><td class="to">梅田12分</td></tr><tr><td class="nm"><b>5. 緑地公園</b></td><td class="y">5.9万</td><td class="to">梅田13分</td></tr></tbody><tbody data-dest="6.5" hidden><tr><td class="nm"><b>1. 新大阪</b></td><td class="y">6.3万</td><td class="to">梅田6分</td></tr><tr><td class="nm"><b>2. 東三国</b></td><td class="y">6.3万</td><td class="to">梅田8分</td></tr><tr><td class="nm"><b>3. 吹田(JR)</b></td><td class="y">5.5万</td><td class="to">梅田10分</td></tr><tr class="own"><td class="nm"><b>4. 江坂</b></td><td class="y">6.7万<span class="up">+2千円</span></td><td class="to">梅田11分</td></tr><tr><td class="nm"><b>5. 岸辺</b></td><td class="y">5.9万</td><td class="to">梅田12分</td></tr></tbody><tbody data-dest="7.0" hidden><tr><td class="nm"><b>1. 新大阪</b></td><td class="y">6.3万</td><td class="to">梅田6分</td></tr><tr><td class="nm"><b>2. 東三国</b></td><td class="y">6.3万</td><td class="to">梅田8分</td></tr><tr><td class="nm"><b>3. 吹田(JR)</b></td><td class="y">5.5万</td><td class="to">梅田10分</td></tr><tr class="own"><td class="nm"><b>4. 江坂</b></td><td class="y">6.7万</td><td class="to">梅田11分</td></tr><tr><td class="nm"><b>5. 岸辺</b></td><td class="y">5.9万</td><td class="to">梅田12分</td></tr></tbody>
         </table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.0" hidden>住める駅は6駅。近い順に、まず5駅です!</span><span data-dest="5.5" hidden>住める駅は8駅。近い順に、まず5駅です!</span><span data-dest="6.0">住める駅は10駅。近い順に、まず5駅です!</span><span data-dest="6.5" hidden>住める駅は12駅。近い順に、まず5駅です!</span><span data-dest="7.0" hidden>住める駅は12駅。近い順に、まず5駅です!</span></p></div>
-        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.0" hidden>住める<wbr>駅は<wbr>6駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="5.5" hidden>住める<wbr>駅は<wbr>8駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.0">住める<wbr>駅は<wbr>10駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.5" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="7.0" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
-        <p class="fr-h">女性の一人暮らしと、江坂の治安</p>
+        <p class="fr-h">女性の<wbr>一人暮らしと、<wbr>江坂の<wbr>治安</p>
         <div class="fr-tiles n3">
-          <div class="fr-tile"><span class="k">吹田市(江坂)</span><span class="v">2.5<small>件</small></span><span class="d">大阪市のどの区より少ない</span></div>
+          <div class="fr-tile"><span class="k">吹田市(江坂)</span><span class="v">2.5<small>件</small></span><span class="d">大阪市の<wbr>どの<wbr>区より<wbr>少ない</span></div>
           <div class="fr-tile"><span class="k">豊中市</span><span class="v">4.5<small>件</small></span><span class="d">緑地公園・千里中央</span></div>
-          <div class="fr-tile"><span class="k">24区の平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
+          <div class="fr-tile"><span class="k">24区の<wbr>平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
         </div>
-        <p class="fr-foot">吹田市は、大阪市で最少の西淀川区(4.2件)より、さらに少ない数字です</p>
-        <p class="fr-cap">街頭トラブル=府警2025年の6種を、人口1万人あたりに直した数</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>「駅前の明るさ」と「住宅地の静けさ」。どちらを帰り道にするかで決めましょう!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">吹田市は、<wbr>大阪市で<wbr>最少の<wbr>西淀川区(4.2件)より、<wbr>さらに<wbr>少ない<wbr>数字です</p>
+        <p class="fr-cap">街頭トラブル=府警2025年の<wbr>6種を、<wbr>人口1万人あたりに<wbr>直した数</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>「駅前の<wbr>明るさ」と<wbr>「住宅地の<wbr>静けさ」。<wbr>どちらを<wbr>帰り道に<wbr>するかで<wbr>決めましょう!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>6.7万円が手取りの3.5割を超えるなら、緑地公園・桃山台へ</b><span class="t">6.7万円は、手取り19〜22万円の線</span></span></li>
-          <li><span class="n">2</span><span><b>大通り沿いは、窓の向きを確かめる</b><span class="t">新御堂筋と内環状線は、交通量が多い</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">駅から部屋まで歩く。駅前と住宅地で夜の顔が違います</span></span></li>
+          <li><span class="n">1</span><span><b>6.7万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>緑地公園・桃山台へ</b><span class="t">6.7万円は、<wbr>手取り19〜22万円の線</span></span></li>
+          <li><span class="n">2</span><span><b>大通り<wbr>沿いは、<wbr>窓の<wbr>向きを<wbr>確かめる</b><span class="t">新御堂筋と<wbr>内環状線は、<wbr>交通量が<wbr>多い</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回</b><span class="t">駅から<wbr>部屋まで<wbr>歩く。<wbr>駅前と<wbr>住宅地で<wbr>夜の<wbr>顔が<wbr>違います</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>同じ電車で1駅ずらすと、8,000円動きます!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>同じ<wbr>電車で<wbr>1駅ずらすと、<wbr>8,000円動きます!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -435,11 +483,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -450,32 +498,32 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">江坂は、条件を並べるとほぼ満点。問題は値段だけ。だから作戦が要ります!</p>
+      <p class="say">江坂は、<wbr>条件を<wbr>並べると<wbr>ほぼ満点。<wbr>問題は<wbr>値段だけ。<wbr>だから<wbr>作戦が<wbr>要ります!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計(市区町村別)、乗降客数はOsaka Metro(2024年11月)・北大阪急行(2025年11月)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">江坂は「満点だが高い」。</span><span class="kp">だから1駅ずらす</span></h2>
+    <h2 id="shikumi"><span class="kp">江坂は<wbr>「満点だが<wbr>高い」。</span><span class="kp">だから<wbr>1駅ずらす</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。同じ電車で1駅ずらすと、8,000円動きます!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>同じ<wbr>電車で<wbr>1駅ずらすと、<wbr>8,000円動きます!</p>
     </div>
-    <div style="text-align:center"><svg viewBox="0 0 380 592" role="img" aria-label="江坂と周辺駅の1K/1DK家賃相場の比較図。江坂6.7万円が最も高く、北急で1〜2駅ずらすと5.9万・5.3万・5.2万に下がる" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>江坂は満点だが高い。1駅ずらすと5,000円〜1.5万円下がる</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と梅田までの分数</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">江坂</text><text x="18" y="75" font-size="9" fill="#7A6752">梅田11分・新大阪4分</text><rect x="150" y="52" width="165" height="20" rx="7" fill="#D96820"/><text x="321" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">6.7万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">梅田(参考)</text><text x="18" y="117" font-size="9" fill="#7A6752">—</text><rect x="150" y="94" width="160" height="20" rx="7" fill="#E6D8C8"/><text x="316" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">東三国</text><text x="18" y="159" font-size="9" fill="#7A6752">梅田8分</text><rect x="150" y="136" width="146" height="20" rx="7" fill="#F3D9BE"/><text x="302" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.3万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">新大阪</text><text x="18" y="201" font-size="9" fill="#7A6752">梅田6分</text><rect x="150" y="178" width="146" height="20" rx="7" fill="#F3D9BE"/><text x="302" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.3万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">緑地公園</text><text x="18" y="243" font-size="9" fill="#7A6752">北急・梅田13分</text><rect x="150" y="220" width="127" height="20" rx="7" fill="#F3D9BE"/><text x="283" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">5.9万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">桃山台</text><text x="18" y="285" font-size="9" fill="#7A6752">北急・梅田15分</text><rect x="150" y="262" width="98" height="20" rx="7" fill="#F3D9BE"/><text x="254" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">5.3万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">千里中央</text><text x="18" y="327" font-size="9" fill="#7A6752">北急・梅田18分</text><rect x="150" y="304" width="93" height="20" rx="7" fill="#F3D9BE"/><text x="249" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">5.2万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">箕面萱野</text><text x="18" y="369" font-size="9" fill="#7A6752">北急・梅田23分</text><rect x="150" y="346" width="50" height="20" rx="7" fill="#F3D9BE"/><text x="206" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">4.3万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">豊津(阪急)</text><text x="18" y="411" font-size="9" fill="#7A6752">梅田約20分</text><rect x="150" y="388" width="165" height="20" rx="7" fill="#F3D9BE"/><text x="321" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">6.7万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">関大前(阪急)</text><text x="18" y="453" font-size="9" fill="#7A6752">梅田約22分</text><rect x="150" y="430" width="108" height="20" rx="7" fill="#F3D9BE"/><text x="264" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">5.5万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">吹田(JR)</text><text x="18" y="495" font-size="9" fill="#7A6752">大阪10分</text><rect x="150" y="472" width="108" height="20" rx="7" fill="#F3D9BE"/><text x="264" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">5.5万</text><line x1="18" y1="514" x2="362" y2="514" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="538" font-size="11.5" font-weight="bold" fill="#4A392C">江坂の便利さの正体は御堂筋線。1駅ずらすと−8,000円</text><text x="18" y="556" font-size="10.5" fill="#4A392C">街頭トラブル(6種/1万人): 吹田2.5・箕面3.8・豊中4.5・淀川区8.1</text><text x="18" y="574" font-size="9.5" fill="#7A6752">分数は乗換なし・日中の目安。阪急・JRの駅は御堂筋線に乗らない人向け</text></svg></div>
+    <div style="text-align:center"><svg class="zu-wide" viewBox="0 0 380 607" role="img" aria-label="江坂と周辺駅の1K/1DK家賃相場の比較図。江坂6.7万円が最も高く、北急で1〜2駅ずらすと5.9万・5.3万・5.2万に下がる" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>江坂は満点だが高い。1駅ずらすと5,000円〜1.5万円下がる</title><text x="18" y="26" font-size="11.5" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と梅田までの分数</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">江坂</text><text x="18" y="75" font-size="11.5" fill="#7A6752">梅田11分・新大阪4分</text><rect x="150" y="52" width="165" height="20" rx="7" fill="#D96820"/><text x="321" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">6.7万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">梅田(参考)</text><text x="18" y="117" font-size="11.5" fill="#7A6752">—</text><rect x="150" y="94" width="160" height="20" rx="7" fill="#E6D8C8"/><text x="316" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">東三国</text><text x="18" y="159" font-size="11.5" fill="#7A6752">梅田8分</text><rect x="150" y="136" width="146" height="20" rx="7" fill="#F3D9BE"/><text x="302" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.3万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">新大阪</text><text x="18" y="201" font-size="11.5" fill="#7A6752">梅田6分</text><rect x="150" y="178" width="146" height="20" rx="7" fill="#F3D9BE"/><text x="302" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.3万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">緑地公園</text><text x="18" y="243" font-size="11.5" fill="#7A6752">北急・梅田13分</text><rect x="150" y="220" width="127" height="20" rx="7" fill="#F3D9BE"/><text x="283" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">5.9万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">桃山台</text><text x="18" y="285" font-size="11.5" fill="#7A6752">北急・梅田15分</text><rect x="150" y="262" width="98" height="20" rx="7" fill="#F3D9BE"/><text x="254" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">5.3万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">千里中央</text><text x="18" y="327" font-size="11.5" fill="#7A6752">北急・梅田18分</text><rect x="150" y="304" width="93" height="20" rx="7" fill="#F3D9BE"/><text x="249" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">5.2万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">箕面萱野</text><text x="18" y="369" font-size="11.5" fill="#7A6752">北急・梅田23分</text><rect x="150" y="346" width="50" height="20" rx="7" fill="#F3D9BE"/><text x="206" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">4.3万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">豊津(阪急)</text><text x="18" y="411" font-size="11.5" fill="#7A6752">梅田約20分</text><rect x="150" y="388" width="165" height="20" rx="7" fill="#F3D9BE"/><text x="321" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">6.7万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">関大前(阪急)</text><text x="18" y="453" font-size="11.5" fill="#7A6752">梅田約22分</text><rect x="150" y="430" width="108" height="20" rx="7" fill="#F3D9BE"/><text x="264" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">5.5万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">吹田(JR)</text><text x="18" y="495" font-size="11.5" fill="#7A6752">大阪10分</text><rect x="150" y="472" width="108" height="20" rx="7" fill="#F3D9BE"/><text x="264" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">5.5万</text><line x1="18" y1="514" x2="362" y2="514" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="538" font-size="11.5" font-weight="bold" fill="#4A392C">江坂の便利さの正体は御堂筋線。1駅ずらすと−8,000円</text><text x="18" y="556" font-size="11.5" fill="#4A392C">街頭トラブル(6種/1万人): 吹田2.5・箕面3.8・豊中4.5・淀川区8.1</text><text x="18" y="574" font-size="11.5" fill="#7A6752"><tspan x="18">分数は乗換なし・日中の目安。</tspan><tspan x="18" dy="15">阪急・JRの駅は御堂筋線に乗らない人向け</tspan></text></svg></div>
     <p class="note">図: 御堂筋線・北大阪急行と阪急千里線の1K/1DK相場(SUUMO沿線・2026年7月)。濃い色が江坂。分数は梅田まで乗換なしの目安。</p>
     <p class="pt">江坂の6.7万円は、梅田(6.6万)より高い。でも北急で1駅の緑地公園は5.9万、2駅の桃山台は5.3万。</p>
     <p>江坂の相場が高いのは、<strong>オフィス街と住宅地が同じ駅にあって、築浅のマンションが多い</strong>からです。梅田11分・新大阪4分という場所の値段がそのまま家賃に乗っています。一方で、同じ電車がそのまま走る北大阪急行の<strong>緑地公園(江坂の隣・梅田13分)は5.9万円、桃山台(梅田15分)は5.3万円、千里中央(梅田18分)は5.2万円</strong>。通勤時間が2〜7分延びるだけで、月5,000円〜1.5万円、年6〜18万円の差になります。</p>
     <p>阪急側にも逃げ道があります。江坂から歩ける<strong>豊津は6.7万円で同額</strong>ですが、その先の<strong>関大前は5.5万円</strong>。JRなら<strong>吹田5.5万円(大阪10分)・岸辺5.9万円</strong>。「江坂の便利さ」の正体は御堂筋線なので、御堂筋線に乗らない人は阪急・JRの駅に変えると一段下がります。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>梅田</th><th>新大阪</th><th>本町</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>江坂</strong></td><td style="font-size:.85em">御堂筋線・北急</td><td><strong>6.7万</strong></td><td>11分</td><td>4分</td><td>15分</td><td>吹田市 2.5</td></tr>
-      <tr><td><strong>緑地公園</strong></td><td style="font-size:.85em">北大阪急行</td><td><strong>5.9万</strong></td><td>13分</td><td>6分</td><td>17分</td><td>豊中市 4.5</td></tr>
-      <tr><td><strong>桃山台</strong></td><td style="font-size:.85em">北大阪急行</td><td><strong>5.3万</strong></td><td>15分</td><td>8分</td><td>19分</td><td>吹田市 2.5</td></tr>
-      <tr><td><strong>千里中央</strong></td><td style="font-size:.85em">北大阪急行</td><td><strong>5.2万</strong></td><td>18分</td><td>11分</td><td>22分</td><td>豊中市 4.5</td></tr>
-      <tr><td><strong>箕面船場阪大前</strong></td><td style="font-size:.85em">北大阪急行</td><td><strong>5.3万</strong></td><td>21分</td><td>14分</td><td>25分</td><td>箕面市 3.8</td></tr>
-      <tr><td><strong>箕面萱野</strong></td><td style="font-size:.85em">北大阪急行</td><td><strong>4.3万</strong></td><td>23分</td><td>16分</td><td>27分</td><td>箕面市 3.8</td></tr>
-      <tr><td><strong>東三国</strong></td><td style="font-size:.85em">御堂筋線</td><td><strong>6.3万</strong></td><td>8分</td><td>2分</td><td>12分</td><td>淀川区 8.1</td></tr>
-      <tr><td><strong>新大阪</strong></td><td style="font-size:.85em">御堂筋線・JR</td><td><strong>6.3万</strong></td><td>6分</td><td>—</td><td>10分</td><td>淀川区 8.1</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>梅田</th><th>新大阪</th><th>本町</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>江坂</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・北急</td><td data-th="1K/1DK"><strong>6.7万</strong></td><td data-th="梅田">11分</td><td data-th="新大阪">4分</td><td data-th="本町">15分</td><td data-th="街頭トラブル(6種/1万人)" class="w2">吹田市 2.5</td></tr>
+      <tr><td class="ttl"><strong>緑地公園</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK"><strong>5.9万</strong></td><td data-th="梅田">13分</td><td data-th="新大阪">6分</td><td data-th="本町">17分</td><td data-th="街頭トラブル(6種/1万人)" class="w2">豊中市 4.5</td></tr>
+      <tr><td class="ttl"><strong>桃山台</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK"><strong>5.3万</strong></td><td data-th="梅田">15分</td><td data-th="新大阪">8分</td><td data-th="本町">19分</td><td data-th="街頭トラブル(6種/1万人)" class="w2">吹田市 2.5</td></tr>
+      <tr><td class="ttl"><strong>千里中央</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK"><strong>5.2万</strong></td><td data-th="梅田">18分</td><td data-th="新大阪">11分</td><td data-th="本町">22分</td><td data-th="街頭トラブル(6種/1万人)" class="w2">豊中市 4.5</td></tr>
+      <tr><td class="ttl"><strong>箕面船場阪大前</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK"><strong>5.3万</strong></td><td data-th="梅田">21分</td><td data-th="新大阪">14分</td><td data-th="本町">25分</td><td data-th="街頭トラブル(6種/1万人)" class="w2">箕面市 3.8</td></tr>
+      <tr><td class="ttl"><strong>箕面萱野</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK"><strong>4.3万</strong></td><td data-th="梅田">23分</td><td data-th="新大阪">16分</td><td data-th="本町">27分</td><td data-th="街頭トラブル(6種/1万人)" class="w2">箕面市 3.8</td></tr>
+      <tr><td class="ttl"><strong>東三国</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線</td><td data-th="1K/1DK"><strong>6.3万</strong></td><td data-th="梅田">8分</td><td data-th="新大阪">2分</td><td data-th="本町">12分</td><td data-th="街頭トラブル(6種/1万人)" class="w2">淀川区 8.1</td></tr>
+      <tr><td class="ttl"><strong>新大阪</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・JR</td><td data-th="1K/1DK"><strong>6.3万</strong></td><td data-th="梅田">6分</td><td data-th="新大阪">—</td><td data-th="本町">10分</td><td data-th="街頭トラブル(6種/1万人)" class="w2">淀川区 8.1</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年7月10日更新)。分数は乗換なし・日中の目安(御堂筋線と北大阪急行は直通)。街頭トラブルは大阪府警2025年統計の路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入を人口1万人あたりに換算(大阪市24区の平均11.6)。吹田市2.5・箕面市3.8・豊中市4.5はいずれも大阪市のどの区より少ない。</p>
@@ -483,14 +531,14 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">御堂筋線に乗らない人なら、阪急・JRでもう一段。路線を疑うのが近道です!</p>
+      <p class="say">御堂筋線に<wbr>乗らない<wbr>人なら、<wbr>阪急・JRで<wbr>もう<wbr>一段。<wbr>路線を<wbr>疑うのが<wbr>近道です!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="josei-eki-ranking-shinosaka.html">新大阪・江坂勤務の女性におすすめの駅ランキング10選</a><span>北急4駅が上位を独占。江坂に通う人の「隣の駅」はここに全部ある</span></div>
 
-    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の上限で駅を選ぶ)</span></h2>
+    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の<wbr>上限で<wbr>駅を<wbr>選ぶ)</span></h2>
     <p>家賃の上限を押すと、その予算で住める江坂まわりの駅が、梅田に近い順で出ます。</p>
-    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の上限が、</span><span class="ph">まだ分からない人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
+    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の<wbr>上限が、</span><span class="ph">まだ<wbr>分からない<wbr>人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で<wbr>出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
     <div class="checker">
       <div class="chips" id="chips"></div>
       <div class="count" id="cnt"></div>
@@ -499,16 +547,16 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 江坂か、その隣か。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。北摂が候補に出たら、この記事の予算チェッカーで駅を。</p>
+      <p class="t">🔎 江坂か、<wbr>その<wbr>隣か。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>北摂が<wbr>候補に<wbr>出たら、<wbr>この<wbr>記事の<wbr>予算チェッカーで<wbr>駅を。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="eki"><span class="kp">江坂のどこに住む?</span><span class="kp">3つの選び方</span></h2>
-    <h3>① 江坂に住む:駅前の東側か、住宅地の西側か</h3>
+    <h2 id="eki"><span class="kp">江坂の<wbr>どこに<wbr>住む?</span><span class="kp">3つの<wbr>選び方</span></h2>
+    <h3>① 江坂に<wbr>住む:駅前の<wbr>東側か、<wbr>住宅地の<wbr>西側か</h3>
     <p class="pt">新御堂筋をはさんで、東は駅前・飲食・江坂公園、西は静かな住宅地。</p>
     <ul class="st-list">
       <li><b>東側(江坂公園・駅前)</b><span class="m">飲食店・スーパー・公園がまとまり、夜も明るい。便利な分、週末の夜はにぎやか</span></li>
@@ -517,7 +565,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <li><b>相場</b><span class="m">6.7万円。築浅・2階以上・オートロックがそろいやすいのは強み</span></li>
     </ul>
     <p>「帰りに寄り道したい」なら東側、「静かに眠りたい」なら西側。同じ6.7万円でも、暮らし方で選ぶ側が変わります。</p>
-    <h3>② 北急で1〜2駅ずらす:緑地公園・桃山台・千里中央</h3>
+    <h3>② 北急で<wbr>1〜2駅ずらす:緑地公園・桃山台・千里中央</h3>
     <p class="pt">同じ電車にそのまま乗れて、5,000円〜1.5万円下がる。朝は座れる。</p>
     <ul class="st-list">
       <li><b>緑地公園 5.9万</b><span class="m">江坂の隣(2分)。服部緑地が庭。豊中市4.5件。江坂より8,000円安い</span></li>
@@ -526,7 +574,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <li><b>箕面萱野 4.3万</b><span class="m">2024年開業の始発駅。4.3万円は御堂筋線直通で最安級。梅田23分</span></li>
     </ul>
     <p>「江坂に住みたいけど予算が」の答えは、ほぼこの3駅のどれかです。</p>
-    <h3>③ 阪急・JRに変える:豊津・関大前・吹田・岸辺</h3>
+    <h3>③ 阪急・JRに<wbr>変える:豊津・関大前・<wbr>吹田・岸辺</h3>
     <p class="pt">御堂筋線に乗らない人は、路線を変えると一段下がる。</p>
     <ul class="st-list">
       <li><b>豊津 6.7万</b><span class="m">阪急千里線。江坂から歩ける距離だが相場は同額。阪急で梅田約20分</span></li>
@@ -536,7 +584,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </ul>
     <p>勤務先が梅田・本町でも、阪急やJRで通える人は多い。「御堂筋線でなければいけない理由」があるかを先に確かめると、選択肢が倍になります。</p>
 
-    <h2 id="josei"><span class="kp">女性の一人暮らしと、</span><span class="kp">江坂の治安</span></h2>
+    <h2 id="josei"><span class="kp">女性の<wbr>一人暮らしと、</span><span class="kp">江坂の<wbr>治安</span></h2>
     <p class="pt">吹田市は2.5件/1万人。大阪市のどの区より少なく、西淀川区(4.2)の約6割。</p>
     <p>大阪府警2025年の統計から、一人暮らしに関わる街頭・住居の6種を人口1万人あたりに直すと、吹田市は<strong>2.5件</strong>。大阪市24区で最少の西淀川区(4.2件)よりさらに少なく、大阪市の平均(11.6件)の5分の1です。北摂の中でも、豊中市4.5・箕面市3.8・茨木市3.9と比べて最も少ない数字です。</p>
     <p>そのうえで、江坂は<strong>人通りが多い駅</strong>です(御堂筋線の江坂駅で1日8.6万人)。駅前の飲食店街は夜も明るく、新御堂筋沿いには遅くまで人がいます。住宅地側に入ると静かになるので、女性の部屋選びは「駅前の明るさ」と「住宅地の静けさ」のどちらを帰り道にするか、で決めるのがコツです。</p>
@@ -555,17 +603,17 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>朝の御堂筋線は、北大阪急行の始発(箕面萱野・千里中央)から人が乗ってきます。江坂は「乗り込むのは楽だが座れない」駅。座って通いたい人ほど、家賃も安い始発側に住むと得をします。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 6.7万円が手取りの3.5割を超えるなら、緑地公園・桃山台へ</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 6.7万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>緑地公園・桃山台へ</h3>
     <p>6.7万円は手取り19〜22万円(月給24〜28万円)の線。手取り18万円なら、3.5割の6.3万円に収まる緑地公園(5.9万円)か桃山台(5.3万円)。通勤時間は2〜4分しか変わりません。</p>
-    <h3>② 大通り沿いは、窓の向きを確かめる</h3>
+    <h3>② 大通り<wbr>沿いは、<wbr>窓の<wbr>向きを<wbr>確かめる</h3>
     <p>新御堂筋と内環状線は交通量が多く、沿道の部屋は車の音が気になることがあります。内見では窓を閉めた状態と開けた状態の両方で、音を確かめてください。一本中に入ると静かです。</p>
-    <h3>③ 内見は夕方1回。駅から部屋まで歩く</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>駅から<wbr>部屋まで<wbr>歩く</h3>
     <p>駅前と住宅地で夜の顔が違います。候補が2〜3駅に絞れたら、内見は夕方に1回、駅から部屋まで実際に歩いて。夜の雰囲気はご自身で一度歩いて確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-tedori-nanwari.html">家賃は手取りの何割が目安?</a><span>6.7万円が3.5割に収まる手取りは19万円。あなたの数字をチェッカーで</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>江坂は一人暮らしに向いていますか?</summary>
@@ -583,11 +631,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">江坂か、緑地公園か、桃山台か。手取りを送ってくれたら、作戦を一緒に立てます!</p>
+      <p class="say">江坂か、<wbr>緑地公園か、<wbr>桃山台か。<wbr>手取りを<wbr>送ってくれたら、<wbr>作戦を<wbr>一緒に<wbr>立てます!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 江坂とその隣の空室、LINEで探します</p>
+      <p class="t">💬 江坂と<wbr>その<wbr>隣の<wbr>空室、<wbr>LINEで<wbr>探します</p>
       <p class="s">通勤先・入居日・手取り(または月給)の3つを送ってもらえれば、江坂・緑地公園・桃山台・千里中央から無理のない家賃の候補と、初期費用の総額をお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

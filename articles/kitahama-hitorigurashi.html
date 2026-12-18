@@ -339,6 +339,54 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards td.ttl{width:auto}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
+<style>
+/* 本文の図を、スマホでは 本文の字の左右とそろう大きさで出す(2026-12-18 表示チェックの直し③)。
+   図は横380の広さで描いてあり、字や棒は 18〜362 の間にある。その両はしが本文の左右のはしに来るように、少し大きく出す
+   (図の中の字も同じだけ大きくなる)。本文の幅×1.10465 = 図の幅、左へ 本文の幅×5.2326% ずらす。
+   大きいスマホでは 画面の幅まで(100%+左右の余白40px)、どんなに大きくても 433px まで(それより広い画面では まん中に置く)。
+   幅473pxより広い画面(タブレット・パソコン)は 今までどおり(390pxまで)。
+   zu-wide は tools/hyoji_fix/fix_zu_ji.py が、左右に空きのある図にだけ付ける */
+@media (max-width:473px){.article-body svg.zu-wide{width:min(110.465%,calc(100% + 40px),433px)!important;max-width:none!important;margin-left:max(-5.2326%,-20px,calc((100% - 433px)/2))}}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tslim,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -357,7 +405,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 北浜で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">北浜で一人暮らし</span><span class="fr-sub"><span class="kp">相場は6.4〜7.5万円の間、</span><span class="kp">堺筋線で本町2分・京阪で京橋4分。中之島の対岸に住むか、堺筋線の阪急直通・京阪の各停駅に住むか</span></span></h1>
+    <h1><span class="kp">北浜で<wbr>一人暮らし</span><span class="fr-sub"><span class="kp">相場は<wbr>6.4〜7.5万円の間、</span><span class="kp"><wbr>堺筋線で<wbr>本町2分・京阪で<wbr>京橋4分。<wbr>中之島の<wbr>対岸に<wbr>住むか、<wbr>堺筋線の<wbr>阪急直通・京阪の<wbr>各停駅に<wbr>住むか</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -365,65 +413,65 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>堺筋線で堺筋本町2分、京阪で京橋4分</b><span class="t">御堂筋線の淀屋橋へも、歩いて5分</span></span></li>
-          <li><span class="n">2</span><span><b>相場は7万円前後</b><span class="t">相場表に無いため、天満橋(6.4万)と淀屋橋(7.5万)の間と見る</span></span></li>
-          <li><span class="n">3</span><span><b>住む駅は、堺筋線か京阪の先へ</b><span class="t">乗換なしで、街頭トラブルの少ない側の区に住める</span></span></li>
+          <li><span class="n">1</span><span><b>堺筋線で<wbr>堺筋本町2分、<wbr>京阪で<wbr>京橋4分</b><span class="t">御堂筋線の<wbr>淀屋橋へも、<wbr>歩いて5分</span></span></li>
+          <li><span class="n">2</span><span><b>相場は<wbr>7万円前後</b><span class="t">相場表に<wbr>無いため、<wbr>天満橋(6.4万)と<wbr>淀屋橋(7.5万)の<wbr>間と<wbr>見る</span></span></li>
+          <li><span class="n">3</span><span><b>住む<wbr>駅は、<wbr>堺筋線か<wbr>京阪の<wbr>先へ</b><span class="t">乗換なしで、<wbr>街頭トラブルの<wbr>少ない<wbr>側の<wbr>区に<wbr>住める</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の<wbr>上限を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.0">5.0万</button><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button><button type="button" class="fr-chip" data-dest="6.5">6.5万</button><button type="button" class="fr-chip" data-dest="7.0">7.0万</button></div>
-        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#shikumi">相場を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
-        <p class="fr-h">北浜のどこに住む?</p>
+        <p class="fr-h">北浜の<wbr>どこに<wbr>住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="北浜駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.5068!3d34.6913!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%B5%9C%E9%A7%85%20%E5%A4%A7%E9%98%AA%E5%B8%82" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E6%B5%9C%E9%A7%85%20%E5%A4%A7%E9%98%AA%E5%B8%82" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>北浜・淀屋橋側(中央区)</b><span class="t">中之島の景色と徒歩通勤</span></span></li>
-          <li><span class="n">2</span><span><b>堺筋線の直通の先</b><span class="t">淡路・下新庄・関大前(東淀川区・吹田市)</span></span></li>
-          <li><span class="n">3</span><span><b>京阪の各停駅</b><span class="t">野江・関目・森小路(城東区・旭区)</span></span></li>
+          <li><span class="n">1</span><span><b>北浜・淀屋橋側(中央区)</b><span class="t">中之島の<wbr>景色と<wbr>徒歩通勤</span></span></li>
+          <li><span class="n">2</span><span><b>堺筋線の<wbr>直通の先</b><span class="t">淡路・下新庄・関大前(東淀川区・吹田市)</span></span></li>
+          <li><span class="n">3</span><span><b>京阪の<wbr>各停駅</b><span class="t">野江・関目・森小路(城東区・旭区)</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>7万円のうち1万円は、川と徒歩通勤の代金!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>7万円の<wbr>うち1万円は、<wbr>川と<wbr>徒歩通勤の<wbr>代金!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
-        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <p class="fr-h">家賃の<wbr>上限で<wbr>選ぶ<wbr>(+5,000円まで)</p>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.0" aria-pressed="false">5.0万</button><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="false">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="true">6.0万</button><button type="button" class="fr-chip" data-dest="6.5" aria-pressed="false">6.5万</button><button type="button" class="fr-chip" data-dest="7.0" aria-pressed="false">7.0万</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th>北浜へ</th></tr></thead>
           <tbody data-dest="5.0" hidden><tr><td class="nm"><b>1. 森小路</b></td><td class="y">5.3万<span class="up">+3千円</span></td><td class="to">北浜10分</td></tr><tr><td class="nm"><b>2. 淡路</b></td><td class="y">5.5万<span class="up">+5千円</span></td><td class="to lg"><span>北浜10分・梅田7分</span></td></tr><tr><td class="nm"><b>3. 下新庄</b></td><td class="y">4.6万</td><td class="to">北浜13分</td></tr><tr><td class="nm"><b>4. 関大前</b></td><td class="y">5.5万<span class="up">+5千円</span></td><td class="to">北浜17分</td></tr></tbody><tbody data-dest="5.5" hidden><tr><td class="nm"><b>1. 関目</b></td><td class="y">5.6万<span class="up">+1千円</span></td><td class="to">北浜8分</td></tr><tr><td class="nm"><b>2. 森小路</b></td><td class="y">5.3万</td><td class="to">北浜10分</td></tr><tr><td class="nm"><b>3. 淡路</b></td><td class="y">5.5万</td><td class="to lg"><span>北浜10分・梅田7分</span></td></tr><tr><td class="nm"><b>4. 下新庄</b></td><td class="y">4.6万</td><td class="to">北浜13分</td></tr><tr><td class="nm"><b>5. 関大前</b></td><td class="y">5.5万</td><td class="to">北浜17分</td></tr></tbody><tbody data-dest="6.0"><tr><td class="nm"><b>1. 天満橋</b></td><td class="y">6.4万<span class="up">+4千円</span></td><td class="to lg"><span>北浜1分・梅田4分</span></td></tr><tr><td class="nm"><b>2. 京橋</b></td><td class="y">6.2万<span class="up">+2千円</span></td><td class="to lg"><span>北浜4分・梅田7分</span></td></tr><tr><td class="nm"><b>3. 野江</b></td><td class="y">6.1万<span class="up">+1千円</span></td><td class="to">北浜6分</td></tr><tr><td class="nm"><b>4. 関目</b></td><td class="y">5.6万</td><td class="to">北浜8分</td></tr><tr><td class="nm"><b>5. 柴島</b></td><td class="y">6.3万<span class="up">+3千円</span></td><td class="to">北浜8分</td></tr></tbody><tbody data-dest="6.5" hidden><tr class="own"><td class="nm"><b>1. 北浜</b></td><td class="y">約7.0万<span class="up">+4千円</span></td><td class="to lg"><span>北浜の駅・本町2分・梅田8分</span></td></tr><tr><td class="nm"><b>2. 天満橋</b></td><td class="y">6.4万</td><td class="to lg"><span>北浜1分・梅田4分</span></td></tr><tr><td class="nm"><b>3. 南森町</b></td><td class="y">6.6万<span class="up">+1千円</span></td><td class="to lg"><span>北浜2分・梅田2分</span></td></tr><tr><td class="nm"><b>4. 堺筋本町</b></td><td class="y">6.9万<span class="up">+4千円</span></td><td class="to lg"><span>北浜2分・本町の隣</span></td></tr><tr><td class="nm"><b>5. 京橋</b></td><td class="y">6.2万</td><td class="to lg"><span>北浜4分・梅田7分</span></td></tr></tbody><tbody data-dest="7.0" hidden><tr class="own"><td class="nm"><b>1. 北浜</b></td><td class="y">約7.0万</td><td class="to lg"><span>北浜の駅・本町2分・梅田8分</span></td></tr><tr><td class="nm"><b>2. 天満橋</b></td><td class="y">6.4万</td><td class="to lg"><span>北浜1分・梅田4分</span></td></tr><tr><td class="nm"><b>3. 南森町</b></td><td class="y">6.6万</td><td class="to lg"><span>北浜2分・梅田2分</span></td></tr><tr><td class="nm"><b>4. 堺筋本町</b></td><td class="y">6.9万</td><td class="to lg"><span>北浜2分・本町の隣</span></td></tr><tr><td class="nm"><b>5. 京橋</b></td><td class="y">6.2万</td><td class="to lg"><span>北浜4分・梅田7分</span></td></tr></tbody>
         </table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.0" hidden>住める駅は4駅です!</span><span data-dest="5.5" hidden>住める駅は5駅です!</span><span data-dest="6.0">住める駅は9駅。近い順に、まず5駅です!</span><span data-dest="6.5" hidden>住める駅は12駅。近い順に、まず5駅です!</span><span data-dest="7.0" hidden>住める駅は12駅。近い順に、まず5駅です!</span></p></div>
-        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.0" hidden>住める<wbr>駅は<wbr>4駅です!</span><span data-dest="5.5" hidden>住める<wbr>駅は<wbr>5駅です!</span><span data-dest="6.0">住める<wbr>駅は<wbr>9駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.5" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="7.0" hidden>住める<wbr>駅は<wbr>12駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
-        <p class="fr-h">女性の一人暮らしと、北浜の治安</p>
+        <p class="fr-h">女性の<wbr>一人暮らしと、<wbr>北浜の<wbr>治安</p>
         <div class="fr-tiles n3">
-          <div class="fr-tile"><span class="k">城東区</span><span class="v">4.4<small>件</small></span><span class="d">野江・関目(京阪の各停)</span></div>
+          <div class="fr-tile"><span class="k">城東区</span><span class="v">4.4<small>件</small></span><span class="d">野江・関目<wbr>(京阪の<wbr>各停)</span></div>
           <div class="fr-tile"><span class="k">東淀川区</span><span class="v">5.5<small>件</small></span><span class="d">淡路・下新庄(堺筋線の先)</span></div>
-          <div class="fr-tile"><span class="k">24区の平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
+          <div class="fr-tile"><span class="k">24区の<wbr>平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
         </div>
-        <p class="fr-foot">北浜のある中央区は平均を超えるため、数字は少ない側の区だけ載せています</p>
-        <p class="fr-cap">街頭トラブル=府警2025年の6種を、人口1万人あたりに直した数</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>川沿いの遊歩道は、夜の帰り道にしないようにしましょう!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">北浜の<wbr>ある<wbr>中央区は<wbr>平均を<wbr>超える<wbr>ため、<wbr>数字は<wbr>少ない<wbr>側の<wbr>区だけ載せています</p>
+        <p class="fr-cap">街頭トラブル=府警2025年の<wbr>6種を、<wbr>人口1万人あたりに<wbr>直した数</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>川沿いの<wbr>遊歩道は、<wbr>夜の<wbr>帰り道にしないようにしましょう!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>「川が見えなくてもいいか」を先に決める</b><span class="t">いい人は、堺筋線か京阪で10分外へ</span></span></li>
-          <li><span class="n">2</span><span><b>7万円前後は手取り20万円の線</b><span class="t">届かなければ、直通の先へ</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">平日と休日の顔を知る</span></span></li>
+          <li><span class="n">1</span><span><b>「川が<wbr>見えなくても<wbr>いいか」を<wbr>先に<wbr>決める</b><span class="t">いい<wbr>人は、<wbr>堺筋線か<wbr>京阪で10分外へ</span></span></li>
+          <li><span class="n">2</span><span><b>7万円前後は<wbr>手取り20万円の線</b><span class="t">届かなければ、<wbr>直通の<wbr>先へ</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回</b><span class="t">平日と<wbr>休日の<wbr>顔を<wbr>知る</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>住む駅は10分外にあって、北浜には通う——それが正解です!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>住む<wbr>駅は10分外に<wbr>あって、<wbr>北浜には<wbr>通う<wbr>——<wbr>それが<wbr>正解です!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -435,11 +483,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -450,34 +498,34 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">北浜は「中之島の対岸、証券街」。住む駅は10分外にあって、北浜には通う——それが正解です!</p>
+      <p class="say">北浜は<wbr>「中之島の<wbr>対岸、<wbr>証券街」。<wbr>住む駅は10分外に<wbr>あって、<wbr>北浜には<wbr>通う<wbr>——<wbr>それが<wbr>正解です!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計(市区町村別)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">北浜は「中之島の対岸、証券街」。</span><span class="kp">住むなら堺筋線か京阪の先</span></h2>
+    <h2 id="shikumi"><span class="kp">北浜は<wbr>「中之島の<wbr>対岸、<wbr>証券街」。</span><span class="kp">住むなら<wbr>堺筋線か<wbr>京阪の先</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。7万円のうち1万円は、川と徒歩通勤の代金!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>7万円の<wbr>うち1万円は、<wbr>川と<wbr>徒歩通勤の<wbr>代金!</p>
     </div>
-    <div style="text-align:center"><svg viewBox="0 0 380 694" role="img" aria-label="北浜と周辺駅の1K/1DK家賃相場の比較図。北浜は約7万円、堺筋線直通・京阪各停の先は4.6〜6.3万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>北浜は中之島の対岸、証券街。住むなら堺筋線か京阪の先</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と北浜までの目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">北浜(約7万・代表値)</text><text x="18" y="75" font-size="9" fill="#7A6752">本町2分・淀屋橋 歩5分</text><rect x="178" y="52" width="130" height="20" rx="7" fill="#D96820"/><text x="314" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">6.9万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">淀屋橋(参考)</text><text x="18" y="117" font-size="9" fill="#7A6752">京阪1分</text><rect x="178" y="94" width="158" height="20" rx="7" fill="#E6D8C8"/><text x="342" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">7.5万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">本町(参考)</text><text x="18" y="159" font-size="9" fill="#7A6752">—</text><rect x="178" y="136" width="139" height="20" rx="7" fill="#E6D8C8"/><text x="323" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">7.1万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">南森町</text><text x="18" y="201" font-size="9" fill="#7A6752">堺筋線2分</text><rect x="178" y="178" width="116" height="20" rx="7" fill="#F3D9BE"/><text x="300" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">天満橋</text><text x="18" y="243" font-size="9" fill="#7A6752">京阪1分</text><rect x="178" y="220" width="107" height="20" rx="7" fill="#F3D9BE"/><text x="291" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">6.4万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">柴島(直通8分)</text><text x="18" y="285" font-size="9" fill="#7A6752">東淀川区</text><rect x="178" y="262" width="102" height="20" rx="7" fill="#F0C9A6"/><text x="286" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">6.3万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">京橋</text><text x="18" y="327" font-size="9" fill="#7A6752">京阪4分</text><rect x="178" y="304" width="98" height="20" rx="7" fill="#F3D9BE"/><text x="282" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">野江(京阪各停6分)</text><text x="18" y="369" font-size="9" fill="#7A6752">城東区</text><rect x="178" y="346" width="93" height="20" rx="7" fill="#F0C9A6"/><text x="277" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">6.1万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">関目(京阪各停8分)</text><text x="18" y="411" font-size="9" fill="#7A6752">城東区</text><rect x="178" y="388" width="70" height="20" rx="7" fill="#F0C9A6"/><text x="254" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">5.6万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">淡路(直通10分)</text><text x="18" y="453" font-size="9" fill="#7A6752">東淀川区</text><rect x="178" y="430" width="66" height="20" rx="7" fill="#F0C9A6"/><text x="250" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">5.5万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">関大前(直通17分)</text><text x="18" y="495" font-size="9" fill="#7A6752">吹田市</text><rect x="178" y="472" width="66" height="20" rx="7" fill="#F0C9A6"/><text x="250" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">5.5万</text><text x="18" y="523" font-size="11.5" font-weight="normal" fill="#4A392C">森小路(京阪各停10分)</text><text x="18" y="537" font-size="9" fill="#7A6752">旭区</text><rect x="178" y="514" width="56" height="20" rx="7" fill="#F0C9A6"/><text x="240" y="529" font-size="11.5" font-weight="bold" fill="#C9611A">5.3万</text><text x="18" y="565" font-size="11.5" font-weight="normal" fill="#4A392C">下新庄(直通13分)</text><text x="18" y="579" font-size="9" fill="#7A6752">東淀川区</text><rect x="178" y="556" width="24" height="20" rx="7" fill="#F0C9A6"/><text x="208" y="571" font-size="11.5" font-weight="bold" fill="#C9611A">4.6万</text><line x1="18" y1="598" x2="362" y2="598" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="622" font-size="11.5" font-weight="bold" fill="#4A392C">北浜の7万円のうち1万円は「川と徒歩通勤の代金」</text><text x="18" y="640" font-size="10.5" fill="#4A392C">濃いめ=乗換なしの少ない側(東淀川5.5・吹田2.5・城東4.4・旭6.4)</text><text x="18" y="658" font-size="9.5" fill="#7A6752">分数は乗換なし・日中の目安。中央区・北区・都島区は採点対象外</text></svg></div>
+    <div style="text-align:center"><svg class="zu-wide" viewBox="0 0 380 694" role="img" aria-label="北浜と周辺駅の1K/1DK家賃相場の比較図。北浜は約7万円、堺筋線直通・京阪各停の先は4.6〜6.3万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>北浜は中之島の対岸、証券街。住むなら堺筋線か京阪の先</title><text x="18" y="26" font-size="11.5" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と北浜までの目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">北浜(約7万・代表値)</text><text x="18" y="75" font-size="11.5" fill="#7A6752">本町2分・淀屋橋 歩5分</text><rect x="178" y="52" width="130" height="20" rx="7" fill="#D96820"/><text x="314" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">6.9万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">淀屋橋(参考)</text><text x="18" y="117" font-size="11.5" fill="#7A6752">京阪1分</text><rect x="178" y="94" width="158" height="20" rx="7" fill="#E6D8C8"/><text x="342" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">7.5万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">本町(参考)</text><text x="18" y="159" font-size="11.5" fill="#7A6752">—</text><rect x="178" y="136" width="139" height="20" rx="7" fill="#E6D8C8"/><text x="323" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">7.1万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">南森町</text><text x="18" y="201" font-size="11.5" fill="#7A6752">堺筋線2分</text><rect x="178" y="178" width="116" height="20" rx="7" fill="#F3D9BE"/><text x="300" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">天満橋</text><text x="18" y="243" font-size="11.5" fill="#7A6752">京阪1分</text><rect x="178" y="220" width="107" height="20" rx="7" fill="#F3D9BE"/><text x="291" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">6.4万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">柴島(直通8分)</text><text x="18" y="285" font-size="11.5" fill="#7A6752">東淀川区</text><rect x="178" y="262" width="102" height="20" rx="7" fill="#F0C9A6"/><text x="286" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">6.3万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">京橋</text><text x="18" y="327" font-size="11.5" fill="#7A6752">京阪4分</text><rect x="178" y="304" width="98" height="20" rx="7" fill="#F3D9BE"/><text x="282" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">野江(京阪各停6分)</text><text x="18" y="369" font-size="11.5" fill="#7A6752">城東区</text><rect x="178" y="346" width="93" height="20" rx="7" fill="#F0C9A6"/><text x="277" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">6.1万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">関目(京阪各停8分)</text><text x="18" y="411" font-size="11.5" fill="#7A6752">城東区</text><rect x="178" y="388" width="70" height="20" rx="7" fill="#F0C9A6"/><text x="254" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">5.6万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">淡路(直通10分)</text><text x="18" y="453" font-size="11.5" fill="#7A6752">東淀川区</text><rect x="178" y="430" width="66" height="20" rx="7" fill="#F0C9A6"/><text x="250" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">5.5万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">関大前(直通17分)</text><text x="18" y="495" font-size="11.5" fill="#7A6752">吹田市</text><rect x="178" y="472" width="66" height="20" rx="7" fill="#F0C9A6"/><text x="250" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">5.5万</text><text x="18" y="523" font-size="11.5" font-weight="normal" fill="#4A392C">森小路(京阪各停10分)</text><text x="18" y="537" font-size="11.5" fill="#7A6752">旭区</text><rect x="178" y="514" width="56" height="20" rx="7" fill="#F0C9A6"/><text x="240" y="529" font-size="11.5" font-weight="bold" fill="#C9611A">5.3万</text><text x="18" y="565" font-size="11.5" font-weight="normal" fill="#4A392C">下新庄(直通13分)</text><text x="18" y="579" font-size="11.5" fill="#7A6752">東淀川区</text><rect x="178" y="556" width="24" height="20" rx="7" fill="#F0C9A6"/><text x="208" y="571" font-size="11.5" font-weight="bold" fill="#C9611A">4.6万</text><line x1="18" y1="598" x2="362" y2="598" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="622" font-size="11.5" font-weight="bold" fill="#4A392C">北浜の7万円のうち1万円は「川と徒歩通勤の代金」</text><text x="18" y="640" font-size="11.5" fill="#4A392C">濃いめ=乗換なしの少ない側(東淀川5.5・吹田2.5・城東4.4・旭6.4)</text><text x="18" y="658" font-size="11.5" fill="#7A6752">分数は乗換なし・日中の目安。中央区・北区・都島区は採点対象外</text></svg></div>
     <p class="note">図: 北浜とまわりの駅の1K/1DK相場(SUUMO沿線・2026年7月)。北浜は相場表に無いため、隣の堺筋本町(6.9万)で代表。分数は北浜まで乗換なしの目安。</p>
     <p class="pt">北浜の相場は、天満橋6.4万〜淀屋橋7.5万の間、7万円前後。中央区は採点しないが、堺筋線は阪急へ直通、京阪は各停駅へ——どちらの先も「少ない側」の区。</p>
     <p>北浜の相場は、堺筋線の隣の堺筋本町(6.9万)、京阪の隣の淀屋橋(7.5万)・天満橋(6.4万)の間で、<strong>7万円前後</strong>。本町(7.1万)と同じ「オフィス街の値段」です。北浜は近年タワーマンションが増え、中之島の景色と歩いて通える便利さに値段がついています。<strong>北浜に住むなら「景色と徒歩通勤」を買う</strong>——そう割り切れる人の駅です。</p>
     <p>そうでない人には、北浜から2本の路線が「少ない側」へ伸びています。<strong>堺筋線は阪急千里線に直通</strong>で、柴島6.3万(8分)・淡路5.5万(10分)・下新庄4.6万(13分)=東淀川区5.5件、吹田6.0万(15分)・関大前5.5万(17分)=吹田市2.5件。<strong>京阪の各停</strong>で、野江6.1万(6分)・関目5.6万(8分)=城東区4.4件、森小路5.3万(10分)=旭区6.4件。南森町(No.030)と天満橋(No.042)で書いた2つの逃げ道が、北浜では両方使えます。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>北浜</th><th>本町</th><th>梅田</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>北浜</strong></td><td style="font-size:.85em">堺筋線・京阪本線</td><td><strong>約7.0万</strong></td><td>—</td><td>2分</td><td>8分</td><td style="font-size:.85em">中央区 平均超(対象外)</td></tr>
-      <tr><td><strong>天満橋</strong></td><td style="font-size:.85em">谷町線・京阪本線</td><td><strong>6.4万</strong></td><td>1分</td><td>乗換</td><td>4分</td><td style="font-size:.85em">中央区 平均超(対象外)</td></tr>
-      <tr><td><strong>南森町</strong></td><td style="font-size:.85em">堺筋線・谷町線・JR東西線</td><td><strong>6.6万</strong></td><td>2分</td><td>乗換</td><td>2分</td><td style="font-size:.85em">北区 平均超(対象外)</td></tr>
-      <tr><td><strong>堺筋本町</strong></td><td style="font-size:.85em">堺筋線・中央線</td><td><strong>6.9万</strong></td><td>2分</td><td>—</td><td>乗換</td><td style="font-size:.85em">中央区 平均超(対象外)</td></tr>
-      <tr><td><strong>柴島</strong></td><td style="font-size:.85em">阪急千里線(堺筋線直通)</td><td><strong>6.3万</strong></td><td>8分</td><td>乗換</td><td>乗換</td><td style="font-size:.85em">東淀川区 5.5</td></tr>
-      <tr><td><strong>淡路</strong></td><td style="font-size:.85em">阪急京都線・千里線(堺筋線直通)</td><td><strong>5.5万</strong></td><td>10分</td><td>乗換</td><td>7分</td><td style="font-size:.85em">東淀川区 5.5</td></tr>
-      <tr><td><strong>下新庄</strong></td><td style="font-size:.85em">阪急千里線(堺筋線直通)</td><td><strong>4.6万</strong></td><td>13分</td><td>乗換</td><td>乗換</td><td style="font-size:.85em">東淀川区 5.5</td></tr>
-      <tr><td><strong>関大前</strong></td><td style="font-size:.85em">阪急千里線(堺筋線直通)</td><td><strong>5.5万</strong></td><td>17分</td><td>乗換</td><td>乗換</td><td style="font-size:.85em">吹田市 2.5</td></tr>
-      <tr><td><strong>野江</strong></td><td style="font-size:.85em">京阪本線(各停)</td><td><strong>6.1万</strong></td><td>6分</td><td>乗換</td><td>乗換</td><td style="font-size:.85em">城東区 4.4</td></tr>
-      <tr><td><strong>関目</strong></td><td style="font-size:.85em">京阪本線(各停)</td><td><strong>5.6万</strong></td><td>8分</td><td>乗換</td><td>乗換</td><td style="font-size:.85em">城東区 4.4</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>北浜</th><th>本町</th><th>梅田</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>北浜</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">堺筋線・京阪本線</td><td data-th="1K/1DK"><strong>約7.0万</strong></td><td data-th="北浜">—</td><td data-th="本町">2分</td><td data-th="梅田">8分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">中央区 平均超(対象外)</td></tr>
+      <tr><td class="ttl"><strong>天満橋</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・京阪本線</td><td data-th="1K/1DK"><strong>6.4万</strong></td><td data-th="北浜">1分</td><td data-th="本町">乗換</td><td data-th="梅田">4分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">中央区 平均超(対象外)</td></tr>
+      <tr><td class="ttl"><strong>南森町</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">堺筋線・谷町線・JR東西線</td><td data-th="1K/1DK"><strong>6.6万</strong></td><td data-th="北浜">2分</td><td data-th="本町">乗換</td><td data-th="梅田">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">北区 平均超(対象外)</td></tr>
+      <tr><td class="ttl"><strong>堺筋本町</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">堺筋線・中央線</td><td data-th="1K/1DK"><strong>6.9万</strong></td><td data-th="北浜">2分</td><td data-th="本町">—</td><td data-th="梅田">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">中央区 平均超(対象外)</td></tr>
+      <tr><td class="ttl"><strong>柴島</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急千里線(堺筋線直通)</td><td data-th="1K/1DK"><strong>6.3万</strong></td><td data-th="北浜">8分</td><td data-th="本町">乗換</td><td data-th="梅田">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">東淀川区 5.5</td></tr>
+      <tr><td class="ttl"><strong>淡路</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急京都線・千里線(堺筋線直通)</td><td data-th="1K/1DK"><strong>5.5万</strong></td><td data-th="北浜">10分</td><td data-th="本町">乗換</td><td data-th="梅田">7分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">東淀川区 5.5</td></tr>
+      <tr><td class="ttl"><strong>下新庄</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急千里線(堺筋線直通)</td><td data-th="1K/1DK"><strong>4.6万</strong></td><td data-th="北浜">13分</td><td data-th="本町">乗換</td><td data-th="梅田">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">東淀川区 5.5</td></tr>
+      <tr><td class="ttl"><strong>関大前</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急千里線(堺筋線直通)</td><td data-th="1K/1DK"><strong>5.5万</strong></td><td data-th="北浜">17分</td><td data-th="本町">乗換</td><td data-th="梅田">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">吹田市 2.5</td></tr>
+      <tr><td class="ttl"><strong>野江</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(各停)</td><td data-th="1K/1DK"><strong>6.1万</strong></td><td data-th="北浜">6分</td><td data-th="本町">乗換</td><td data-th="梅田">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">城東区 4.4</td></tr>
+      <tr><td class="ttl"><strong>関目</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(各停)</td><td data-th="1K/1DK"><strong>5.6万</strong></td><td data-th="北浜">8分</td><td data-th="本町">乗換</td><td data-th="梅田">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">城東区 4.4</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年7月10日更新)。北浜は相場表に無いため堺筋本町(6.9万)で代表、京阪の各停駅は谷町線の近い駅の値で代表。分数は乗換なし・日中の目安(堺筋線↔阪急千里線は直通列車、京阪は普通)。街頭トラブルは大阪府警2025年統計の路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入を人口1万人あたりに換算(大阪市24区の平均11.6)。中央区・北区は平均超、都島区は平均並みのため対象外。</p>
@@ -485,14 +533,14 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">「川が見えなくてもいいですか?」——店頭で最初に聞く一言です!</p>
+      <p class="say">「川が<wbr>見えなくても<wbr>いいですか?」<wbr>——店頭で<wbr>最初に<wbr>聞く<wbr>一言です!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="minamimorimachi-hitorigurashi.html">南森町で一人暮らし</a><span>堺筋線で2駅。「阪急直通で下げる」の考え方を、商店街の街から</span></div>
 
-    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の上限で駅を選ぶ)</span></h2>
+    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の<wbr>上限で<wbr>駅を<wbr>選ぶ)</span></h2>
     <p>家賃の上限を押すと、その予算で住める北浜まわりの駅(堺筋線→阪急直通・京阪・谷町線)が、北浜に近い順で出ます。</p>
-    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の上限が、</span><span class="ph">まだ分からない人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
+    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の<wbr>上限が、</span><span class="ph">まだ<wbr>分からない<wbr>人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で<wbr>出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
     <div class="checker">
       <div class="chips" id="chips"></div>
       <div class="count" id="cnt"></div>
@@ -501,16 +549,16 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 北浜か、堺筋線・京阪の先か。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。東淀川区・城東区が候補に出たら、この記事の予算チェッカーで駅を。</p>
+      <p class="t">🔎 北浜か、<wbr>堺筋線・京阪の<wbr>先か。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>東淀川区・城東区が<wbr>候補に<wbr>出たら、<wbr>この<wbr>記事の<wbr>予算チェッカーで<wbr>駅を。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="eki"><span class="kp">北浜のどこに住む?</span><span class="kp">3つの選び方</span></h2>
-    <h3>① 北浜・淀屋橋側(中央区):中之島の景色と徒歩通勤</h3>
+    <h2 id="eki"><span class="kp">北浜の<wbr>どこに<wbr>住む?</span><span class="kp">3つの<wbr>選び方</span></h2>
+    <h3>① 北浜・淀屋橋側(中央区):中之島の<wbr>景色と<wbr>徒歩通勤</h3>
     <p class="pt">相場7万円前後。本町・淀屋橋・北浜勤務なら歩いて通える。</p>
     <ul class="st-list">
       <li><b>北浜・今橋・高麗橋</b><span class="m">レトロビルとカフェ、大阪取引所。タワーマンションが増えている</span></li>
@@ -519,7 +567,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <li><b>向く人</b><span class="m">本町・淀屋橋・北浜勤務で歩いて通いたい人。中之島の景色を毎日見たい人</span></li>
     </ul>
     <p>「川が見える部屋から、歩いて出勤」が北浜の値段。数字では採点しないので、最後は夕方に歩いて判断を。</p>
-    <h3>② 堺筋線の直通の先:淡路・下新庄・関大前(東淀川区・吹田市)</h3>
+    <h3>② 堺筋線の<wbr>直通の<wbr>先:淡路・下新庄・関大前(東淀川区・吹田市)</h3>
     <p class="pt">乗換なしで10〜17分。相場4.6〜6.0万で、安心の数字もよくなる。</p>
     <ul class="st-list">
       <li><b>淡路 5.5万(直通10分)</b><span class="m">急行停車で梅田7分も。京都線と千里線の分岐で商店街が元気。東淀川区5.5件</span></li>
@@ -528,7 +576,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <li><b>向く人</b><span class="m">北浜・堺筋本町・日本橋に職場があり、通勤時間より家賃と数字を取りたい人</span></li>
     </ul>
     <p>北浜・堺筋本町・日本橋に職場がある人は、この方向が「乗換なしで安く安心」の答えです。</p>
-    <h3>③ 京阪の各停駅:野江・関目・森小路(城東区・旭区)</h3>
+    <h3>③ 京阪の<wbr>各停駅:野江・関目・森小路(城東区・旭区)</h3>
     <p class="pt">北浜まで6〜10分、京都へも直通。5.3〜6.1万。</p>
     <ul class="st-list">
       <li><b>野江 6.1万(各停6分)</b><span class="m">京阪の各停駅。谷町線の野江内代と徒歩圏。城東区4.4件</span></li>
@@ -538,7 +586,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </ul>
     <p>京阪で通う人はこちら。天満橋の記事(No.042)で書いた各停ゾーンが、北浜からも同じ時間で使えます。</p>
 
-    <h2 id="josei"><span class="kp">女性の一人暮らしと、</span><span class="kp">北浜の治安</span></h2>
+    <h2 id="josei"><span class="kp">女性の<wbr>一人暮らしと、</span><span class="kp">北浜の<wbr>治安</span></h2>
     <p class="pt">中央区は数字で採点しない。堺筋線直通の東淀川区5.5・吹田市2.5、京阪の城東区4.4・旭区6.4で選ぶ。</p>
     <p>大阪府警2025年の統計から、一人暮らしに関わる街頭・住居の6種を人口1万人あたりに直すと、北浜のある<strong>中央区は大阪市24区の平均(11.6)を超える</strong>ため、このレポートでは「少ない側だけ載せる」方針により採点していません。北浜から乗換なしで行ける少ない側は、<strong>堺筋線の直通で東淀川区(柴島・淡路・下新庄)5.5件・吹田市(吹田・関大前)2.5件、京阪の各停で城東区(野江・関目)4.4件・旭区(森小路)6.4件</strong>。2本の路線が、それぞれ数字で選べる区へ伸びています。</p>
     <p>北浜の駅前は証券街とレトロビルで、平日の昼夜は人通りがあり、休日は静か。中之島公園側は街灯の整った遊歩道ですが、夜は人が少ない。女性の一人暮らしなら、駅から部屋までが土佐堀通・堺筋沿いで完結する部屋を選び、川沿いの遊歩道を夜の帰り道にはしないのが店頭の分け方です。</p>
@@ -557,17 +605,17 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>北浜は、堺筋線と京阪の2本で「少ない側」の区に直通している、大阪市内の中心部ではめずらしい駅。住む駅は10分外にあって、北浜には通う——それがこの駅の正しい使い方です。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 「川が見えなくてもいいか」を先に決める</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 「川が<wbr>見えなくても<wbr>いいか」を<wbr>先に<wbr>決める</h3>
     <p>いい人は堺筋線か京阪で10分外へ。家賃が1.5〜2万円下がり、区の数字がつく。見えないと嫌な人は、北浜の川沿いか天満橋の大川沿いで。</p>
-    <h3>② 7万円前後は手取り20万円の線。届かなければ直通の先へ</h3>
+    <h3>② 7万円前後は<wbr>手取り20万円の線。<wbr>届かなければ<wbr>直通の<wbr>先へ</h3>
     <p>北浜の相場は手取り20万円(月給25万円)で3.5割。手取り18万円なら、3.5割=6.3万円に収まる野江(6.1万)・淡路(5.5万)・関目(5.6万)。北浜まで6〜10分、乗換なしです。</p>
-    <h3>③ 内見は夕方1回。平日と休日の顔を知る</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>平日と<wbr>休日の<wbr>顔を<wbr>知る</h3>
     <p>北浜まわりは平日と休日で人の量が変わります。候補が2〜3駅に絞れたら、内見は夕方に1回、駅から部屋まで実際に歩いて。大通りを離れた先の道の明るさを見てください。夜の雰囲気はご自身で一度歩いて確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="temmabashi-hitorigurashi.html">天満橋で一人暮らし</a><span>京阪で1駅。「京阪の各停駅に住む」の考え方は北浜と同じ</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>北浜は一人暮らしに向いていますか?</summary>
@@ -585,11 +633,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">通勤先(堺筋線か京阪か)と手取りを送ってくれたら、北浜か直通の先か、一緒に決めます!</p>
+      <p class="say">通勤先(堺筋線か<wbr>京阪か)と<wbr>手取りを<wbr>送ってくれたら、<wbr>北浜か<wbr>直通の<wbr>先か、<wbr>一緒に<wbr>決めます!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 北浜と直通の先の空室、LINEで探します</p>
+      <p class="t">💬 北浜と<wbr>直通の<wbr>先の<wbr>空室、<wbr>LINEで<wbr>探します</p>
       <p class="s">通勤先・入居日・手取り(または月給)の3つを送ってもらえれば、北浜・天満橋・淡路・下新庄・野江から無理のない家賃の候補と、初期費用の総額をお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

@@ -414,6 +414,24 @@ table.t-note td:last-child{grid-column:1/-1;white-space:normal;padding:0 14px 10
 /* スマホの地図の箱の高さ(この記事だけ) */
 @media(max-width:767px){.fr-mw .fr-map{flex-basis:152px;min-height:152px}}
 </style>
+<style>
+/* 本文の図を、スマホでは 本文の字の左右とそろう大きさで出す(2026-12-18 表示チェックの直し③)。
+   図は横380の広さで描いてあり、字や棒は 18〜362 の間にある。その両はしが本文の左右のはしに来るように、少し大きく出す
+   (図の中の字も同じだけ大きくなる)。本文の幅×1.10465 = 図の幅、左へ 本文の幅×5.2326% ずらす。
+   大きいスマホでは 画面の幅まで(100%+左右の余白40px)、どんなに大きくても 433px まで(それより広い画面では まん中に置く)。
+   幅473pxより広い画面(タブレット・パソコン)は 今までどおり(390pxまで)。
+   zu-wide は tools/hyoji_fix/fix_zu_ji.py が、左右に空きのある図にだけ付ける */
+@media (max-width:473px){.article-body svg.zu-wide{width:min(110.465%,calc(100% + 40px),433px)!important;max-width:none!important;margin-left:max(-5.2326%,-20px,calc((100% - 433px)/2))}}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -432,7 +450,7 @@ table.t-note td:last-child{grid-column:1/-1;white-space:normal;padding:0 14px 10
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 大阪・福島区の治安は?</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">大阪・福島区の</span><span class="kp">治安は?</span><span class="fr-sub"><span class="kp">女性の一人暮らしで見るべき数字と、</span><span class="kp">帰り道・部屋の選び方</span></span></h1>
+    <h1><span class="kp">大阪・福島区の</span><span class="kp">治安は?</span><span class="fr-sub"><span class="kp">女性の<wbr>一人暮らしで<wbr>見るべき<wbr>数字と、</span><span class="kp"><wbr>帰り道・部屋の<wbr>選び方</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -440,36 +458,36 @@ table.t-note td:last-child{grid-column:1/-1;white-space:normal;padding:0 14px 10
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">帰り道</a><a class="fr-tab" href="#fr-3">数字</a><a class="fr-tab" href="#fr-4">部屋の条件</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <div class="fr-tiles g2">
-          <div class="fr-tile"><span class="k">福島区(街頭・住居の6種)</span><span class="v">8.1<small>件</small></span><span class="d"><span>人口1万人あたり(2025年)</span></span></div>
-          <div class="fr-tile"><span class="k">大阪市24区の中で</span><span class="v">12<small>位</small></span><span class="d"><span>平均11.6より少ない側</span></span></div>
+          <div class="fr-tile"><span class="k">福島区(街頭・住居の<wbr>6種)</span><span class="v">8.1<small>件</small></span><span class="d"><span>人口1万人あたり<wbr>(2025年)</span></span></div>
+          <div class="fr-tile"><span class="k">大阪市24区の<wbr>中で</span><span class="v">12<small>位</small></span><span class="d"><span>平均11.6より<wbr>少ない側</span></span></div>
         </div>
-        <div class="fr-sum"><span class="k">隣の西淀川区</span><span class="v">4.2<small>件</small></span><span class="d">大阪市で最少。御幣島・姫島・千船</span></div>
-        <p class="fr-ft">大阪府警の統計から。6種=路上強盗・暴行・傷害・<span class="ib">ひったくり・公然わいせつ・住居侵入</span></p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>区の数字で候補を決めて、<span class="ib">道で部屋を決める。この順番です!</span></p></div>
+        <div class="fr-sum"><span class="k">隣の西淀川区</span><span class="v">4.2<small>件</small></span><span class="d">大阪市で<wbr>最少。<wbr>御幣島・姫島・千船</span></div>
+        <p class="fr-ft">大阪府警の<wbr>統計から。<wbr>6種=路上強盗・暴行・傷害・<span class="ib">ひったくり・公然わいせつ・住居侵入</span></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>区の<wbr>数字で<wbr>候補を<wbr>決めて、<span class="ib">道で<wbr>部屋を<wbr>決める。<wbr>この<wbr>順番です!</span></p></div>
         <p class="fr-more"><a href="#shikumi">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="帰り道(2枚目/5枚)">
-        <p class="fr-h">駅別の帰り道、3つのタイプ</p>
+        <p class="fr-h">駅別の<wbr>帰り道、<wbr>3つの<wbr>タイプ</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="福島区の地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.4743!3d34.6928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" data-src-wide="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d11000!2d135.4743!3d34.6928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E7%A6%8F%E5%B3%B6%E5%8C%BA" target="_blank" rel="noopener">Googleマップで福島区を見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%98%AA%E5%B8%82%E7%A6%8F%E5%B3%B6%E5%8C%BA" target="_blank" rel="noopener">Googleマップで<wbr>福島区を<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>福島・新福島:飲食店街タイプ</b><span class="t">駅前通りは23時過ぎまで人がいる。裏通りは静か</span></span></li>
-          <li><span class="n">2</span><span><b>野田阪神・野田・玉川:駅前商業タイプ</b><span class="t">商業施設と商店街の灯りで、夜も駅前は人通りがある</span></span></li>
-          <li><span class="n">3</span><span><b>海老江・淀川:住宅地タイプ</b><span class="t">人通りは細いが、静かで落ち着く</span></span></li>
+          <li><span class="n">1</span><span><b>福島・新福島:飲食店街タイプ</b><span class="t">駅前通りは<wbr>23時過ぎまで<wbr>人が<wbr>いる。<wbr>裏通りは<wbr>静か</span></span></li>
+          <li><span class="n">2</span><span><b>野田阪神・野田・玉川:駅前商業タイプ</b><span class="t">商業施設と<wbr>商店街の<wbr>灯りで、<wbr>夜も<wbr>駅前は<wbr>人通りが<wbr>ある</span></span></li>
+          <li><span class="n">3</span><span><b>海老江・淀川:住宅地タイプ</b><span class="t">人通りは<wbr>細いが、<wbr>静かで<wbr>落ち着く</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>どちらに感じるかは、夕方に一度歩けば分かります</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>どちらに<wbr>感じるかは、<wbr>夕方に<wbr>一度<wbr>歩けば<wbr>分かります</p></div>
           </div>
         </div>
         <p class="fr-more"><a href="#checker">帰り道チェッカーへ ↓</a><a href="#kaerimichi">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="数字(3枚目/5枚)">
-        <p class="fr-h">福島区の6種の内訳(人口1万人あたり)</p>
+        <p class="fr-h">福島区の<wbr>6種の<wbr>内訳(人口1万人あたり)</p>
         <table class="fr-t kv tt"><colgroup><col style="width:30%"><col style="width:17%"><col style="width:17%"><col style="width:36%"></colgroup>
           <thead><tr><th class="l">6種</th><th>福島区</th><th>大阪市</th><th class="l">見方</th></tr></thead>
           <tbody>
@@ -479,30 +497,30 @@ table.t-note td:last-child{grid-column:1/-1;white-space:normal;padding:0 14px 10
           <tr><td class="k">公然わいせつ</td><td class="v">0.2</td><td class="c">0.5</td><td class="s">市の半分</td></tr>
           <tr><td class="k">路上強盗</td><td class="v">0.1</td><td class="c">0.1</td><td class="s">市と同じ水準</td></tr>
           <tr><td class="k">ひったくり</td><td class="v">0.1</td><td class="c">0.2</td><td class="s">市の半分</td></tr>
-          <tr class="me"><td class="k">6種の合計</td><td class="v">8.1</td><td class="c">11.2</td><td class="s">24区の平均は11.6</td></tr>
+          <tr class="me"><td class="k">6種の<wbr>合計</td><td class="v">8.1</td><td class="c">11.2</td><td class="s">24区の平均は11.6</td></tr>
           </tbody></table>
-        <p class="fr-cap">暴行だけが市よりやや多いのは、飲食店街を抱える区に共通する形です</p>
+        <p class="fr-cap">暴行だけが<wbr>市よりやや<wbr>多いのは、<wbr>飲食店街を<wbr>抱える<wbr>区に<wbr>共通する<wbr>形です</p>
         <p class="fr-more"><a href="#shikumi">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="部屋の条件(4枚目/5枚)">
-        <p class="fr-h">女性の部屋の条件、3つ+2つ</p>
+        <p class="fr-h">女性の<wbr>部屋の<wbr>条件、<wbr>3つ<wbr>+2つ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>2階以上</b><span class="t">1階は、窓からの視線と侵入のリスクが上がる</span></span></li>
-          <li><span class="n">2</span><span><b>オートロック</b><span class="t">エントランスで一段止める。宅配ボックスつきなら、受け取りで対面しなくて済む</span></span></li>
-          <li><span class="n">3</span><span><b>大通り沿い</b><span class="t">帰り道の明るさは、駅の近さより効く</span></span></li>
+          <li><span class="n">1</span><span><b>2階以上</b><span class="t">1階は、<wbr>窓からの<wbr>視線と<wbr>侵入の<wbr>リスクが<wbr>上がる</span></span></li>
+          <li><span class="n">2</span><span><b>オートロック</b><span class="t">エントランスで<wbr>一段<wbr>止める。<wbr>宅配ボックスつきなら、<wbr>受け取りで<wbr>対面しなくて<wbr>済む</span></span></li>
+          <li><span class="n">3</span><span><b>大通り<wbr>沿い</b><span class="t">帰り道の<wbr>明るさは、<wbr>駅の<wbr>近さより<wbr>効く</span></span></li>
         </ol>
-        <p class="fr-ft">+2つ:モニター付きインターホン、<span class="ib">窓の向き(隣の建物からの視線)</span></p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>この3つがそろえば、区の数字より効きます</p></div>
+        <p class="fr-ft">+2つ:モニター付きインターホン、<span class="ib">窓の<wbr>向き(隣の<wbr>建物からの<wbr>視線)</span></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>この<wbr>3つが<wbr>そろえば、<wbr>区の<wbr>数字より<wbr>効きます</p></div>
         <p class="fr-more"><a href="#heya">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>内見は夕方に1回。帰り道を歩く</b><span class="t">昼の内見では、帰り道の明るさが分かりません</span></span></li>
-          <li><span class="n">2</span><span><b>数字は区で見て、決めるのは道で</b><span class="t">同じ福島区でも、飲食店街と住宅地では帰り道の景色が違います</span></span></li>
-          <li><span class="n">3</span><span><b>「女性限定」より、条件3つ</b><span class="t">女性限定の物件は数が少なく、家賃も上がりがち</span></span></li>
+          <li><span class="n">1</span><span><b>内見は<wbr>夕方に<wbr>1回。<wbr>帰り道を<wbr>歩く</b><span class="t">昼の<wbr>内見では、<wbr>帰り道の<wbr>明るさが<wbr>分かりません</span></span></li>
+          <li><span class="n">2</span><span><b>数字は<wbr>区で<wbr>見て、<wbr>決めるのは<wbr>道で</b><span class="t">同じ<wbr>福島区でも、<wbr>飲食店街と<wbr>住宅地では<wbr>帰り道の<wbr>景色が<wbr>違います</span></span></li>
+          <li><span class="n">3</span><span><b>「女性限定」より、<wbr>条件3つ</b><span class="t">女性限定の<wbr>物件は<wbr>数が<wbr>少なく、<wbr>家賃も<wbr>上がりがち</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>条件3つで探せば、<span class="ib">福島区は候補が多い街です</span></p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>条件3つで<wbr>探せば、<span class="ib">福島区は<wbr>候補が<wbr>多い<wbr>街です</span></p></div>
         <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
       </div>
       </div>
@@ -515,11 +533,11 @@ table.t-note td:last-child{grid-column:1/-1;white-space:normal;padding:0 14px 10
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -530,17 +548,17 @@ table.t-note td:last-child{grid-column:1/-1;white-space:normal;padding:0 14px 10
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">数字は数字として、ちゃんと見ます。そのうえで、決めるのは帰り道です!</p>
+      <p class="say">数字は<wbr>数字と<wbr>して、<wbr>ちゃんと<wbr>見ます。<wbr>そのうえで、<wbr>決めるのは<wbr>帰り道です!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者・福島区福島5丁目)。治安は大阪府警「令和7年中の犯罪統計」(市区町村別・確定値)から、一人暮らしに関わる街頭・住居の6種を人口1万人あたりに換算。家賃はSUUMO沿線1K/1DK(2026年7月10日更新)。足元編は全3弾(①駅と家賃 ②治安と女性 ③野田阪神)。</p>
 
-    <h2 id="shikumi"><span class="kp">福島区は8.1件。</span><span class="kp">平均より少ない側で、12位</span></h2>
+    <h2 id="shikumi"><span class="kp">福島区は<wbr>8.1件。</span><span class="kp">平均より<wbr>少ない<wbr>側で、<wbr>12位</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。福島区は、平均より少ない側にいます!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>福島区は、<wbr>平均より<wbr>少ない<wbr>側に<wbr>います!</p>
     </div>
-    <div style="text-align:center"><svg viewBox="0 0 380 412" role="img" aria-label="福島区と隣の区の、一人暮らしに関わる6種の件数(人口1万人あたり)を比べた図。福島区は大阪市の平均より少ない側" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>福島区は8.1件/1万人。大阪市の平均11.6より少ない側</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">街頭・住居の6種/人口1万人(府警2025年)</text><text x="18" y="68" font-size="11.5" font-weight="bold" fill="#4A392C">西淀川区</text><text x="18" y="82" font-size="9" fill="#7A6752">1位・大阪市最少</text><rect x="150" y="58" width="63" height="20" rx="7" fill="#F3D9BE"/><text x="219" y="73" font-size="11.5" font-weight="bold" fill="#C9611A">4.2件</text><text x="18" y="116" font-size="11.5" font-weight="bold" fill="#C9611A">福島区</text><text x="18" y="130" font-size="9" fill="#7A6752">12位</text><rect x="150" y="106" width="121" height="20" rx="7" fill="#D96820"/><text x="277" y="121" font-size="11.5" font-weight="bold" fill="#C9611A">8.1件</text><text x="18" y="164" font-size="11.5" font-weight="bold" fill="#4A392C">淀川区</text><text x="18" y="178" font-size="9" fill="#7A6752">13位</text><rect x="150" y="154" width="121" height="20" rx="7" fill="#F3D9BE"/><text x="277" y="169" font-size="11.5" font-weight="bold" fill="#C9611A">8.1件</text><text x="18" y="212" font-size="11.5" font-weight="bold" fill="#4A392C">西区</text><text x="18" y="226" font-size="9" fill="#7A6752">17位</text><rect x="150" y="202" width="153" height="20" rx="7" fill="#F3D9BE"/><text x="309" y="217" font-size="11.5" font-weight="bold" fill="#C9611A">10.2件</text><text x="18" y="260" font-size="11.5" font-weight="bold" fill="#4A392C">大阪市24区の平均</text><text x="18" y="274" font-size="9" fill="#7A6752">ここより少ない区だけ掲載</text><rect x="150" y="250" width="174" height="20" rx="7" fill="#E6D8C8" stroke="#C9A27A" stroke-dasharray="4 3"/><text x="330" y="265" font-size="11.5" font-weight="bold" fill="#C9611A">11.6件</text><line x1="18" y1="296" x2="362" y2="296" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="320" font-size="11.5" font-weight="bold" fill="#4A392C">福島区の内訳(年68件): 暴行33・傷害22・住居侵入9</text><text x="18" y="338" font-size="11.5" font-weight="bold" fill="#4A392C">公然わいせつ2・路上強盗1・ひったくり1</text><text x="18" y="360" font-size="10.5" fill="#4A392C">傷害・わいせつ・ひったくりは市の半分前後。暴行だけ市並み</text><text x="18" y="380" font-size="9.5" fill="#7A6752">東隣の北区・西隣の此花区は平均超のため対象外(少ない側だけ載せる方針)</text><text x="18" y="396" font-size="9.5" fill="#7A6752">6種=路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入</text></svg></div>
+    <div style="text-align:center"><svg class="zu-wide" viewBox="0 0 380 442" role="img" aria-label="福島区と隣の区の、一人暮らしに関わる6種の件数(人口1万人あたり)を比べた図。福島区は大阪市の平均より少ない側" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>福島区は8.1件/1万人。大阪市の平均11.6より少ない側</title><text x="18" y="26" font-size="11.5" font-weight="bold" fill="#7A6752">街頭・住居の6種/人口1万人(府警2025年)</text><text x="18" y="68" font-size="11.5" font-weight="bold" fill="#4A392C">西淀川区</text><text x="18" y="82" font-size="10.5" fill="#7A6752">1位・大阪市最少</text><rect x="150" y="58" width="63" height="20" rx="7" fill="#F3D9BE"/><text x="219" y="73" font-size="11.5" font-weight="bold" fill="#C9611A">4.2件</text><text x="18" y="116" font-size="11.5" font-weight="bold" fill="#C9611A">福島区</text><text x="18" y="130" font-size="10.5" fill="#7A6752">12位</text><rect x="150" y="106" width="121" height="20" rx="7" fill="#D96820"/><text x="277" y="121" font-size="11.5" font-weight="bold" fill="#C9611A">8.1件</text><text x="18" y="164" font-size="11.5" font-weight="bold" fill="#4A392C">淀川区</text><text x="18" y="178" font-size="10.5" fill="#7A6752">13位</text><rect x="150" y="154" width="121" height="20" rx="7" fill="#F3D9BE"/><text x="277" y="169" font-size="11.5" font-weight="bold" fill="#C9611A">8.1件</text><text x="18" y="212" font-size="11.5" font-weight="bold" fill="#4A392C">西区</text><text x="18" y="226" font-size="10.5" fill="#7A6752">17位</text><rect x="150" y="202" width="153" height="20" rx="7" fill="#F3D9BE"/><text x="309" y="217" font-size="11.5" font-weight="bold" fill="#C9611A">10.2件</text><text x="18" y="260" font-size="11.5" font-weight="bold" fill="#4A392C">大阪市24区の平均</text><text x="18" y="274" font-size="10.5" fill="#7A6752">ここより少ない区だけ掲載</text><rect x="150" y="250" width="174" height="20" rx="7" fill="#E6D8C8" stroke="#C9A27A" stroke-dasharray="4 3"/><text x="330" y="265" font-size="11.5" font-weight="bold" fill="#C9611A">11.6件</text><line x1="18" y1="296" x2="362" y2="296" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="320" font-size="11.5" font-weight="bold" fill="#4A392C">福島区の内訳(年68件): 暴行33・傷害22・住居侵入9</text><text x="18" y="338" font-size="11.5" font-weight="bold" fill="#4A392C">公然わいせつ2・路上強盗1・ひったくり1</text><text x="18" y="360" font-size="11.5" fill="#4A392C">傷害・わいせつ・ひったくりは市の半分前後。暴行だけ市並み</text><text x="18" y="380" font-size="11.5" fill="#7A6752"><tspan x="18">東隣の北区・西隣の此花区は平均超のため対象外</tspan><tspan x="18" dy="15">(少ない側だけ載せる方針)</tspan></text><text x="18" y="411" font-size="11.5" fill="#7A6752"><tspan x="18">6種=路上強盗・暴行・傷害・</tspan><tspan x="18" dy="15">ひったくり・公然わいせつ・住居侵入</tspan></text></svg></div>
     <p class="note">図: 府警2025年統計の街頭・住居6種(路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入)を人口1万人あたりに換算。「少ない側だけ載せる」方針のため、大阪市24区の平均(11.6)を超える区は対象外。</p>
     <p class="pt">6種のうち、傷害・公然わいせつ・ひったくりは市の半分前後。暴行だけ、市と同じくらい。</p>
     <p>福島区の6種は年間68件(人口約8.4万人)。内訳は暴行33・傷害22・住居侵入9・公然わいせつ2・路上強盗1・ひったくり1です。人口1万人あたりに直すと、<strong>傷害は市の半分以下、公然わいせつ・ひったくりも半分前後</strong>。住居侵入と路上強盗は市と同じ水準で、<strong>暴行だけが市よりやや多い</strong>——飲食店街を抱える区に共通する形です。</p>
@@ -573,7 +591,7 @@ table.t-note td:last-child{grid-column:1/-1;white-space:normal;padding:0 14px 10
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">区の数字で候補を決めて、道で部屋を決める。この順番です!</p>
+      <p class="say">区の<wbr>数字で<wbr>候補を<wbr>決めて、<wbr>道で<wbr>部屋を<wbr>決める。<wbr>この<wbr>順番です!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="josei-hitorigurashi-anshin.html">女性の一人暮らし、安心な駅と部屋の選び方</a><span>夜道・オートロック・1階・宅配・隣人。5つの不安の考え方はこちら</span></div>
@@ -588,15 +606,15 @@ table.t-note td:last-child{grid-column:1/-1;white-space:normal;padding:0 14px 10
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 自分に合う帰り道のタイプは?3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、大阪のエリアをその場で絞り込めます。福島区が候補に入ったら、この記事の帰り道タイプで駅を。</p>
+      <p class="t">🔎 自分に<wbr>合う<wbr>帰り道の<wbr>タイプは?<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>福島区が<wbr>候補に<wbr>入ったら、<wbr>この<wbr>記事の<wbr>帰り道タイプで<wbr>駅を。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="kaerimichi"><span class="kp">駅別の帰り道、</span><span class="kp">3つのタイプ</span></h2>
+    <h2 id="kaerimichi"><span class="kp">駅別の<wbr>帰り道、</span><span class="kp">3つの<wbr>タイプ</span></h2>
     <h3>① 福島・新福島:飲食店街タイプ</h3>
     <p class="pt">明るくて人が多い。その分、週末の夜は酔った人も通る。</p>
     <ul class="st-list">
@@ -625,7 +643,7 @@ table.t-note td:last-child{grid-column:1/-1;white-space:normal;padding:0 14px 10
     </ul>
     <p>静かな街は「暗い道を自分で避けられるか」で決まります。大通り沿いの部屋を選べば、両方取れます。</p>
 
-    <h2 id="heya"><span class="kp">女性の部屋の条件、</span><span class="kp">3つ+2つ</span></h2>
+    <h2 id="heya"><span class="kp">女性の<wbr>部屋の<wbr>条件、</span><span class="kp">3つ<wbr>+2つ</span></h2>
     <p class="pt">2階以上・オートロック・大通り沿い。この3つがそろえば、区の数字より効く。</p>
     <ul class="st-list">
       <li><b>① 2階以上</b><span class="m">1階は窓からの視線と侵入のリスクが上がる。福島区は3〜10階建ての1Kが多く、2階以上は見つけやすい</span></li>
@@ -644,17 +662,17 @@ table.t-note td:last-child{grid-column:1/-1;white-space:normal;padding:0 14px 10
     <p>数字は「どの区か」を決める材料。「どの道を通るか」「どの部屋か」は、歩いて決める。この順番が、このレポートの考え方です。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 内見は夕方に1回。駅から部屋まで、帰り道を歩く</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 内見は<wbr>夕方に<wbr>1回。<wbr>駅から<wbr>部屋まで、<wbr>帰り道を<wbr>歩く</h3>
     <p>昼の内見では帰り道の明るさが分かりません。候補が2〜3駅に絞れたら、内見は夕方に1回。夜の雰囲気は、ご自身で一度歩いて確かめてください。</p>
-    <h3>② 数字は区で見て、決めるのは道で</h3>
+    <h3>② 数字は<wbr>区で<wbr>見て、<wbr>決めるのは<wbr>道で</h3>
     <p>区の数字は平均。同じ福島区でも、飲食店街と住宅地では帰り道の景色が違います。自分が落ち着くタイプを先に決めると、駅と部屋が自然に絞れます。</p>
-    <h3>③ 「女性限定」より、条件3つ</h3>
+    <h3>③ 「女性限定」より、<wbr>条件3つ</h3>
     <p>女性限定の物件は数が少なく家賃も上がりがち。2階以上・オートロック・大通り沿いの3条件で探すほうが、福島区では候補が多く、家賃も抑えられます。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="josei-eki-ranking-umeda.html">梅田勤務の女性におすすめの駅ランキング10選</a><span>御幣島・姫島は梅田圏の採点でも上位。福島区の外も見るなら</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>大阪の福島区の治安は、良いですか?悪いですか?</summary>
@@ -672,11 +690,11 @@ table.t-note td:last-child{grid-column:1/-1;white-space:normal;padding:0 14px 10
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">条件3つで探せば、福島区は候補が多い街です。夕方の内見、ご一緒します!</p>
+      <p class="say">条件3つで<wbr>探せば、<wbr>福島区は<wbr>候補が<wbr>多い<wbr>街です。<wbr>夕方の<wbr>内見、<wbr>ご一緒します!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 女性の一人暮らし、条件3つで福島区の部屋を探します</p>
+      <p class="t">💬 女性の<wbr>一人暮らし、<wbr>条件3つで<wbr>福島区の<wbr>部屋を<wbr>探します</p>
       <p class="s">通勤先・入居日・手取り(または月給)の3つを送ってもらえれば、2階以上・オートロック・大通り沿いの候補と、帰り道のタイプをお返事します。内見は夕方1回、店から同行。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

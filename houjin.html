@@ -227,6 +227,15 @@ details.col[open] summary{margin-bottom:6px}
 .lead,.opt>p,.opt .co,.opt .opt-cond,.opt-list li,.steps span,.steps b,.faq summary,.st-list .m,.cta-band .s{word-break:auto-phrase}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+h1,h2,h3,.cat-note .say,.cta-band .t,.series,.lead,.opt>p,.opt .co,.opt .opt-cond,.opt-list li,.steps span,.steps b,.faq summary,.st-list .m,.cta-band .s{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -247,68 +256,68 @@ details.col[open] summary{margin-bottom:6px}
 
   <div class="article-head">
     <span class="cat">法人のお客さま</span>
-    <h1><span class="kp">新入社員・転勤の方の</span><span class="kp">お部屋探しを、</span><br><span class="kp">法人契約で承ります</span></h1>
+    <h1><span class="kp">新入社員・転勤の<wbr>方の</span><span class="kp">お部屋探しを、</span><br><span class="kp">法人契約で<wbr>承ります</span></h1>
   </div>
 
   <div class="article-body">
-    <p class="lead">人事・総務のご担当者さまへ。大阪に配属・転勤になる社員の方のお部屋探しを、<strong>会社名義のご契約(法人契約)</strong>で承っています。1名さまのご相談から、入社の時期にあわせた複数名さまのご依頼まで、担当のますだがお受けします。</p>
+    <p class="lead">人事・総務の<wbr>ご担当者さまへ。<wbr>大阪に<wbr>配属・転勤に<wbr>なる<wbr>社員の<wbr>方の<wbr>お部屋探しを、<strong><wbr>会社名義の<wbr>ご契約(法人契約)</strong>で<wbr>承っています。<wbr>1名さまの<wbr>ご相談から、<wbr>入社の<wbr>時期に<wbr>あわせた<wbr>複数名さまの<wbr>ご依頼まで、<wbr>担当のますだが<wbr>お受けします。</p>
     <ul class="st-list">
-      <li><b>ご契約</b><span class="m">会社名義(法人契約)に対応しています</span></li>
-      <li><b>エリア</b><span class="m">大阪市内を中心に全国対応可能です</span></li>
-      <li><b>内見</b><span class="m">オンライン内見に対応。遠方の方も、来阪前にお部屋を決められます</span></li>
+      <li><b>ご契約</b><span class="m">会社名義(法人契約)に<wbr>対応しています</span></li>
+      <li><b>エリア</b><span class="m">大阪市内を<wbr>中心に<wbr>全国対応可能です</span></li>
+      <li><b>内見</b><span class="m">オンライン内見に<wbr>対応。<wbr>遠方の<wbr>方も、<wbr>来阪前に<wbr>お部屋を<wbr>決められます</span></li>
       <li><b>特典</b><span class="m">お引越し無料 or 家電3点プレゼント(適用条件あり)</span></li>
     </ul>
 
-    <h2 id="tokuten"><span class="kp">会社にも、社員の方にも</span><span class="kp">うれしい特典</span></h2>
+    <h2 id="tokuten"><span class="kp">会社にも、<wbr>社員の<wbr>方にも</span><span class="kp">うれしい<wbr>特典</span></h2>
     <p>当店でご成約いただくと、次のどちらか1つをお選びいただけます。社員の方の新生活の出費が減り、会社でご負担されている費用も軽くなります。</p>
     <div class="opt-grid">
       <div class="opt opt-a">
         <span class="pick">えらべる特典 A</span>
         <div class="opt-title"><h3>新生活家電3点プレゼント</h3><img class="kaden" loading="lazy" decoding="async" src="img/inline/cat08.png" alt="冷蔵庫・洗濯機・電子レンジ"></div>
-        <p>冷蔵庫・洗濯機・電子レンジの基本3点をプレゼント。配送・設置・取り付け費も無料です。</p>
+        <p>冷蔵庫・洗濯機・電子レンジの<wbr>基本3点を<wbr>プレゼント。<wbr>配送・設置・取り付け費も<wbr>無料です。</p>
         <ul class="opt-list">
-          <li><b>買いそろえる手間と出費</b>がかかりません</li>
-          <li>退去などで不要になった場合、<b>2年以内の回収費用も無料</b></li>
+          <li><b>買いそろえる<wbr>手間と<wbr>出費</b>が<wbr>かかりません</li>
+          <li>退去などで<wbr>不要に<wbr>なった<wbr>場合、<b><wbr>2年以内の<wbr>回収費用も<wbr>無料</b></li>
         </ul>
-        <div class="co"><b>会社にとって</b>家電をそろえるための支度金や、社員の方の持ち出しを抑えられます。2年以内の異動・退去なら、回収の費用もかかりません。</div>
+        <div class="co"><b>会社に<wbr>とって</b>家電を<wbr>そろえる<wbr>ための<wbr>支度金や、<wbr>社員の<wbr>方の<wbr>持ち出しを<wbr>抑えられます。<wbr>2年以内の<wbr>異動・退去なら、<wbr>回収の<wbr>費用も<wbr>かかりません。</div>
       </div>
       <div class="opt opt-b">
         <span class="pick">えらべる特典 B</span>
         <div class="opt-title"><h3>お引越し無料</h3><img class="truck" loading="lazy" decoding="async" src="img/inline/cat09.png" alt="引越しトラック" width="38" height="31"></div>
-        <p>提携引越し業者のご利用で、お引越しが無料に。単身の方に人気のプランです。</p>
+        <p>提携引越し業者の<wbr>ご利用で、<wbr>お引越しが<wbr>無料に。<wbr>単身の<wbr>方に<wbr>人気の<wbr>プランです。</p>
         <ul class="opt-list">
-          <li>ファミリーなど<b>荷物量の多い方にも適用可</b>。ご相談ください</li>
+          <li>ファミリーなど<b><wbr>荷物量の<wbr>多い<wbr>方にも<wbr>適用可</b>。<wbr>ご相談ください</li>
         </ul>
-        <p class="opt-cond">※近畿圏内からのお引越しが対象です。他のエリアからのお引越しの場合は、割引をさせていただきます。詳細はご相談ください。</p>
-        <div class="co"><b>会社にとって</b>会社でご負担されている引越し代を抑えられます(近畿圏内からは無料、他のエリアからは割引)。</div>
+        <p class="opt-cond">※近畿圏内からの<wbr>お引越しが<wbr>対象です。<wbr>他の<wbr>エリアからの<wbr>お引越しの<wbr>場合は、<wbr>割引を<wbr>させていただきます。<wbr>詳細は<wbr>ご相談ください。</p>
+        <div class="co"><b>会社に<wbr>とって</b>会社で<wbr>ご負担されている<wbr>引越し代を<wbr>抑えられます<wbr>(近畿圏内からは<wbr>無料、<wbr>他の<wbr>エリアからは<wbr>割引)。</div>
       </div>
     </div>
     <p class="note">※特典は当店で賃貸契約をご成約いただいた方が対象です(A・Bいずれか1つ)。対象物件・プランに条件がある場合があります。特典内容は予告なく変更・終了することがあります。詳しくは担当までお問い合わせください。</p>
 
-    <h2 id="dekiru"><span class="kp">法人契約で、</span><span class="kp">できること</span></h2>
+    <h2 id="dekiru"><span class="kp">法人契約で、</span><span class="kp">できる<wbr>こと</span></h2>
     <ul class="st-list">
-      <li><b>ご規定に合わせたご提案</b><span class="m">家賃の上限、敷金・礼金の扱い、契約の種類など、社内のご規定を先にお聞きし、合うお部屋だけをご紹介します</span></li>
-      <li><b>オンライン内見</b><span class="m">ビデオ通話でお部屋をご案内します。遠方にお住まいの社員の方も、来阪前にお部屋を決められます</span></li>
-      <li><b>初期費用をおさえたお部屋</b><span class="m">敷金・礼金0円の物件も多数。初期費用は、総額でお見せします</span></li>
-      <li><b>大阪市内を中心に、全国対応</b><span class="m">勤務先への通いやすさと家賃からご提案します。大阪以外のエリアも、ご相談ください</span></li>
-      <li><b>窓口はひとつ</b><span class="m">ご担当者さまとのやりとりは、担当のますだがお受けします</span></li>
+      <li><b>ご規定に合わせたご提案</b><span class="m">家賃の<wbr>上限、<wbr>敷金・礼金の<wbr>扱い、<wbr>契約の<wbr>種類など、<wbr>社内の<wbr>ご規定を<wbr>先に<wbr>お聞きし、<wbr>合う<wbr>お部屋だけを<wbr>ご紹介します</span></li>
+      <li><b>オンライン内見</b><span class="m">ビデオ通話で<wbr>お部屋を<wbr>ご案内します。<wbr>遠方に<wbr>お住まいの<wbr>社員の<wbr>方も、<wbr>来阪前に<wbr>お部屋を<wbr>決められます</span></li>
+      <li><b>初期費用をおさえたお部屋</b><span class="m">敷金・礼金0円の<wbr>物件も<wbr>多数。<wbr>初期費用は、<wbr>総額で<wbr>お見せします</span></li>
+      <li><b>大阪市内を中心に、全国対応</b><span class="m">勤務先への<wbr>通いやすさと<wbr>家賃から<wbr>ご提案します。<wbr>大阪以外の<wbr>エリアも、<wbr>ご相談ください</span></li>
+      <li><b>窓口はひとつ</b><span class="m">ご担当者さまとの<wbr>やりとりは、<wbr>担当のますだが<wbr>お受けします</span></li>
     </ul>
 
     <h2 id="nagare"><span class="kp">ご相談から</span><span class="kp">ご入居まで</span></h2>
     <ol class="steps">
-      <li><b>ご相談</b><span>人数、入居の時期、勤務先、ご規定(家賃の上限など)をお聞かせください。お電話・LINEのどちらでも承ります</span></li>
-      <li><b>お部屋のご提案</b><span>ご規定と、社員の方のご希望(通勤・間取りなど)の両方に合うお部屋をご提案します</span></li>
-      <li><b>内見</b><span>ご来店、またはオンラインで。周辺の環境もあわせてご案内します</span></li>
-      <li><b>お申込み・審査</b><span>必要な書類をご案内します</span></li>
-      <li><b>ご契約</b><span>会社名義でのご契約です。契約書類のやりとりも、担当がご案内します</span></li>
-      <li><b>鍵のお渡し・ご入居</b><span>特典(家電・引越し)の手配も、あわせて進めます</span></li>
+      <li><b>ご相談</b><span>人数、<wbr>入居の<wbr>時期、<wbr>勤務先、<wbr>ご規定(家賃の<wbr>上限など)を<wbr>お聞かせ<wbr>ください。<wbr>お電話・LINEの<wbr>どちらでも<wbr>承ります</span></li>
+      <li><b>お部屋の<wbr>ご提案</b><span>ご規定と、<wbr>社員の<wbr>方の<wbr>ご希望(通勤・間取りなど)の<wbr>両方に<wbr>合う<wbr>お部屋を<wbr>ご提案します</span></li>
+      <li><b>内見</b><span>ご来店、<wbr>または<wbr>オンラインで。<wbr>周辺の<wbr>環境も<wbr>あわせて<wbr>ご案内します</span></li>
+      <li><b>お申込み・審査</b><span>必要な<wbr>書類を<wbr>ご案内します</span></li>
+      <li><b>ご契約</b><span>会社名義での<wbr>ご契約です。<wbr>契約書類の<wbr>やりとりも、<wbr>担当が<wbr>ご案内します</span></li>
+      <li><b>鍵の<wbr>お渡し・ご入居</b><span>特典(家電・<wbr>引越し)の<wbr>手配も、<wbr>あわせて<wbr>進めます</span></li>
     </ol>
     <div class="cat-note">
       <img src="img/inline/cat07.png" alt="" width="54" height="54" loading="lazy" decoding="async">
-      <p class="say">入社日・着任日が決まっていたら、先にお知らせください。そこから逆算して進めます。</p>
+      <p class="say">入社日・着任日が<wbr>決まっていたら、<wbr>先に<wbr>お知らせ<wbr>ください。<wbr>そこから<wbr>逆算して<wbr>進めます。</p>
     </div>
 
-    <h2 id="tool"><span class="kp">社員の方に、そのまま送れる</span><span class="kp">2つの無料ツール</span></h2>
+    <h2 id="tool"><span class="kp">社員の<wbr>方に、<wbr>そのまま<wbr>送れる</span><span class="kp">2つの<wbr>無料ツール</span></h2>
     <p>大阪に土地勘のない方でも、住む場所の見当がつきます。内定者・着任前の方へのご案内に、リンクを貼るだけでお使いいただけます(無料・登録なし)。</p>
     <div class="doors2">
       <a class="door2 a" href="https://sumalabo-line.vercel.app" rel="noopener">
@@ -327,7 +336,7 @@ details.col[open] summary{margin-bottom:6px}
       </a>
     </div>
 
-    <h2 id="faq"><span class="kp">よくあるご質問</span></h2>
+    <h2 id="faq"><span class="kp">よく<wbr>ある<wbr>ご質問</span></h2>
     <div class="faq">
       <details><summary>1名だけでも相談できますか?</summary><div class="a">はい、1名さまから承ります。入社の時期にあわせて複数名さまをまとめてご依頼いただく場合も、人数と時期を先にお知らせいただければ、順番にご提案します。</div></details>
       <details><summary>社内の規定(家賃の上限・礼金なし など)に合わせて探せますか?</summary><div class="a">はい。ご規定を先にお聞きし、条件に合うお部屋だけをご紹介します。規定の書面があれば、そのままお送りください。</div></details>
@@ -336,8 +345,8 @@ details.col[open] summary{margin-bottom:6px}
     </div>
 
     <div class="cta-band">
-      <p class="t">ご相談は、担当のますだまで</p>
-      <p class="s">「法人契約の相談」とお伝えください。人数と入居の時期だけでも大丈夫です。</p>
+      <p class="t">ご相談は、<wbr>担当のますだまで</p>
+      <p class="s">「法人契約の<wbr>相談」と<wbr>お伝えください。<wbr>人数と<wbr>入居の<wbr>時期だけでも<wbr>大丈夫です。</p>
       <div class="btns">
         <a class="btn btn-tel" href="tel:07064500496">070-6450-0496 に電話する</a>
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

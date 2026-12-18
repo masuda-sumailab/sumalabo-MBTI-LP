@@ -392,6 +392,24 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(max-width:359px){.fr-t.kv td.sw{font-size:10.5px}.fr-t.kv tbody td{font-size:11.5px;padding:6px 2px}.fr-t.kv td.v{font-size:12.5px}.fr-t.kv td.s{font-size:10.5px;white-space:normal}.fr-t.kv.tt tbody td{padding:4px 2px}}
 @media(min-width:680px){.fr-t.kv td.sw{font-size:13.5px}.fr .fr-lead{font-size:18px;margin-bottom:10px}.fr-t.kv td.v2{font-size:16.5px}.fr .fr-ft{font-size:13px}.fr-t.kv td.s{font-size:13.5px}.fr-t.kv.tt tbody td{padding:6px 6px}.fr-t.kv tbody td{font-size:14.5px;padding:9px 6px}.fr-t.kv td.v{font-size:16.5px}.fr-ol.s5{gap:11px}}
 </style>
+<style>
+/* 本文の図を、スマホでは 本文の字の左右とそろう大きさで出す(2026-12-18 表示チェックの直し③)。
+   図は横380の広さで描いてあり、字や棒は 18〜362 の間にある。その両はしが本文の左右のはしに来るように、少し大きく出す
+   (図の中の字も同じだけ大きくなる)。本文の幅×1.10465 = 図の幅、左へ 本文の幅×5.2326% ずらす。
+   大きいスマホでは 画面の幅まで(100%+左右の余白40px)、どんなに大きくても 433px まで(それより広い画面では まん中に置く)。
+   幅473pxより広い画面(タブレット・パソコン)は 今までどおり(390pxまで)。
+   zu-wide は tools/hyoji_fix/fix_zu_ji.py が、左右に空きのある図にだけ付ける */
+@media (max-width:473px){.article-body svg.zu-wide{width:min(110.465%,calc(100% + 40px),433px)!important;max-width:none!important;margin-left:max(-5.2326%,-20px,calc((100% - 433px)/2))}}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p,.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -410,7 +428,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 家賃の値上げ、何パーセント・いくらまでが普通?</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">家賃の値上げ、</span><span class="kp">何パーセント・</span><span class="kp">いくらまでが普通?</span><span class="fr-sub"><span class="kp">2,000円〜2万円の</span><span class="kp">金額別早見表と、</span><span class="kp">相場の動きで見る</span><span class="kp">"受け入れていい線"</span></span></h1>
+    <h1><span class="kp">家賃の<wbr>値上げ、</span><span class="kp">何パーセント・</span><span class="kp">いくらまでが<wbr>普通?</span><span class="fr-sub"><span class="kp">2,000円〜2万円の</span><span class="kp"><wbr>金額別早見表と、</span><span class="kp"><wbr>相場の<wbr>動きで<wbr>見る</span><span class="kp">"受け入れていい<wbr>線"</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -418,18 +436,18 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">早見表</a><a class="fr-tab" href="#fr-3">相場</a><a class="fr-tab" href="#fr-4">差額</a><a class="fr-tab" href="#fr-5">やること</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
-        <p class="fr-lead">法律に「何パーセントまで」の上限はない</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
+        <p class="fr-lead">法律に<wbr>「何パーセントまで」の<wbr>上限は<wbr>ない</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>同意しなければ、家賃は変わらない</b><span class="t">上限が無いかわりに、自分で測る物差しが要ります</span></span></li>
-          <li><span class="n">2</span><span><b>多い値上げ幅は、3,000〜5,000円</b><span class="t">家賃6〜7万円なら、4.3〜8.3%にあたります</span></span></li>
-          <li><span class="n">3</span><span><b>物差しは3本</b><span class="t"><span class="ib">世の中の動き(年+0.7%)・</span><span class="ib">その駅の募集相場・</span><span class="ib">手取りの3.5割</span></span></span></li>
+          <li><span class="n">1</span><span><b>同意しなければ、<wbr>家賃は<wbr>変わらない</b><span class="t">上限が<wbr>無いかわりに、<wbr>自分で<wbr>測る<wbr>物差しが<wbr>要ります</span></span></li>
+          <li><span class="n">2</span><span><b>多い<wbr>値上げ幅は、<wbr>3,000〜5,000円</b><span class="t">家賃6〜7万円なら、<wbr>4.3〜8.3%に<wbr>あたります</span></span></li>
+          <li><span class="n">3</span><span><b>物差しは<wbr>3本</b><span class="t"><span class="ib">世の<wbr>中の<wbr>動き<wbr>(年+0.7%)・</span><span class="ib">その<wbr>駅の<wbr>募集相場・</span><span class="ib">手取りの<wbr>3.5割</span></span></span></li>
         </ol>
-        <p class="fr-cap">法律の部分は一般的な解釈です。個別の事案は、弁護士や自治体の住宅相談窓口にご相談ください</p>
+        <p class="fr-cap">法律の<wbr>部分は<wbr>一般的な<wbr>解釈です。<wbr>個別の<wbr>事案は、<wbr>弁護士や<wbr>自治体の<wbr>住宅相談窓口に<wbr>ご相談ください</p>
         <p class="fr-more"><a href="#ketsuron">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="早見表(2枚目/5枚)">
-        <p class="fr-h">あなたの値上げは何パーセント?</p>
+        <p class="fr-h">あなたの<wbr>値上げは<wbr>何パーセント?</p>
         <table class="fr-t kv tt"><colgroup><col style="width:32%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:17%"></colgroup>
           <thead><tr><th class="l">値上げ額＼家賃</th><th>5万円</th><th>6万円</th><th>7万円</th><th>8万円</th></tr></thead>
           <tbody>
@@ -439,44 +457,44 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
           <tr><td class="k">10,000円</td><td class="c">20.0%</td><td class="c">16.7%</td><td class="c">14.3%</td><td class="c">12.5%</td></tr>
           <tr><td class="k">20,000円</td><td class="c">40.0%</td><td class="c">33.3%</td><td class="c">28.6%</td><td class="c">25.0%</td></tr>
           </tbody></table>
-        <p class="fr-cap">パーセント=値上げ額÷いまの家賃(管理費を除く)。★は多い幅です</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃が安いほど、パーセントは大きくなります</p></div>
+        <p class="fr-cap">パーセント=値上げ額÷いまの<wbr>家賃(管理費を<wbr>除く)。<wbr>★は<wbr>多い<wbr>幅です</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃が<wbr>安いほど、<wbr>パーセントは<wbr>大きくなります</p></div>
         <p class="fr-more"><a href="#hayami">全部の早見表を見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="相場(3枚目/5枚)">
-        <p class="fr-h">値上げの相場</p>
+        <p class="fr-h">値上げの<wbr>相場</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>いちばん多い:3,000〜5,000円</b><span class="t">家賃6〜7万円の一人暮らしなら、4.3〜8.3%</span></span></li>
-          <li><span class="n">2</span><span><b>ときどき聞く:1万円</b><span class="t">家賃7万円なら14.3%。一人暮らしの部屋では大きい部類</span></span></li>
-          <li><span class="n">3</span><span><b>小さい側:1,000〜2,000円</b><span class="t">相場の動きに合わせた見直しで、受け入れる人が多い</span></span></li>
+          <li><span class="n">1</span><span><b>いちばん<wbr>多い:3,000〜5,000円</b><span class="t">家賃6〜7万円の<wbr>一人暮らしなら、<wbr>4.3〜8.3%</span></span></li>
+          <li><span class="n">2</span><span><b>ときどき聞く:1万円</b><span class="t">家賃7万円なら<wbr>14.3%。<wbr>一人暮らしの<wbr>部屋では<wbr>大きい<wbr>部類</span></span></li>
+          <li><span class="n">3</span><span><b>小さい<wbr>側:1,000〜2,000円</b><span class="t">相場の<wbr>動きに<wbr>合わせた<wbr>見直しで、<wbr>受け入れる<wbr>人が<wbr>多い</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>妥当かどうかは、金額より<span class="ib">「同じ駅の募集家賃より上か下か」です</span></p></div>
-        <p class="fr-cap">値上げ幅は、当店で聞く範囲の実感です</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>妥当か<wbr>どうかは、<wbr>金額より<span class="ib">「同じ<wbr>駅の<wbr>募集家賃より<wbr>上か<wbr>下か」です</span></p></div>
+        <p class="fr-cap">値上げ幅は、<wbr>当店で<wbr>聞く<wbr>範囲の<wbr>実感です</p>
         <p class="fr-more"><a href="#souba">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="差額(4枚目/5枚)">
-        <p class="fr-h">2年間の差額と、引っ越し費用</p>
+        <p class="fr-h">2年間の<wbr>差額と、<wbr>引っ越し費用</p>
         <table class="fr-t kv tt"><colgroup><col style="width:27%"><col style="width:26%"><col style="width:47%"></colgroup>
-          <thead><tr><th class="l">値上げ額(月)</th><th>2年の差額</th><th class="l">引っ越し費用と比べると</th></tr></thead>
+          <thead><tr><th class="l">値上げ額(月)</th><th>2年の<wbr>差額</th><th class="l">引っ越し費用と<wbr>比べると</th></tr></thead>
           <tbody>
           <tr><td class="k">1,000円</td><td class="v">2.4万円</td><td class="l">1割未満</td></tr>
           <tr><td class="k">3,000円</td><td class="v">7.2万円</td><td class="l">約2割</td></tr>
           <tr><td class="k">5,000円</td><td class="v">12万円</td><td class="l">約3割</td></tr>
           <tr><td class="k">10,000円</td><td class="v">24万円</td><td class="l">約7割</td></tr>
-          <tr><td class="k">20,000円</td><td class="v">48万円</td><td class="l">引っ越し費用を超える</td></tr>
+          <tr><td class="k">20,000円</td><td class="v">48万円</td><td class="l">引っ越し費用を<wbr>超える</td></tr>
           </tbody></table>
-        <p class="fr-cap">引っ越し費用は、家賃7万円の部屋で約31〜39万円(契約の満了に合わせて出て、違約金がかからない場合)</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>1万円を超える値上げは、<span class="ib">住み替えを本気で比べる線です</span></p></div>
+        <p class="fr-cap">引っ越し費用は、<wbr>家賃7万円の<wbr>部屋で<wbr>約31〜39万円(契約の<wbr>満了に<wbr>合わせて<wbr>出て、<wbr>違約金が<wbr>かからない<wbr>場合)</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>1万円を<wbr>超える<wbr>値上げは、<span class="ib">住み替えを<wbr>本気で<wbr>比べる<wbr>線です</span></p></div>
         <p class="fr-more"><a href="#sagaku">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="やること(5枚目/5枚)">
-        <p class="fr-h">受け入れるなら、やっておく3つ</p>
+        <p class="fr-h">受け入れるなら、<wbr>やって<wbr>おく<wbr>3つ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>上げない約束を、書面で頼む</b><span class="t">「次の更新までは上げない」と書面に残れば、その期間は値上げを請求できなくなります</span></span></li>
-          <li><span class="n">2</span><span><b>設備の交換とセットにする</b><span class="t">エアコン・給湯器・照明など、古くなった設備の交換を一緒にお願いする</span></span></li>
-          <li><span class="n">3</span><span><b>住める部屋を、一度だけ見ておく</b><span class="t">値上げ後の家賃で、同じ駅や1〜2駅隣にどんな部屋があるか。次の更新で比べる「物差し」に</span></span></li>
+          <li><span class="n">1</span><span><b>上げない<wbr>約束を、<wbr>書面で<wbr>頼む</b><span class="t">「次の<wbr>更新までは<wbr>上げない」と<wbr>書面に<wbr>残れば、<wbr>その<wbr>期間は<wbr>値上げを<wbr>請求できなくなります</span></span></li>
+          <li><span class="n">2</span><span><b>設備の<wbr>交換と<wbr>セットに<wbr>する</b><span class="t">エアコン・給湯器・照明など、<wbr>古くなった<wbr>設備の<wbr>交換を<wbr>一緒に<wbr>お願いする</span></span></li>
+          <li><span class="n">3</span><span><b>住める<wbr>部屋を、<wbr>一度だけ<wbr>見ておく</b><span class="t">値上げ後の<wbr>家賃で、<wbr>同じ<wbr>駅や<wbr>1〜2駅隣に<wbr>どんな<wbr>部屋が<wbr>あるか。<wbr>次の<wbr>更新で<wbr>比べる<wbr>「物差し」に</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>「ここを超えたら動く」という線を、<span class="ib">いま決めておきましょう</span></p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>「ここを<wbr>超えたら<wbr>動く」と<wbr>いう<wbr>線を、<span class="ib">いま決めて<wbr>おきましょう</span></p></div>
         <p class="fr-more"><a href="#ikkai">くわしく読む ↓</a></p>
       </div>
       </div>
@@ -489,11 +507,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分の数字で確かめる</p>
-      <p class="s">手取りを入れると、家賃の上限・月の内訳・住める駅が出ます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分の<wbr>数字で<wbr>確かめる</p>
+      <p class="s">手取りを<wbr>入れると、<wbr>家賃の<wbr>上限・月の<wbr>内訳・<wbr>住める<wbr>駅が<wbr>出ます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
       </div>
     </div>
 
@@ -504,7 +522,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAkFBMVEX////y6NTq6Onl3dfY1dTmz6z8xW7OyMzJs6K6yau+wcnDuse3tbT9ogTurFy6scSxqLH6mwLslQ6jlp2hinLOcgXFcUeeWxWNh4qNeJqMeG50hZt4impchy+SbFNnYolnXWGKWDBkTihvRiZpOxhjSXdaRG8uU4ImRnQ1VByLOQdWMxlTMBtKMlwiGBIeMFutZFGGAAAMGUlEQVR42u2be3+ivBKAuQp9BYQETpCejRHQXkT8/t/uzCTcRSrt/vY9f+xsaxWRJ3PNJLia9lf+yl/5/xOHuv8KN/tMGP0X1OWM+IRZf5xbJX4U+cn+D3NDyY18wo0/ynXLJELxfbb9o9xKcokPtm7Cy5mVFeYwnvZvRMwN8ZOj/MQupTS8E2o+jY05p+EXcKuQ3MjWbHj8DKXPZ7AgT4NTFhH2yaizNDjBJHcDzwnxVSoboWNNxbGeNrXBE98H87EjDx/XDcUlqE0QRQmXR38WYyYjKlaj5JM/0JpWMp7B0CBoa+Xkn4EtBVZolg3Qhum4IUWplMKB1oJV8fodYF/9+ElJpTLAjHlZlp8oVdVGFoqOYPc3gQN94yuJGN+alHPGkoREfnsUx+XbuhwTnM+y3wFW0WpLDCrNAKqY0UDwJdnoCCZNdP0esGZuGgLky5g5lEDXAgAXvyGqj2DFTRc2KsqWxMbaVf0cbByh/Kp4RXM/IeAPUhk/B/MerG2ip8h+VP4crEHlUiVJ04PoOfEjqbE7Vx2Np2enDJMUE0Un0bNgZWpvjkG3z08SvqwNz3OxgqQTcPuU7p/WOIR8Ipt1XKgzDsxOPcPZq3l4e3DWJXKgBeqCXTYt55SfCEMLB9zddg/j2K3gatqRoModzY+6MrlEBmN3YHO/AwX2lB52a8O6KYoSGjUPi0r75Ghuh1x02t5ZlU+UKVY3I7T6LqgNJ3U9i7kPv5fI3gx4oP7j6hWO9G3dvSa6SOtXX83KjaeHo7mbqny/pHP6blfUM876gPLVv4nhe3QfDr6aG81JPG2d9eDWq1NdB2jGepUjPnexFWBDhnULXhLGmu6rCS/nZ2AHfRxFYxv3avf9D6sNj/mDVM5GEzuKsQbssnHQ+MPg7QsKTEm1YRakfzspDJfHrd32UED2dE1wub0Wd2Hsty2JDOM6z+sBmFWCZ2EHxkZ4/yMwK6HdUzHWx3GEYJAOzKpPZg8iRXbg6RowTcjE1CSv61gGsIpygjSfMOBWXSGFsfk4jZu4Utv1Gj/v43jQzLbhW1deXqsaHti269p2gA1PXbNBGSEEwTv07d78hqkleDL1oFEZ2npja1RUFawc7I2PWiqiOk02pztJ/BpsWXOmngPLxQO8L+C5XLLYyiokCAKiPGDLOQk1tkwE7xfA3t1U4o7AytZ5fcG23lZhU9FhE0oIaReYQQOmjan3Cz6m/50Bj7JXxZffcrGm0qanGrVHCSGB7LJQnFbj3SONqbhPJ9K5TRqQNBWUtGf8J5npuwljnyyLsWpAGsk/MIDw4c7CS25MNid5hYnb1E0I4o10od8ubGBkgR3Ycw0/y1xOjU6gYsLvoxh++RgNycloDItD0mkMkRO4ttS5sbQNCzU90CdgrC7lmlZnAkYJBmUQYta2mzWU0tjsy5M+Wsb4TGg/A7vDmAk2Qat+cDfCSWmljrvdbuW22rYRZ2t84WPLmLmg0rlfkY4/uhnnHOGG4+1227F4j8CeUI9isO1sP1gWkyHZDib7A+W61SKluF9Wi2EBM7FYY+reNZObWWzb0a+SF09zcvEyDS8CKeVPl8E4mmCzQa+P1ze4huHrdz0+7osXNFPRfQPb1rNu5weKRjM/JMXqfXozn95UsHjGP2caZ799LtMcw4mxhsyOzmqFBUSXFQshvM7tmSFb3AdgwpIkkaWNJcDGmZGJ9Zv0ntDt/+YgNR33uGNbD8CNdQnAcXseyhwTYv1yyaN2/uvXrzyfFhK8wzKZopo1eOvoCM8A1QW1PZGu1VmPf0nJ72epIyNkprdNiN+2m5hFBTU06AtSsdLLulQXfun9brg4jrRuPQ2NAkm6WRPSyHSlz7xVYDB0/oHw6YAd8JtJjxi2/iSlMJr7whFqVHrYEqvuub3kiivuuK68QeFmRc4SMmrvEzZ0QG43u9rmqhB7+fjIZxT2mhrKHc1wKef5Z9J2JSQpk2HLT7rPmmus/QLrkPzOw05bu932nhL/TBI5P5IoKcfRzqjdfez5CPM+MJXiSe3q54y4vZTLG8cmVU6GYMIyLDmDue5JU+cfH3Qaz72z7P7OoZOBvSNWpCwZpRmjco5T+4LZ0xrngk7rezwciEsH+QXhnAsvZ8MJW952MmbGvPqG3qTjbbUxhbACyC5Wl+PNp9EEYYlv31t1xNgCRqbIoqYUsCyu6m6vQios7iad78ldHVDkNKY1w2npKEQ53Ckow8m4ne9xw/sRG1kG9jc0UcKEmFShloKv/UctT5p+i2vMFoFMSPsjuaDSnjlTm2/3zfSTXrZoGHpuf8+TzrvIUX5Pi1Jd1tAzSGsy2wI8V79CXPrW1zagDLHcO6W51fukZMf0OWfNgq/X61ncmghJv/hQ6A3rObXmvfWMrbdXaLfE4RoueHjkv/6iVvYA8FRcA/h0OombN2Ml25pp/73+qnH8ABw+BT4NwOOP3C+qhTX8moPB5wMiDZ819UnUzkwm3LkQvNctwgzbs9z5KYE+A/au5+tVXNOZXDJi8w48aNZc19Zj+m2w1PjQhMO4Whp3waMPwaZuA9meKzdNhJpL0b09HUCEM5n/TV0fYdqgHoB1zbRNK5uJYLyM6VEBabqn1gIYfGyp+j7UDubBO3Bq0NbJCIbhWdnd9ootrFCAA8+n0/V6Cx8XkPOhBWcza/ZxfXVESnuwbpqand31EULcblewI6TL4fpoub67XuvTWUWzR6dgSwh3DE7D9iQbxbifBw0w8UlSUa67hZJ5uwptBmwIJ63rYYZZ1Bq81nWj3aIaRlGKleF8+gpMsVZf93NgjeY4gQzI4OO55YJBs+6mtZHermeFPYM8Bu+uEAFNGk98rFly5qqdAVhzZ+uwSSl+KyYMKb82cv5C4x0WkCu9m8KtMBWxAluDaUGzHuwR6iYVKXgXtQRdW7pYCC7QWM5JXmp1pdoSVY6tLHLjUeXS6aOqAIl1vh7onsp4PrfwJY1vmE3QEYi2ZDrQQcs7S0gOjGGtNh/OebpwxPkQnsDedL8/CKn56RougGX8iLqqUzWvWHlsc7lYQHAS9NbNLPOhxhpY7HygB6q+AkX3UJe6if4BuIJ6XckIBj9BI5dTmqGp2QWO5VWRKYG3dCwPIM3LVEmMv3gYDAwwtLfaJ6eHBVODpWGMQsZRKupLdblw16WXS14it64uVVlJuVSVrmdgmbp5XVxEqx9ISLFiyfA6H6BKg70XwecbbVNH0DrnXBTctbM8jmMZXBd2LHgcZ1xccq7rbg6vuJQjOw6/DPqPeL/d6hvAZSYfBE4/V28BnLbtZlwD0rZo7roZt01TgkG9wjRNy4zryjV1l9exLsulXRxZ0V/XuTUCH0HN0cNfgKkqYYAoGZO6uG4M63Vl/rouwAwc3si4qRs6FzwO5MZ9DuA+9UULRr1rqfdJLINDrbmdVAMXzBgjmMeqYoID7KLIj5zbDhwHW2g2voLTjsXxWHk9+B2kg8tnELnhQnB1YOFSCKswi+GRx1qrMXVtx7TiuOBo4NiN5QDcgJfHYykG4MMAfXt/e0Pdl8AeLJJTFVwQUbHIdMMAX7otOIaJyISRlDmMCJxwUWA3Bo2PhTEAQyYdJL3hv7/dlqJ6i1+1lIgMyGBHxHNWUAoZSmleMAAcYWWMMz/ozPOjkhxtHY7Ar4h+G7Afgm+3s6HRQvmT2pbLJQTWwdzCu+26JQo8ANnjYnBbEN65PIGxooJUa22Nbj28Sq1fpd43dPrj1ud2sLSw4crospUdbc4btaipRuA2OBiSq/KJVvB+1fQor2ja99vr4ZVS0JsebmIJbMD84BXHSwuOW5dBshS4nVxmg13VRtHuYhksGIvmBOMgvQox9QZssPg7BfJtYTHmoqcUt8LwwfLn0rwsEFxcMrcpia1ri5I3R2JYqQ6ql0VVLgPu7e0VwIdFMPhwKDn8SGbzuizhBx7Ue3l3XL6FJx4H1UszdqnoUhkc/fb++JtVoi35IO3jSC6d9M/LqjkAc0g93Y9UbBnYi2AJKntVctQQLw6CTp5Id2JVlpX8e9//Wd6rUDVkwdTZRQZRLwOElNGA5NHeKyCsml25Gf+kAjPs8QIurdqr9+zOzKMRDQ72J4PG3sOMCV+Xotr6oSx+Pd/4s/9746808j9W8fVKEdrdlgAAAABJRU5ErkJggg==" alt="">
-      <p class="say">上限は、ありません。だから「自分の値上げは何パーセントか」を、まず数字にしましょう!</p>
+      <p class="say">上限は、<wbr>ありません。<wbr>だから<wbr>「自分の<wbr>値上げは<wbr>何パーセントか」を、<wbr>まず<wbr>数字に<wbr>しましょう!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。値上げ幅は当店の店頭で聞く範囲の実感、パーセントと差額は計算値です。法律の部分は条文と一般的な解釈で、個別の事案は弁護士や自治体の住宅相談窓口にご相談ください。家賃相場はSUUMO沿線1K/1DK(2026年10月10日更新)。</p>
@@ -520,13 +538,13 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <p style="margin:6px 0 0;font-size:1.02em;line-height:1.75"><strong>① 法律に、値上げの上限(何パーセントまで)はない。</strong>同意しなければ家賃は変わらない<br><strong>② 店頭で多い値上げ幅は3,000〜5,000円。</strong>家賃6〜7万円なら4.3〜8.3%にあたる<br><strong>③ 物差しは3本。</strong>世の中の動き(年+0.7%)・その駅の募集相場・手取りの3.5割</p>
     </div>
 
-    <h2 id="ketsuron"><span class="kp">結論:法律に「何パーセントまで」の</span><span class="kp">上限はない。物差しは3本</span></h2>
+    <h2 id="ketsuron"><span class="kp">結論:法律に<wbr>「何パーセントまで」の</span><span class="kp">上限は<wbr>ない。<wbr>物差しは<wbr>3本</span></h2>
     <p class="pt">家賃7万円の部屋で、値上げが何パーセントにあたるか。まずこの1枚。</p>
-    <svg viewBox="0 0 380 340" role="img" aria-label="家賃7万円の部屋で値上げが何パーセントにあたるかの図。1,000円は1.4%、3,000円は4.3%、5,000円は7.1%、1万円は14.3%" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>家賃7万円の部屋で、値上げは何パーセント?</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">家賃7万円の部屋で、値上げは何パーセント?</text><text x="18" y="56" font-size="11.5" font-weight="bold" fill="#4A392C">+1,000円</text><text x="362" y="56" font-size="12" font-weight="bold" fill="#C9611A" text-anchor="end">1.4%</text><rect x="18" y="62" width="28.6" height="20" rx="4" fill="#F2A65A"/><text x="18" y="108" font-size="11.5" font-weight="bold" fill="#4A392C">+3,000円(店頭で多い幅)</text><text x="362" y="108" font-size="12" font-weight="bold" fill="#C9611A" text-anchor="end">4.3%</text><rect x="18" y="114" width="85.7" height="20" rx="4" fill="#D96820"/><text x="18" y="160" font-size="11.5" font-weight="bold" fill="#4A392C">+5,000円(店頭で多い幅)</text><text x="362" y="160" font-size="12" font-weight="bold" fill="#C9611A" text-anchor="end">7.1%</text><rect x="18" y="166" width="142.9" height="20" rx="4" fill="#D96820"/><text x="18" y="212" font-size="11.5" font-weight="bold" fill="#4A392C">+10,000円</text><text x="362" y="212" font-size="12" font-weight="bold" fill="#C9611A" text-anchor="end">14.3%</text><rect x="18" y="218" width="285.7" height="20" rx="4" fill="#F2A65A"/><line x1="18" y1="252" x2="362" y2="252" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="274" font-size="10.5" font-weight="bold" fill="#4A392C">世の中の家賃の動き: 全国 年+0.7% / 東京23区 年+2.2%</text><text x="18" y="290" font-size="9.5" fill="#7A6752">総務省CPI・民営家賃(全国26年1月/東京都区部26年2月)</text><text x="18" y="314" font-size="11.5" font-weight="bold" fill="#4A392C">3,000〜5,000円は「平均より大きいが、よくある幅」</text></svg>
+    <svg class="zu-wide" viewBox="0 0 380 340" role="img" aria-label="家賃7万円の部屋で値上げが何パーセントにあたるかの図。1,000円は1.4%、3,000円は4.3%、5,000円は7.1%、1万円は14.3%" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>家賃7万円の部屋で、値上げは何パーセント?</title><text x="18" y="26" font-size="11.5" font-weight="bold" fill="#7A6752">家賃7万円の部屋で、値上げは何パーセント?</text><text x="18" y="56" font-size="11.5" font-weight="bold" fill="#4A392C">+1,000円</text><text x="362" y="56" font-size="12" font-weight="bold" fill="#C9611A" text-anchor="end">1.4%</text><rect x="18" y="62" width="28.6" height="20" rx="4" fill="#F2A65A"/><text x="18" y="108" font-size="11.5" font-weight="bold" fill="#4A392C">+3,000円(店頭で多い幅)</text><text x="362" y="108" font-size="12" font-weight="bold" fill="#C9611A" text-anchor="end">4.3%</text><rect x="18" y="114" width="85.7" height="20" rx="4" fill="#D96820"/><text x="18" y="160" font-size="11.5" font-weight="bold" fill="#4A392C">+5,000円(店頭で多い幅)</text><text x="362" y="160" font-size="12" font-weight="bold" fill="#C9611A" text-anchor="end">7.1%</text><rect x="18" y="166" width="142.9" height="20" rx="4" fill="#D96820"/><text x="18" y="212" font-size="11.5" font-weight="bold" fill="#4A392C">+10,000円</text><text x="362" y="212" font-size="12" font-weight="bold" fill="#C9611A" text-anchor="end">14.3%</text><rect x="18" y="218" width="285.7" height="20" rx="4" fill="#F2A65A"/><line x1="18" y1="252" x2="362" y2="252" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="274" font-size="11.5" font-weight="bold" fill="#4A392C">世の中の家賃の動き: 全国 年+0.7% / 東京23区 年+2.2%</text><text x="18" y="290" font-size="11.5" fill="#7A6752">総務省CPI・民営家賃(全国26年1月/東京都区部26年2月)</text><text x="18" y="314" font-size="11.5" font-weight="bold" fill="#4A392C">3,000〜5,000円は「平均より大きいが、よくある幅」</text></svg>
     <p class="note">図: パーセントは値上げ額÷いまの家賃。世の中の動きは総務省「消費者物価指数」の民営家賃(前年同月比)。</p>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">3,000円は4.3%、5,000円は7.1%。世の中の平均よりは大きい。でも、通知としてはよくある幅です!</p>
+      <p class="say">3,000円は<wbr>4.3%、<wbr>5,000円は<wbr>7.1%。<wbr>世の<wbr>中の<wbr>平均よりは<wbr>大きい。<wbr>でも、<wbr>通知と<wbr>しては<wbr>よく<wbr>ある<wbr>幅です!</p>
     </div>
     <p>上限が無いかわりに、<strong>値上げが妥当かどうかを測る物差しが3本</strong>あります。</p>
     <ul class="st-list">
@@ -538,7 +556,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-neage-kyohi.html">家賃の値上げ通知が来た。断れる?断ったらどうなる?</a><span>断り方の文例と、断ったときに起きること。値上げ額を確かめたら、次はこちら</span></div>
 
-    <h2 id="souba"><span class="kp">値上げの相場:</span><span class="kp">店頭で多いのは3,000〜5,000円</span></h2>
+    <h2 id="souba"><span class="kp">値上げの<wbr>相場:</span><span class="kp">店頭で<wbr>多いのは<wbr>3,000〜5,000円</span></h2>
     <p class="pt">「みんなはいくら上がっているのか」。大阪の店頭で聞く範囲の実感。</p>
     <ul class="st-list">
       <li><b>いちばん多い</b><span class="m"><strong>3,000〜5,000円</strong>。家賃6〜7万円の一人暮らしなら4.3〜8.3%</span></li>
@@ -548,7 +566,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </ul>
     <p><strong>プロの気づき:</strong>店頭で「うちは5,000円上がると言われたんですが、普通ですか?」と聞かれたら、こう答えます。<strong>「金額としてはよくある幅です。ただ、妥当かどうかは金額では決まりません。値上げ後の家賃が、同じ駅のいまの募集家賃より上か下かで決まります」</strong>。同じ5,000円でも、相場より安く住んでいた部屋なら妥当、すでに相場並みの部屋なら大きすぎる——差が出るのはここです。</p>
 
-    <h2 id="hayami"><span class="kp">早見表:</span><span class="kp">あなたの値上げは何パーセント?</span></h2>
+    <h2 id="hayami"><span class="kp">早見表:</span><span class="kp">あなたの<wbr>値上げは<wbr>何パーセント?</span></h2>
     <p class="pt">値上げ額(たて)と、いまの家賃(よこ)が交わるところが、あなたの値上げ率。★は店頭で多い幅。</p>
     <div class="table-scroll"><table class="pct"><tr><th>値上げ額＼家賃</th><th>5万円</th><th>6万円</th><th>7万円</th><th>8万円</th></tr>
       <tr><td><strong>1,000円</strong></td><td>2.0%</td><td>1.7%</td><td>1.4%</td><td>1.2%</td></tr>
@@ -574,7 +592,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </table></div>
     <p>一人暮らしの家賃帯(5〜8万円)では、<strong>3,000〜5,000円が3.8%〜10.0%</strong>。家賃が安い部屋ほど、同じ金額でもパーセントは大きくなります。5万円の部屋の5,000円は10%、8万円の部屋の5,000円は6.2%——「5,000円」という金額だけでは、大きさは比べられません。</p>
 
-    <h2 id="kingaku"><span class="kp">金額別の考え方:</span><span class="kp">2,000円・3,000円・5,000円・1万円・2万円</span></h2>
+    <h2 id="kingaku"><span class="kp">金額別の<wbr>考え方:</span><span class="kp">2,000円・3,000円・5,000円・1万円・2万円</span></h2>
     <p class="pt">家賃7万円の一人暮らしを例に、金額ごとに「何パーセントか」「2年でいくらか」「どう考えるか」。</p>
     <h3>1,000〜2,000円(1.4%〜2.9%)</h3>
     <ul class="st-list">
@@ -582,7 +600,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <li><b>大きさ</b><span class="m">大阪市内の募集相場の3か月の動き(+1,000円)と同じくらい</span></li>
       <li><b>考え方</b><span class="m">受け入れて関係を保つほうが得なことが多い。値上げ後も相場より下なら、なおさら</span></li>
     </ul>
-    <h3>3,000〜5,000円(4.3%〜7.1%)——店頭でいちばん多い幅</h3>
+    <h3>3,000〜5,000円(4.3%〜7.1%)——店頭で<wbr>いちばん<wbr>多い幅</h3>
     <ul class="st-list">
       <li><b>2年間の差額</b><span class="m">7.2〜12万円</span></li>
       <li><b>大きさ</b><span class="m">世の中の平均よりは大きいが、通知としてはよくある幅</span></li>
@@ -595,7 +613,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <li><b>大きさ</b><span class="m">10%を超える。店頭でも聞くが、一人暮らしの部屋では大きい部類</span></li>
       <li><b>考え方</b><span class="m">相場と手取りの3.5割の<strong>両方</strong>で確かめる。その場で署名しない。契約の満了に合わせた住み替えも、選択肢として並べて考える</span></li>
     </ul>
-    <h3>1万5,000円〜2万円以上(21.4%〜28.6%)・ファミリーの数万円</h3>
+    <h3>1万5,000円〜2万円以上<wbr>(21.4%〜28.6%)・ファミリーの<wbr>数万円</h3>
     <ul class="st-list">
       <li><b>2年間の差額</b><span class="m">36〜48万円。引っ越し費用に並ぶ・超える金額</span></li>
       <li><b>大きさ</b><span class="m">相場との差が大きく開いていた部屋や、オーナー・管理会社が変わったタイミングで出ることがある。3LDKで7万円という例も</span></li>
@@ -603,12 +621,12 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </ul>
 
     <div class="cta-band">
-      <p class="t">🔎 値上げ後の家賃で、貯金はいくら残る?</p>
+      <p class="t">🔎 値上げ後の<wbr>家賃で、<wbr>貯金は<wbr>いくら<wbr>残る?</p>
       <p class="s">手取りと値上げ後の家賃を入れるだけ。生活費を引いた貯金の余力と、同じ家賃で住める駅まで出ます。</p>
       <div class="btns"><a class="btn btn-primary" href="../seikatsuhi.html">生活費シミュレーションで確かめる</a></div>
     </div>
 
-    <h2 id="naze"><span class="kp">なぜ今、</span><span class="kp">値上げが増えているのか</span></h2>
+    <h2 id="naze"><span class="kp">なぜ今、</span><span class="kp">値上げが<wbr>増えているのか</span></h2>
     <p class="pt">ニュースで聞く「家賃の値上げ」。理由は大きく3つ。</p>
     <ul class="st-list">
       <li><b>① 建物を維持する費用が上がった</b><span class="m">修繕・管理・人件費などの物価高。兵庫県の相談急増を伝えた報道でも、維持・管理のコスト増が背景にあるとみられている</span></li>
@@ -622,7 +640,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </ul>
     <p>大事なのは②です。<strong>値上げの通知は、「新しく借りる人の家賃(募集家賃)」と「あなたの家賃」の差額を埋めにくるもの</strong>。だから、同じ建物・同じ駅の募集家賃を見れば、通知の金額が大きいか小さいかの見当がつきます。大阪の駅ごとの相場は<a href="osaka-yachin-souba.html">No.004「大阪の家賃相場はいくら?」</a>にまとめています。</p>
 
-    <h2 id="jougen"><span class="kp">「上限」はある?</span><span class="kp">よくある5つの誤解</span></h2>
+    <h2 id="jougen"><span class="kp">「上限」は<wbr>ある?</span><span class="kp">よく<wbr>ある<wbr>5つの<wbr>誤解</span></h2>
     <p class="pt">検索でよく調べられている「上限」「何か月前」「裁判」。法律がどう決めているかを、やさしく。</p>
     <ul class="st-list">
       <li><b>誤解①「何パーセントまで」と決まっている</b><span class="m"><strong>決まっていない</strong>。借地借家法32条は、税金・物価・近くの家賃と比べて「不相当」になったら請求できる、としているだけ。上限の数字は無い</span></li>
@@ -634,12 +652,12 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p><strong>上限が無いかわりに、調停や裁判で使われる考え方</strong>があります。不動産鑑定の方法のひとつ「差額配分法」は、<strong>相場の家賃といまの家賃の差額(賃料差額)を、貸す側と借りる側で分け合う</strong>という考え方で、差額の2分の1や3分の1を上げ幅とみることが多いとされます。たとえば、いま6.0万円・相場が6.6万円なら差額は6,000円、その半分は3,000円。実際にはほかの方法と組み合わせて決まるので、これだけで金額が決まるわけではありませんが、<strong>「相場との差額をまるごと上げる」のが当たり前ではない</strong>、と知っておくと交渉の見当がつきます。</p>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">「相場との差額の半分」。これが、交渉の落とし所を考えるときの目安になります!</p>
+      <p class="say">「相場との<wbr>差額の<wbr>半分」。<wbr>これが、<wbr>交渉の<wbr>落とし所を<wbr>考える<wbr>ときの<wbr>目安になります!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="osaka-yachin-souba.html">大阪の家賃相場はいくら?【2026年10月版】</a><span>値上げ後の家賃が相場より上か下か。路線別・通勤先別の早見表で確かめる</span></div>
 
-    <h2 id="sagaku"><span class="kp">2年間の差額はいくら?</span><span class="kp">引っ越し費用との比べ方</span></h2>
+    <h2 id="sagaku"><span class="kp">2年間の<wbr>差額は<wbr>いくら?</span><span class="kp">引っ越し費用との<wbr>比べ方</span></h2>
     <p class="pt">値上げを受け入れたときの2年間の差額と、引っ越したときの費用を並べる。</p>
     <div class="table-scroll"><table><tr><th>値上げ額(月)</th><th>1年の差額</th><th>2年の差額</th><th>引っ越し費用と比べると</th></tr>
       <tr><td><strong>1,000円</strong></td><td>1.2万円</td><td><strong>2.4万円</strong></td><td>1割未満</td></tr>
@@ -653,14 +671,14 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>計算すると、<strong>2年分の差額が引っ越し費用に並ぶのは、月1.3〜1.7万円以上の値上げ</strong>です。店頭で多い3,000〜5,000円は、2年で7.2〜12万円。<strong>値上げの差額だけを理由に引っ越すと、たいてい損</strong>になります。しかも引っ越し先の家賃も、いまの募集相場(上がったあとの家賃)です。</p>
     <p>逆に言うと、<strong>1万円を超える値上げは、住み替えを本気で比べる線</strong>。「広さ・駅・設備に元々の不満があるか」「値上げ後の家賃で、ほかの駅ならどんな部屋に住めるか」を並べて考える価値があります。契約の満了に合わせて動けば短期解約の違約金がかからず、更新料や更新事務手数料も払わずに済みます(くわしくは<a href="yachin-neage-kyohi.html">No.059</a>)。</p>
 
-    <h2 id="ikkai"><span class="kp">2,000円・3,000円の値上げを</span><span class="kp">受け入れる前に:</span><span class="kp">"1回"で終わらなかったら</span></h2>
+    <h2 id="ikkai"><span class="kp">2,000円・3,000円の<wbr>値上げを</span><span class="kp">受け入れる<wbr>前に:</span><span class="kp">"1回"で<wbr>終わらなかったら</span></h2>
     <p class="pt">2,000〜3,000円なら、受け入れるのがいちばん安い。ただ、「受け入れて終わり」にしないために、知っておきたいことが3つ。</p>
     <ul class="st-list">
       <li><b>① 上がった家賃が、次の出発点になる</b><span class="m">一度決まった家賃は、自動では元に戻らない。次に値上げの話が出るときは、上がったあとの家賃からのスタートになる</span></li>
       <li><b>② 回数に上限はない</b><span class="m">同じ幅がもう一度来ることは、ありうる(必ず来るわけではない)。続いた場合の合計は、下の表のとおり</span></li>
       <li><b>③ 家賃が相場に近づき、超えることがある</b><span class="m">上がるたびに、いまの部屋の家賃は募集相場に近づく。超えると「同じ家賃で、もっと新しい部屋・広い部屋に住める」状態になる</span></li>
     </ul>
-    <h3>もし続いたら:6年間の差額の合計</h3>
+    <h3>もし続いたら:6年間の<wbr>差額の<wbr>合計</h3>
     <div class="table-scroll"><table class="pct"><tr><th>値上げが…</th><th>2,000円ずつ</th><th>3,000円ずつ</th><th>5,000円ずつ</th></tr>
       <tr><td><strong>1回だけ</strong><br><span style="font-size:.85em;color:#7A6752">その後は据え置き</span></td><td>14.4万円</td><td>21.6万円</td><td style="background:#FDF3EA;font-weight:700">36万円</td></tr>
       <tr><td><strong>2回</strong><br><span style="font-size:.85em;color:#7A6752">今回と次の更新</span></td><td>24万円</td><td style="background:#FDF3EA;font-weight:700">36万円</td><td style="background:#FDF3EA;font-weight:700">60万円</td></tr>
@@ -668,7 +686,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </table></div>
     <p class="note">毎回同じ幅の値上げが来たら、という仮定の計算(2年ごとの更新・6年間)。色のついた金額は、引っ越し費用(家賃7万円で約31〜39万円)に並ぶ・超える金額。実際に次も上がるかどうかは、物件や相場によります。</p>
     <p>3,000円が更新のたびに3回続くと、6年間の差額は<strong>43.2万円</strong>。家賃は9,000円上がっています。2,000円なら<strong>28.8万円</strong>で、家賃は+6,000円。<strong>1回ずつは小さくても、続くと引っ越し1回分になる</strong>——これが「1回で終わらなかった場合」の数字です。ただし、引っ越した先の家賃もいまの相場なので、「引っ越せば差額がゼロになる」わけではありません。比べるのは金額そのものより、<strong>「その家賃を払うなら、どんな部屋に住めるか」</strong>です。</p>
-    <h3>受け入れるなら、同時にやっておく3つ</h3>
+    <h3>受け入れるなら、<wbr>同時に<wbr>やって<wbr>おく<wbr>3つ</h3>
     <ul class="st-list">
       <li><b>① 「次の更新までは上げない」と書面で頼む</b><span class="m">受け入れる代わりに、一定の期間は家賃を上げない約束をもらえないか聞いてみる。応じてもらえるとは限らないが、書面に残れば、その期間は値上げを請求できなくなる(借地借家法32条)</span></li>
       <li><b>② 設備の交換とセットにする</b><span class="m">エアコン・給湯器・照明など、古くなった設備の交換を一緒にお願いする。同じ家賃を払うなら、部屋のほうを良くしてもらう</span></li>
@@ -676,12 +694,12 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </ul>
     <p><strong>プロの気づき:</strong>店頭で「2,000円上がるんですが、引っ越したほうがいいですか?」と聞かれたら、こう答えます。<strong>「今回は受け入れて大丈夫です。そのかわり、『ここを超えたら動く』という線を、いま決めておきましょう」</strong>。目安は3つ——①値上げ後の家賃が、その駅の相場を2,000円以上超えたとき ②手取りの3.5割(背伸びしても+5,000円)を超えたとき ③値上げの合計が1万円に届いたとき。線を決めておけば、次の通知が来ても慌てずに済みます。</p>
     <div class="cta-band">
-      <p class="t">💬 受け入れる前に、いまの家賃で住める部屋を3件だけ見ておく</p>
+      <p class="t">💬 受け入れる<wbr>前に、<wbr>いまの<wbr>家賃で<wbr>住める<wbr>部屋を<wbr>3件だけ<wbr>見ておく</p>
       <p class="s">「駅名・いまの家賃・値上げ後の家賃・更新日」をLINEで送ってもらえれば、値上げ後の家賃で住める部屋を3件、ますだが選んでお返事します。引っ越すと決めていなくて大丈夫。次の更新で比べる"物差し"として使ってください。(無料・しつこい営業なし)</p>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで3件見ておく</a></div>
     </div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <details>
       <summary>家賃の値上げは、何パーセントまでと法律で決まっていますか?</summary>
       <div class="a">決まっていません。借地借家法32条は「税金や物価、近くの同じような物件の家賃と比べて、いまの家賃が不相当になったとき」に増額を請求できる、と定めているだけで、何パーセントまで・いくらまでという上限はありません。そのかわり、あなたが同意しなければ家賃は変わらず、大家さんが上げたいなら調停や裁判を経る必要があります。目安として使えるのは、①世の中の家賃の動き(全国は年+0.7%、東京23区は年+2.2%)②値上げ後の家賃が、その駅のいまの募集相場を超えるかどうか ③手取りの3.5割に収まるか、の3つです。</div>
@@ -697,11 +715,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">何パーセントか、相場より上か下か、2年でいくらか。この3つを数字にすれば、返事は落ち着いて決められます!</p>
+      <p class="say">何パーセントか、<wbr>相場より<wbr>上か<wbr>下か、<wbr>2年で<wbr>いくらか。<wbr>この<wbr>3つを<wbr>数字に<wbr>すれば、<wbr>返事は<wbr>落ち着いて<wbr>決められます!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 その値上げ、何パーセントで、相場と比べてどうか——無料で見ます</p>
+      <p class="t">💬 その<wbr>値上げ、<wbr>何パーセントで、<wbr>相場と<wbr>比べて<wbr>どうか<wbr>——無料で<wbr>見ます</p>
       <p class="s">「駅名・間取り・いまの家賃・値上げ後の家賃・更新日」をLINEで送ってもらえれば、SUUMOの最新相場(10月10日更新)と比べて、値上げ後の家賃が相場の上か下か、差額の半分はいくらかをお返事します。住み替えるなら、同じ家賃で住める駅も一緒に。(無料・しつこい営業なし)</p>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで見てもらう</a></div>
     </div>

@@ -385,7 +385,7 @@ a{color:inherit}
 .tool-slot{max-width:420px;margin:30px auto 0;border-radius:18px}
 #sim .tool-slot{margin-top:0}
 /* 会社HPなどから「…/#tool」「…/#sim」で開いたとき、上の帯にカードがかくれないように */
-#tool,#sim{scroll-margin-top:77px}
+#tool,#sim,#articles{scroll-margin-top:77px}
 .tool-slot-lead{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-display);font-weight:900;font-size:15px;line-height:1.5;color:var(--ink);margin:0 0 12px;text-align:center}
 .tool-slot-lead::before,.tool-slot-lead::after{content:"";flex:1;max-width:44px;height:2px;border-radius:2px;background:var(--marker)}
 /* 生活費シミュレーションのカード(診断のカードと同じ形。頭だけ明るい色) */
@@ -424,6 +424,19 @@ a{color:inherit}
 @media(max-width:374px){.door2{padding:12px 10px 11px}.door2 .cat{width:36px;height:36px}.sim-quick a{padding:6px 11px;font-size:13.5px}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* いちばん幅のせまいスマホ(359pxまで)だけの直し(2026-12-18 表示チェック)。2つの入口カードの上の言葉(「いくらかかる?」)が、ねこの絵の下にかくれないように */
+@media(max-width:359px){.door2 .q{font-size:10px;padding:2px 7px}.door2 .cat{width:30px;height:30px;top:8px;right:7px}}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+body{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -445,30 +458,30 @@ a{color:inherit}
 <section class="hero hero2">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1>性格×通勤×家賃で、<br><span class="hl">"あなたに合う大阪"</span>を<br>3分で診断。</h1>
-      <p class="hero-lead"><span class="ph">はじめての一人暮らしも、</span><span class="ph">新社会人の引越しも。</span><br><span class="ph">まずは、</span><span class="ph">2つの無料ツールから。</span></p>
+      <h1>性格×通勤×家賃で、<br><span class="hl">"あなたに<wbr>合う<wbr>大阪"</span>を<br>3分で<wbr>診断。</h1>
+      <p class="hero-lead"><span class="ph">はじめての<wbr>一人暮らしも、</span><span class="ph">新社会人の<wbr>引越しも。</span><br><span class="ph">まずは、</span><span class="ph">2つの<wbr>無料ツールから。</span></p>
     </div>
     <div class="doors2">
       <a class="door2 a" href="https://sumalabo-line.vercel.app" rel="noopener">
         <span class="q">どこに住む?</span>
         <img class="cat" src="img/inline/cat02.png" alt="" width="48" height="48">
         <strong>住まい<br>エリア診断</strong>
-        <span class="d"><span class="ph">性格×通勤×</span><span class="ph">家賃から、</span><span class="ph">合う街TOP3</span></span>
+        <span class="d"><span class="ph">性格×通勤×</span><span class="ph">家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span>
         <span class="go">3分で診断 →</span>
       </a>
       <a class="door2 b" href="seikatsuhi.html">
         <span class="q">いくらかかる?</span>
         <img class="cat" src="news/img/neko-yachin.png" alt="" width="48" height="48">
         <strong>生活費<br>シミュレーション</strong>
-        <span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の</span><span class="ph">上限と</span><span class="ph">住める駅まで</span></span>
+        <span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の</span><span class="ph">上限と</span><span class="ph">住める<wbr>駅まで</span></span>
         <span class="go">1分で計算 →</span>
       </a>
     </div>
     <div class="hero-sub">
       <div class="spec-list">
         <span class="spec">来店 <b>不要</b></span>
-        <span class="spec">LINEで<b>完結</b></span>
-        <span class="spec">分割・カード払い<b>OK</b></span>
+        <span class="spec">LINEで<b><wbr>完結</b></span>
+        <span class="spec">分割・カード払い<b><wbr>OK</b></span>
       </div>
       <div class="hero-cta hero-line">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談する</a>
@@ -491,30 +504,30 @@ a{color:inherit}
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-no">かんたん3ステップ</span>
-      <h2 class="sec-title">部屋探し、<span class="hl">実験は3段階</span>です</h2>
+      <h2 class="sec-title">部屋探し、<span class="hl"><wbr>実験は<wbr>3段階</span>です</h2>
       <div class="mbti-ask">
         <img loading="lazy" decoding="async" class="frame-navy" src="img/inline/cat03.png" alt="所長" width="58" height="58">
-        <span>実験の手順はシンプル。この3段階で進めますよ</span>
+        <span>実験の<wbr>手順は<wbr>シンプル。<wbr>この<wbr>3段階で<wbr>進めますよ</span>
       </div>
     </div>
     <div class="steps">
       <div class="step">
         <span class="step-no">STEP 1</span>
-        <h3>3分の無料診断</h3>
-        <p>MBTIタイプ・通勤先・ご予算を入力するだけ。あなたに合う大阪のエリア候補がその場でわかります。</p>
-        <div class="step-char"><img loading="lazy" decoding="async" class="frame-blue" src="img/inline/cat04.png" alt="所長" width="58" height="58"><span>まずは気軽にどうぞ!3分で終わりますよ</span></div>
+        <h3>3分の<wbr>無料診断</h3>
+        <p>MBTIタイプ・通勤先・<wbr>ご予算を<wbr>入力するだけ。<wbr>あなたに<wbr>合う<wbr>大阪の<wbr>エリア候補が<wbr>その<wbr>場で<wbr>わかります。</p>
+        <div class="step-char"><img loading="lazy" decoding="async" class="frame-blue" src="img/inline/cat04.png" alt="所長" width="58" height="58"><span>まずは<wbr>気軽に<wbr>どうぞ!3分で<wbr>終わりますよ</span></div>
       </div>
       <div class="step">
         <span class="step-no">STEP 2</span>
-        <h3>LINEでプロが提案</h3>
-        <p>診断結果をもとに、宅建業者のスタッフが具体的な物件をLINEでご提案。<br class="br-sp">来店不要、やりとりはスマホで完結します。</p>
-        <div class="step-char"><img loading="lazy" decoding="async" class="frame-teal" src="img/inline/cat05.png" alt="所長" width="58" height="58"><span>診断データをもとに、コツコツ丁寧にお探しします!</span></div>
+        <h3>LINEで<wbr>プロが<wbr>提案</h3>
+        <p>診断結果を<wbr>もとに、<wbr>宅建業者の<wbr>スタッフが<wbr>具体的な<wbr>物件を<wbr>LINEで<wbr>ご提案。<br class="br-sp">来店不要、<wbr>やりとりは<wbr>スマホで<wbr>完結します。</p>
+        <div class="step-char"><img loading="lazy" decoding="async" class="frame-teal" src="img/inline/cat05.png" alt="所長" width="58" height="58"><span>診断データを<wbr>もとに、<wbr>コツコツ丁寧に<wbr>お探しします!</span></div>
       </div>
       <div class="step">
         <span class="step-no">STEP 3</span>
-        <h3>内見して、ご契約</h3>
-        <p>気になるお部屋だけ内見(オンライン内見も可)。初期費用のご相談・分割やカード払いにも対応しています。</p>
-        <div class="step-char"><img loading="lazy" decoding="async" class="frame-pink" src="img/inline/cat06.png" alt="所長" width="58" height="58"><span>実験成功!素敵な新生活をスタートしましょう!</span></div>
+        <h3>内見して、<wbr>ご契約</h3>
+        <p>気に<wbr>なる<wbr>お部屋だけ内見(オンライン内見も可)。<wbr>初期費用の<wbr>ご相談・<wbr>分割や<wbr>カード払いにも<wbr>対応しています。</p>
+        <div class="step-char"><img loading="lazy" decoding="async" class="frame-pink" src="img/inline/cat06.png" alt="所長" width="58" height="58"><span>実験成功!素敵な<wbr>新生活を<wbr>スタートしましょう!</span></div>
       </div>
     </div>
     <div class="tool-slot slot-a" id="tool">
@@ -522,17 +535,17 @@ a{color:inherit}
       <aside class="diag-card">
         <div class="diag-head">
           <span class="diag-head-tag">✨ MBTIタイプ診断搭載</span>
-          <strong>住まいエリア診断</strong>
-          <span class="diag-head-sub">MBTI診断から見つける<br>大阪・関西 あなたにぴったりの街</span>
+          <strong>住まい<wbr>エリア診断</strong>
+          <span class="diag-head-sub">MBTI診断から<wbr>見つける<br>大阪・関西 あなたに<wbr>ぴったりの街</span>
         </div>
         <div class="diag-body">
-          <label class="diag-q" for="station">🏢 <b>職場の最寄り駅</b>を教えてください</label>
+          <label class="diag-q" for="station">🏢 <b>職場の<wbr>最寄り駅</b>を<wbr>教えてください</label>
           <input class="diag-input" id="station" type="text" placeholder="例:梅田、本町、天王寺…" autocomplete="off">
-          <span class="diag-hint">ひらがな・カタカナ・漢字どれでも検索できます</span>
+          <span class="diag-hint">ひらが<wbr>な・カタカナ・漢字どれでも<wbr>検索できます</span>
           <button class="btn btn-primary diag-start" id="diagStart" type="button">診断スタート →</button>
           <div class="diag-char">
             <img loading="lazy" decoding="async" class="diag-char-face frame-orange" src="img/inline/cat02.png" alt="住まらぼのキャラクター" width="62" height="62">
-            <span class="diag-char-bubble">住まらぼ研究所へようこそ!私たち16匹の研究員が、3分で"あなたの街"を分析します</span>
+            <span class="diag-char-bubble">住まらぼ研究所へ<wbr>ようこそ!<wbr>私たち16匹の<wbr>研究員が、<wbr>3分で<wbr>"あなたの<wbr>街"を<wbr>分析します</span>
           </div>
         </div>
       </aside>
@@ -545,44 +558,44 @@ a{color:inherit}
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-no">ご成約特典</span>
-      <h2 class="sec-title">ご成約の方に、<span class="hl">選べる新生活サポート</span></h2>
+      <h2 class="sec-title">ご成約の<wbr>方に、<span class="hl"><wbr>選べる<wbr>新生活サポート</span></h2>
       <div class="mbti-ask">
         <img loading="lazy" decoding="async" class="frame-gold" src="img/inline/cat07.png" alt="所長" width="58" height="58">
-        <span>さらにプレゼントも!新生活、ワクワクで始めましょう</span>
+        <span>さらに<wbr>プレゼントも!新生活、<wbr>ワクワクで<wbr>始めましょう</span>
       </div>
-      <p class="sec-lead mbti-note">はじめての一人暮らしの「お金のハードル」を<br class="br-sp">研究所が下げます。<br>どちらか1つ、お選びいただけます。</p>
+      <p class="sec-lead mbti-note">はじめての<wbr>一人暮らしの<wbr>「お金の<wbr>ハードル」を<br class="br-sp">研究所が<wbr>下げます。<br>どちらか<wbr>1つ、<wbr>お選びいただけます。</p>
     </div>
     <div class="benefits">
       <div class="benefit">
-        <span class="pick">えらべる特典 A</span>
+        <span class="pick">えらべる<wbr>特典 A</span>
         <div class="benefit-title"><h3>新生活家電3点プレゼント</h3><img loading="lazy" decoding="async" class="kaden-inline" src="img/inline/cat08.png" alt="冷蔵庫・洗濯機・電子レンジ"></div>
-        <p>冷蔵庫・洗濯機・電子レンジの基本3点をプレゼント。家電量販店を回る手間も、初期出費もカットできます。</p>
+        <p>冷蔵庫・洗濯機・電子レンジの<wbr>基本3点を<wbr>プレゼント。<wbr>家電量販店を<wbr>回る<wbr>手間も、<wbr>初期出費も<wbr>カットできます。</p>
         <ul class="benefit-list">
-          <li>配送・設置・取り付け費も<b>すべて無料</b></li>
-          <li>退去などで不要になった場合、<b>2年以内の回収費用も無料</b></li>
+          <li>配送・設置・取り付け費も<b><wbr>すべて<wbr>無料</b></li>
+          <li>退去などで<wbr>不要に<wbr>なった<wbr>場合、<b><wbr>2年以内の<wbr>回収費用も<wbr>無料</b></li>
         </ul>
       </div>
       <div class="benefit">
-        <span class="pick">えらべる特典 B</span>
+        <span class="pick">えらべる<wbr>特典 B</span>
         <div class="benefit-title"><h3>お引越し無料</h3><img loading="lazy" decoding="async" class="truck-inline" src="img/inline/cat09.png" alt="引越しトラック" width="38" height="31"></div>
-        <p>提携引越し業者のご利用で、お引越しが無料に!単身の方に人気のプランです。</p>
+        <p>提携引越し業者の<wbr>ご利用で、<wbr>お引越しが<wbr>無料に!単身の<wbr>方に<wbr>人気の<wbr>プランです。</p>
         <ul class="benefit-list">
-          <li>ファミリーなど<b>荷物量の多い方にも適用可</b>。お気軽にご相談ください</li>
+          <li>ファミリーなど<b><wbr>荷物量の<wbr>多い<wbr>方にも<wbr>適用可</b>。<wbr>お気軽に<wbr>ご相談ください</li>
         </ul>
-        <p class="benefit-cond">※近畿圏内からのお引越しが対象です。他のエリアからのお引越しの場合は、割引をさせていただきます。詳細はご相談ください。</p>
+        <p class="benefit-cond">※近畿圏内からの<wbr>お引越しが<wbr>対象です。<wbr>他の<wbr>エリアからの<wbr>お引越しの<wbr>場合は、<wbr>割引を<wbr>させていただきます。<wbr>詳細は<wbr>ご相談ください。</p>
       </div>
     </div>
-    <p class="benefit-note">※特典は当店で賃貸契約をご成約いただいた方が対象です(A・Bいずれか1つ)。対象物件・プランに条件がある場合があります。特典内容は予告なく変更・終了することがあります。詳細はスタッフまでお問い合わせください。</p>
+    <p class="benefit-note">※特典は<wbr>当店で<wbr>賃貸契約を<wbr>ご成約いただいた<wbr>方が<wbr>対象です(A・Bいずれか<wbr>1つ)。<wbr>対象物件・プランに<wbr>条件が<wbr>ある<wbr>場合が<wbr>あります。<wbr>特典内容は<wbr>予告なく<wbr>変更・終了する<wbr>ことが<wbr>あります。<wbr>詳細は<wbr>スタッフまで<wbr>お問い合わせ<wbr>ください。</p>
     <div class="support-strip">
-      <span class="support-tag">さらに、全員対象</span>
+      <span class="support-tag">さらに、<wbr>全員対象</span>
       <div class="support-items">
         <div class="support-item">
-          <b>💳 分割払い・クレジットカード払いOK</b>
-          <p>初期費用は分割・カード払いに対応。まとまった出費が難しくても、無理なく新生活を始められます。</p>
+          <b>💳 分割払い・クレジットカード払い<wbr>OK</b>
+          <p>初期費用は<wbr>分割・カード払いに<wbr>対応。<wbr>まとまった<wbr>出費が<wbr>難しくても、<wbr>無理なく<wbr>新生活を<wbr>始められます。</p>
         </div>
         <div class="support-item">
-          <b>🏷 敷金・礼金0円物件も多数</b>
-          <p>初期費用を抑えられる敷金礼金なしのお部屋を豊富にご用意。ご予算に合わせてご提案します。</p>
+          <b>🏷 敷金・礼金0円物件も<wbr>多数</b>
+          <p>初期費用を<wbr>抑えられる<wbr>敷金礼金なしの<wbr>お部屋を<wbr>豊富に<wbr>ご用意。<wbr>ご予算に<wbr>合わせて<wbr>ご提案します。</p>
         </div>
       </div>
     </div>
@@ -594,12 +607,12 @@ a{color:inherit}
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-no">タイプ別データ</span>
-      <h2 class="sec-title"><span class="hl">16タイプ×大阪</span>の研究データ</h2>
+      <h2 class="sec-title"><span class="hl">16タイプ×大阪</span>の<wbr>研究データ</h2>
       <div class="mbti-ask">
         <img loading="lazy" decoding="async" class="frame-green" src="img/inline/cat10.png" alt="所長" width="58" height="58">
-        <span>ところで…あなたのタイプに合う街は、どこでしょう?</span>
+        <span>ところで…<wbr>あなたの<wbr>タイプに<wbr>合う<wbr>街は、<wbr>どこでしょう?</span>
       </div>
-      <p class="sec-lead mbti-note">タイプをタップすると、<br class="br-sp">おすすめエリアの解説記事へ移動します!</p>
+      <p class="sec-lead mbti-note">タイプを<wbr>タップすると、<br class="br-sp">おすすめエリアの<wbr>解説記事へ<wbr>移動します!</p>
     </div>
     <div class="chips">
       <a class="chip" href="articles/mbti-osaka-area.html#intj" style="border-color:#230555"><img class="chip-face" src="img/inline/cat11.png" alt="" loading="lazy" width="44" height="44"><span class="t">INTJ</span><span class="a">本町・江坂</span></a>
@@ -632,18 +645,18 @@ a{color:inherit}
       <p class="tool-slot-lead">家賃は、いくらまで出せる?</p>
       <aside class="diag-card sim-card">
         <div class="diag-head">
-          <span class="diag-head-tag">🧮 手取りを入れるだけ・1分</span>
+          <span class="diag-head-tag">🧮 手取りを<wbr>入れるだけ・1分</span>
           <h2>生活費シミュレーション</h2>
-          <span class="diag-head-sub">家賃の上限・月の内訳・貯金の余力、<br>その家賃で住める大阪の駅まで</span>
+          <span class="diag-head-sub">家賃の<wbr>上限・月の<wbr>内訳・貯金の<wbr>余力、<br>その<wbr>家賃で<wbr>住める<wbr>大阪の<wbr>駅まで</span>
         </div>
         <div class="diag-body">
-          <span class="diag-q">💰 <b>毎月の手取り</b>をえらんでください</span>
+          <span class="diag-q">💰 <b>毎月の<wbr>手取り</b>を<wbr>えらんでください</span>
           <div class="sim-quick" id="simQuick"><a href="seikatsuhi.html#t12" data-t="12">12万</a><a href="seikatsuhi.html#t15" data-t="15">15万</a><a class="on" aria-current="true" href="seikatsuhi.html#t18" data-t="18">18万</a><a href="seikatsuhi.html#t20" data-t="20">20万</a><a href="seikatsuhi.html#t23" data-t="23">23万</a><a href="seikatsuhi.html#t26" data-t="26">26万</a><a href="seikatsuhi.html#t30" data-t="30">30万</a></div>
-          <span class="diag-hint"><span class="ph">手取りが分からなければ、</span><span class="ph">次の画面で「額面」に</span><span class="ph">切り替えられます</span></span>
+          <span class="diag-hint"><span class="ph">手取りが<wbr>分からなければ、</span><span class="ph">次の<wbr>画面で<wbr>「額面」に</span><span class="ph">切り<wbr>替えられます</span></span>
           <a class="btn btn-primary diag-start" id="simGo" href="seikatsuhi.html#t18">シミュレーションする →</a>
           <div class="diag-char">
             <img loading="lazy" decoding="async" class="diag-char-face frame-orange" src="news/img/neko-yachin.png" alt="住まらぼのキャラクター" width="62" height="62">
-            <span class="diag-char-bubble"><span class="ph">平均の表ではなく、</span><span class="ph">あなたの数字で。</span><span class="ph">5つの質問で、</span><span class="ph">住める駅まで出ます</span></span>
+            <span class="diag-char-bubble"><span class="ph">平均の<wbr>表ではなく、</span><span class="ph">あなたの<wbr>数字で。</span><span class="ph">5つの<wbr>質問で、</span><span class="ph">住める<wbr>駅まで<wbr>出ます</span></span>
           </div>
         </div>
       </aside>
@@ -656,34 +669,34 @@ a{color:inherit}
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-no">エリアレポート</span>
-      <h2 class="sec-title">研究所の<span class="hl">エリアレポート</span></h2>
+      <h2 class="sec-title">研究所の<span class="hl"><wbr>エリアレポート</span></h2>
       <div class="mbti-ask">
         <img loading="lazy" decoding="async" class="frame-red" src="img/inline/cat27.png" alt="所長" width="58" height="58">
-        <span>気になる街が見つかったら、レポートでさらに深掘りを!</span>
+        <span>気に<wbr>なる<wbr>街が<wbr>見つかったら、<wbr>レポートで<wbr>さらに<wbr>深掘りを!</span>
       </div>
-      <p class="sec-lead mbti-note">大阪の街を、家賃・通勤・暮らしやすさの観点で分析しています。</p>
+      <p class="sec-lead mbti-note">大阪の<wbr>街を、<wbr>家賃・通勤・暮らしやすさの<wbr>観点で<wbr>分析しています。</p>
     </div>
     <div class="articles">
       <a class="article" href="articles/mbti-osaka-area.html">
         <span class="cat">レポート No.001</span>
-        <h3>【MBTI別】大阪一人暮らしのおすすめエリア|16タイプ全解説</h3>
-        <p>性格タイプごとに合う街と家賃目安を、大阪の賃貸のプロが解説します。</p>
+        <h3>【MBTI別】大阪一人暮らしの<wbr>おすすめエリア|16タイプ全解説</h3>
+        <p>性格タイプごとに<wbr>合う<wbr>街と<wbr>家賃目安を、<wbr>大阪の<wbr>賃貸の<wbr>プロが<wbr>解説します。</p>
       </a>
       <a class="article" href="articles/osaka-shokihiyou.html">
         <span class="cat">レポート No.002</span>
-        <h3>大阪の一人暮らし、初期費用はいくら?|敷金礼金の相場・内訳と抑えるコツ</h3>
-        <p>目安は家賃の4〜6.5ヶ月分。内訳と抑えるコツ、特典の活用法をプロが解説します。</p>
+        <h3>大阪の<wbr>一人暮らし、<wbr>初期費用は<wbr>いくら?<wbr>|敷金礼金の<wbr>相場・内訳と<wbr>抑える<wbr>コツ</h3>
+        <p>目安は<wbr>家賃の<wbr>4〜6.5ヶ月分。<wbr>内訳と<wbr>抑える<wbr>コツ、<wbr>特典の<wbr>活用法を<wbr>プロが<wbr>解説します。</p>
       </a>
       <a class="article" href="articles/osaka-yasui-eki.html">
         <span class="cat">レポート No.003</span>
-        <h3>大阪で家賃が安い駅はどこ?|梅田まで15分圏の狙い目5駅</h3>
-        <p>1Kが5万円台から狙える野田・塚本など5駅を、家賃目安つきで紹介します。</p>
+        <h3>大阪で<wbr>家賃が<wbr>安い駅は<wbr>どこ?<wbr>|梅田まで15分圏の<wbr>狙い<wbr>目5駅</h3>
+        <p>1Kが<wbr>5万円台から<wbr>狙える<wbr>野田・塚本など<wbr>5駅を、<wbr>家賃目安つきで<wbr>紹介します。</p>
       </a>
     </div>
-    <p class="rg-lead">テーマから探す</p>
-    <a class="rg-hub" href="articles/osaka-hitorigurashi-guide.html"><span class="no">No.020</span><span>迷ったらここから:大阪で一人暮らしするなら、どこに住む?(63本の案内)</span></a>
+    <p class="rg-lead">テーマから<wbr>探す</p>
+    <a class="rg-hub" href="articles/osaka-hitorigurashi-guide.html"><span class="no">No.020</span><span>迷ったら<wbr>ここから:大阪で<wbr>一人暮らしするなら、<wbr>どこに<wbr>住む?<wbr>(63本の<wbr>案内)</span></a>
     <details class="rg" data-g="tedori">
-      <summary><span class="ic">💰</span><span class="ttl">手取り別|家賃はいくらまで?<span class="sub">手取り別に、家賃の上限・貯金・住める駅まで</span></span><span class="cnt"></span><span class="chev"></span></summary>
+      <summary><span class="ic">💰</span><span class="ttl">手取り別|家賃は<wbr>いくらまで?<span class="sub">手取り別に、<wbr>家賃の<wbr>上限・貯金・<wbr>住める<wbr>駅まで</span></span><span class="cnt"></span><span class="chev"></span></summary>
       <div class="rg-list">
       <a href="articles/yachin-tedori-nanwari.html"><span class="no">No.021</span><span>家賃は手取りの何割が目安?</span></a>
       <a href="articles/tedori-15man-hitorigurashi.html"><span class="no">No.053</span><span>手取り15万円の一人暮らしはきつい?</span></a>
@@ -697,7 +710,7 @@ a{color:inherit}
       </div>
     </details>
     <details class="rg" data-g="eki">
-      <summary><span class="ic">🚉</span><span class="ttl">駅で選ぶ|駅名シリーズ<span class="sub">駅ごとに相場・通勤・街頭トラブルの件数を1本ずつ</span></span><span class="cnt"></span><span class="chev"></span></summary>
+      <summary><span class="ic">🚉</span><span class="ttl">駅で<wbr>選ぶ|駅名シリーズ<span class="sub">駅ごとに<wbr>相場・通勤・街頭トラブルの<wbr>件数を<wbr>1本ずつ</span></span><span class="cnt"></span><span class="chev"></span></summary>
       <div class="rg-list">
       <a href="articles/osaka-fukushima-hitorigurashi.html"><span class="no">No.022</span><span>大阪・福島で一人暮らし(足元編①)</span></a>
       <a href="articles/fukushima-ku-chian-josei.html"><span class="no">No.023</span><span>大阪・福島区の治安は?(足元編②)</span></a>
@@ -732,7 +745,7 @@ a{color:inherit}
       </div>
     </details>
     <details class="rg" data-g="tsukin">
-      <summary><span class="ic">🏢</span><span class="ttl">通勤先別|家賃が安い駅<span class="sub">梅田・新大阪・京橋・なんば・天王寺まで10分の駅</span></span><span class="cnt"></span><span class="chev"></span></summary>
+      <summary><span class="ic">🏢</span><span class="ttl">通勤先別|家賃が<wbr>安い駅<span class="sub">梅田・新大阪・京橋・なんば・天王寺まで10分の駅</span></span><span class="cnt"></span><span class="chev"></span></summary>
       <div class="rg-list">
       <a href="articles/kaisoku-tomaranai-eki.html"><span class="no">No.007</span><span>梅田まで10分なのに家賃が安い駅9選</span></a>
       <a href="articles/shin-osaka-hokusetsu-eki.html"><span class="no">No.008</span><span>新大阪まで1駅・北摂で家賃が安い駅11選</span></a>
@@ -742,7 +755,7 @@ a{color:inherit}
       </div>
     </details>
     <details class="rg" data-g="josei">
-      <summary><span class="ic">👩</span><span class="ttl">女性の一人暮らし<span class="sub">通勤先別のおすすめ駅ランキングと、部屋の選び方</span></span><span class="cnt"></span><span class="chev"></span></summary>
+      <summary><span class="ic">👩</span><span class="ttl">女性の<wbr>一人暮らし<span class="sub">通勤先別の<wbr>おすすめ駅ランキングと、<wbr>部屋の<wbr>選び方</span></span><span class="cnt"></span><span class="chev"></span></summary>
       <div class="rg-list">
       <a href="articles/josei-hitorigurashi-anshin.html"><span class="no">No.011</span><span>女性の一人暮らし、安心な駅と部屋の選び方</span></a>
       <a href="articles/josei-eki-ranking-tennoji.html"><span class="no">No.013</span><span>天王寺・あべの勤務の女性におすすめの駅ランキング10選</span></a>
@@ -752,7 +765,7 @@ a{color:inherit}
       </div>
     </details>
     <details class="rg" data-g="hiyou">
-      <summary><span class="ic">🧾</span><span class="ttl">費用・引っ越しの準備・そのほか<span class="sub">家賃相場・生活費・初期費用・補助金・ペット可</span></span><span class="cnt"></span><span class="chev"></span></summary>
+      <summary><span class="ic">🧾</span><span class="ttl">費用・<wbr>引っ越しの<wbr>準備・<wbr>その<wbr>ほか<span class="sub">家賃相場・生活費・初期費用・補助金・ペット可</span></span><span class="cnt"></span><span class="chev"></span></summary>
       <div class="rg-list">
       <a href="articles/osaka-yachin-souba.html"><span class="no">No.004</span><span>大阪の家賃相場はいくら?【2026年10月版】</span></a>
       <a href="articles/osaka-seikatsuhi.html"><span class="no">No.005</span><span>大阪の一人暮らし、生活費は月いくら?</span></a>
@@ -778,23 +791,23 @@ a{color:inherit}
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-no">ニュース</span>
-      <h2 class="sec-title">所長の<span class="hl">賃貸物件ニュース</span></h2>
+      <h2 class="sec-title">所長の<span class="hl"><wbr>賃貸物件ニュース</span></h2>
       <div class="mbti-ask">
         <img loading="lazy" decoding="async" class="frame-teal" src="news/img/shocho-shiraberu.png" alt="所長" width="58" height="58">
-        <span>家賃や暮らしのお金の新しい発表を、平日の朝にお届けします</span>
+        <span>家賃や<wbr>暮らしの<wbr>お金の<wbr>新しい<wbr>発表を、<wbr>平日の<wbr>朝に<wbr>お届けします</span>
       </div>
-      <p class="sec-lead mbti-note">役所や会社の発表をもとに、大阪で部屋を借りる人の目線でまとめています。</p>
+      <p class="sec-lead mbti-note">役所や<wbr>会社の<wbr>発表を<wbr>もとに、<wbr>大阪で<wbr>部屋を<wbr>借りる<wbr>人の<wbr>目線で<wbr>まとめています。</p>
     </div>
     <!-- NEWS-TOP:START -->
     <div class="nt">
-      <a href="news/2026-12-16.html"><span class="no">12/16</span><span class="th">設備・住まい方</span><span class="t">部屋探しにAIを使いたい人は58.4%。オンライン契約は34.0%</span></a>
-      <a href="news/2026-12-14.html"><span class="no">12/14</span><span class="th">街・再開発・交通</span><span class="t">JRは3月13日にダイヤ改正。席を予約できる快速が大きく増える</span></a>
-      <a href="news/2026-12-10.html"><span class="no">12/10</span><span class="th">防犯・防災</span><span class="t">住之江のポンプ停止で、浸水の想定が10cmほど深くなる所も</span></a>
-      <a href="news/2026-12-09.html"><span class="no">12/9</span><span class="th">物価・生活費</span><span class="t">10月の給料は3.6%増。物価を引いても0.9%のプラス</span></a>
-      <a href="news/2026-11-30.html"><span class="no">11/30</span><span class="th">家賃動向</span><span class="t">東京23区の借家の家賃、11月は1年前より1.9%高い</span></a>
+      <a href="news/2026-12-18.html"><span class="no">12/18</span><span class="th">家賃動向</span><span class="t">全国の<wbr>借家の<wbr>家賃、<wbr>11月は<wbr>1年前より<wbr>0.8%高い</span></a>
+      <a href="news/2026-12-16.html"><span class="no">12/16</span><span class="th">設備・住まい方</span><span class="t">部屋探しに<wbr>AIを<wbr>使いたい<wbr>人は<wbr>58.4%。<wbr>オンライン契約は<wbr>34.0%</span></a>
+      <a href="news/2026-12-14.html"><span class="no">12/14</span><span class="th">街・再開発・交通</span><span class="t">JRは<wbr>3月13日に<wbr>ダイヤ改正。<wbr>席を<wbr>予約できる<wbr>快速が<wbr>大きく<wbr>増える</span></a>
+      <a href="news/2026-12-10.html"><span class="no">12/10</span><span class="th">防犯・防災</span><span class="t">住之江の<wbr>ポンプ停止で、<wbr>浸水の<wbr>想定が<wbr>10cmほど<wbr>深くなる<wbr>所も</span></a>
+      <a href="news/2026-12-09.html"><span class="no">12/9</span><span class="th">物価・生活費</span><span class="t">10月の<wbr>給料は<wbr>3.6%増。<wbr>物価を<wbr>引いても<wbr>0.9%の<wbr>プラス</span></a>
     </div>
-    <p class="rg-lead">テーマから読む(2019年からの動きと、所長のまとめ)</p>
-    <div class="nt-themes"><a href="news/theme-yachin.html">家賃動向</a><a href="news/theme-neage.html">値上げ・更新</a><a href="news/theme-shoki.html">初期費用・引っ越し</a><a href="news/theme-seido.html">制度・補助金</a><a href="news/theme-machi.html">街・再開発・交通</a><a href="news/theme-kurashi.html">物価・生活費</a><a href="news/theme-shijo.html">賃貸市場</a><a href="news/theme-setsubi.html">設備・住まい方</a><a href="news/theme-bousai.html">防犯・防災</a></div>
+    <p class="rg-lead">テーマから<wbr>読む<wbr>(2019年からの<wbr>動きと、<wbr>所長の<wbr>まとめ)</p>
+    <div class="nt-themes"><a href="news/theme-yachin.html">家賃動向</a><a href="news/theme-neage.html">値上げ・更新</a><a href="news/theme-shoki.html">初期費用・<wbr>引っ越し</a><a href="news/theme-seido.html">制度・補助金</a><a href="news/theme-machi.html">街・再開発・交通</a><a href="news/theme-kurashi.html">物価・生活費</a><a href="news/theme-shijo.html">賃貸市場</a><a href="news/theme-setsubi.html">設備・住まい方</a><a href="news/theme-bousai.html">防犯・防災</a></div>
     <!-- NEWS-TOP:END -->
     <div class="chips-more">
       <a class="btn btn-ghost" href="news/index.html">ニュースの一覧を見る</a>
@@ -806,28 +819,28 @@ a{color:inherit}
 <section class="section" id="faq" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-no">よくある質問</span>
-      <h2 class="sec-title">よくある<span class="hl">ご質問</span></h2>
+      <span class="sec-no">よく<wbr>ある<wbr>質問</span>
+      <h2 class="sec-title">よく<wbr>ある<span class="hl"><wbr>ご質問</span></h2>
       <div class="mbti-ask">
         <img loading="lazy" decoding="async" class="frame-rose" src="img/inline/cat28.png" alt="所長" width="58" height="58">
-        <span>不安なことは、ここで解消していってくださいね</span>
+        <span>不安な<wbr>ことは、<wbr>ここで<wbr>解消していってくださいね</span>
       </div>
     </div>
     <details class="faq-item">
       <summary>診断は本当に無料ですか?</summary>
-      <div class="a">はい、診断・LINEでのご相談まですべて無料です。費用が発生するのは、お部屋が決まってご契約いただく場合のみです。</div>
+      <div class="a">はい、<wbr>診断・LINEでの<wbr>ご相談まで<wbr>すべて<wbr>無料です。<wbr>費用が<wbr>発生するのは、<wbr>お部屋が<wbr>決まって<wbr>ご契約いただく<wbr>場合のみです。</div>
     </details>
     <details class="faq-item">
       <summary>大阪に土地勘がなくても大丈夫?</summary>
-      <div class="a">大丈夫です。地方からの就職・進学に伴うお引越しのご相談を多くお受けしています。オンライン内見にも対応しているので、来阪前にお部屋を決めることも可能です。</div>
+      <div class="a">大丈夫です。<wbr>地方からの<wbr>就職・進学に<wbr>伴う<wbr>お引越しの<wbr>ご相談を<wbr>多く<wbr>お受けしています。<wbr>オンライン内見にも<wbr>対応しているので、<wbr>来阪前に<wbr>お部屋を<wbr>決める<wbr>ことも<wbr>可能です。</div>
     </details>
     <details class="faq-item">
       <summary>初期費用が心配です。</summary>
-      <div class="a">初期費用を抑えた物件のご提案のほか、分割払い・クレジットカード払いにも対応しています。ご予算に合わせて無理のないプランをご提案します。</div>
+      <div class="a">初期費用を<wbr>抑えた<wbr>物件の<wbr>ご提案の<wbr>ほか、<wbr>分割払い・クレジットカード払いにも<wbr>対応しています。<wbr>ご予算に<wbr>合わせて<wbr>無理の<wbr>ない<wbr>プランを<wbr>ご提案します。</div>
     </details>
     <details class="faq-item">
       <summary>しつこい営業はありませんか?</summary>
-      <div class="a">ご安心ください。やりとりはLINE中心で、ご返信はお客様のペースでOKです。お電話は必要な場合のみ、事前にご了承をいただいてから行います。</div>
+      <div class="a">ご安心ください。<wbr>やりとりは<wbr>LINE中心で、<wbr>ご返信は<wbr>お客様の<wbr>ペースで<wbr>OKです。<wbr>お電話は<wbr>必要な<wbr>場合のみ、<wbr>事前に<wbr>ご了承を<wbr>いただいてから<wbr>行います。</div>
     </details>
   </div>
 </section>
@@ -840,12 +853,12 @@ a{color:inherit}
       <h2 class="sec-title">運営会社<span class="hl">(研究所概要)</span></h2>
       <div class="mbti-ask">
         <img loading="lazy" decoding="async" class="frame-purple" src="img/inline/cat29.png" alt="所長" width="58" height="58">
-        <span>最後に。当研究所は国土交通大臣免許の正規の不動産会社が運営しています</span>
+        <span>最後に。<wbr>当研究所は<wbr>国土交通大臣免許の<wbr>正規の<wbr>不動産会社が<wbr>運営しています</span>
       </div>
     </div>
     <div class="company">
       <table>
-        <tr><th>店舗名</th><td>住まらぼ 大阪福島店(大阪・関西の部屋探し研究所)</td></tr>
+        <tr><th>店舗名</th><td>住まらぼ 大阪福島店(大阪・関西の<wbr>部屋探し研究所)</td></tr>
         <tr><th>所在地</th><td>〒553-0003 大阪府大阪市福島区福島5丁目3-7 エスティ西梅田ビル1F</td></tr>
         <tr><th>TEL / FAX</th><td>TEL:06-4950-5432 / FAX:06-4950-5433</td></tr>
         <tr><th>メール</th><td>fukushima@sumailab.jp</td></tr>
@@ -863,15 +876,15 @@ a{color:inherit}
 <section class="section" style="padding-top:0">
   <div class="wrap">
     <div class="final-cta">
-      <h2>さあ、あなたの街の研究をはじめよう</h2>
-      <p>3分・無料・来店不要。診断結果はそのままLINEでプロに相談できます。</p>
+      <h2>さあ、<wbr>あなたの<wbr>街の<wbr>研究を<wbr>はじめよう</h2>
+      <p>3分・無料・来店不要。<wbr>診断結果は<wbr>そのまま<wbr>LINEで<wbr>プロに<wbr>相談できます。</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://sumalabo-line.vercel.app" rel="noopener">無料でエリア診断をはじめる</a>
         <a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談する</a>
       </div>
       <div class="qr-box">
         <img loading="lazy" decoding="async" src="img/inline/cat30.png" alt="LINE友だち追加QRコード" width="132" height="132">
-        <p>パソコンでご覧の方は<br>QRコードから友だち追加</p>
+        <p>パソコンで<wbr>ご覧の<wbr>方は<br>QRコードから<wbr>友だち追加</p>
       </div>
     </div>
   </div>
@@ -879,10 +892,10 @@ a{color:inherit}
 
 <footer class="footer">
   <div class="wrap footer-in">
-    <span>© AS-PARTNERS株式会社|住まらぼ 大阪・関西の部屋探し研究所</span>
+    <span>© AS-PARTNERS株式会社|住まらぼ 大阪・関西の<wbr>部屋探し研究所</span>
     <span>宅地建物取引業免許 国土交通大臣(1)第10816号</span>
-    <span><a href="about.html" style="color:inherit">店舗について(070-6450-0496からのお電話は、ますだです)</a></span>
-    <span><a href="houjin.html" style="color:inherit">法人のご担当者さまへ(社宅・法人契約のご相談)</a></span>
+    <span><a href="about.html" style="color:inherit">店舗に<wbr>ついて<wbr>(070-6450-0496からの<wbr>お電話は、<wbr>ますだです)</a></span>
+    <span><a href="houjin.html" style="color:inherit">法人の<wbr>ご担当者さまへ<wbr>(社宅・法人契約の<wbr>ご相談)</a></span>
   </div>
 </footer>
 

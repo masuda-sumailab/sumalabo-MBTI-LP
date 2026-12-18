@@ -286,6 +286,49 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(max-width:359px){.fr-t.hy td.to{font-size:11.5px}.fr-t.hy td.y{font-size:13px;padding-right:4px}.fr-t.hy thead th:nth-child(3){padding-right:4px}.fr-t.hy tr.ln td{font-size:10px}}
 @media(min-width:680px){.fr-t.hy tbody td{height:30px}.fr-t.hy td.to{font-size:14px}.fr-t.hy td.y{font-size:16.5px}.fr-t.hy tr.ln td{font-size:12px}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards td.ttl{width:auto}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
+<style>
+/* 見出しを、言葉のまとまりで折る(ほかの記事と同じ決まり。この記事には無かった。2026-12-18 表示チェック) */
+h1,h2,h3{word-break:auto-phrase}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.fr-p,h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -304,7 +347,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 大阪で家賃が安い駅</p>
 
   <div class="article-head fr-head">
-    <h1>大阪で家賃が安い駅はどこ?<span class="fr-sub">梅田まで15分圏の狙い目5駅</span></h1>
+    <h1>大阪で<wbr>家賃が<wbr>安い駅は<wbr>どこ?<span class="fr-sub">梅田まで15分圏の<wbr>狙い<wbr>目5駅</span></h1>
   </div>
 
   <div class="article-body">
@@ -312,57 +355,57 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">早見表</a><a class="fr-tab" href="#fr-3">安い理由</a><a class="fr-tab" href="#fr-4">合う人</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>梅田まで15分圏で、1Kが5万円台から狙える</b><span class="t">家賃は抑えたい、通勤もラクがいい。大阪なら両取りできます</span></span></li>
-          <li><span class="n">2</span><span><b>狙い目は5駅</b><span class="t">野田・塚本・蒲生四丁目・下新庄・三国</span></span></li>
-          <li><span class="n">3</span><span><b>共通点は「急行が止まらない」こと</b><span class="t">速さを少しゆずるだけで、家賃はグッと下がります</span></span></li>
+          <li><span class="n">1</span><span><b>梅田まで15分圏で、<wbr>1Kが<wbr>5万円台から<wbr>狙える</b><span class="t">家賃は<wbr>抑えたい、<wbr>通勤も<wbr>ラクが<wbr>いい。<wbr>大阪なら<wbr>両取りできます</span></span></li>
+          <li><span class="n">2</span><span><b>狙い目は<wbr>5駅</b><span class="t">野田・塚本・<wbr>蒲生四丁目・下新庄・三国</span></span></li>
+          <li><span class="n">3</span><span><b>共通点は<wbr>「急行が<wbr>止まらない」<wbr>こと</b><span class="t">速さを<wbr>少し<wbr>ゆずるだけで、<wbr>家賃は<wbr>グッと<wbr>下がります</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>5駅の家賃と梅田までの時間は、次の「早見表」で!</p></div>
-        <p class="fr-more"><a href="#eki">5駅の解説を読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>5駅の<wbr>家賃と<wbr>梅田までの<wbr>時間は、<wbr>次の<wbr>「早見表」で!</p></div>
+        <p class="fr-more"><a href="#eki">5駅の<wbr>解説を<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="早見表(2枚目/5枚)">
-        <p class="fr-h">狙い目5駅の早見表</p>
+        <p class="fr-h">狙い<wbr>目5駅の<wbr>早見表</p>
         <table class="fr-t hy">
           <thead><tr><th>駅</th><th>梅田まで</th><th>1Kの目安</th></tr></thead>
-          <tbody><tr><td class="nm"><b>野田</b></td><td class="to">約5分</td><td class="y">6万円前後</td></tr><tr class="ln"><td colspan="3">JR環状線・阪神・地下鉄千日前線</td></tr><tr><td class="nm"><b>塚本</b></td><td class="to">1駅・約4分</td><td class="y">5〜6万円</td></tr><tr class="ln"><td colspan="3">JR神戸線</td></tr><tr><td class="nm"><b>蒲生四丁目</b></td><td class="to">約15分</td><td class="y">5.5万円前後</td></tr><tr class="ln"><td colspan="3">長堀鶴見緑地線・今里筋線</td></tr><tr><td class="nm"><b>下新庄</b></td><td class="to">約15分</td><td class="y">4.5〜5.5万円</td></tr><tr class="ln"><td colspan="3">阪急千里線</td></tr><tr><td class="nm"><b>三国</b></td><td class="to">約10分</td><td class="y">5〜6万円</td></tr><tr class="ln"><td colspan="3">阪急宝塚線</td></tr></tbody></table>
-        <p class="fr-cap">家賃は1K・駅徒歩10分前後のおおよその目安。時期や物件条件により変わります</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>梅田まで15分圏なら、各駅停車でも急行との差は数分です!</p></div>
-        <p class="fr-more"><a href="#hayami">くわしく読む ↓</a></p>
+          <tbody><tr><td class="nm"><b>野田</b></td><td class="to">約5分</td><td class="y">6万円前後</td></tr><tr class="ln"><td colspan="3">JR環状線・阪神・地下鉄千日前線</td></tr><tr><td class="nm"><b>塚本</b></td><td class="to">1駅・約4分</td><td class="y">5〜6万円</td></tr><tr class="ln"><td colspan="3">JR神戸線</td></tr><tr><td class="nm"><b>蒲生四丁目</b></td><td class="to">約15分</td><td class="y">5.5万円前後</td></tr><tr class="ln"><td colspan="3">長堀鶴見緑地線・<wbr>今里筋線</td></tr><tr><td class="nm"><b>下新庄</b></td><td class="to">約15分</td><td class="y">4.5〜5.5万円</td></tr><tr class="ln"><td colspan="3">阪急千里線</td></tr><tr><td class="nm"><b>三国</b></td><td class="to">約10分</td><td class="y">5〜6万円</td></tr><tr class="ln"><td colspan="3">阪急宝塚線</td></tr></tbody></table>
+        <p class="fr-cap">家賃は<wbr>1K・駅徒歩10分前後の<wbr>おおよその<wbr>目安。<wbr>時期や<wbr>物件条件に<wbr>より<wbr>変わります</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>梅田まで15分圏なら、<wbr>各駅停車でも<wbr>急行との<wbr>差は<wbr>数分です!</p></div>
+        <p class="fr-more"><a href="#hayami">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="安い理由(3枚目/5枚)">
-        <p class="fr-h">5駅それぞれの「安い理由」</p>
+        <p class="fr-h">5駅それぞれの<wbr>「安い<wbr>理由」</p>
         <dl class="fr-dl yk">
-          <div><dt>野田</dt><dd>3路線が使えるのに、お隣の福島より家賃は一段落ち着いている</dd></div>
-          <div><dt>塚本</dt><dd>大阪駅まで1駅。各駅停車しか止まらないから</dd></div>
-          <div><dt>蒲生四丁目</dt><dd>「がもよん」で注目されつつ、家賃はまだ手頃</dd></div>
-          <div><dt>下新庄</dt><dd>大学が近い学生街で、単身向け物件の供給が多い</dd></div>
-          <div><dt>三国</dt><dd>停まるのは普通のみ。そのぶん家賃は控えめ</dd></div>
+          <div><dt>野田</dt><dd>3路線が<wbr>使えるのに、<wbr>お隣の<wbr>福島より<wbr>家賃は<wbr>一段<wbr>落ち着いている</dd></div>
+          <div><dt>塚本</dt><dd>大阪駅まで<wbr>1駅。<wbr>各駅停車しか<wbr>止まらないから</dd></div>
+          <div><dt>蒲生四丁目</dt><dd>「がも<wbr>よん」で<wbr>注目されつつ、<wbr>家賃は<wbr>まだ<wbr>手頃</dd></div>
+          <div><dt>下新庄</dt><dd>大学が<wbr>近い<wbr>学生街で、<wbr>単身向け物件の<wbr>供給が<wbr>多い</dd></div>
+          <div><dt>三国</dt><dd>停まるのは<wbr>普通のみ。<wbr>その<wbr>ぶん<wbr>家賃は<wbr>控えめ</dd></div>
         </dl>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃は、急行が止まるか・物件の数・築年数で決まる部分が大きいです</p></div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃は、<wbr>急行が<wbr>止まるか・物件の数・<wbr>築年数で<wbr>決まる<wbr>部分が<wbr>大きいです</p></div>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="合う人(4枚目/5枚)">
-        <p class="fr-h">5駅それぞれの「向いている人」</p>
+        <p class="fr-h">5駅それぞれの<wbr>「向いている人」</p>
         <dl class="fr-dl yk">
-          <div><dt>野田</dt><dd>通勤の速さも、休日の身軽さも、両方ほしい人</dd></div>
-          <div><dt>塚本</dt><dd>とにかく梅田への通勤を最優先で、安く、という人</dd></div>
-          <div><dt>蒲生四丁目</dt><dd>下町の空気と、おいしい外食を楽しみたい人</dd></div>
-          <div><dt>下新庄</dt><dd>家賃を最優先したい人。初めての一人暮らしをコンパクトに始めたい人</dd></div>
-          <div><dt>三国</dt><dd>買い物環境を重視しつつ、バランスよく選びたい人</dd></div>
+          <div><dt>野田</dt><dd>通勤の<wbr>速さも、<wbr>休日の<wbr>身軽さも、<wbr>両方ほしい人</dd></div>
+          <div><dt>塚本</dt><dd>とにかく<wbr>梅田への<wbr>通勤を<wbr>最優先で、<wbr>安く、と<wbr>いう人</dd></div>
+          <div><dt>蒲生四丁目</dt><dd>下町の<wbr>空気と、<wbr>おいしい<wbr>外食を<wbr>楽しみたい人</dd></div>
+          <div><dt>下新庄</dt><dd>家賃を<wbr>最優先したい人。<wbr>初めての<wbr>一人暮らしを<wbr>コンパクトに<wbr>始めたい人</dd></div>
+          <div><dt>三国</dt><dd>買い物環境を<wbr>重視しつつ、<wbr>バランスよく<wbr>選びたい人</dd></div>
         </dl>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>迷ったら、あなたのタイプから逆引きするのが近道です!</p></div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>迷ったら、<wbr>あなたの<wbr>タイプから<wbr>逆引きするのが<wbr>近道です!</p></div>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">安い駅の選び方、3つのコツ</p>
+        <p class="fr-h">安い<wbr>駅の<wbr>選び方、<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>「急行が止まらない駅」を狙う</b><span class="t">中心部に近ければ、急行との差は数分。その数分が、家賃では月1万円近い差になることも</span></span></li>
-          <li><span class="n">2</span><span><b>「梅田まで◯分」は乗り換え込みで見る</b><span class="t">広告の時間は「電車に乗っている時間」だけのことが多い。比べるならドアtoドアで</span></span></li>
-          <li><span class="n">3</span><span><b>家賃だけでなく「初期費用」もセットで見る</b><span class="t">同じ家賃でも、物件のタイプで契約時の総額は大きく変わります</span></span></li>
+          <li><span class="n">1</span><span><b>「急行が<wbr>止まらない<wbr>駅」を<wbr>狙う</b><span class="t">中心部に<wbr>近ければ、<wbr>急行との<wbr>差は<wbr>数分。<wbr>その<wbr>数分が、<wbr>家賃では<wbr>月1万円近い<wbr>差に<wbr>なることも</span></span></li>
+          <li><span class="n">2</span><span><b>「梅田まで<wbr>◯分」は<wbr>乗り換え込みで<wbr>見る</b><span class="t">広告の<wbr>時間は<wbr>「電車に<wbr>乗っている<wbr>時間」だけの<wbr>ことが<wbr>多い。<wbr>比べるなら<wbr>ドアtoドアで</span></span></li>
+          <li><span class="n">3</span><span><b>家賃だけでなく<wbr>「初期費用」も<wbr>セットで<wbr>見る</b><span class="t">同じ<wbr>家賃でも、<wbr>物件の<wbr>タイプで<wbr>契約時の<wbr>総額は<wbr>大きく<wbr>変わります</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>本数の多い路線ばかりなので、通勤で困る場面は少なめです!</p></div>
-        <p class="fr-more"><a href="#howto">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>本数の<wbr>多い<wbr>路線ばかりなので、<wbr>通勤で<wbr>困る<wbr>場面は<wbr>少なめです!</p></div>
+        <p class="fr-more"><a href="#howto">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -374,11 +417,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -393,18 +436,18 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>具体的には、<strong>野田・塚本・蒲生四丁目・下新庄・三国</strong>の5駅。それぞれの「なぜ安いのか」と向いている人、そして安い駅の選び方のコツまで、大阪の賃貸のプロ(宅建業者)が順番に解説します。</p>
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者・AS-PARTNERS株式会社)。家賃は1K・駅徒歩10分前後のおおよその目安で、時期や物件条件により変わります。</p>
 
-    <h2 id="hayami">狙い目5駅の早見表</h2>
+    <h2 id="hayami">狙い<wbr>目5駅の<wbr>早見表</h2>
     <div class="table-scroll">
-    <table>
+    <table class="t-cards c2">
       <thead>
-        <tr><th>駅</th><th>使える路線</th><th>梅田まで</th><th>1Kの目安</th></tr>
+        <tr class="hd"><th>駅</th><th>使える路線</th><th>梅田まで</th><th>1Kの目安</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>野田</strong></td><td>JR環状線・阪神・地下鉄千日前線</td><td>約5分</td><td>6万円前後</td></tr>
-        <tr><td><strong>塚本</strong></td><td>JR神戸線</td><td>1駅・約4分</td><td>5〜6万円</td></tr>
-        <tr><td><strong>蒲生四丁目</strong></td><td>長堀鶴見緑地線・今里筋線</td><td>約15分</td><td>5.5万円前後</td></tr>
-        <tr><td><strong>下新庄</strong></td><td>阪急千里線</td><td>約15分</td><td>4.5〜5.5万円</td></tr>
-        <tr><td><strong>三国</strong></td><td>阪急宝塚線</td><td>約10分</td><td>5〜6万円</td></tr>
+        <tr><td class="ttl"><strong>野田</strong></td><td data-th="使える路線" class="w2 wr">JR環状線・阪神・地下鉄千日前線</td><td data-th="梅田まで">約5分</td><td data-th="1Kの目安" class="w2">6万円前後</td></tr>
+        <tr><td class="ttl"><strong>塚本</strong></td><td data-th="使える路線" class="w2 wr">JR神戸線</td><td data-th="梅田まで">1駅・約4分</td><td data-th="1Kの目安" class="w2">5〜6万円</td></tr>
+        <tr><td class="ttl"><strong>蒲生四丁目</strong></td><td data-th="使える路線" class="w2 wr">長堀鶴見緑地線・今里筋線</td><td data-th="梅田まで">約15分</td><td data-th="1Kの目安" class="w2">5.5万円前後</td></tr>
+        <tr><td class="ttl"><strong>下新庄</strong></td><td data-th="使える路線" class="w2 wr">阪急千里線</td><td data-th="梅田まで">約15分</td><td data-th="1Kの目安" class="w2">4.5〜5.5万円</td></tr>
+        <tr><td class="ttl"><strong>三国</strong></td><td data-th="使える路線" class="w2 wr">阪急宝塚線</td><td data-th="梅田まで">約10分</td><td data-th="1Kの目安" class="w2">5〜6万円</td></tr>
       </tbody>
     </table>
     </div>
@@ -414,48 +457,48 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="kaisoku-tomaranai-eki.html">梅田まで10分で家賃が安い駅9選</a><span>なぜ安い駅があるのか——「快速が止まらない」という種明かし</span></div>
-    <h2 id="eki">5駅それぞれの「安い理由」と向いている人</h2>
+    <h2 id="eki">5駅それぞれの<wbr>「安い<wbr>理由」と<wbr>向いている人</h2>
 
-    <h3>① 野田|梅田2駅・3路線が使える実力派</h3>
+    <h3>① 野田|梅田2駅・3路線が<wbr>使える<wbr>実力派</h3>
     <p>JR環状線で大阪駅まで2駅・約5分。徒歩圏の野田阪神駅から阪神本線と地下鉄千日前線も使える<strong>3路線エリア</strong>です。これだけ便利なのに、お隣の福島より家賃は一段落ち着いています。大阪市中央卸売市場のお膝元で、新鮮で安い食材が手に入るのも隠れた魅力。通勤の速さも休日の身軽さも、両方ほしい人に。</p>
     <p class="rent">1K目安 <b>6万円前後</b>/JR環状線で大阪駅まで約5分</p>
 
-    <h3>② 塚本|「梅田1駅」で5万円台の代表格</h3>
+    <h3>② 塚本|<wbr>「梅田1駅」で<wbr>5万円台の<wbr>代表格</h3>
     <p>JR神戸線で大阪駅まで<strong>1駅・約4分</strong>。それなのに家賃が控えめな理由はシンプルで、各駅停車しか止まらないから。駅前に商店街とスーパーがそろい、生活コストも抑えやすい下町です。「とにかく梅田への通勤を最優先で、安く」という人の第一候補。</p>
     <p class="rent">1K目安 <b>5〜6万円</b>/JR神戸線で大阪駅まで1駅・約4分</p>
 
-    <h3>③ 蒲生四丁目|「がもよん」人気の下町</h3>
+    <h3>③ 蒲生四丁目|<wbr>「がも<wbr>よん」<wbr>人気の<wbr>下町</h3>
     <p>長堀鶴見緑地線と今里筋線の2路線が使え、繁華街の京橋までも近い城東区の下町。古い長屋をリノベした飲食店が集まる<strong>「がもよん」エリア</strong>として注目されつつ、家賃はまだ手頃です。下町の空気とおいしい外食を楽しみたい人に。</p>
     <p class="rent">1K目安 <b>5.5万円前後</b>/京橋へ1駅、梅田へ約15分</p>
 
-    <h3>④ 下新庄|最安クラスの学生街</h3>
+    <h3>④ 下新庄|最安クラスの<wbr>学生街</h3>
     <p>阪急千里線の小さな駅で、淡路での乗り換えを挟んで梅田まで約15分。大学が近い学生街で単身向け物件の供給が多く、<strong>今回の5駅では最安クラス</strong>です。家賃を最優先したい人、初めての一人暮らしでコンパクトに始めたい人に。</p>
     <p class="rent">1K目安 <b>4.5〜5.5万円</b>/阪急千里線、梅田へ約15分</p>
 
-    <h3>⑤ 三国|商店街が頼れる阪急の穴場</h3>
+    <h3>⑤ 三国|商店街が<wbr>頼れる<wbr>阪急の<wbr>穴場</h3>
     <p>阪急宝塚線で梅田まで約10分。停まるのは普通のみですが、そのぶん家賃は控えめ。駅直結の商業施設に加えて昔ながらの商店街があり、自炊派の強い味方です。買い物環境を重視しつつバランスよく選びたい人に。</p>
     <p class="rent">1K目安 <b>5〜6万円</b>/阪急宝塚線で梅田まで約10分</p>
 
-    <h2 id="howto">安い駅の選び方、3つのコツ</h2>
-    <h3>① 「急行が止まらない駅」を狙う</h3>
+    <h2 id="howto">安い<wbr>駅の<wbr>選び方、<wbr>3つの<wbr>コツ</h2>
+    <h3>① 「急行が<wbr>止まらない<wbr>駅」を<wbr>狙う</h3>
     <p>家賃の差を生む一番わかりやすい要素です。大阪の中心部に近ければ、各駅停車でも急行との差はほんの数分。その数分が、家賃では月1万円近い差になることがあります。</p>
-    <h3>② 「梅田まで◯分」は乗り換え込みで見る</h3>
+    <h3>② 「梅田まで<wbr>◯分」は<wbr>乗り換え込みで<wbr>見る</h3>
     <p>広告の所要時間は「電車に乗っている時間」だけのことが多く、乗り換えや待ち時間は含まれていません。比べるときはドアtoドアで。住まらぼでは、通勤先を伝えていただければ実際の所要時間ベースでご提案します。</p>
-    <h3>③ 家賃だけでなく「初期費用」もセットで見る</h3>
+    <h3>③ 家賃だけでなく<wbr>「初期費用」も<wbr>セットで<wbr>見る</h3>
     <p>同じ家賃でも、物件のタイプによって契約時の総額は大きく変わります。詳しくは<a href="osaka-shokihiyou.html" style="color:var(--orange);font-weight:700">レポートNo.002「初期費用はいくら?」</a>で解説しているので、あわせてどうぞ。</p>
 
     <div class="cta-band tools2">
-      <p class="t">🚉 この5駅、あなたに合うのはどこ?</p>
-      <p class="s">MBTI×通勤先×家賃の3分診断で、その場で絞り込めます。お急ぎならLINEで直接どうぞ。</p>
+      <p class="t">🚉 この<wbr>5駅、<wbr>あなたに<wbr>合うのは<wbr>どこ?</p>
+      <p class="s">MBTI×通勤先×家賃の3分診断で、<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>お急ぎなら<wbr>LINEで<wbr>直接どうぞ。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談する</a></div>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="josei-hitorigurashi-anshin.html">女性の一人暮らし、安心な駅と部屋の選び方</a><span>安い駅の夜道は大丈夫?区より「駅からの道」で決まる理由</span></div>
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <details>
       <summary>家賃が安い駅は、治安が心配です</summary>
       <div class="a">「安い=治安が悪い」ではありません。家賃は急行が止まるか、物件の供給量、築年数などで決まる部分が大きいです。気になる場合は、内見の際に夜の駅前も歩いてみるのがおすすめ。住まらぼでも各エリアの雰囲気を正直にお伝えしています。</div>

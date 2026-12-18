@@ -313,6 +313,24 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 /* パソコンの幅:表の行の高さが、通勤先によって少しずつちがっていた(天下茶屋の行が2行になる・「乗換あり」の行が1pxほど低い)。行の高さをそろえる */
 @media(min-width:680px){#fr-4 .fr-t tbody td{height:38px}#fr-4 .fr-t tbody tr.me td{height:54px}}
 </style>
+<style>
+/* 本文の図を、スマホでは 本文の字の左右とそろう大きさで出す(2026-12-18 表示チェックの直し③)。
+   図は横380の広さで描いてあり、字や棒は 18〜362 の間にある。その両はしが本文の左右のはしに来るように、少し大きく出す
+   (図の中の字も同じだけ大きくなる)。本文の幅×1.10465 = 図の幅、左へ 本文の幅×5.2326% ずらす。
+   大きいスマホでは 画面の幅まで(100%+左右の余白40px)、どんなに大きくても 433px まで(それより広い画面では まん中に置く)。
+   幅473pxより広い画面(タブレット・パソコン)は 今までどおり(390pxまで)。
+   zu-wide は tools/hyoji_fix/fix_zu_ji.py が、左右に空きのある図にだけ付ける */
+@media (max-width:473px){.article-body svg.zu-wide{width:min(110.465%,calc(100% + 40px),433px)!important;max-width:none!important;margin-left:max(-5.2326%,-20px,calc((100% - 433px)/2))}}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+h1,h2,h3,.cat-note .say,.cta-band .t,.series,.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -331,7 +349,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 天下茶屋の治安</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">天下茶屋の治安が</span><span class="kp">気になる人へ。</span><span class="fr-sub"><span class="kp">なんば4分・家賃5.3万円。</span><span class="kp">同じ家賃で比べたい5つの駅</span></span></h1>
+    <h1><span class="kp">天下茶屋の<wbr>治安が</span><span class="kp">気に<wbr>なる<wbr>人へ。</span><span class="fr-sub"><span class="kp">なんば4分・家賃5.3万円。</span><span class="kp">同じ<wbr>家賃で<wbr>比べたい<wbr>5つの駅</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -339,46 +357,46 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">駅まわり</a><a class="fr-tab" href="#fr-3">便利さ</a><a class="fr-tab" href="#fr-4">比べる駅</a><a class="fr-tab" href="#fr-5">確かめ方</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>なんば4分・堺筋線の始発で5.3万円</b><span class="t">便利さと家賃は、数字のとおり</span></span></li>
-          <li><span class="n">2</span><span><b>区の件数では、西成区は平均より多い側</b><span class="t">ただ、駅のまわりや道ごとの差は、区の数字では見えない</span></span></li>
-          <li><span class="n">3</span><span><b>同じ家賃で比べられる駅が5つある</b><span class="t">どれも、区の件数は平均より少ない側</span></span></li>
+          <li><span class="n">1</span><span><b>なんば4分・堺筋線の<wbr>始発で<wbr>5.3万円</b><span class="t">便利さと<wbr>家賃は、<wbr>数字の<wbr>とおり</span></span></li>
+          <li><span class="n">2</span><span><b>区の<wbr>件数では、<wbr>西成区は<wbr>平均より<wbr>多い側</b><span class="t">ただ、<wbr>駅の<wbr>まわりや<wbr>道ごとの<wbr>差は、<wbr>区の<wbr>数字では<wbr>見えない</span></span></li>
+          <li><span class="n">3</span><span><b>同じ<wbr>家賃で<wbr>比べられる<wbr>駅が<wbr>5つ<wbr>ある</b><span class="t">どれも、<wbr>区の<wbr>件数は<wbr>平均より<wbr>少ない側</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>通勤先を選ぶと、近い順に駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>通勤先を<wbr>選ぶと、<wbr>近い順に<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="通勤先をえらぶ"><span class="fr-chips-l">通勤先は?</span><button type="button" class="fr-chip" data-dest="nb">なんば</button><button type="button" class="fr-chip" data-dest="sk">堺筋本町</button><button type="button" class="fr-chip" data-dest="um">梅田</button></div>
-        <p class="fr-more"><a href="#ketsuron">6駅を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#ketsuron">6駅を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="駅まわり(2枚目/5枚)">
-        <p class="fr-h">天下茶屋駅のまわりにあるもの</p>
+        <p class="fr-h">天下茶屋駅の<wbr>まわりに<wbr>ある<wbr>もの</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="天下茶屋駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3282!2d135.4962!3d34.6366!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E4%B8%8B%E8%8C%B6%E5%B1%8B%E9%A7%85" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E4%B8%8B%E8%8C%B6%E5%B1%8B%E9%A7%85" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <dl class="fr-dl">
-            <div><dt>駅を使う人</dt><dd>1日に<b>約14万人</b>(乗り換え含む)</dd></div>
-            <div><dt>まわりに住む人</dt><dd>歩いて約10分以内に<b>約4.9万人</b></dd></div>
-            <div><dt>夜まで開く店</dt><dd>駅のそばに<b>24時まで</b>のスーパー</dd></div>
-            <div><dt>区役所・交番</dt><dd>区役所は約400m。交番も近く</dd></div>
-            <div><dt>これから</dt><dd>駅前のまちづくり方針(2024年)</dd></div>
+            <div><dt>駅を<wbr>使う人</dt><dd>1日に<b><wbr>約14万人</b>(乗り換え含む)</dd></div>
+            <div><dt>まわりに<wbr>住む人</dt><dd>歩いて<wbr>約10分以内に<b><wbr>約4.9万人</b></dd></div>
+            <div><dt>夜まで<wbr>開く店</dt><dd>駅の<wbr>そばに<b><wbr>24時まで</b>の<wbr>スーパー</dd></div>
+            <div><dt>区役所・交番</dt><dd>区役所は<wbr>約400m。<wbr>交番も<wbr>近く</dd></div>
+            <div><dt>これから</dt><dd>駅前の<wbr>まちづくり方針(2024年)</dd></div>
           </dl>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>歩く前に、地図で場所を見ておきましょう!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>歩く<wbr>前に、<wbr>地図で<wbr>場所を<wbr>見ておきましょう!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#mawari">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#mawari">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="便利さ(3枚目/5枚)">
-        <p class="fr-h">天下茶屋が候補に上がる理由</p>
+        <p class="fr-h">天下茶屋が<wbr>候補に<wbr>上がる<wbr>理由</p>
         <div class="fr-tiles">
           <div class="fr-tile"><span class="k">なんばへ</span><span class="v">4<small>分</small></span><span class="d">南海・乗換なし</span></div>
-          <div class="fr-tile"><span class="k">堺筋本町へ</span><span class="v">10<small>分</small></span><span class="d">堺筋線の始発駅</span></div>
-          <div class="fr-tile"><span class="k">関西空港へ</span><span class="v"><small>約</small>40<small>分</small></span><span class="d">乗換なし</span></div>
-          <div class="fr-tile"><span class="k">家賃(1K/1DK)</span><span class="v">5.3<small>万円</small></span><span class="d">堺筋線でいちばん安い</span></div>
+          <div class="fr-tile"><span class="k">堺筋本町へ</span><span class="v">10<small>分</small></span><span class="d">堺筋線の<wbr>始発駅</span></div>
+          <div class="fr-tile"><span class="k">関西<wbr>空港へ</span><span class="v"><small>約</small>40<small>分</small></span><span class="d">乗換なし</span></div>
+          <div class="fr-tile"><span class="k">家賃(1K/1DK)</span><span class="v">5.3<small>万円</small></span><span class="d">堺筋線で<wbr>いちばん安い</span></div>
         </div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>始発駅だから、朝は座りやすいです!</p></div>
-        <p class="fr-more"><a href="#benri">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>始発駅だから、<wbr>朝は<wbr>座りやすいです!</p></div>
+        <p class="fr-more"><a href="#benri">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="比べる駅(4枚目/5枚)">
         <div class="fr-chips" role="group" aria-label="通勤先をえらぶ"><span class="fr-chips-l">通勤先は?</span><button type="button" class="fr-chip" data-dest="nb" aria-pressed="true">なんば</button><button type="button" class="fr-chip" data-dest="sk" aria-pressed="false">堺筋本町</button><button type="button" class="fr-chip" data-dest="um" aria-pressed="false">梅田</button></div>
@@ -386,19 +404,19 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
           <thead><tr><th>駅</th><th><span data-dest="nb">なんばへ</span><span data-dest="sk" hidden>堺筋本町へ</span><span data-dest="um" hidden>梅田へ</span></th><th>家賃</th><th>区の件数</th></tr></thead>
           <tbody data-dest="nb"><tr class="me"><td><b>天下茶屋</b></td><td class="mn"><b>4分</b></td><td>5.3万</td><td>西成区<span class="sm">平均より多い</span></td></tr><tr><td><b>昭和町</b></td><td class="mn"><b>7分</b></td><td>5.8万</td><td>阿倍野区 <b>7.8件</b></td></tr><tr><td><b>西田辺</b></td><td class="mn"><b>9分</b></td><td>5.4万</td><td>阿倍野区 <b>7.8件</b></td></tr><tr><td><b>住吉大社</b></td><td class="mn"><b>10分</b></td><td>4.5万</td><td>住吉区 <b>6.1件</b></td></tr><tr><td><b>長居</b></td><td class="mn"><b>11分</b></td><td>4.8万</td><td>住吉区 <b>6.1件</b></td></tr><tr class="dim"><td><b>下新庄</b></td><td class="mn">乗換あり</td><td>4.8万</td><td>東淀川区 <b>5.5件</b></td></tr></tbody><tbody data-dest="sk" hidden><tr class="me"><td><b>天下茶屋</b></td><td class="mn"><b>10分</b></td><td>5.3万</td><td>西成区<span class="sm">平均より多い</span></td></tr><tr><td><b>下新庄</b></td><td class="mn"><b>15分</b></td><td>4.8万</td><td>東淀川区 <b>5.5件</b></td></tr><tr class="dim"><td><b>住吉大社</b></td><td class="mn">乗換あり</td><td>4.5万</td><td>住吉区 <b>6.1件</b></td></tr><tr class="dim"><td><b>長居</b></td><td class="mn">乗換あり</td><td>4.8万</td><td>住吉区 <b>6.1件</b></td></tr><tr class="dim"><td><b>西田辺</b></td><td class="mn">乗換あり</td><td>5.4万</td><td>阿倍野区 <b>7.8件</b></td></tr><tr class="dim"><td><b>昭和町</b></td><td class="mn">乗換あり</td><td>5.8万</td><td>阿倍野区 <b>7.8件</b></td></tr></tbody><tbody data-dest="um" hidden><tr class="me"><td><b>天下茶屋</b></td><td class="mn"><b>約20分</b><span class="sm">乗換1回</span></td><td>5.3万</td><td>西成区<span class="sm">平均より多い</span></td></tr><tr><td><b>下新庄</b></td><td class="mn"><b>12分</b><span class="sm in">(阪急)</span></td><td>4.8万</td><td>東淀川区 <b>5.5件</b></td></tr><tr><td><b>昭和町</b></td><td class="mn"><b>18分</b></td><td>5.8万</td><td>阿倍野区 <b>7.8件</b></td></tr><tr><td><b>西田辺</b></td><td class="mn"><b>20分</b></td><td>5.4万</td><td>阿倍野区 <b>7.8件</b></td></tr><tr><td><b>長居</b></td><td class="mn"><b>22分</b></td><td>4.8万</td><td>住吉区 <b>6.1件</b></td></tr><tr class="dim"><td><b>住吉大社</b></td><td class="mn">乗換あり</td><td>4.5万</td><td>住吉区 <b>6.1件</b></td></tr></tbody>
         </table>
-        <p class="fr-cap">区の件数=府警2025年の6種/人口1万人。24区の平均11.6件</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="nb">この6駅のうち、なんばへ乗換なしは5駅。いちばん近いのは天下茶屋の4分です!</span><span data-dest="sk" hidden>この6駅のうち、堺筋本町へ乗換なしは2駅。いちばん近いのは天下茶屋の10分です!</span><span data-dest="um" hidden>この6駅のうち、梅田へ乗換なしは4駅。いちばん近いのは下新庄の12分です!</span></p></div>
-        <p class="fr-more"><a href="#kuraberu">通勤先べつに見る ↓</a></p>
+        <p class="fr-cap">区の<wbr>件数=府警2025年の<wbr>6種/人口1万人。<wbr>24区の<wbr>平均11.6件</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="nb">この<wbr>6駅の<wbr>うち、<wbr>なんばへ<wbr>乗換なしは<wbr>5駅。<wbr>いちばん<wbr>近いのは<wbr>天下茶屋の4分です!</span><span data-dest="sk" hidden>この<wbr>6駅の<wbr>うち、<wbr>堺筋本町へ<wbr>乗換なしは<wbr>2駅。<wbr>いちばん<wbr>近いのは<wbr>天下茶屋の10分です!</span><span data-dest="um" hidden>この<wbr>6駅の<wbr>うち、<wbr>梅田へ<wbr>乗換なしは<wbr>4駅。<wbr>いちばん<wbr>近いのは<wbr>下新庄の12分です!</span></p></div>
+        <p class="fr-more"><a href="#kuraberu">通勤<wbr>先べつに<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="確かめ方(5枚目/5枚)">
-        <p class="fr-h">自分の目で確かめる3つの方法</p>
+        <p class="fr-h">自分の<wbr>目で<wbr>確かめる<wbr>3つの<wbr>方法</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>公開されている数字を見る</b><span class="t">大阪府警のサイトと「安まちアプリ」で</span></span></li>
-          <li><span class="n">2</span><span><b>夕方に、駅から部屋まで歩く</b><span class="t">見るのは、街灯・開いている店・人通り</span></span></li>
-          <li><span class="n">3</span><span><b>部屋の条件を3つそろえる</b><span class="t">2階以上・オートロック・大通り沿い</span></span></li>
+          <li><span class="n">1</span><span><b>公開されている<wbr>数字を<wbr>見る</b><span class="t">大阪府警の<wbr>サイトと<wbr>「安まちアプリ」で</span></span></li>
+          <li><span class="n">2</span><span><b>夕方に、<wbr>駅から<wbr>部屋まで<wbr>歩く</b><span class="t">見るのは、<wbr>街灯・開いている店・<wbr>人通り</span></span></li>
+          <li><span class="n">3</span><span><b>部屋の<wbr>条件を<wbr>3つ<wbr>そろえる</b><span class="t">2階以上・オートロック・<wbr>大通り<wbr>沿い</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>どの駅でも同じ。内見は夕方に、帰り道を歩きましょう!</p></div>
-        <p class="fr-more"><a href="#tashikameru">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>どの<wbr>駅でも<wbr>同じ。<wbr>内見は<wbr>夕方に、<wbr>帰り道を<wbr>歩きましょう!</p></div>
+        <p class="fr-more"><a href="#tashikameru">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -410,11 +428,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -425,21 +443,21 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">気になるなら、知って、比べて、歩いて確かめる。その材料を順番にお渡しします!</p>
+      <p class="say">気に<wbr>なるなら、<wbr>知って、<wbr>比べて、<wbr>歩いて<wbr>確かめる。<wbr>その<wbr>材料を<wbr>順番に<wbr>お渡しします!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線1K/1DK(2026年10月10日更新)。区の件数は大阪府警2025年統計(市区町村別)の街頭・住居の6種を、人口1万人あたりに直したもの。駅のまわりの情報は西成区役所の公開資料から。通勤時間は乗換なし・日中の目安。出典は記事の終わりに。</p>
 
-    <h2 id="ketsuron"><span class="kp">結論の1枚:</span><span class="kp">天下茶屋と、</span><span class="kp">同じ家賃で比べたい5駅</span></h2>
+    <h2 id="ketsuron"><span class="kp">結論の<wbr>1枚:</span><span class="kp">天下茶屋と、</span><span class="kp">同じ<wbr>家賃で<wbr>比べたい<wbr>5駅</span></h2>
     <p class="pt">まず、この1枚。天下茶屋の5.3万円のまわりに、4.5〜5.8万円の駅が5つあります。</p>
-    <svg viewBox="0 0 380 406" role="img" aria-label="天下茶屋と、同じ家賃で比べたい5駅の1K/1DK相場。昭和町5.8万円、西田辺5.4万円、天下茶屋5.3万円、長居4.8万円、下新庄4.8万円、住吉大社4.5万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>天下茶屋と、同じ家賃で比べたい5駅</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">天下茶屋と、同じ家賃で比べたい5駅(1K/1DKの相場)</text><text x="18" y="56" font-size="12" font-weight="bold" fill="#4A392C">昭和町<tspan font-size="10" font-weight="normal" fill="#7A6752" dx="6">阿倍野区 7.8件</tspan></text><text x="362" y="56" font-size="12.5" font-weight="bold" fill="#C9611A" text-anchor="end">5.8万</text><rect x="18" y="62" width="267.7" height="16" rx="4" fill="#F2A65A"/><text x="24" y="74" font-size="9.5" font-weight="bold" fill="#fff">なんば7分・梅田18分</text><text x="18" y="106" font-size="12" font-weight="bold" fill="#4A392C">西田辺<tspan font-size="10" font-weight="normal" fill="#7A6752" dx="6">阿倍野区 7.8件</tspan></text><text x="362" y="106" font-size="12.5" font-weight="bold" fill="#C9611A" text-anchor="end">5.4万</text><rect x="18" y="112" width="249.2" height="16" rx="4" fill="#F2A65A"/><text x="24" y="124" font-size="9.5" font-weight="bold" fill="#fff">なんば9分・梅田20分</text><text x="18" y="156" font-size="12" font-weight="bold" fill="#4A392C">天下茶屋<tspan font-size="10" font-weight="normal" fill="#7A6752" dx="6">西成区</tspan></text><text x="362" y="156" font-size="12.5" font-weight="bold" fill="#C9611A" text-anchor="end">5.3万</text><rect x="18" y="162" width="244.6" height="16" rx="4" fill="#D96820"/><text x="24" y="174" font-size="9.5" font-weight="bold" fill="#fff">なんば4分・堺筋本町10分</text><text x="18" y="206" font-size="12" font-weight="bold" fill="#4A392C">長居<tspan font-size="10" font-weight="normal" fill="#7A6752" dx="6">住吉区 6.1件</tspan></text><text x="362" y="206" font-size="12.5" font-weight="bold" fill="#C9611A" text-anchor="end">4.8万</text><rect x="18" y="212" width="221.5" height="16" rx="4" fill="#F2A65A"/><text x="24" y="224" font-size="9.5" font-weight="bold" fill="#fff">なんば11分・梅田22分</text><text x="18" y="256" font-size="12" font-weight="bold" fill="#4A392C">下新庄<tspan font-size="10" font-weight="normal" fill="#7A6752" dx="6">東淀川区 5.5件</tspan></text><text x="362" y="256" font-size="12.5" font-weight="bold" fill="#C9611A" text-anchor="end">4.8万</text><rect x="18" y="262" width="221.5" height="16" rx="4" fill="#F2A65A"/><text x="24" y="274" font-size="9.5" font-weight="bold" fill="#fff">堺筋本町15分・梅田12分</text><text x="18" y="306" font-size="12" font-weight="bold" fill="#4A392C">住吉大社<tspan font-size="10" font-weight="normal" fill="#7A6752" dx="6">住吉区 6.1件</tspan></text><text x="362" y="306" font-size="12.5" font-weight="bold" fill="#C9611A" text-anchor="end">4.5万</text><rect x="18" y="312" width="207.7" height="16" rx="4" fill="#F2A65A"/><text x="24" y="324" font-size="9.5" font-weight="bold" fill="#fff">なんば10分</text><line x1="18" y1="344" x2="362" y2="344" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="364" font-size="10" fill="#4A392C">区の件数=府警2025年の街頭・住居6種/人口1万人(24区の平均11.6)</text><text x="18" y="380" font-size="10" fill="#4A392C">濃い色=天下茶屋。分数は乗換なし・日中の目安</text><text x="18" y="396" font-size="9.5" fill="#7A6752">相場はSUUMO沿線1K/1DK(2026年10月10日更新)</text></svg>
+    <svg class="zu-wide" viewBox="0 0 380 406" role="img" aria-label="天下茶屋と、同じ家賃で比べたい5駅の1K/1DK相場。昭和町5.8万円、西田辺5.4万円、天下茶屋5.3万円、長居4.8万円、下新庄4.8万円、住吉大社4.5万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>天下茶屋と、同じ家賃で比べたい5駅</title><text x="18" y="26" font-size="11.5" font-weight="bold" fill="#7A6752">天下茶屋と、同じ家賃で比べたい5駅(1K/1DKの相場)</text><text x="18" y="56" font-size="12" font-weight="bold" fill="#4A392C">昭和町<tspan font-size="10" font-weight="normal" fill="#7A6752" dx="6">阿倍野区 7.8件</tspan></text><text x="362" y="56" font-size="12.5" font-weight="bold" fill="#C9611A" text-anchor="end">5.8万</text><rect x="18" y="62" width="267.7" height="16" rx="4" fill="#F2A65A"/><text x="24" y="74" font-size="11.5" font-weight="bold" fill="#fff">なんば7分・梅田18分</text><text x="18" y="106" font-size="12" font-weight="bold" fill="#4A392C">西田辺<tspan font-size="10" font-weight="normal" fill="#7A6752" dx="6">阿倍野区 7.8件</tspan></text><text x="362" y="106" font-size="12.5" font-weight="bold" fill="#C9611A" text-anchor="end">5.4万</text><rect x="18" y="112" width="249.2" height="16" rx="4" fill="#F2A65A"/><text x="24" y="124" font-size="11.5" font-weight="bold" fill="#fff">なんば9分・梅田20分</text><text x="18" y="156" font-size="12" font-weight="bold" fill="#4A392C">天下茶屋<tspan font-size="10" font-weight="normal" fill="#7A6752" dx="6">西成区</tspan></text><text x="362" y="156" font-size="12.5" font-weight="bold" fill="#C9611A" text-anchor="end">5.3万</text><rect x="18" y="162" width="244.6" height="16" rx="4" fill="#D96820"/><text x="24" y="174" font-size="11.5" font-weight="bold" fill="#fff">なんば4分・堺筋本町10分</text><text x="18" y="206" font-size="12" font-weight="bold" fill="#4A392C">長居<tspan font-size="10" font-weight="normal" fill="#7A6752" dx="6">住吉区 6.1件</tspan></text><text x="362" y="206" font-size="12.5" font-weight="bold" fill="#C9611A" text-anchor="end">4.8万</text><rect x="18" y="212" width="221.5" height="16" rx="4" fill="#F2A65A"/><text x="24" y="224" font-size="11.5" font-weight="bold" fill="#fff">なんば11分・梅田22分</text><text x="18" y="256" font-size="12" font-weight="bold" fill="#4A392C">下新庄<tspan font-size="10" font-weight="normal" fill="#7A6752" dx="6">東淀川区 5.5件</tspan></text><text x="362" y="256" font-size="12.5" font-weight="bold" fill="#C9611A" text-anchor="end">4.8万</text><rect x="18" y="262" width="221.5" height="16" rx="4" fill="#F2A65A"/><text x="24" y="274" font-size="11.5" font-weight="bold" fill="#fff">堺筋本町15分・梅田12分</text><text x="18" y="306" font-size="12" font-weight="bold" fill="#4A392C">住吉大社<tspan font-size="10" font-weight="normal" fill="#7A6752" dx="6">住吉区 6.1件</tspan></text><text x="362" y="306" font-size="12.5" font-weight="bold" fill="#C9611A" text-anchor="end">4.5万</text><rect x="18" y="312" width="207.7" height="16" rx="4" fill="#F2A65A"/><text x="24" y="324" font-size="11.5" font-weight="bold" fill="#fff">なんば10分</text><line x1="18" y1="344" x2="362" y2="344" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="364" font-size="11.5" fill="#4A392C">区の件数=府警2025年の街頭・住居6種/人口1万人(24区の平均11.6)</text><text x="18" y="380" font-size="11.5" fill="#4A392C">濃い色=天下茶屋。分数は乗換なし・日中の目安</text><text x="18" y="396" font-size="11.5" fill="#7A6752">相場はSUUMO沿線1K/1DK(2026年10月10日更新)</text></svg>
     <p class="note">図: 1K/1DKの相場と、主な通勤先までの分数。区の件数は大阪府警2025年の街頭・住居6種を人口1万人あたりに直したもの(大阪市24区の平均11.6件)。西成区は平均より多いため、件数を載せていません。</p>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">同じ5万円前後で、選べる駅は1つじゃありません。並べて見てから決めましょう!</p>
+      <p class="say">同じ<wbr>5万円前後で、<wbr>選べる<wbr>駅は<wbr>1つじゃありません。<wbr>並べて<wbr>見てから<wbr>決めましょう!</p>
     </div>
 
-    <h2 id="mawari"><span class="kp">天下茶屋駅の</span><span class="kp">まわりにあるもの:</span><span class="kp">歩く前に知っておきたい5つ</span></h2>
+    <h2 id="mawari"><span class="kp">天下茶屋駅の</span><span class="kp">まわりに<wbr>ある<wbr>もの:</span><span class="kp">歩く<wbr>前に<wbr>知って<wbr>おきたい<wbr>5つ</span></h2>
     <p class="pt">治安が気になるとき、まず知りたいのは「駅のまわりが、どんな所か」。区役所の資料などから、事実だけを並べます。</p>
     <ul class="st-list">
       <li><b>駅を使う人</b><span class="m">南海と地下鉄を合わせて、<strong>1日に約14万人</strong>が乗り降りする(乗り換えの人を含む)</span></li>
@@ -451,7 +469,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="note">乗り降りする人と住む人の数、区役所の場所、まちづくり方針は、西成区役所の公開資料から(人口は2025年9月末)。店の営業時間は2026年12月に確かめたもので、変わることがあります。</p>
     <p>ここまでは、駅のまわりの話です。<strong>部屋までの道は、1本ごとに違います。</strong>気になる部屋があったら、地図で帰り道を決めて、夕方に歩いてみてください。見るところは、<a href="#tashikameru">自分の目で確かめる3つの方法</a>にまとめました。</p>
 
-    <h2 id="benri"><span class="kp">天下茶屋が候補に上がる理由:</span><span class="kp">なんば4分・始発駅・</span><span class="kp">5.3万円</span></h2>
+    <h2 id="benri"><span class="kp">天下茶屋が<wbr>候補に<wbr>上がる<wbr>理由:</span><span class="kp">なんば4分・始発駅・</span><span class="kp">5.3万円</span></h2>
     <p class="pt">便利さと家賃を、数字で。天下茶屋が部屋探しの候補に上がるのには、理由があります。</p>
     <ul class="st-list">
       <li><b>なんばへ</b><span class="m">南海で<strong>4分</strong>(乗換なし)</span></li>
@@ -465,7 +483,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="detour">🐾 <b>寄り道</b><a href="osaka-yachin-souba.html">大阪の家賃相場はいくら?【2026年10月版】</a><span>路線ごとの相場と、いちばん安い駅・高い駅。堺筋線と南海もこちらで</span></div>
 
-    <h2 id="kuraberu"><span class="kp">同じ家賃で比べたい5駅</span><span class="kp">(通勤先べつ)</span></h2>
+    <h2 id="kuraberu"><span class="kp">同じ<wbr>家賃で<wbr>比べたい<wbr>5駅</span><span class="kp">(通勤<wbr>先べつ)</span></h2>
     <p class="pt">家賃4.5〜5.8万円で、乗換なしで通える駅。区の件数は、どれも大阪市の平均(11.6件)より少ない側です。</p>
     <div class="table-scroll"><table class="cmp"><tr><th>駅</th><th>相場</th><th>区の件数</th><th>乗換なしで<br>行ける所</th></tr>
       <tr class="me"><td><strong>天下茶屋</strong><br><span class="sm">南海・堺筋線</span></td><td><strong>5.3万</strong><br><span class="sm">この駅</span></td><td>西成区<br><span class="sm">平均より多い</span></td><td>なんば4分<br>堺筋本町10分<br>関西空港約40分</td></tr>
@@ -477,21 +495,21 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </table></div>
     <p class="note">相場はSUUMO沿線1K/1DK(2026年10月10日更新)。相場の下の金額は天下茶屋との差。区の件数は大阪府警2025年の街頭・住居6種/人口1万人(大阪市24区の平均11.6件)。西成区は平均より多いため、件数を載せていません。分数は乗換なし・日中の目安。下新庄は、堺筋本町へは堺筋線に直通する電車、梅田(阪急の大阪梅田)へは梅田ゆきの電車に乗った場合で、行き先が合わないときは淡路で乗り換えます。</p>
 
-    <h3>① なんばに南海で通う人:住吉大社(4.5万円)</h3>
+    <h3>① なんばに<wbr>南海で<wbr>通う<wbr>人:住吉大社(4.5万円)</h3>
     <ul class="st-list">
       <li><b>行き方</b><span class="m">天下茶屋と同じ南海本線で、3駅南。なんば10分(乗換なし)</span></li>
       <li><b>家賃</b><span class="m">4.5万円。天下茶屋より8,000円安い</span></li>
       <li><b>区の件数</b><span class="m">住吉区は6.1件で、大阪市24区で6番目に少ない</span></li>
       <li><b>変わること</b><span class="m">なんばまでが4分→10分に。関西空港へは乗り換えが要る</span></li>
     </ul>
-    <h3>② 御堂筋線1本で、なんば・梅田へ:長居・西田辺・昭和町</h3>
+    <h3>② 御堂筋線1本で、<wbr>なんば・梅田へ:長居・西田辺・昭和町</h3>
     <ul class="st-list">
       <li><b>長居 4.8万円</b><span class="m">なんば11分・梅田22分。住吉区6.1件。長居公園が近い</span></li>
       <li><b>西田辺 5.4万円</b><span class="m">なんば9分・梅田20分。阿倍野区7.8件</span></li>
       <li><b>昭和町 5.8万円</b><span class="m">なんば7分・梅田18分。阿倍野区7.8件。天王寺へ2分</span></li>
       <li><b>変わること</b><span class="m">梅田まで乗換なしになる。御堂筋線は南へ1駅ごとに家賃が下がるので、予算に合わせて駅を選べる</span></li>
     </ul>
-    <h3>③ 堺筋本町・北浜に堺筋線で通う人:下新庄(4.8万円)</h3>
+    <h3>③ 堺筋本町・北浜に<wbr>堺筋線で<wbr>通う<wbr>人:下新庄(4.8万円)</h3>
     <ul class="st-list">
       <li><b>行き方</b><span class="m">阪急千里線は、堺筋線にそのまま乗り入れる。直通の電車で堺筋本町15分(乗換なし)。天下茶屋とは反対の、北側の「堺筋線1本」</span></li>
       <li><b>家賃</b><span class="m">4.8万円。天下茶屋より5,000円安い</span></li>
@@ -501,19 +519,19 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>並べると、<strong>この6駅のうち「なんば4分」と「関西空港へ乗換なし」があるのは、天下茶屋だけ</strong>です。出張や帰省で空港をよく使う人、なんばの職場にすぐ着きたい人には、この便利さは代えがききません。そういう人は、次の章の方法で、自分の目で確かめてから決めてください。梅田に通う人は、梅田まで乗換なしの4駅(長居・西田辺・昭和町・下新庄)も、並べて見てください。</p>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">通勤先と、空港を使う回数。この2つで、比べる駅が決まります!</p>
+      <p class="say">通勤先と、<wbr>空港を<wbr>使う<wbr>回数。<wbr>この<wbr>2つで、<wbr>比べる<wbr>駅が<wbr>決まります!</p>
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 自分の通勤先と手取りで、駅をしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分の<wbr>通勤先と<wbr>手取りで、<wbr>駅を<wbr>しぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="tashikameru"><span class="kp">自分の目で確かめる</span><span class="kp">3つの方法</span></h2>
+    <h2 id="tashikameru"><span class="kp">自分の<wbr>目で<wbr>確かめる</span><span class="kp">3つの<wbr>方法</span></h2>
     <p class="pt">天下茶屋でも、比べる駅でも、決め方は同じです。区の数字より、帰り道と部屋のほうが毎日に効きます。</p>
     <ul class="st-list">
       <li><b>① 公開されている数字を見る</b><span class="m">大阪府警のサイトで、市区町村別の件数(犯罪統計)が見られる。ひったくりなどは、起きた町名まで公開されている(犯罪オープンデータ)。身近な地域の発生情報は、府警の「安まちアプリ」でも確かめられる</span></li>
@@ -524,7 +542,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="detour">🐾 <b>寄り道</b><a href="josei-hitorigurashi-anshin.html">女性の一人暮らし、安心な駅と部屋の選び方</a><span>夜道・オートロック・1階・宅配・隣人。5つの不安の考え方はこちら</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <details>
       <summary>天下茶屋の治安は、良いですか?悪いですか?</summary>
       <div class="a">区の件数で言うと、天下茶屋のある西成区は、大阪市24区の平均(11.6件)より多い側です(大阪府警2025年の統計から、一人暮らしに関わる街頭・住居の6種〔路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入〕を人口1万人あたりに直した件数。このサイトは、平均より少ない区だけ件数を載せています)。ただ、区の数字は区ぜんたいの平均で、駅のまわりや道ごとの差は見えません。天下茶屋駅は、乗り換えの人を含めて1日約14万人が乗り降りする駅で、駅から約100mに24時まで開いているスーパー、約400mに区役所があります。候補にするなら、夕方に駅から部屋まで歩き、2階以上・オートロック・大通り沿いの3つの条件で部屋を選んでください。</div>
@@ -540,11 +558,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">比べて、歩いて、決める。通勤先と手取りを送ってくれたら、候補を一緒にしぼります!</p>
+      <p class="say">比べて、<wbr>歩いて、<wbr>決める。<wbr>通勤先と<wbr>手取りを<wbr>送ってくれたら、<wbr>候補を<wbr>一緒に<wbr>しぼります!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 天下茶屋か、比べる駅か。LINEで一緒にしぼります</p>
+      <p class="t">💬 天下茶屋か、<wbr>比べる<wbr>駅か。<wbr>LINEで<wbr>一緒に<wbr>しぼります</p>
       <p class="s">通勤先・入居日・手取り(または月給)の3つを送ってもらえれば、天下茶屋と比べる5駅から、無理のない家賃の候補と、初期費用の総額をお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。(しつこい営業なし)</p>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談する</a></div>
     </div>

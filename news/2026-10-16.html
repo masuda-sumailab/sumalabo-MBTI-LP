@@ -276,6 +276,15 @@ details.col[open] summary{margin-bottom:6px}
 @media (max-width:420px){.nw-mast .who img{width:76px;height:76px}.nw-mast .say{font-size:13px;padding:10px 12px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "近畿圏の一人暮らし向け家賃が6万6,000円台で過去最高。東京では「古い部屋」「郊外」を選ぶ人が増加", "datePublished": "2026-11-14", "dateModified": "2026-11-14", "author": {"@type": "Organization", "name": "住まらぼ 大阪福島店"}, "publisher": {"@type": "Organization", "name": "AS-PARTNERS株式会社"}, "mainEntityOfPage": "https://sumalabo-mbti-lp.vercel.app/news/2026-10-16.html"}</script>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+h1,h2,h3,.cat-note .say,.cta-band .t,.series,.nw-mast .tag,.nw-mast .say,.nw-shindan .t,.nw-shindan .s{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -295,13 +304,13 @@ details.col[open] summary{margin-bottom:6px}
 
   <div class="article-head">
     <a class="nw-plate" href="index.html"><img src="img/shocho-shiraberu.png" alt="" width="46" height="46"><span><b>賃貸物件ニュース</b><span class="m">2026年10月16日(金)・家賃動向</span></span></a>
-    <h1>近畿圏の一人暮らし向け家賃が6万6,000円台で過去最高。東京では「古い部屋」「郊外」を選ぶ人が増加</h1>
+    <h1>近畿圏の<wbr>一人暮らし向け家賃が<wbr>6万6,000円台で<wbr>過去最高。<wbr>東京では<wbr>「古い<wbr>部屋」<wbr>「郊外」を<wbr>選ぶ<wbr>人が<wbr>増加</h1>
   </div>
 
   <div class="article-body">
     <p>LIFULL HOME'Sが10月15日、7〜9月の住宅市場のまとめを公開しました。近畿圏(大阪・兵庫・京都)の一人暮らし向けの募集家賃は、9月に<strong>66,463円</strong>。集計を始めてからいちばん高く、1年前より9.0%上がっています。</p>
 
-    <h2>何があった?</h2>
+    <h2>何が<wbr>あった?</h2>
 
     <ul class="st-list">
       <li><b>近畿圏・一人暮らし向け</b><span class="m">募集家賃 66,463円(9月)。1年前より+9.0%で過去最高</span></li>
@@ -314,7 +323,7 @@ details.col[open] summary{margin-bottom:6px}
 
     <p class="nw-src">出どころ: <a href="https://www.homes.co.jp/cont/press/report/report_00558" target="_blank" rel="noopener">LIFULL HOME'S「マーケットレポート 2026年7〜9月版」</a>(2026年10月15日・会社の発表)。数字は発表資料のとおりです。</p>
 
-    <h2>大阪で部屋を借りる人には</h2>
+    <h2>大阪で<wbr>部屋を<wbr>借りる<wbr>人には</h2>
 
     <div class="nw-osaka">
       <p class="who"><img src="img/shocho-point.png" alt="" width="60" height="60" loading="lazy"><b>所長の解説</b></p>
@@ -324,13 +333,13 @@ details.col[open] summary{margin-bottom:6px}
 
     <div class="cat-note">
       <img src="img/neko-yachin.png" alt="" width="54" height="54" loading="lazy">
-      <p class="say">予算を守る方法は2つ。駅をずらすか、築年数をゆるめるか。大阪は、まだ選べます!</p>
+      <p class="say">予算を<wbr>守る<wbr>方法は<wbr>2つ。<wbr>駅を<wbr>ずらすか、<wbr>築年数を<wbr>ゆる<wbr>めるか。<wbr>大阪は、<wbr>まだ<wbr>選べます!</p>
     </div>
 
     <div class="nw-shindan">
       <img src="img/shocho-shiraberu.png" alt="" width="56" height="56" loading="lazy">
-      <p class="t">あなたに合う大阪のエリアを、3分で診断</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。</p>
+      <p class="t">あなたに<wbr>合う<wbr>大阪の<wbr>エリアを、<wbr>3分で<wbr>診断</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。</p>
       <div class="btns"><a class="btn btn-primary" href="https://sumalabo-line.vercel.app" rel="noopener">無料エリア診断をする</a></div>
     </div>
 
@@ -339,12 +348,12 @@ details.col[open] summary{margin-bottom:6px}
       <div class="nr-grid">
       <a href="../articles/kaisoku-tomaranai-eki.html"><span class="nr-cat">レポート No.007</span><b>梅田まで10分なのに家賃が安い駅9選</b><p>梅田まで10分なのに家賃が安い駅</p></a>
       <a href="../articles/osaka-yasui-eki.html"><span class="nr-cat">レポート No.003</span><b>大阪で家賃が安い駅はどこ?</b><p>梅田まで15分圏で、家賃が安い駅</p></a>
-      <a href="../articles/osaka-yachin-souba.html"><span class="nr-cat">レポート No.004</span><b>大阪の家賃相場はいくら?【2026年10月版】</b><p>大阪の相場を、駅ごと・通勤先ごとに見る</p></a>
+      <a href="../articles/osaka-yachin-souba.html"><span class="nr-cat">レポート No.004</span><b>大阪の家賃相場【2026年10月】一人暮らしは通勤10分圏で6.0万円</b><p>大阪の相場を、駅ごと・通勤先ごとに見る</p></a>
       </div>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 いまの相場で住める部屋、LINEで3件送ります</p>
+      <p class="t">💬 いまの<wbr>相場で<wbr>住める<wbr>部屋、<wbr>LINEで<wbr>3件送ります</p>
       <p class="s">「通勤先・家賃の上限・こだわり1つ(駅・築年・設備など)」を送ってもらえれば、SUUMOの最新相場(2026年10月10日更新)の中から、ますだが3件選んでお返事します。内見はオンラインでも(無料・しつこい営業なし)。</p>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで3件もらう</a></div>
     </div>

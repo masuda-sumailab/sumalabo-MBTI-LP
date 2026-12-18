@@ -428,6 +428,24 @@ table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-g
 table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 }
 </style>
+<style>
+/* 本文の図を、スマホでは 本文の字の左右とそろう大きさで出す(2026-12-18 表示チェックの直し③)。
+   図は横380の広さで描いてあり、字や棒は 18〜362 の間にある。その両はしが本文の左右のはしに来るように、少し大きく出す
+   (図の中の字も同じだけ大きくなる)。本文の幅×1.10465 = 図の幅、左へ 本文の幅×5.2326% ずらす。
+   大きいスマホでは 画面の幅まで(100%+左右の余白40px)、どんなに大きくても 433px まで(それより広い画面では まん中に置く)。
+   幅473pxより広い画面(タブレット・パソコン)は 今までどおり(390pxまで)。
+   zu-wide は tools/hyoji_fix/fix_zu_ji.py が、左右に空きのある図にだけ付ける */
+@media (max-width:473px){.article-body svg.zu-wide{width:min(110.465%,calc(100% + 40px),433px)!important;max-width:none!important;margin-left:max(-5.2326%,-20px,calc((100% - 433px)/2))}}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -446,7 +464,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 野田阪神で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">野田阪神で</span><span class="kp">一人暮らし</span><span class="fr-sub"><span class="kp">3路線・買い物・家賃相場と、</span><span class="kp">「野田」との違い</span></span></h1>
+    <h1><span class="kp">野田阪神で</span><span class="kp">一人暮らし</span><span class="fr-sub"><span class="kp">3路線・買い物・家賃相場と、</span><span class="kp"><wbr>「野田」との<wbr>違い</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -454,67 +472,67 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">地図</a><a class="fr-tab" href="#fr-3">通勤先</a><a class="fr-tab" href="#fr-4">暮らし</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
-        <p class="fr-lead">野田阪神=阪神の野田+千日前線の野田阪神<span class="ib">+JR東西線の海老江</span></p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
+        <p class="fr-lead">野田阪神=阪神の<wbr>野田+千日前線の<wbr>野田阪神<span class="ib">+JR東西線の<wbr>海老江</span></p>
         <div class="fr-tiles g2">
-          <div class="fr-tile"><span class="k">野田阪神の1K/1DK</span><span class="v">6.4<small>万円</small></span><span class="d"><span>福島駅とほぼ同じ</span></span></div>
+          <div class="fr-tile"><span class="k">野田阪神の<wbr>1K/1DK</span><span class="v">6.4<small>万円</small></span><span class="d"><span>福島駅と<wbr>ほぼ<wbr>同じ</span></span></div>
           <div class="fr-tile"><span class="k">梅田・北新地まで</span><span class="v">4<small>分</small></span><span class="d"><span>なんばへは9分</span></span></div>
         </div>
-        <p class="fr-ft">JRの野田は別の場所(玉川と同じ)。<span class="ib">歩いて10分ほど離れています</span></p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>3路線あっても、定期は1本。<span class="ib">通勤先で駅が決まります!</span></p></div>
+        <p class="fr-ft">JRの<wbr>野田は<wbr>別の<wbr>場所(玉川と<wbr>同じ)。<span class="ib">歩いて10分ほど<wbr>離れています</span></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>3路線あっても、<wbr>定期は<wbr>1本。<span class="ib">通勤先で<wbr>駅が<wbr>決まります!</span></p></div>
         <p class="fr-more"><a href="#shikumi">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="地図(2枚目/5枚)">
-        <p class="fr-h">3つの「野田」の見分け方</p>
+        <p class="fr-h">3つの<wbr>「野田」の<wbr>見分け方</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="野田阪神のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.475!3d34.693!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%87%8E%E7%94%B0%E9%98%AA%E7%A5%9E%E9%A7%85" target="_blank" rel="noopener">Googleマップで野田阪神のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%87%8E%E7%94%B0%E9%98%AA%E7%A5%9E%E9%A7%85" target="_blank" rel="noopener">Googleマップで<wbr>野田阪神の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>野田(阪神本線)=野田阪神</b><span class="t">梅田4分。駅直結の商業施設。<span class="ib">千日前線の野田阪神と同じ場所</span></span></span></li>
-          <li><span class="n">2</span><span><b>海老江(JR東西線)</b><span class="t">北新地4分。<span class="ib">野田阪神の北側の住宅地で、歩いて数分</span></span></span></li>
-          <li><span class="n">3</span><span><b>野田(JR環状線)=玉川</b><span class="t">大阪4分。中央卸売市場の側。<span class="ib">歩いて10分ほど南西</span></span></span></li>
+          <li><span class="n">1</span><span><b>野田(阪神本線)=野田阪神</b><span class="t">梅田4分。<wbr>駅直結の<wbr>商業施設。<span class="ib">千日前線の<wbr>野田阪神と<wbr>同じ<wbr>場所</span></span></span></li>
+          <li><span class="n">2</span><span><b>海老江(JR東西線)</b><span class="t">北新地4分。<span class="ib">野田阪神の<wbr>北側の<wbr>住宅地で、<wbr>歩いて<wbr>数分</span></span></span></li>
+          <li><span class="n">3</span><span><b>野田(JR環状線)=玉川</b><span class="t">大阪4分。<wbr>中央卸売市場の側。<span class="ib">歩いて10分ほど<wbr>南西</span></span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>迷ったら、物件の住所を見てください</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>迷ったら、<wbr>物件の<wbr>住所を<wbr>見てください</p></div>
           </div>
         </div>
         <p class="fr-more"><a href="#noda">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="通勤先(3枚目/5枚)">
-        <p class="fr-h">通勤先で、使う駅が決まる</p>
+        <p class="fr-h">通勤先で、<wbr>使う<wbr>駅が<wbr>決まる</p>
         <table class="fr-t kv tt"><colgroup><col style="width:26%"><col style="width:74%"></colgroup>
-          <thead><tr><th class="l">通勤先</th><th class="l">近い駅(乗換なしの分)</th></tr></thead>
+          <thead><tr><th class="l">通勤先</th><th class="l">近い<wbr>駅(乗換なしの分)</th></tr></thead>
           <tbody>
-          <tr><td class="k">梅田</td><td class="l"><span class="ib">阪神の野田 4分・</span><span class="ib">JRの野田 4分</span></td></tr>
+          <tr><td class="k">梅田</td><td class="l"><span class="ib">阪神の<wbr>野田 4分・</span><span class="ib">JRの<wbr>野田 4分</span></td></tr>
           <tr><td class="k">北新地</td><td class="l">海老江(JR東西線)4分</td></tr>
           <tr><td class="k">なんば</td><td class="l"><span class="ib">玉川 8分・野田阪神 9分</span><span class="ib">(千日前線)</span></td></tr>
-          <tr><td class="k">京橋</td><td class="l"><span class="ib">海老江 11分・</span><span class="ib">JRの野田 12分</span></td></tr>
+          <tr><td class="k">京橋</td><td class="l"><span class="ib">海老江 11分・</span><span class="ib">JRの<wbr>野田 12分</span></td></tr>
           </tbody></table>
-        <p class="fr-cap">分は、乗換なし・普通電車の目安です</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>定期券は1路線。<span class="ib">残りの2線は「逃げ道」と考えましょう</span></p></div>
+        <p class="fr-cap">分は、<wbr>乗換なし・普通電車の<wbr>目安です</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>定期券は<wbr>1路線。<span class="ib">残りの<wbr>2線は<wbr>「逃げ道」と<wbr>考えましょう</span></p></div>
         <p class="fr-more"><a href="#checker">通勤先チェッカーへ ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="暮らし(4枚目/5枚)">
-        <p class="fr-h">買い物と暮らし:区内で一番ラク</p>
+        <p class="fr-h">買い物と<wbr>暮らし:区内で<wbr>一番ラク</p>
         <ol class="fr-ol s4">
-          <li><span class="n">1</span><span><b>駅直結の商業施設</b><span class="t">スーパー・飲食・日用品。雨の日も濡れずに買い物が済む</span></span></li>
-          <li><span class="n">2</span><span><b>野田新橋筋商店街</b><span class="t">総菜・八百屋・ドラッグストア。自炊派の味方</span></span></li>
-          <li><span class="n">3</span><span><b>海老江側は、静かな住宅地</b><span class="t">同じ6.4万円。買い物は野田阪神側に歩く</span></span></li>
-          <li><span class="n">4</span><span><b>家賃の差は、築年数と階数</b><span class="t">築浅・2階以上・オートロックで+5,000円、築古なら−5,000円が目安</span></span></li>
+          <li><span class="n">1</span><span><b>駅直結の<wbr>商業施設</b><span class="t">スーパー・飲食・日用品。<wbr>雨の<wbr>日も<wbr>濡れずに<wbr>買い物が<wbr>済む</span></span></li>
+          <li><span class="n">2</span><span><b>野田新橋筋商店街</b><span class="t">総菜・八百屋・ドラッグストア。<wbr>自炊派の<wbr>味方</span></span></li>
+          <li><span class="n">3</span><span><b>海老江側は、<wbr>静かな<wbr>住宅地</b><span class="t">同じ<wbr>6.4万円。<wbr>買い物は<wbr>野田阪神側に<wbr>歩く</span></span></li>
+          <li><span class="n">4</span><span><b>家賃の<wbr>差は、<wbr>築年数と<wbr>階数</b><span class="t">築浅・2階以上・オートロックで<wbr>+5,000円、<wbr>築古なら<wbr>−5,000円が<wbr>目安</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>「にぎやかな駅前」と「静かな住宅地」が、<span class="ib">歩いて数分で切り替わります</span></p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>「にぎやかな<wbr>駅前」と<wbr>「静かな<wbr>住宅地」が、<span class="ib">歩いて<wbr>数分で<wbr>切り<wbr>替わります</span></p></div>
         <p class="fr-more"><a href="#kurashi">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>「野田」ではなく、<span class="ib">「どの野田か」で探す</span></b><span class="t">阪神の野田なら3路線と商業施設、JRの野田なら環状線と市場側。同じ家賃でも暮らしが変わります</span></span></li>
-          <li><span class="n">2</span><span><b>定期券は1路線。通勤先で駅を決める</b><span class="t">梅田なら阪神、北新地ならJR東西線、なんばなら千日前線</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回。<span class="ib">商業施設の裏手まで歩く</span></b><span class="t">駅前は夜も明るい一方、海老江側の住宅地は人通りが細くなります</span></span></li>
+          <li><span class="n">1</span><span><b>「野田」ではなく、<span class="ib">「どの<wbr>野田か」で<wbr>探す</span></b><span class="t">阪神の<wbr>野田なら<wbr>3路線と<wbr>商業施設、<wbr>JRの<wbr>野田なら<wbr>環状線と<wbr>市場側。<wbr>同じ<wbr>家賃でも<wbr>暮らしが<wbr>変わります</span></span></li>
+          <li><span class="n">2</span><span><b>定期券は<wbr>1路線。<wbr>通勤先で<wbr>駅を<wbr>決める</b><span class="t">梅田なら<wbr>阪神、<wbr>北新地なら<wbr>JR東西線、<wbr>なんばなら<wbr>千日前線</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回。<span class="ib">商業施設の<wbr>裏手まで<wbr>歩く</span></b><span class="t">駅前は<wbr>夜も<wbr>明るい<wbr>一方、<wbr>海老江側の<wbr>住宅地は<wbr>人通りが<wbr>細くなります</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>野田阪神なら、店から歩いて15分。<span class="ib">夕方の内見、ご一緒します!</span></p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>野田阪神なら、<wbr>店から<wbr>歩いて15分。<span class="ib">夕方の<wbr>内見、<wbr>ご一緒します!</span></p></div>
         <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
       </div>
       </div>
@@ -527,11 +545,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -542,17 +560,17 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">「野田」が3つある話から。ここでつまずく人、ほんとに多いんです!</p>
+      <p class="say">「野田」が<wbr>3つ<wbr>ある<wbr>話から。<wbr>ここで<wbr>つまずく人、<wbr>ほんとに<wbr>多いんです!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者・福島区福島5丁目)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、通勤時間は乗換なし・普通電車の目安。足元編は全3弾(①駅と家賃 ②治安と女性 ③野田阪神)。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">「野田」は3つ。</span><span class="kp">野田阪神は、2つが集まる場所</span></h2>
+    <h2 id="shikumi"><span class="kp">「野田」は<wbr>3つ。</span><span class="kp">野田阪神は、<wbr>2つが<wbr>集まる<wbr>場所</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。野田阪神は、3路線が集まる側です!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>野田阪神は、<wbr>3路線が<wbr>集まる<wbr>側です!</p>
     </div>
-    <div style="text-align:center"><svg viewBox="0 0 380 440" role="img" aria-label="福島区の4路線と駅の位置関係の模式図。野田阪神(阪神野田・千日前線野田阪神・JR東西線海老江)と、JR野田・玉川は別の場所" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>「野田」は3つ。野田阪神は2つが集まる場所</title><text x="18" y="24" font-size="11" font-weight="bold" fill="#7A6752">福島区の4路線と駅(模式図・右が梅田方面)</text><rect x="130" y="52" width="80" height="196" rx="12" fill="#FDF3EA" stroke="#D96820" stroke-width="2" stroke-dasharray="6 4"/><text x="170" y="266" font-size="10" font-weight="bold" fill="#C9611A" text-anchor="middle">野田阪神(歩いて数分)</text><rect x="62" y="204" width="60" height="126" rx="12" fill="#FFFFFF" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 4"/><text x="92" y="346" font-size="9.5" font-weight="bold" fill="#7A6752" text-anchor="middle">JR野田・玉川</text><text x="92" y="358" font-size="9" fill="#7A6752" text-anchor="middle">(同じ場所・市場側)</text><rect x="256" y="52" width="60" height="278" rx="12" fill="#FFFFFF" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 4"/><text x="286" y="346" font-size="9.5" font-weight="bold" fill="#7A6752" text-anchor="middle">福島(3駅が隣接)</text><text x="18" y="66" font-size="9.5" font-weight="bold" fill="#2F6DB5">阪神本線</text><line x1="40" y1="80" x2="350" y2="80" stroke="#2F6DB5" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="80" r="4.5" fill="#FFFFFF" stroke="#2F6DB5" stroke-width="3"/><text x="92" y="102" font-size="9" font-weight="normal" fill="#4A392C" text-anchor="middle">淀川</text><circle cx="170" cy="80" r="6" fill="#FFFFFF" stroke="#2F6DB5" stroke-width="3"/><text x="170" y="102" font-size="10" font-weight="bold" fill="#C9611A" text-anchor="middle">野田</text><circle cx="286" cy="80" r="4.5" fill="#FFFFFF" stroke="#2F6DB5" stroke-width="3"/><text x="286" y="102" font-size="9" font-weight="normal" fill="#4A392C" text-anchor="middle">福島</text><circle cx="340" cy="80" r="4.5" fill="#FFFFFF" stroke="#2F6DB5" stroke-width="3"/><text x="340" y="102" font-size="9" font-weight="normal" fill="#4A392C" text-anchor="middle">梅田</text><text x="18" y="132" font-size="9.5" font-weight="bold" fill="#2A9D8F">JR東西線</text><line x1="40" y1="146" x2="350" y2="146" stroke="#2A9D8F" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="146" r="4.5" fill="#FFFFFF" stroke="#2A9D8F" stroke-width="3"/><text x="92" y="168" font-size="9" font-weight="normal" fill="#4A392C" text-anchor="middle">御幣島</text><circle cx="170" cy="146" r="6" fill="#FFFFFF" stroke="#2A9D8F" stroke-width="3"/><text x="170" y="168" font-size="10" font-weight="bold" fill="#C9611A" text-anchor="middle">海老江</text><circle cx="286" cy="146" r="4.5" fill="#FFFFFF" stroke="#2A9D8F" stroke-width="3"/><text x="286" y="168" font-size="9" font-weight="normal" fill="#4A392C" text-anchor="middle">新福島</text><circle cx="340" cy="146" r="4.5" fill="#FFFFFF" stroke="#2A9D8F" stroke-width="3"/><text x="340" y="168" font-size="9" font-weight="normal" fill="#4A392C" text-anchor="middle">北新地</text><text x="18" y="198" font-size="9.5" font-weight="bold" fill="#E44D93">千日前線(←なんば方面)</text><line x1="40" y1="212" x2="170" y2="212" stroke="#E44D93" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="212" r="4.5" fill="#FFFFFF" stroke="#E44D93" stroke-width="3"/><text x="92" y="234" font-size="9" font-weight="normal" fill="#4A392C" text-anchor="middle">玉川</text><circle cx="170" cy="212" r="6" fill="#FFFFFF" stroke="#E44D93" stroke-width="3"/><text x="170" y="234" font-size="10" font-weight="bold" fill="#C9611A" text-anchor="middle">野田阪神</text><text x="18" y="286" font-size="9.5" font-weight="bold" fill="#E0582F">JR大阪環状線</text><line x1="40" y1="300" x2="350" y2="300" stroke="#E0582F" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="300" r="4.5" fill="#FFFFFF" stroke="#E0582F" stroke-width="3"/><text x="44" y="322" font-size="9" font-weight="normal" fill="#4A392C" text-anchor="middle">西九条</text><circle cx="92" cy="300" r="4.5" fill="#FFFFFF" stroke="#E0582F" stroke-width="3"/><text x="92" y="322" font-size="9" font-weight="normal" fill="#4A392C" text-anchor="middle">野田</text><circle cx="286" cy="300" r="4.5" fill="#FFFFFF" stroke="#E0582F" stroke-width="3"/><text x="286" y="322" font-size="9" font-weight="normal" fill="#4A392C" text-anchor="middle">福島</text><circle cx="340" cy="300" r="4.5" fill="#FFFFFF" stroke="#E0582F" stroke-width="3"/><text x="340" y="322" font-size="9" font-weight="normal" fill="#4A392C" text-anchor="middle">大阪</text><text x="18" y="392" font-size="10.5" font-weight="bold" fill="#4A392C">阪神の野田とJRの野田は、歩いて10分ほど離れた別の駅</text><text x="18" y="410" font-size="9.5" fill="#7A6752">相場はどの駅も6.4〜6.5万円(SUUMO沿線・2026年7月)</text><text x="18" y="426" font-size="9.5" fill="#7A6752">分数は乗換なし・普通電車の目安</text></svg></div>
+    <div style="text-align:center"><svg class="zu-wide" viewBox="0 0 380 440" role="img" aria-label="福島区の4路線と駅の位置関係の模式図。野田阪神(阪神野田・千日前線野田阪神・JR東西線海老江)と、JR野田・玉川は別の場所" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>「野田」は3つ。野田阪神は2つが集まる場所</title><text x="18" y="24" font-size="11.5" font-weight="bold" fill="#7A6752">福島区の4路線と駅(模式図・右が梅田方面)</text><rect x="130" y="52" width="80" height="196" rx="12" fill="#FDF3EA" stroke="#D96820" stroke-width="2" stroke-dasharray="6 4"/><text x="170" y="263" font-size="11.5" font-weight="bold" fill="#C9611A" text-anchor="middle"><tspan x="170">野田阪神</tspan><tspan x="170" dy="13.5">(歩いて数分)</tspan></text><rect x="67" y="204" width="50" height="126" rx="12" fill="#FFFFFF" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 4"/><text x="92" y="346" font-size="11.5" font-weight="bold" fill="#7A6752" text-anchor="middle">JR野田・玉川</text><text x="92" y="361" font-size="11.5" fill="#7A6752" text-anchor="middle">(同じ場所・市場側)</text><rect x="256" y="52" width="60" height="278" rx="12" fill="#FFFFFF" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 4"/><text x="286" y="346" font-size="11.5" font-weight="bold" fill="#7A6752" text-anchor="middle">福島(3駅が隣接)</text><text x="18" y="66" font-size="11.5" font-weight="bold" fill="#2F6DB5">阪神本線</text><line x1="40" y1="80" x2="350" y2="80" stroke="#2F6DB5" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="80" r="4.5" fill="#FFFFFF" stroke="#2F6DB5" stroke-width="3"/><text x="92" y="102" font-size="11.5" font-weight="normal" fill="#4A392C" text-anchor="middle">淀川</text><circle cx="170" cy="80" r="6" fill="#FFFFFF" stroke="#2F6DB5" stroke-width="3"/><text x="170" y="102" font-size="11.5" font-weight="bold" fill="#C9611A" text-anchor="middle">野田</text><circle cx="286" cy="80" r="4.5" fill="#FFFFFF" stroke="#2F6DB5" stroke-width="3"/><text x="286" y="102" font-size="11.5" font-weight="normal" fill="#4A392C" text-anchor="middle">福島</text><circle cx="340" cy="80" r="4.5" fill="#FFFFFF" stroke="#2F6DB5" stroke-width="3"/><text x="340" y="102" font-size="11.5" font-weight="normal" fill="#4A392C" text-anchor="middle">梅田</text><text x="18" y="132" font-size="11.5" font-weight="bold" fill="#2A9D8F">JR東西線</text><line x1="40" y1="146" x2="350" y2="146" stroke="#2A9D8F" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="146" r="4.5" fill="#FFFFFF" stroke="#2A9D8F" stroke-width="3"/><text x="92" y="168" font-size="11.5" font-weight="normal" fill="#4A392C" text-anchor="middle">御幣島</text><circle cx="170" cy="146" r="6" fill="#FFFFFF" stroke="#2A9D8F" stroke-width="3"/><text x="170" y="168" font-size="11.5" font-weight="bold" fill="#C9611A" text-anchor="middle">海老江</text><circle cx="286" cy="146" r="4.5" fill="#FFFFFF" stroke="#2A9D8F" stroke-width="3"/><text x="286" y="168" font-size="11.5" font-weight="normal" fill="#4A392C" text-anchor="middle">新福島</text><circle cx="340" cy="146" r="4.5" fill="#FFFFFF" stroke="#2A9D8F" stroke-width="3"/><text x="340" y="168" font-size="11.5" font-weight="normal" fill="#4A392C" text-anchor="middle">北新地</text><text x="18" y="184" font-size="11.5" font-weight="bold" fill="#E44D93"><tspan x="18">千日前線</tspan><tspan x="18" dy="13.5">(←なんば方面)</tspan></text><line x1="40" y1="212" x2="170" y2="212" stroke="#E44D93" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="212" r="4.5" fill="#FFFFFF" stroke="#E44D93" stroke-width="3"/><text x="92" y="234" font-size="11.5" font-weight="normal" fill="#4A392C" text-anchor="middle">玉川</text><circle cx="170" cy="212" r="6" fill="#FFFFFF" stroke="#E44D93" stroke-width="3"/><text x="170" y="234" font-size="11.5" font-weight="bold" fill="#C9611A" text-anchor="middle">野田阪神</text><text x="18" y="272" font-size="11.5" font-weight="bold" fill="#E0582F"><tspan x="18">JR大阪</tspan><tspan x="18" dy="13.5">環状線</tspan></text><line x1="40" y1="300" x2="350" y2="300" stroke="#E0582F" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="300" r="4.5" fill="#FFFFFF" stroke="#E0582F" stroke-width="3"/><text x="44" y="322" font-size="11.5" font-weight="normal" fill="#4A392C" text-anchor="middle">西九条</text><circle cx="92" cy="300" r="4.5" fill="#FFFFFF" stroke="#E0582F" stroke-width="3"/><text x="92" y="322" font-size="11.5" font-weight="normal" fill="#4A392C" text-anchor="middle">野田</text><circle cx="286" cy="300" r="4.5" fill="#FFFFFF" stroke="#E0582F" stroke-width="3"/><text x="286" y="322" font-size="11.5" font-weight="normal" fill="#4A392C" text-anchor="middle">福島</text><circle cx="340" cy="300" r="4.5" fill="#FFFFFF" stroke="#E0582F" stroke-width="3"/><text x="340" y="322" font-size="11.5" font-weight="normal" fill="#4A392C" text-anchor="middle">大阪</text><text x="18" y="392" font-size="11.5" font-weight="bold" fill="#4A392C">阪神の野田とJRの野田は、歩いて10分ほど離れた別の駅</text><text x="18" y="410" font-size="11.5" fill="#7A6752">相場はどの駅も6.4〜6.5万円(SUUMO沿線・2026年7月)</text><text x="18" y="426" font-size="11.5" fill="#7A6752">分数は乗換なし・普通電車の目安</text></svg></div>
     <p class="note">図: 福島区の4路線と駅の位置関係(模式図)。縦の点線で囲んだ駅は、歩いて数分の距離。</p>
     <p class="pt">野田阪神=阪神の野田+千日前線の野田阪神+JR東西線の海老江。JRの野田は別の場所(玉川と同じ)。</p>
     <p>物件サイトで「野田 徒歩◯分」と書いてあったら、<strong>阪神の野田か、JRの野田か</strong>を先に確かめてください。2つの野田は歩いて10分ほど離れていて、使える路線も買い物の便利さも違います。このレポートでいう「野田阪神」は、阪神・千日前線・JR東西線の3駅が集まる側です。</p>
@@ -572,7 +590,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">3路線あっても、定期は1本。通勤先を押せば駅が決まります!</p>
+      <p class="say">3路線あっても、<wbr>定期は<wbr>1本。<wbr>通勤先を<wbr>押せば<wbr>駅が<wbr>決まります!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="osaka-fukushima-hitorigurashi.html">大阪・福島で一人暮らし【足元編①】</a><span>福島区7駅と隣の安い駅を、家賃と通勤で並べた本編はこちら</span></div>
@@ -587,15 +605,15 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 野田阪神か、福島か、隣の区か。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。</p>
+      <p class="t">🔎 野田阪神か、<wbr>福島か、<wbr>隣の<wbr>区か。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="kurashi"><span class="kp">買い物と暮らし:</span><span class="kp">区内で一番ラク</span></h2>
+    <h2 id="kurashi"><span class="kp">買い物と<wbr>暮らし:</span><span class="kp">区内で<wbr>一番ラク</span></h2>
     <p class="pt">駅直結の商業施設と商店街。帰り道に買い物がすべて終わる。</p>
     <ul class="st-list">
       <li><b>駅直結の商業施設</b><span class="m">阪神野田駅にスーパー・飲食・日用品の店が入る施設が直結。雨の日も濡れずに買い物が済む</span></li>
@@ -603,7 +621,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>中央卸売市場</b><span class="m">JR野田・玉川側に大阪市中央卸売市場。朝が早い街で、周辺は倉庫と住宅</span></li>
       <li><b>公園</b><span class="m">下福島公園(プール・体育館)が玉川側に。淀川の河川敷も歩ける距離</span></li>
     </ul>
-    <h3>海老江側との違い</h3>
+    <h3>海老江側との<wbr>違い</h3>
     <p class="pt">同じ6.4万円でも、海老江側は住宅地。静かさを取るならこちら。</p>
     <ul class="st-list">
       <li><b>路線</b><span class="m">JR東西線の海老江。北新地4分、京橋へも約11分。阪神野田まで歩いて数分</span></li>
@@ -612,7 +630,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>注意</b><span class="m">人通りが細い分、大通り沿い・2階以上・オートロックで(→第2弾)</span></li>
     </ul>
     <p>「にぎやかな駅前」と「静かな住宅地」が歩いて数分で切り替わるのが、野田阪神の面白いところです。</p>
-    <h3>家賃:6.4万円を、どう使うか</h3>
+    <h3>家賃:6.4万円を、<wbr>どう<wbr>使うか</h3>
     <p class="pt">相場は福島駅と同じ6.4万円。差がつくのは築年数と階数。</p>
     <ul class="st-list">
       <li><b>相場</b><span class="m">1K/1DKで6.4万円(阪神野田・千日前線野田阪神・JR東西線海老江・JR野田とも同じ)。玉川は6.5万円</span></li>
@@ -621,7 +639,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
       <li><b>初期費用</b><span class="m">敷金礼金ゼロなら約25.6万円(家賃×4)、礼金1か月なら約32万円。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)あり</span></li>
     </ul>
 
-    <h2 id="noda"><span class="kp">3つの「野田」の</span><span class="kp">見分け方</span></h2>
+    <h2 id="noda"><span class="kp">3つの<wbr>「野田」の</span><span class="kp">見分け方</span></h2>
     <ul class="st-list">
       <li><b>野田(阪神本線)=野田阪神</b><span class="m">梅田4分。駅直結の商業施設があり、千日前線の野田阪神・JR東西線の海老江と歩いて数分。このレポートの主役</span></li>
       <li><b>野田阪神(千日前線)</b><span class="m">なんば9分。阪神の野田と地下でつながる、同じ場所の駅</span></li>
@@ -639,17 +657,17 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     <p>迷ったら、物件の住所を見てください。福島区海老江・野田・吉野・玉川のどれかで、だいたいの場所が分かります。店頭なら地図で一緒に確かめます。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 「野田」ではなく、「どの野田か」で探す</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 「野田」ではなく、<wbr>「どの<wbr>野田か」で<wbr>探す</h3>
     <p>最寄り駅の表記は「野田」だけのことが多い。阪神の野田(野田阪神)なら3路線と商業施設、JRの野田なら環状線と市場側。同じ家賃でも暮らしが変わります。</p>
-    <h3>② 定期券は1路線。毎日の通勤先で駅を決める</h3>
+    <h3>② 定期券は<wbr>1路線。<wbr>毎日の<wbr>通勤先で<wbr>駅を<wbr>決める</h3>
     <p>3路線使えるのは強みですが、定期は1本。梅田なら阪神、北新地ならJR東西線、なんばなら千日前線。残りの2線は「逃げ道」と考えると、部屋の場所を決めやすくなります。</p>
-    <h3>③ 内見は夕方1回。商業施設の裏手まで歩く</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>商業施設の<wbr>裏手まで<wbr>歩く</h3>
     <p>駅前は夜も明るい一方、海老江側の住宅地は人通りが細くなります。内見は夕方に1回、駅から部屋まで実際に歩いて。夜の雰囲気はご自身で一度確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="fukushima-ku-chian-josei.html">大阪・福島区の治安は?【足元編②】</a><span>駅前と海老江側で帰り道が変わる。区の数字と部屋の条件3つは第2弾で</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>野田阪神と野田は、同じ駅ですか?</summary>
@@ -667,11 +685,11 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">野田阪神なら、店から歩いて15分。夕方の内見、ご一緒します!</p>
+      <p class="say">野田阪神なら、<wbr>店から<wbr>歩いて15分。<wbr>夕方の<wbr>内見、<wbr>ご一緒します!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 野田阪神の候補、店から歩いてご案内します</p>
+      <p class="t">💬 野田阪神の<wbr>候補、<wbr>店から<wbr>歩いて<wbr>ご案内します</p>
       <p class="s">通勤先・入居日・手取り(または月給)の3つを送ってもらえれば、野田阪神・海老江・玉川から無理のない家賃の候補をお返事します。内見は夕方1回、店から同行。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

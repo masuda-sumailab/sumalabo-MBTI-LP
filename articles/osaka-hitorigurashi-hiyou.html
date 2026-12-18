@@ -383,6 +383,24 @@ table.t-fit.nw1 td:nth-child(1),table.t-fit.nw2 td:nth-child(2),table.t-fit.nw3 
 table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」の所でだけ折り返す(水道・/光熱費) */
 }
 </style>
+<style>
+/* 本文の図を、スマホでは 本文の字の左右とそろう大きさで出す(2026-12-18 表示チェックの直し③)。
+   図は横380の広さで描いてあり、字や棒は 18〜362 の間にある。その両はしが本文の左右のはしに来るように、少し大きく出す
+   (図の中の字も同じだけ大きくなる)。本文の幅×1.10465 = 図の幅、左へ 本文の幅×5.2326% ずらす。
+   大きいスマホでは 画面の幅まで(100%+左右の余白40px)、どんなに大きくても 433px まで(それより広い画面では まん中に置く)。
+   幅473pxより広い画面(タブレット・パソコン)は 今までどおり(390pxまで)。
+   zu-wide は tools/hyoji_fix/fix_zu_ji.py が、左右に空きのある図にだけ付ける */
+@media (max-width:473px){.article-body svg.zu-wide{width:min(110.465%,calc(100% + 40px),433px)!important;max-width:none!important;margin-left:max(-5.2326%,-20px,calc((100% - 433px)/2))}}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -401,7 +419,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 大阪で一人暮らし、費用は全部でいくら?</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">大阪で一人暮らし、</span><span class="kp">費用は全部でいくら?</span><span class="fr-sub"><span class="kp">初期費用から1年目の</span><span class="kp">家賃・光熱費まで</span></span></h1>
+    <h1><span class="kp">大阪で<wbr>一人暮らし、</span><span class="kp">費用は<wbr>全部で<wbr>いくら?</span><span class="fr-sub"><span class="kp">初期費用から<wbr>1年目の</span><span class="kp"><wbr>家賃・光熱費まで</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -409,53 +427,53 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">内訳</a><a class="fr-tab" href="#fr-3">下げ方</a><a class="fr-tab" href="#fr-4">注意点</a><a class="fr-tab" href="#fr-5">よくある質問</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <div class="fr-tiles g2">
-          <div class="fr-tile"><span class="k">最初に用意するお金</span><span class="v">38〜50<small>万円</small></span><span class="d"><span>初期費用+</span><span>引っ越し代+</span><span>家具家電</span></span></div>
-          <div class="fr-tile"><span class="k">毎月の支出(家賃込み)</span><span class="v">15.5〜16.5<small>万円</small></span><span class="d"><span>家賃7万円前後+</span><span>生活費9万円</span></span></div>
+          <div class="fr-tile"><span class="k">最初に<wbr>用意する<wbr>お金</span><span class="v">38〜50<small>万円</small></span><span class="d"><span>初期費用+</span><span>引っ越し代+</span><span>家具家電</span></span></div>
+          <div class="fr-tile"><span class="k">毎月の<wbr>支出(家賃込み)</span><span class="v">15.5〜16.5<small>万円</small></span><span class="d"><span>家賃7万円前後+</span><span>生活費9万円</span></span></div>
         </div>
-        <div class="fr-sum"><span class="k">1年目の合計</span><span class="v">約225〜248<small>万円</small></span><span class="d">最初に用意するお金+毎月の支出×12か月</span></div>
-        <p class="fr-foot">家賃6.5〜7.5万円の場合の目安です</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃を選ぶと、内訳が出ます!</p></div>
+        <div class="fr-sum"><span class="k">1年目の合計</span><span class="v">約225〜248<small>万円</small></span><span class="d">最初に<wbr>用意する<wbr>お金+毎月の<wbr>支出×12か月</span></div>
+        <p class="fr-foot">家賃6.5〜7.5万円の<wbr>場合の<wbr>目安です</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃を<wbr>選ぶと、<wbr>内訳が<wbr>出ます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃をえらぶ"><span class="fr-chips-l">家賃は?</span><button type="button" class="fr-chip" data-dest="r65">6.5万</button><button type="button" class="fr-chip" data-dest="r7">7万</button><button type="button" class="fr-chip" data-dest="r75">7.5万</button></div>
         <p class="fr-more"><a href="#shikumi">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="内訳(2枚目/5枚)">
-        <p class="fr-h">家賃べつの内訳</p>
+        <p class="fr-h">家賃べつの<wbr>内訳</p>
         <div class="fr-chips" role="group" aria-label="家賃をえらぶ"><span class="fr-chips-l">家賃は?</span><button type="button" class="fr-chip" data-dest="r65" aria-pressed="false">6.5万</button><button type="button" class="fr-chip" data-dest="r7" aria-pressed="true">7万</button><button type="button" class="fr-chip" data-dest="r75" aria-pressed="false">7.5万</button></div>
         <table class="fr-t hi">
           <thead><tr><th></th><th>敷金礼金ゼロ</th><th>礼金1か月</th></tr></thead>
-          <tbody data-dest="r65" hidden><tr><td class="k">契約の初期費用</td><td class="n">26万</td><td class="n">32.5万</td></tr><tr><td class="k">引っ越し代</td><td class="n">4万</td><td class="n">4万</td></tr><tr><td class="k">家具家電</td><td class="n">8.5万</td><td class="n">8.5万</td></tr><tr class="sum"><td class="k">最初に用意するお金</td><td class="n">38.5万</td><td class="n">45.0万</td></tr><tr><td class="k">毎月の支出(家賃込み)</td><td class="n c" colspan="2">15.5万</td></tr><tr><td class="k">1年目の合計</td><td class="n">約225万</td><td class="n">約231万</td></tr></tbody><tbody data-dest="r7"><tr><td class="k">契約の初期費用</td><td class="n">28万</td><td class="n">35万</td></tr><tr><td class="k">引っ越し代</td><td class="n">4万</td><td class="n">4万</td></tr><tr><td class="k">家具家電</td><td class="n">8.5万</td><td class="n">8.5万</td></tr><tr class="sum"><td class="k">最初に用意するお金</td><td class="n">40.5万</td><td class="n">47.5万</td></tr><tr><td class="k">毎月の支出(家賃込み)</td><td class="n c" colspan="2">16.0万</td></tr><tr><td class="k">1年目の合計</td><td class="n">約233万</td><td class="n">約240万</td></tr></tbody><tbody data-dest="r75" hidden><tr><td class="k">契約の初期費用</td><td class="n">30万</td><td class="n">37.5万</td></tr><tr><td class="k">引っ越し代</td><td class="n">4万</td><td class="n">4万</td></tr><tr><td class="k">家具家電</td><td class="n">8.5万</td><td class="n">8.5万</td></tr><tr class="sum"><td class="k">最初に用意するお金</td><td class="n">42.5万</td><td class="n">50.0万</td></tr><tr><td class="k">毎月の支出(家賃込み)</td><td class="n c" colspan="2">16.5万</td></tr><tr><td class="k">1年目の合計</td><td class="n">約241万</td><td class="n">約248万</td></tr></tbody></table>
-        <p class="fr-cap">初期費用は家賃×4か月(礼金1か月なら×5か月)が目安</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃が5,000円変わると、<span class="ib">1年目の総額は約8万円変わります</span></p></div>
+          <tbody data-dest="r65" hidden><tr><td class="k">契約の<wbr>初期費用</td><td class="n">26万</td><td class="n">32.5万</td></tr><tr><td class="k">引っ越し代</td><td class="n">4万</td><td class="n">4万</td></tr><tr><td class="k">家具家電</td><td class="n">8.5万</td><td class="n">8.5万</td></tr><tr class="sum"><td class="k">最初に<wbr>用意する<wbr>お金</td><td class="n">38.5万</td><td class="n">45.0万</td></tr><tr><td class="k">毎月の<wbr>支出(家賃込み)</td><td class="n c" colspan="2">15.5万</td></tr><tr><td class="k">1年目の<wbr>合計</td><td class="n">約225万</td><td class="n">約231万</td></tr></tbody><tbody data-dest="r7"><tr><td class="k">契約の<wbr>初期費用</td><td class="n">28万</td><td class="n">35万</td></tr><tr><td class="k">引っ越し代</td><td class="n">4万</td><td class="n">4万</td></tr><tr><td class="k">家具家電</td><td class="n">8.5万</td><td class="n">8.5万</td></tr><tr class="sum"><td class="k">最初に<wbr>用意する<wbr>お金</td><td class="n">40.5万</td><td class="n">47.5万</td></tr><tr><td class="k">毎月の<wbr>支出(家賃込み)</td><td class="n c" colspan="2">16.0万</td></tr><tr><td class="k">1年目の<wbr>合計</td><td class="n">約233万</td><td class="n">約240万</td></tr></tbody><tbody data-dest="r75" hidden><tr><td class="k">契約の<wbr>初期費用</td><td class="n">30万</td><td class="n">37.5万</td></tr><tr><td class="k">引っ越し代</td><td class="n">4万</td><td class="n">4万</td></tr><tr><td class="k">家具家電</td><td class="n">8.5万</td><td class="n">8.5万</td></tr><tr class="sum"><td class="k">最初に<wbr>用意する<wbr>お金</td><td class="n">42.5万</td><td class="n">50.0万</td></tr><tr><td class="k">毎月の<wbr>支出(家賃込み)</td><td class="n c" colspan="2">16.5万</td></tr><tr><td class="k">1年目の<wbr>合計</td><td class="n">約241万</td><td class="n">約248万</td></tr></tbody></table>
+        <p class="fr-cap">初期費用は<wbr>家賃×4か<wbr>月(礼金1か<wbr>月なら<wbr>×5か<wbr>月)が<wbr>目安</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃が<wbr>5,000円変わると、<span class="ib">1年目の<wbr>総額は<wbr>約8万円変わります</span></p></div>
         <p class="fr-more"><a href="#checker">費用チェッカーへ ↓</a><a href="#shikumi">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="下げ方(3枚目/5枚)">
-        <p class="fr-h">費用の下げ方</p>
+        <p class="fr-h">費用の<wbr>下げ方</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>家賃を1万円下げる(駅を選ぶ)</b><span class="t">年12万円+初期費用4〜5万円=<span class="ib">16〜17万円動く。</span>初期費用を1万円削るより、<span class="ib">12倍以上効きます</span></span></span></li>
-          <li><span class="n">2</span><span><b>敷金礼金ゼロ+総額の見積りで比べる</b><span class="t">礼金1か月の有無で、家賃1か月分(<span class="nw">6.5〜7.5万円</span>)の差。付帯費用もあるので、必ず総額で</span></span></li>
-          <li><span class="n">3</span><span><b>特典で、引っ越し代か家電を浮かせる</b><span class="t"><span class="ib">お引越し無料か、家電3点プレゼント。</span><span class="ib">お引越し無料は近畿圏内から。</span><span class="ib">他のエリアは割引・ご相談。</span><span class="ib">適用条件あり</span></span></span></li>
+          <li><span class="n">1</span><span><b>家賃を<wbr>1万円下げる<wbr>(駅を<wbr>選ぶ)</b><span class="t">年12万円+初期費用4〜5万円=<span class="ib">16〜17万<wbr>円動く。</span>初期費用を<wbr>1万円削るより、<span class="ib">12倍以上<wbr>効きます</span></span></span></li>
+          <li><span class="n">2</span><span><b>敷金礼金ゼロ+総額の<wbr>見積りで<wbr>比べる</b><span class="t">礼金1か<wbr>月の<wbr>有無で、<wbr>家賃1か<wbr>月分(<span class="nw">6.5〜7.5万円</span>)の差。<wbr>付帯費用も<wbr>あるので、<wbr>必ず<wbr>総額で</span></span></li>
+          <li><span class="n">3</span><span><b>特典で、<wbr>引っ越し代か<wbr>家電を<wbr>浮かせる</b><span class="t"><span class="ib">お引越し無料か、<wbr>家電3点プレゼント。</span><span class="ib">お引越し無料は<wbr>近畿圏内から。</span><span class="ib">他の<wbr>エリアは<wbr>割引・ご相談。</span><span class="ib">適用条件あり</span></span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>費用の勝負は「駅選び」です!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>費用の<wbr>勝負は<wbr>「駅選び」です!</p></div>
         <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="注意点(4枚目/5枚)">
-        <p class="fr-h">先に知っておきたい注意点</p>
+        <p class="fr-h">先に<wbr>知って<wbr>おきたい<wbr>注意点</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>冬は、光熱費が+5,000円</b><span class="t">ふだんは月9,000〜1万円。<span class="ib">冬(1〜3月)は</span>暖房で+5,000円、夏は+2,000円を見込む</span></span></li>
-          <li><span class="n">2</span><span><b>繁忙期(3〜4月)の引っ越しは5〜7万円</b><span class="t">近距離の単身は、通常期3〜5万円。単身パックなら2〜3万円</span></span></li>
-          <li><span class="n">3</span><span><b>最初の1か月は、予備費を厚めに</b><span class="t">日用品の買いそろえで<span class="ib">出費がふくらむ。</span><span class="ib">スタート費用に+3〜5万円を見込む</span></span></span></li>
+          <li><span class="n">1</span><span><b>冬は、<wbr>光熱費が<wbr>+5,000円</b><span class="t">ふだんは<wbr>月9,000〜1万円。<span class="ib">冬(1〜3月)は</span>暖房で<wbr>+5,000円、<wbr>夏は<wbr>+2,000円を<wbr>見込む</span></span></li>
+          <li><span class="n">2</span><span><b>繁忙期(3〜4月)の<wbr>引っ越しは<wbr>5〜7万円</b><span class="t">近距離の<wbr>単身は、<wbr>通常期3〜5万円。<wbr>単身パックなら<wbr>2〜3万円</span></span></li>
+          <li><span class="n">3</span><span><b>最初の<wbr>1か月は、<wbr>予備費を<wbr>厚めに</b><span class="t">日用品の<wbr>買いそろえで<span class="ib">出費が<wbr>ふくらむ。</span><span class="ib">スタート費用に<wbr>+3〜5万円を<wbr>見込む</span></span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>光熱費は「部屋を決めた日」に半分決まります</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>光熱費は<wbr>「部屋を<wbr>決めた<wbr>日」に<wbr>半分決まります</p></div>
         <p class="fr-more"><a href="#kounetsu">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="よくある質問(5枚目/5枚)">
-        <p class="fr-h">よくある質問</p>
+        <p class="fr-h">よく<wbr>ある<wbr>質問</p>
         <dl class="fr-qa">
-          <div><dt>月給20万円(手取り約16万円)で足りますか?</dt><dd>足ります。家賃5万円なら、月々の支出は家賃込みで約14万円。貯金2万円を入れて16万円で組めます</dd></div>
-          <div><dt>引っ越す前に、いくら用意すればいい?</dt><dd>家賃7万円・敷金礼金ゼロなら約40万円(28万+4万+8.5万)。礼金1か月の物件なら48万円前後</dd></div>
-          <div><dt>光熱費は、夏と冬でどれくらい変わる?</dt><dd>冬は夏より約6,000円高くなります(家計調査)。「冬だけ+5,000円」と見込めば慌てません</dd></div>
+          <div><dt>月給20万円(手取り約16万円)で<wbr>足りますか?</dt><dd>足ります。<wbr>家賃5万円なら、<wbr>月々の<wbr>支出は<wbr>家賃込みで<wbr>約14万円。<wbr>貯金2万円を<wbr>入れて<wbr>16万円で<wbr>組めます</dd></div>
+          <div><dt>引っ越す前に、<wbr>いくら用意すればいい?</dt><dd>家賃7万円・敷金礼金ゼロなら<wbr>約40万円(28万+4万+8.5万)。<wbr>礼金1か<wbr>月の<wbr>物件なら<wbr>48万円前後</dd></div>
+          <div><dt>光熱費は、<wbr>夏と<wbr>冬で<wbr>どれくらい<wbr>変わる?</dt><dd>冬は<wbr>夏より<wbr>約6,000円高くなります<wbr>(家計調査)。<wbr>「冬だけ+5,000円」と<wbr>見込めば<wbr>慌てません</dd></div>
         </dl>
         <p class="fr-more"><a href="#faq">よくある質問を読む ↓</a></p>
       </div>
@@ -469,11 +487,11 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分の数字で確かめる</p>
-      <p class="s">手取りを入れると、家賃の上限・月の内訳・住める駅が出ます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分の<wbr>数字で<wbr>確かめる</p>
+      <p class="s">手取りを<wbr>入れると、<wbr>家賃の<wbr>上限・月の<wbr>内訳・<wbr>住める<wbr>駅が<wbr>出ます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
       </div>
     </div>
 
@@ -489,29 +507,29 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">バラバラだったお金を、1枚に足します。「全部でいくら」が今日の答えです!</p>
+      <p class="say">バラバラだった<wbr>お金を、<wbr>1枚に<wbr>足します。<wbr>「全部で<wbr>いくら」が<wbr>今日の<wbr>答えです!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。初期費用・家具家電・生活費の目安は当店のレポートNo.002・005と同じ数字、光熱費は総務省「家計調査」(2025年・単身世帯)、引っ越し費用は各社の公開相場。金額は目安で、物件・暮らし方で変わります。</p>
 
-    <h2 id="shikumi"><span class="kp">1年目にかかるお金は、</span><span class="kp">4つの箱で読む</span></h2>
+    <h2 id="shikumi"><span class="kp">1年目に<wbr>かかる<wbr>お金は、</span><span class="kp">4つの<wbr>箱で<wbr>読む</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。箱は4つ、いちばん大きいのは家賃です!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>箱は<wbr>4つ、<wbr>いちばん<wbr>大きいのは<wbr>家賃です!</p>
     </div>
-    <div style="text-align:center"><svg viewBox="0 0 380 470" role="img" aria-label="大阪で一人暮らし1年目にかかる費用の内訳図(家賃7万円の例)" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>1年目の総額は4つの箱で読む(家賃7万円・敷金礼金ゼロの例)</title>
-<text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">家賃7万円・敷金礼金ゼロの部屋に住んだ1年目</text>
-<text x="18" y="48" font-size="10.5" font-weight="bold" fill="#C9611A">▼ 最初の1か月に必要なお金(まとめて用意)</text>
-<g><rect x="18" y="58" width="344" height="60" rx="14" fill="#FFFFFF" stroke="#D96820" stroke-width="2"/><text x="34" y="82" font-size="12.5" font-weight="bold" fill="#4A392C">① 契約の初期費用</text><text x="34" y="104" font-size="10.5" fill="#7A6752">敷金礼金ゼロで家賃×4か月(礼金1か月なら×5)</text><text x="300" y="92" font-size="16" font-weight="bold" fill="#C9611A">28万</text></g>
-<g><rect x="18" y="126" width="344" height="52" rx="14" fill="#FFFFFF" stroke="#D96820" stroke-width="2"/><text x="34" y="150" font-size="12.5" font-weight="bold" fill="#4A392C">② 引っ越し代</text><text x="34" y="168" font-size="10.5" fill="#7A6752">近距離・通常期の単身(繁忙期は5〜7万)</text><text x="300" y="160" font-size="16" font-weight="bold" fill="#C9611A">4万</text></g>
-<g><rect x="18" y="186" width="344" height="52" rx="14" fill="#FFFFFF" stroke="#D96820" stroke-width="2"/><text x="34" y="210" font-size="12.5" font-weight="bold" fill="#4A392C">③ 家具・家電</text><text x="34" y="228" font-size="10.5" fill="#7A6752">冷蔵庫・洗濯機・レンジなど一式で7〜10万</text><text x="290" y="220" font-size="16" font-weight="bold" fill="#C9611A">8.5万</text></g>
-<text x="18" y="262" font-size="11" font-weight="bold" fill="#4A392C">小計(スタート費用)</text><text x="290" y="262" font-size="14" font-weight="bold" fill="#C9611A">40.5万</text>
+    <div style="text-align:center"><svg class="zu-wide" viewBox="0 0 380 485" role="img" aria-label="大阪で一人暮らし1年目にかかる費用の内訳図(家賃7万円の例)" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>1年目の総額は4つの箱で読む(家賃7万円・敷金礼金ゼロの例)</title>
+<text x="18" y="26" font-size="11.5" font-weight="bold" fill="#7A6752">家賃7万円・敷金礼金ゼロの部屋に住んだ1年目</text>
+<text x="18" y="48" font-size="11.5" font-weight="bold" fill="#C9611A">▼ 最初の1か月に必要なお金(まとめて用意)</text>
+<g><rect x="18" y="58" width="344" height="60" rx="14" fill="#FFFFFF" stroke="#D96820" stroke-width="2"/><text x="34" y="82" font-size="12.5" font-weight="bold" fill="#4A392C">① 契約の初期費用</text><text x="34" y="104" font-size="11.5" fill="#7A6752">敷金礼金ゼロで家賃×4か月(礼金1か月なら×5)</text><text x="300" y="92" font-size="16" font-weight="bold" fill="#C9611A">28万</text></g>
+<g><rect x="18" y="126" width="344" height="52" rx="14" fill="#FFFFFF" stroke="#D96820" stroke-width="2"/><text x="34" y="150" font-size="12.5" font-weight="bold" fill="#4A392C">② 引っ越し代</text><text x="34" y="168" font-size="11.5" fill="#7A6752">近距離・通常期の単身(繁忙期は5〜7万)</text><text x="300" y="160" font-size="16" font-weight="bold" fill="#C9611A">4万</text></g>
+<g><rect x="18" y="186" width="344" height="52" rx="14" fill="#FFFFFF" stroke="#D96820" stroke-width="2"/><text x="34" y="210" font-size="12.5" font-weight="bold" fill="#4A392C">③ 家具・家電</text><text x="34" y="228" font-size="11.5" fill="#7A6752">冷蔵庫・洗濯機・レンジなど一式で7〜10万</text><text x="290" y="220" font-size="16" font-weight="bold" fill="#C9611A">8.5万</text></g>
+<text x="18" y="262" font-size="11.5" font-weight="bold" fill="#4A392C">小計(スタート費用)</text><text x="290" y="262" font-size="14" font-weight="bold" fill="#C9611A">40.5万</text>
 <line x1="18" y1="276" x2="362" y2="276" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/>
-<text x="18" y="298" font-size="10.5" font-weight="bold" fill="#C9611A">▼ 毎月の支出(家賃込み)× 12か月</text>
-<g><rect x="18" y="308" width="344" height="86" rx="14" fill="#FDF3EA" stroke="#D96820" stroke-width="2.5"/><text x="34" y="332" font-size="12.5" font-weight="bold" fill="#4A392C">④ 家賃7万 + 生活費9万 = 月16万</text><text x="34" y="352" font-size="10.5" fill="#7A6752">食費4.0・光熱費1.0・通信0.8・日用品0.5・交際2.7(貯金2.0は別)</text><text x="34" y="372" font-size="10.5" fill="#7A6752">12か月で</text><text x="290" y="372" font-size="16" font-weight="bold" fill="#C9611A">192万</text></g>
+<text x="18" y="298" font-size="11.5" font-weight="bold" fill="#C9611A">▼ 毎月の支出(家賃込み)× 12か月</text>
+<g><rect x="18" y="308" width="344" height="86" rx="14" fill="#FDF3EA" stroke="#D96820" stroke-width="2.5"/><text x="34" y="332" font-size="12.5" font-weight="bold" fill="#4A392C">④ 家賃7万 + 生活費9万 = 月16万</text><text x="34" y="352" font-size="11.5" fill="#7A6752">食費4.0・光熱費1.0・通信0.8・日用品0.5・交際2.7(貯金2.0は別)</text><text x="34" y="372" font-size="11.5" fill="#7A6752">12か月で</text><text x="290" y="372" font-size="16" font-weight="bold" fill="#C9611A">192万</text></g>
 <line x1="18" y1="410" x2="362" y2="410" stroke="#C9A27A" stroke-width="2"/>
 <text x="18" y="438" font-size="13" font-weight="bold" fill="#4A392C">1年目の合計</text><text x="236" y="440" font-size="20" font-weight="bold" fill="#C9611A">約233万円</text>
-<text x="18" y="460" font-size="10" fill="#7A6752">うち家賃だけで84万円。だから「費用の勝負」は家賃=駅選びで決まる</text>
+<text x="18" y="460" font-size="11.5" fill="#7A6752"><tspan x="18">うち家賃だけで84万円。</tspan><tspan x="18" dy="15">だから「費用の勝負」は家賃=駅選びで決まる</tspan></text>
 </svg></div>
     <p class="note">図: 店頭で一番多い家賃7万円前後・敷金礼金ゼロの部屋の例。①〜③は最初の1か月にまとめて、④は毎月。</p>
     <p class="pt">最初の1か月に38〜50万円、あとは毎月15.5〜16.5万円。</p>
@@ -542,7 +560,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="cat-note">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEVkXFSjWRPtmBfi0qrUYhhaUzCclWyWZ1YjIBpiMx/RrJernpbRNiDmpGCZMhb7ymYlWmZukDrZcFR4mEU0Ti3g3uC2x4azw3U1eJPKvcKqijf8wD2Df4m/wcf9/fz6mwOpp6f8owf36dHr6ei3tbPOyMeQiId6dW798tmJeXLZ1dTIurCYlZGHpkuqmZHk29AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsJkhhAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAALcklEQVR42u2a6XqbyBJAe4FGgEGOFWebe9maHQzv/3ZT1dBswtrsSf6kMvPFljQ6VHXtPST4Q0L+gv+C/4L/gv+C/zA4y/4IuK8odf8AuKY0DP3mt4MzasRhaFjyN4NryoAbhvSnfkX+FvCgbxjGhqVfqvLfAO5HLqo8appYdvafg1+J4jIOKtNueC11bfKfgy2q9E0Cb2nrjLgfAsvXa59wKWLZMQh4GIe01q8nHf8AuLPNyskuBUnmq8NlCaBAc7oI5f5x8E/QxqDUqt7PDBYEEgB5UJalx6ZD/mAcdzRGYcB2dtSWcvxEyMogKAOPhfMhfwjsjvEJ30ytboHuHddSYg9gPM4y4AA2Xz8RjGjwGzponTkW9X1qGIyNb01gOOt1/PIHwQLBR6a+HC1uRX1uUWoMr4Ra8L0jMEp4En8ZRcnxYbAK0GOM1oZ/Ddv0jTV0Fo9jJNNlrjweP2JqDBRvVC00wj3m+O4RwdVS4ePjXq3A8OzhbRIv3Zo/DI6oClGIUXScG7DxGvzPo+CMao+9jfxp4FfMw0cdoxdw+m8Qmt1n6rpJoyhqmnqVmij4kqe+I1a+9R54FsZofwc4y0nlNlkT5UWerTJxqNIhH3V6FwxZVUf7wtjXwLKrpnwoo6qdc2NlDAWAbZTbgqlZEFO/S50bwT2J1r5MpnzbqdQVeOdG3YBTyDZsNAvTDRDY+hK4JunW8KSe3HpsajbgrW95i1AHsE6b5SWwPOPis+hnpuzcjygdavDihMENAqaz26xy4l0A51Ny5XwqJlGhvctYawffaprEZKsKEatQZ5MhplO+WCSm33ohxBQJYjz2hm4dyf7FuaeKxqR1zHnJPZ/qF+YsIi+A0xnszeA61zPC1tTseDyOptanHR/50bPSzpzM49d7reI7mQvB8xPqcF7ZesgQbDLqSIaHYZZMg8zUHzQGW8v6FnCyAnfRokCdO3W8ji5GRXsgQ/1WTacXcK8J6tvAnSfm3xpXt83x0rUUdmx6FmRGDyARN3TWNixq8UDe1PrITnTLJLrr1kinTVdwtgNuexqrp4PuyFNlPLkJ7AhnCZbvgGkuiVl4i8KEB6/AifI6eIww9u7oMh3RXNcYFJZwnAczHquG8rU4NgGcOWz0fHYf2FqA08Hs0mIbMBMBQfXGDs/7RX950Igyq8343PDG/A5wzxfxHqVjRd6CIS8rcKwayx5/hgDgoKPHlD97iny8p6FfusIYx+fgmMkUYIKpbkwCWCV2qJyKC6KMHTrXwHJh6vnDdRvsmhq9yYHCGcFMOlgztYZ0V7Jl3WDsKniqxVK8zFubNl2At7kLOgMIJ32KIhue/rj4EDVgzOuyi+A5Wy00TotgUZ6WJVj9BF6rOiKVaWwSNZUc5nL9GRjyusa5DJ4q4OKMk6KeFw3srPirR0HvSfrEoQwGG0dpvMxxeyuvjXO5+U7vtxgmGIzmOI0OSZiNoaq63l6YlDGPqVTrrQYKcYNXt0V9Nq2NZc1xYAIGMXTzzNgYqyEbmgcDuAbG/7rhp80t4RSRdlOgo0HlzHJcGrKYTbZmbOqFBufilmF4cstlo6XllTjOqqJragn1M23zPI+kLLLFkkONqGftNEvGtNMHU+M9KZyPpe1qAqmjipCCFC1kL9kSkZN5AbM7DaOxdUAlfFUm4YRNPXrdlLmknLr6NI9We529ISLGloc3juPRxcZCkc3BXuJG8HvTudpksf1ZLUbXo4sIRvHHoPggWBIjpj59Z1gLDcNgmzGqmgegD+0yMxvieGnicN3Ob+YZqr+/tdmHwK+WbbP41lVETHXq6DrnQxpLy+pde6Pnlja3CbY1Jl7pYk39CLgBX8+VzhcH86EtMiPH6aecz+mHzlglN5gS4msbARirNh1P9vFFeWTTBTo+XwlAYFWN13/2LUxKoojAfBru6Y0vGZRAXej4J4NzHNVlWpnmUKi2EzpUTpUlm+5zwe04qPP6/zkB+FgmRyzDPm+YTDPxqeBKNymqEMlMkVeFioXDequuPhOcF3PnPUbJ2UGP2wf3M009V0joSAaT53a4HFd1q5NV3SfeLWZk0UY4Y7hU0L9iR2QYOlFGcL7dZ96m1mSZBHrdABPbMHx/6ALVvUENTVB/1/1xG6X1hYulVTsGx+v0fVJDAvcNrIeM+gpsVMrS2T3gnKDkab2fsIpt6u77zsL7U8PAxsPwDbX6Ug1LQ+65P05TaPAKYBdVHm0v1Wpy/jwS5rka9VVrUxjCsTi8LsDlbeBIS5tXg+5yphftjhHAdTPg+sPx4l/K0tCqDNF2LzgC3SNXKT/286DwnpvDUTaosUWHBaO2dLV9yq3vvAee6JFOkflqrduPXtuQrHkCbmYZ2HNDv29LlVc3WNEFd4AHOmmGEF4FiKPDlBcWguWryVTKVt1dOntWovr0wg3uBnfDFf/mon+ueRLATxa2B0OLW+O0Ws9tKbpqKoP7wZEym5xyRyMcp5FusgJDTxXkuNjCQSlb5hlCsvoe51qYOsLvycgcvHXTiTm0Mv/JUF27JOhaeZCZy6V3Ud3n1UtyAW7VrP/7rMv1ZrWmT74V4W+1GcLAslnyn2WdO8Btjo3xNnVEZHip9p98qApV2wcRtFqZua4OSSUfBuNDV9FOy2d1VdU14FpSzXZdTWy32F4uVLWa/MQm/+yCebZGF31QnFXX1sb7aqyIvt4qi4o4Zx1e1Qe1S8wvpnkVzJOkXoHh1PJtJsr01VJI56AVZsC35KotAPsGchWcJXWfrlJIHqTVdmycd9f0f1OfIFxvvUyTiTBPSBWn01VwmvTJytgVCfpNlUvtafPPQh0/QhBrBZacC/E2iLiuMRTEeqlx5JI8I+vMlVO9fw9pyCoNNsVifShLzo/f3+4AR+mamxKbkMPKvca1proOYSGpm6iFj3klZ1M0CVCXnN7EoPPpJvBa4BuLtK1s4ja9Nrg1XeHBVEhJrqQgwrJ4BpK6bWG+vYErm+aXL3jIp5O4GwwphIAJOkj3JrE6oGfo0+p8qWXlP2vdLsisBeOYhFRdRJRPnU4A//oV6G/3a4wBhXkEC0ZF7INt4h8cXQw73RnpGvUY5Mub+AZWPn0BQbb5ADjFNshNh6NvRVFgV0ZMau/8T3HpEPESlPyWcP79u0A2/PMY+KDqau7ikUduC5qLBMJM7uyFsgkM7qUEvetBUxcHGAxN1fx2URflBHSGkpfuKKyrEVFOJb4j+Rv/9l1ccq4ij9J1KI2SHwasfSDd0ANCCm73Sm0+3XOjQ59OCP+GqotLN234jXkbnbPbw0H5NGldgQ8geALd1k7BS/NpC3x4fkaXAotD8kD4BXDJXaH6+TM43uzAGat2v2p5kCRJsTeWjdaXxLYBjILwE6IvmTpRwpVW+cx2XTzkHI+2IAVPyjJJgrYN3j/hysc5TrOfv5rkdAO4hC8eVC/Q7gBugTkebZMEgH3H0Lr5luRJCbAn+DO5NKYmk2BT41ZkgEepaxcYvbwc3+7J3jRYj08j6dPTy8sMf37+8ePH8yVwmSQr9mh2UuUHpe30Vr4777eja73aAPaMF8OY2OT5x+XBPNkImL1vWnBoweenUulJJn0P1QByStpkqnqoeVLWGU8R/GJ4nuMpuKFO/MpGIDmTUl0qlQtrlIWb8KaBzh4FfwJ+E0St5C6kta61DQQ7Dncc5wV+MhB/dRWRXBUOBlBnTjChYW4pRAf9B9RedAsTColS88VDsMc9B21+ww7kCrcUB7yb/mpO8vWwEBteONi27yPbeBnoMOfctHwpr6iM0vd90nMtLpRK80BcoAy/QwUFNmoO6Bfj5TbwFb3LheAvw8UPyOIjmIksU8GBDX/uWzclt0u555VNZfr+YPWH9lxl8pgoS3QWnvhj4PMnUVZOylWYvQvHJEg/B3y3bP5fn38B0B80pYs4C5UAAAAASUVORK5CYII=" alt="">
-      <p class="say">初期費用を1万円削るより、家賃を1万円下げる。効き目は12倍です!</p>
+      <p class="say">初期費用を<wbr>1万円削るより、<wbr>家賃を<wbr>1万円下げる。<wbr>効き目は<wbr>12倍です!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-tedori-nanwari.html">家賃は手取りの何割が目安?</a><span>「3割」はもう古い——家賃の上限を手取りから逆算する</span></div>
@@ -556,15 +574,15 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 あなたの予算で、どの街に住める?</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。</p>
+      <p class="t">🔎 あなたの<wbr>予算で、<wbr>どの<wbr>街に<wbr>住める?</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="kounetsu"><span class="kp">光熱費は月9,000円前後。</span><span class="kp">冬だけ+5,000円</span></h2>
+    <h2 id="kounetsu"><span class="kp">光熱費は<wbr>月9,000円前後。</span><span class="kp">冬だけ+5,000円</span></h2>
     <p class="pt">「一人暮らしの光熱費1.3万円」は高齢者を含む平均。大阪の20〜30代は月9,000〜1万円。</p>
     <ul class="st-list">
       <li><b>電気</b><span class="m">月4,500〜6,000円。統計(34歳以下の単身)は4,569円だが、夏冬はエアコンで8,000円を超える月も</span></li>
@@ -583,7 +601,7 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     <p>電気の使い方を頑張っても月数百円。一方で、ガスの種類・ネット無料・窓の向きは、住んだあとに変えられず、差は月数千円になります。内見で見るのは、この3つで十分です。詳しくは<a href="osaka-seikatsuhi.html" style="color:var(--orange);font-weight:700">生活費の記事「変えられない費目」の章</a>へ。</p>
     </details>
 
-    <h2 id="hikkoshi"><span class="kp">引っ越し代と家具家電は、</span><span class="kp">特典で片方ゼロにできる</span></h2>
+    <h2 id="hikkoshi"><span class="kp">引っ越し代と<wbr>家具家電は、</span><span class="kp">特典で<wbr>片方ゼロに<wbr>できる</span></h2>
     <p class="pt">近距離の単身なら3〜5万円。繁忙期は5〜7万円。</p>
     <ul class="st-list">
       <li><b>近距離(同一市内〜府内)</b><span class="m">通常期3〜5万円、繁忙期(3〜4月)5〜7万円。単身パックなら2〜3万円</span></li>
@@ -596,16 +614,16 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-neage-kyohi.html">家賃の値上げ通知が来た。断れる?断ったらどうなる?</a><span>2年目に「値上げ」の通知が来たら? 断れる権利と、満了で引っ越すと違約金0円になる話</span></div>
     <p class="note">値上げ額が何パーセントにあたるか、2年間の差額はいくらかは、<a href="yachin-neage-nanpercent.html">No.061「家賃の値上げ、何パーセント・いくらまでが普通?」</a>の早見表へ。</p>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 家賃の目安は手取りの3割。相場高のいまは3.5割まで</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 家賃の<wbr>目安は<wbr>手取りの<wbr>3割。<wbr>相場高の<wbr>いまは<wbr>3.5割まで</h3>
     <p>家賃7万円なら手取り20〜23万円が目安。大阪の相場は上がっていて3割ぴったりだと選択肢が狭いので、3.5割までは現実的な範囲です。ただし手取り18万円の人が7万円の部屋に住むと、生活費9万円を引いて残り2万円——貯金ができません。そこから先の背伸びは5,000円まで、が現場の感覚です。</p>
-    <h3>② 初期費用は「敷金礼金ゼロ+総額見積り」で</h3>
+    <h3>② 初期費用は<wbr>「敷金礼金ゼロ+総額見積り」で</h3>
     <p>礼金1か月の有無で家賃1か月分(6.5〜7.5万円)の差。ただし敷礼ゼロの物件は付帯費用に注意。必ず総額で比較する(→No.002)。</p>
-    <h3>③ 最初の1か月は予備費を厚めに</h3>
+    <h3>③ 最初の<wbr>1か月は<wbr>予備費を<wbr>厚めに</h3>
     <p>引っ越し直後は日用品の買いそろえで出費がふくらみます。スタート費用に+3〜5万円を見込み、3か月目から家計簿のペースに。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="juso-yachin-yasui-naze.html">十三の家賃はなぜ安い?</a><span>家賃を1万円下げる駅の例:梅田3分なのに6.0万円の十三、その理由</span></div>
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>月給20万円(手取り約16万円)で、大阪の一人暮らしは足りますか?</summary>
@@ -623,11 +641,11 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">費用の勝負は、部屋を決めた日についています。駅選びから一緒にやりましょう!</p>
+      <p class="say">費用の<wbr>勝負は、<wbr>部屋を<wbr>決めた<wbr>日に<wbr>ついています。<wbr>駅選びから<wbr>一緒に<wbr>やりましょう!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 あなたの「1年目の総額」、LINEで一緒に出します</p>
+      <p class="t">💬 あなたの<wbr>「1年目の<wbr>総額」、<wbr>LINEで<wbr>一緒に<wbr>出します</p>
       <p class="s">月給(または手取り)と希望の通勤先を送ってもらえれば、無理のない家賃と、その家賃で住める駅、初期費用の総額までお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

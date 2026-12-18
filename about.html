@@ -176,6 +176,15 @@ details.col[open] summary{margin-bottom:6px}
 </style>
 <style>.btn-ghost{background:#fff;border:2px solid var(--line);color:var(--ink);box-shadow:0 4px 0 var(--line)} .tel-big{font-family:var(--font-display);font-size:1.6rem;font-weight:900;color:var(--orange);letter-spacing:.02em} .btn-tel{background:#fff;border:2px solid var(--orange);color:var(--orange)} table td:first-child{white-space:nowrap;font-weight:700;width:34%}</style>
 <script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+h1,h2,h3,.cat-note .say,.cta-band .t,.series{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -196,20 +205,20 @@ details.col[open] summary{margin-bottom:6px}
 
   <div class="article-head">
     <span class="cat">店舗紹介</span>
-    <h1><span class="kp">070-6450-0496 からのお電話は、</span><br><span class="kp">住まらぼ 大阪福島店の「ますだ」です</span></h1>
+    <h1><span class="kp">070-6450-0496 からの<wbr>お電話は、</span><br><span class="kp">住まらぼ 大阪福島店の<wbr>「ますだ」です</span></h1>
   </div>
 
   <div class="article-body">
-    <h2 id="tel"><span class="kp">この番号は、</span><span class="kp">担当「ますだ」の直通です</span></h2>
+    <h2 id="tel"><span class="kp">この<wbr>番号は、</span><span class="kp">担当<wbr>「ますだ」の<wbr>直通です</span></h2>
     <p class="tel-big">070-6450-0496</p>
     <p class="note" style="margin-top:-6px">住まらぼ 大阪福島店 担当: ますだ(店舗代表 06-4950-5432 からおかけすることもあります)</p>
     <p>この番号は、<strong>住まらぼ 大阪福島店(運営: AS-PARTNERS株式会社・宅地建物取引業者)の担当「ますだ」の直通番号</strong>です。SUUMOなどのポータルサイトでお部屋にお問い合わせいただいた方へ、ますだが折り返しご連絡しています。知らない番号の営業電話ではありませんので、ご安心ください。</p>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">「知らない番号から着信が…」で調べてくださった方へ。はい、ますだです!</p>
+      <p class="say">「知らない<wbr>番号から<wbr>着信が…」で<wbr>調べてくださった<wbr>方へ。<wbr>はい、<wbr>ますだです!</p>
     </div>
     <div class="cta-band">
-      <p class="t">💬 折り返しがつながらなかった方は、LINEでも承ります</p>
+      <p class="t">💬 折り返しが<wbr>つながらなかった<wbr>方は、<wbr>LINEでも<wbr>承ります</p>
       <p class="s">LINEで「ますだ」とだけ送ってもらえれば、お問い合わせいただいた内容について私からお返事します。お電話のほうがよい方は、下の番号へどうぞ。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>
@@ -217,7 +226,7 @@ details.col[open] summary{margin-bottom:6px}
       </div>
     </div>
 
-    <h2 id="shop"><span class="kp">店舗の場所と</span><span class="kp">行き方</span></h2>
+    <h2 id="shop"><span class="kp">店舗の<wbr>場所と</span><span class="kp">行き方</span></h2>
     
     <div class="table-scroll">
     <table>
@@ -236,7 +245,7 @@ details.col[open] summary{margin-bottom:6px}
       
     </div>
 
-    <h2 id="service"><span class="kp">できること</span></h2>
+    <h2 id="service"><span class="kp">できる<wbr>こと</span></h2>
     <p class="pt">一人暮らし・新社会人の部屋探しが専門です。</p>
     <ul class="st-list">
       <li><b>単身・新社会人の部屋探し</b><span class="m">1R・1K・1DKを中心に、通勤先・手取り・入居日から無理のない家賃と駅をご提案。初期費用は総額でお見せします</span></li>
@@ -246,7 +255,7 @@ details.col[open] summary{margin-bottom:6px}
       <li><b>特典</b><span class="m">当店でご契約の方に、お引越し無料 or 家電3点プレゼント(適用条件あり)</span></li>
     </ul>
 
-    <h2 id="site"><span class="kp">このサイトについて</span></h2>
+    <h2 id="site"><span class="kp">この<wbr>サイトに<wbr>ついて</span></h2>
     <p>「住まらぼ」は、大阪で一人暮らしを始める人のための部屋探し研究所です。SUUMOの相場・大阪府警の統計・各社の乗降客数など<strong>出典のある公開データ</strong>で、駅と家賃と安心を1枚ずつ整理したエリアレポートを公開しています。治安は「少ない側だけ」を載せ、特定の街を危ないとは書かない方針です。</p>
     <div class="btns" style="margin:10px 0">
       <a class="btn btn-ghost" href="articles/index.html">エリアレポート一覧</a>
@@ -257,7 +266,7 @@ details.col[open] summary{margin-bottom:6px}
     <div class="cat-note" style="align-items:flex-start">
       <img src="data:image/png;base64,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" alt="">
       <div>
-        <p class="say" style="margin:0 0 6px"><b>ますだ</b>|住まらぼ 大阪福島店</p>
+        <p class="say" style="margin:0 0 6px"><b>ますだ</b><wbr>|住まらぼ 大阪福島店</p>
         <p style="margin:0">この番号からお電話しているのは、私です。はじめての一人暮らし・新社会人の部屋探しを担当しています。</p>
       </div>
     </div>
@@ -268,7 +277,7 @@ details.col[open] summary{margin-bottom:6px}
     </ul>
 
     <div class="cta-band">
-      <p class="t">💬 LINEで、ご希望の条件を送ってください</p>
+      <p class="t">💬 LINEで、<wbr>ご希望の<wbr>条件を<wbr>送ってください</p>
       <p class="s">ご希望条件をお伺いして、物件のご紹介をさせていただきます。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

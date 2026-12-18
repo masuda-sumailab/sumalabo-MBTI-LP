@@ -276,6 +276,15 @@ details.col[open] summary{margin-bottom:6px}
 @media (max-width:420px){.nw-mast .who img{width:76px;height:76px}.nw-mast .say{font-size:13px;padding:10px 12px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "全国の借家の家賃、10月は1年前より0.8%高い。物価ぜんたいは2.3%の上昇(国の物価統計)", "datePublished": "2026-11-23", "dateModified": "2026-11-23", "author": {"@type": "Organization", "name": "住まらぼ 大阪福島店"}, "publisher": {"@type": "Organization", "name": "AS-PARTNERS株式会社"}, "mainEntityOfPage": "https://sumalabo-mbti-lp.vercel.app/news/2026-11-23.html"}</script>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+h1,h2,h3,.cat-note .say,.cta-band .t,.series,.nw-mast .tag,.nw-mast .say,.nw-shindan .t,.nw-shindan .s{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -295,13 +304,13 @@ details.col[open] summary{margin-bottom:6px}
 
   <div class="article-head">
     <a class="nw-plate" href="index.html"><img src="img/shocho-shiraberu.png" alt="" width="46" height="46"><span><b>賃貸物件ニュース</b><span class="m">2026年11月23日(月)・家賃動向</span></span></a>
-    <h1>全国の借家の家賃、10月は1年前より0.8%高い。物価ぜんたいは2.3%の上昇(国の物価統計)</h1>
+    <h1>全国の<wbr>借家の<wbr>家賃、<wbr>10月は<wbr>1年前より<wbr>0.8%高い。<wbr>物価ぜんたいは<wbr>2.3%の<wbr>上昇(国の<wbr>物価統計)</h1>
   </div>
 
   <div class="article-body">
     <p>総務省は11月20日、10月の全国の物価統計(消費者物価指数)を発表しました。借家の家賃は、<strong>1年前の同じ月より0.8%高く</strong>なりました。上がり幅は9月と同じです。物価ぜんたいは、1年前より2.3%上がりました。</p>
 
-    <h2>何があった?</h2>
+    <h2>何が<wbr>あった?</h2>
 
     <ul class="st-list">
       <li><b>借家の家賃(全国・10月)</b><span class="m">1年前の同じ月より0.8%高い。9月も0.8%で、上がり幅は同じ。前の月(9月)と比べると0.0%で、横ばい</span></li>
@@ -317,7 +326,7 @@ details.col[open] summary{margin-bottom:6px}
 
     <p class="nw-src">出どころ: <a href="https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/zenkoku.pdf" target="_blank" rel="noopener">総務省統計局「2025年基準 消費者物価指数 全国 2026年(令和8年)10月分(毎月、新しい月の資料に入れかわるページ。11月23日に確認)」</a>(2026年11月20日・役所の発表) / <a href="https://www.e-stat.go.jp/release-calendar/detail/00200573/202611200830" target="_blank" rel="noopener">政府統計の総合窓口(e-Stat)「消費者物価指数 全国 2026年10月分の公表(11月20日 8時30分)」</a>(2026年11月20日・役所の発表) / <a href="https://www.pref.osaka.lg.jp/o040090/toukei/cpi_data/index.html" target="_blank" rel="noopener">大阪府「大阪市消費者物価指数(年平均・月別の統計データ。大阪市の10月の数字)」</a>(2026年11月14日・役所の発表)。数字は発表資料のとおりです。</p>
 
-    <h2>大阪で部屋を借りる人には</h2>
+    <h2>大阪で<wbr>部屋を<wbr>借りる<wbr>人には</h2>
 
     <div class="nw-osaka">
       <p class="who"><img src="img/shocho-point.png" alt="" width="60" height="60" loading="lazy"><b>所長の解説</b></p>
@@ -328,26 +337,26 @@ details.col[open] summary{margin-bottom:6px}
 
     <div class="cat-note">
       <img src="img/neko-yachin.png" alt="" width="54" height="54" loading="lazy">
-      <p class="say">全国は0.8%、大阪市は1.2%。大阪の家賃は、全国より少し速く上がっていますよ!</p>
+      <p class="say">全国は<wbr>0.8%、<wbr>大阪市は<wbr>1.2%。<wbr>大阪の<wbr>家賃は、<wbr>全国より<wbr>少し<wbr>速く<wbr>上がっていますよ!</p>
     </div>
 
     <div class="nw-shindan">
       <img src="img/shocho-shiraberu.png" alt="" width="56" height="56" loading="lazy">
-      <p class="t">あなたに合う大阪のエリアを、3分で診断</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。</p>
+      <p class="t">あなたに<wbr>合う<wbr>大阪の<wbr>エリアを、<wbr>3分で<wbr>診断</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。</p>
       <div class="btns"><a class="btn btn-primary" href="https://sumalabo-line.vercel.app" rel="noopener">無料エリア診断をする</a></div>
     </div>
 
     <div class="next-read">
       <div class="nr-title">🐾 くわしく読む(特集のレポート)</div>
       <div class="nr-grid">
-      <a href="../articles/osaka-yachin-souba.html"><span class="nr-cat">レポート No.004</span><b>大阪の家賃相場はいくら?【2026年10月版】</b><p>大阪の相場を、駅ごと・通勤先ごとに見る</p></a>
-      <a href="../articles/yachin-neage-nanpercent.html"><span class="nr-cat">レポート No.061</span><b>家賃の値上げ、何パーセント・いくらまでが普通?</b><p>いまの部屋に値上げの通知が来たら</p></a>
+      <a href="../articles/osaka-yachin-souba.html"><span class="nr-cat">レポート No.004</span><b>大阪の家賃相場【2026年10月】一人暮らしは通勤10分圏で6.0万円</b><p>大阪の相場を、駅ごと・通勤先ごとに見る</p></a>
+      <a href="../articles/yachin-neage-nanpercent.html"><span class="nr-cat">レポート No.061</span><b>家賃の値上げは何パーセントまで?多いのは3,000〜5,000円</b><p>いまの部屋に値上げの通知が来たら</p></a>
       </div>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 いまの相場で住める部屋、LINEで3件送ります</p>
+      <p class="t">💬 いまの<wbr>相場で<wbr>住める<wbr>部屋、<wbr>LINEで<wbr>3件送ります</p>
       <p class="s">「通勤先・家賃の上限・こだわり1つ(駅・築年・設備など)」を送ってもらえれば、SUUMOの最新相場(2026年10月10日更新)の中から、ますだが3件選んでお返事します。内見はオンラインでも(無料・しつこい営業なし)。</p>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで3件もらう</a></div>
     </div>

@@ -339,6 +339,54 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 @media(min-width:680px){.fr-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fr-tiles.n3 .fr-tile .v{font-size:32px}.fr-tiles.n3 .fr-tile .d{font-size:12.5px}.fr-t.bud td.to{font-size:13px}.fr-t.bud td.lg,.fr-t.bud td.nm.lg b{font-size:13px}.fr-t.bud td.to.lg,.fr-t.bud td.to.lg span{font-size:12.5px}.fr-bud{min-height:202px}.fr-t.bud tbody td{height:36px}}
 @media(min-width:768px){.fr-side .fr-ol{flex:1 1 auto;align-content:space-evenly;gap:10px}.fr-side .fr-ol b{font-size:16px}.fr-side .fr-ol .t{font-size:14px}#fr-2 .fr-neko{display:flex}}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards td.ttl{width:auto}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
+<style>
+/* 本文の図を、スマホでは 本文の字の左右とそろう大きさで出す(2026-12-18 表示チェックの直し③)。
+   図は横380の広さで描いてあり、字や棒は 18〜362 の間にある。その両はしが本文の左右のはしに来るように、少し大きく出す
+   (図の中の字も同じだけ大きくなる)。本文の幅×1.10465 = 図の幅、左へ 本文の幅×5.2326% ずらす。
+   大きいスマホでは 画面の幅まで(100%+左右の余白40px)、どんなに大きくても 433px まで(それより広い画面では まん中に置く)。
+   幅473pxより広い画面(タブレット・パソコン)は 今までどおり(390pxまで)。
+   zu-wide は tools/hyoji_fix/fix_zu_ji.py が、左右に空きのある図にだけ付ける */
+@media (max-width:473px){.article-body svg.zu-wide{width:min(110.465%,calc(100% + 40px),433px)!important;max-width:none!important;margin-left:max(-5.2326%,-20px,calc((100% - 433px)/2))}}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2,.tslim,h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -357,7 +405,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 都島で一人暮らし</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">都島で一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.1万円、</span><span class="kp">谷町線で東梅田9分。商店街・大川の桜・総合医療センターが徒歩圏の「生活インフラがそろう街」</span></span></h1>
+    <h1><span class="kp">都島で<wbr>一人暮らし</span><span class="fr-sub"><span class="kp">家賃6.1万円、</span><span class="kp"><wbr>谷町線で<wbr>東梅田9分。<wbr>商店街・大川の<wbr>桜・総合医療センターが<wbr>徒歩圏の<wbr>「生活インフラが<wbr>そろう街」</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -365,65 +413,65 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">住む場所</a><a class="fr-tab" href="#fr-3">家賃</a><a class="fr-tab" href="#fr-4">治安</a><a class="fr-tab" href="#fr-5">コツ</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>谷町線で東梅田9分</b><span class="t">1K/1DKの相場は6.1万円。梅田(6.6万)より5,000円安い</span></span></li>
-          <li><span class="n">2</span><span><b>商店街・公園・病院が、駅から歩ける</b><span class="t">都島本通商店街、大川の桜並木、総合医療センター、区役所、図書館</span></span></li>
-          <li><span class="n">3</span><span><b>数字で選ぶなら、谷町線で東へ1〜3駅</b><span class="t">城東区(関目高殿)は4.4件、旭区(千林大宮)は6.4件</span></span></li>
+          <li><span class="n">1</span><span><b>谷町線で<wbr>東梅田9分</b><span class="t">1K/1DKの<wbr>相場は<wbr>6.1万円。<wbr>梅田(6.6万)より<wbr>5,000円安い</span></span></li>
+          <li><span class="n">2</span><span><b>商店街・公園・病院が、<wbr>駅から<wbr>歩ける</b><span class="t">都島本通商店街、<wbr>大川の<wbr>桜並木、<wbr>総合医療センター、<wbr>区役所、<wbr>図書館</span></span></li>
+          <li><span class="n">3</span><span><b>数字で<wbr>選ぶなら、<wbr>谷町線で<wbr>東へ<wbr>1〜3駅</b><span class="t">城東区(関目<wbr>高殿)は<wbr>4.4件、<wbr>旭区(千林大宮)は<wbr>6.4件</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の上限を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>家賃の<wbr>上限を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.0">5.0万</button><button type="button" class="fr-chip" data-dest="5.5">5.5万</button><button type="button" class="fr-chip" data-dest="6.0">6.0万</button><button type="button" class="fr-chip" data-dest="6.5">6.5万</button><button type="button" class="fr-chip" data-dest="7.0">7.0万</button></div>
-        <p class="fr-more"><a href="#shikumi">相場を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#shikumi">相場を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="住む場所(2枚目/5枚)">
-        <p class="fr-h">都島のどこに住む?</p>
+        <p class="fr-h">都島の<wbr>どこに<wbr>住む?</p>
         <div class="fr-mw">
           <div class="fr-map">
             <iframe title="都島駅のまわりの地図(Googleマップ)" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6564!2d135.5261!3d34.7088!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sja!2sjp!4v1764662400000!5m2!1sja!2sjp" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%83%BD%E5%B3%B6%E9%A7%85" target="_blank" rel="noopener">Googleマップで駅のまわりを見る ↗</a>
+            <a class="fr-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%83%BD%E5%B3%B6%E9%A7%85" target="_blank" rel="noopener">Googleマップで<wbr>駅の<wbr>まわりを<wbr>見る ↗</a>
           </div>
           <div class="fr-side">
           <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>都島本通沿い(商店街)</b><span class="t">自炊派の基本形</span></span></li>
-          <li><span class="n">2</span><span><b>大川沿い(毛馬桜之宮公園〜桜ノ宮)</b><span class="t">公園と桜が庭</span></span></li>
-          <li><span class="n">3</span><span><b>谷町線で東へ1〜3駅</b><span class="t">野江内代・関目高殿・千林大宮(5.3〜6.1万)</span></span></li>
+          <li><span class="n">1</span><span><b>都島本通沿い<wbr>(商店街)</b><span class="t">自炊派の<wbr>基本形</span></span></li>
+          <li><span class="n">2</span><span><b>大川沿い<wbr>(毛馬桜之宮公園〜桜ノ宮)</b><span class="t">公園と<wbr>桜が庭</span></span></li>
+          <li><span class="n">3</span><span><b>谷町線で<wbr>東へ<wbr>1〜3駅</b><span class="t">野江内代・関目高殿・千林大宮(5.3〜6.1万)</span></span></li>
         </ol>
-          <div class="fr-neko"><i aria-hidden="true"></i><p>商店街・公園・病院、どれを毎日使う? 都島は駅から3方向に暮らしやすさが広がります!</p></div>
+          <div class="fr-neko"><i aria-hidden="true"></i><p>商店街・公園・病院、<wbr>どれを<wbr>毎日<wbr>使う? 都島は<wbr>駅から<wbr>3方向に<wbr>暮らしやすさが<wbr>広がります!</p></div>
           </div>
         </div>
-        <p class="fr-more"><a href="#eki">くわしく読む ↓</a></p>
+        <p class="fr-more"><a href="#eki">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="家賃(3枚目/5枚)">
-        <p class="fr-h">家賃の上限で選ぶ(+5,000円まで)</p>
+        <p class="fr-h">家賃の<wbr>上限で<wbr>選ぶ<wbr>(+5,000円まで)</p>
         <div class="fr-chips" role="group" aria-label="家賃の上限をえらぶ"><button type="button" class="fr-chip" data-dest="5.0" aria-pressed="false">5.0万</button><button type="button" class="fr-chip" data-dest="5.5" aria-pressed="false">5.5万</button><button type="button" class="fr-chip" data-dest="6.0" aria-pressed="true">6.0万</button><button type="button" class="fr-chip" data-dest="6.5" aria-pressed="false">6.5万</button><button type="button" class="fr-chip" data-dest="7.0" aria-pressed="false">7.0万</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th>梅田へ</th></tr></thead>
           <tbody data-dest="5.0" hidden><tr><td class="nm"><b>1. 千林大宮</b></td><td class="y">5.3万<span class="up">+3千円</span></td><td class="to lg"><span>梅田14分・都島6分</span></td></tr><tr><td class="nm lg"><b>2. 太子橋今市</b></td><td class="y">5.1万<span class="up">+1千円</span></td><td class="to lg"><span>梅田16分・都島8分</span></td></tr></tbody><tbody data-dest="5.5" hidden><tr><td class="nm"><b>1. 関目高殿</b></td><td class="y">5.6万<span class="up">+1千円</span></td><td class="to lg"><span>梅田12分・都島4分</span></td></tr><tr><td class="nm"><b>2. 千林大宮</b></td><td class="y">5.3万</td><td class="to lg"><span>梅田14分・都島6分</span></td></tr><tr><td class="nm lg"><b>3. 太子橋今市</b></td><td class="y">5.1万</td><td class="to lg"><span>梅田16分・都島8分</span></td></tr></tbody><tbody data-dest="6.0"><tr><td class="nm"><b>1. 中崎町</b></td><td class="y">6.5万<span class="up">+5千円</span></td><td class="to">梅田1分</td></tr><tr><td class="nm lg"><b>2. 天神橋筋六丁目</b></td><td class="y">6.1万<span class="up">+1千円</span></td><td class="to lg"><span>梅田4分・都島2分</span></td></tr><tr><td class="nm"><b>3. 桜ノ宮</b></td><td class="y">6.2万<span class="up">+2千円</span></td><td class="to">梅田5分</td></tr><tr><td class="nm"><b>4. 京橋</b></td><td class="y">6.2万<span class="up">+2千円</span></td><td class="to">梅田7分</td></tr><tr class="own"><td class="nm"><b>5. 都島</b></td><td class="y">6.1万<span class="up">+1千円</span></td><td class="to">梅田9分</td></tr></tbody><tbody data-dest="6.5" hidden><tr><td class="nm"><b>1. 中崎町</b></td><td class="y">6.5万</td><td class="to">梅田1分</td></tr><tr><td class="nm"><b>2. 南森町</b></td><td class="y">6.6万<span class="up">+1千円</span></td><td class="to">梅田2分</td></tr><tr><td class="nm lg"><b>3. 天神橋筋六丁目</b></td><td class="y">6.1万</td><td class="to lg"><span>梅田4分・都島2分</span></td></tr><tr><td class="nm lg"><b>4. 大阪城北詰</b></td><td class="y">6.9万<span class="up">+4千円</span></td><td class="to">梅田4分</td></tr><tr><td class="nm"><b>5. 桜ノ宮</b></td><td class="y">6.2万</td><td class="to">梅田5分</td></tr></tbody><tbody data-dest="7.0" hidden><tr><td class="nm"><b>1. 中崎町</b></td><td class="y">6.5万</td><td class="to">梅田1分</td></tr><tr><td class="nm"><b>2. 南森町</b></td><td class="y">6.6万</td><td class="to">梅田2分</td></tr><tr><td class="nm lg"><b>3. 天神橋筋六丁目</b></td><td class="y">6.1万</td><td class="to lg"><span>梅田4分・都島2分</span></td></tr><tr><td class="nm lg"><b>4. 大阪城北詰</b></td><td class="y">6.9万</td><td class="to">梅田4分</td></tr><tr><td class="nm"><b>5. 桜ノ宮</b></td><td class="y">6.2万</td><td class="to">梅田5分</td></tr></tbody>
         </table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.0" hidden>住める駅は2駅です!</span><span data-dest="5.5" hidden>住める駅は3駅です!</span><span data-dest="6.0">住める駅は9駅。近い順に、まず5駅です!</span><span data-dest="6.5" hidden>住める駅は11駅。近い順に、まず5駅です!</span><span data-dest="7.0" hidden>住める駅は11駅。近い順に、まず5駅です!</span></p></div>
-        <p class="fr-more"><a href="#checker">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p><span data-dest="5.0" hidden>住める<wbr>駅は<wbr>2駅です!</span><span data-dest="5.5" hidden>住める<wbr>駅は<wbr>3駅です!</span><span data-dest="6.0">住める<wbr>駅は<wbr>9駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="6.5" hidden>住める<wbr>駅は<wbr>11駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span><span data-dest="7.0" hidden>住める<wbr>駅は<wbr>11駅。<wbr>近い順に、<wbr>まず<wbr>5駅です!</span></p></div>
+        <p class="fr-more"><a href="#checker">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="治安(4枚目/5枚)">
-        <p class="fr-h">女性の一人暮らしと、都島の治安</p>
+        <p class="fr-h">女性の<wbr>一人暮らしと、<wbr>都島の<wbr>治安</p>
         <div class="fr-tiles n3">
-          <div class="fr-tile"><span class="k">城東区</span><span class="v">4.4<small>件</small></span><span class="d">野江内代・関目高殿</span></div>
+          <div class="fr-tile"><span class="k">城東区</span><span class="v">4.4<small>件</small></span><span class="d">野江内代・関目<wbr>高殿</span></div>
           <div class="fr-tile"><span class="k">旭区</span><span class="v">6.4<small>件</small></span><span class="d">千林大宮</span></div>
-          <div class="fr-tile"><span class="k">24区の平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
+          <div class="fr-tile"><span class="k">24区の<wbr>平均</span><span class="v">11.6<small>件</small></span><span class="d">大阪市</span></div>
         </div>
-        <p class="fr-foot">都島区は平均とほぼ同じのため、数字は少ない側の区だけ載せています</p>
-        <p class="fr-cap">街頭トラブル=府警2025年の6種を、人口1万人あたりに直した数</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>公園の中を夜に通る帰り道は、避けてください!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">都島区は<wbr>平均と<wbr>ほぼ<wbr>同じの<wbr>ため、<wbr>数字は<wbr>少ない<wbr>側の<wbr>区だけ載せています</p>
+        <p class="fr-cap">街頭トラブル=府警2025年の<wbr>6種を、<wbr>人口1万人あたりに<wbr>直した数</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>公園の<wbr>中を<wbr>夜に<wbr>通る<wbr>帰り道は、<wbr>避けてください!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="コツ(5枚目/5枚)">
-        <p class="fr-h">失敗しない3つのコツ</p>
+        <p class="fr-h">失敗しない<wbr>3つの<wbr>コツ</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>「商店街・公園・病院」のどれを毎日使うかで方向を決める</b><span class="t">駅から3方向に、違う暮らしやすさが広がっています</span></span></li>
-          <li><span class="n">2</span><span><b>6.1万円が手取りの3.5割を超えるなら、谷町線で東へ</b><span class="t">6.1万円は、手取り17.5万円の線</span></span></li>
-          <li><span class="n">3</span><span><b>内見は夕方1回</b><span class="t">商店街の端まで歩く</span></span></li>
+          <li><span class="n">1</span><span><b>「商店街・公園・病院」の<wbr>どれを<wbr>毎日<wbr>使うかで<wbr>方向を<wbr>決める</b><span class="t">駅から<wbr>3方向に、<wbr>違う<wbr>暮らしやすさが<wbr>広がっています</span></span></li>
+          <li><span class="n">2</span><span><b>6.1万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>谷町線で<wbr>東へ</b><span class="t">6.1万円は、<wbr>手取り17.5万円の線</span></span></li>
+          <li><span class="n">3</span><span><b>内見は<wbr>夕方1回</b><span class="t">商店街の<wbr>端まで<wbr>歩く</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>病院が歩けるって、大きいんです!</p></div>
-        <p class="fr-more"><a href="#kotsu">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>病院が<wbr>歩けるって、<wbr>大きいんです!</p></div>
+        <p class="fr-more"><a href="#kotsu">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -435,11 +483,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分に合う駅を、2つのツールでしぼる</p>
-      <p class="s">通勤先と家賃の上限が決まれば、比べる駅は2〜3つにしぼれます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分に<wbr>合う駅を、<wbr>2つの<wbr>ツールでしぼる</p>
+      <p class="s">通勤先と<wbr>家賃の<wbr>上限が<wbr>決まれば、<wbr>比べる<wbr>駅は<wbr>2〜<wbr>3つに<wbr>しぼれます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
@@ -450,33 +498,33 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">都島は「梅田の隣で、暮らしの道具が全部そろう街」。病院が歩けるって、大きいんです!</p>
+      <p class="say">都島は<wbr>「梅田の<wbr>隣で、<wbr>暮らしの<wbr>道具が<wbr>全部<wbr>そろう街」。<wbr>病院が<wbr>歩けるって、<wbr>大きいんです!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。家賃はSUUMO沿線ページの1K/1DK相場(2026年7月10日更新)、治安は大阪府警2025年統計(市区町村別)。通勤時間は乗換なしの目安。出典は記事末尾に。</p>
 
-    <h2 id="shikumi"><span class="kp">都島は「梅田の隣で、暮らしの道具が全部そろう」。</span><span class="kp">相場は6.1万</span></h2>
+    <h2 id="shikumi"><span class="kp">都島は<wbr>「梅田の<wbr>隣で、<wbr>暮らしの<wbr>道具が<wbr>全部<wbr>そろう」。</span><span class="kp">相場は<wbr>6.1万</span></h2>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。梅田より5,000円安くて、生活インフラが徒歩圏!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>梅田より<wbr>5,000円安くて、<wbr>生活インフラが<wbr>徒歩圏!</p>
     </div>
-    <div style="text-align:center"><svg viewBox="0 0 380 610" role="img" aria-label="都島と周辺駅の1K/1DK家賃相場の比較図。都島6.1万円、谷町線で東へ関目高殿5.6万円・千林大宮5.3万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>都島は梅田の隣で、暮らしの道具が全部そろう街</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と通勤の目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">都島</text><text x="18" y="75" font-size="9" fill="#7A6752">東梅田9分・京橋 歩15分</text><rect x="172" y="52" width="100" height="20" rx="7" fill="#D96820"/><text x="278" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">6.1万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">梅田(参考)</text><text x="18" y="117" font-size="9" fill="#7A6752">—</text><rect x="172" y="94" width="135" height="20" rx="7" fill="#E6D8C8"/><text x="313" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">大阪城北詰</text><text x="18" y="159" font-size="9" fill="#7A6752">北新地4分</text><rect x="172" y="136" width="157" height="20" rx="7" fill="#F3D9BE"/><text x="335" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.9万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">中崎町</text><text x="18" y="201" font-size="9" fill="#7A6752">東梅田1分</text><rect x="172" y="178" width="129" height="20" rx="7" fill="#F3D9BE"/><text x="307" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.5万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">京橋</text><text x="18" y="243" font-size="9" fill="#7A6752">梅田7分</text><rect x="172" y="220" width="108" height="20" rx="7" fill="#F3D9BE"/><text x="286" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">桜ノ宮</text><text x="18" y="285" font-size="9" fill="#7A6752">大阪5分</text><rect x="172" y="262" width="108" height="20" rx="7" fill="#F3D9BE"/><text x="286" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">天六</text><text x="18" y="327" font-size="9" fill="#7A6752">東梅田4分</text><rect x="172" y="304" width="100" height="20" rx="7" fill="#F3D9BE"/><text x="278" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">6.1万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">野江内代(城東区)</text><text x="18" y="369" font-size="9" fill="#7A6752">都島2分</text><rect x="172" y="346" width="100" height="20" rx="7" fill="#F0C9A6"/><text x="278" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">6.1万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">関目高殿(城東区)</text><text x="18" y="411" font-size="9" fill="#7A6752">都島4分</text><rect x="172" y="388" width="65" height="20" rx="7" fill="#F0C9A6"/><text x="243" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">5.6万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">千林大宮(旭区)</text><text x="18" y="453" font-size="9" fill="#7A6752">都島6分</text><rect x="172" y="430" width="44" height="20" rx="7" fill="#F0C9A6"/><text x="222" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">5.3万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">太子橋今市(旭区)</text><text x="18" y="495" font-size="9" fill="#7A6752">都島8分</text><rect x="172" y="472" width="30" height="20" rx="7" fill="#F0C9A6"/><text x="208" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">5.1万</text><line x1="18" y1="514" x2="362" y2="514" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="538" font-size="11.5" font-weight="bold" fill="#4A392C">商店街・公園・病院・区役所が徒歩圏。梅田より5,000円安い</text><text x="18" y="556" font-size="10.5" fill="#4A392C">濃いめの色=谷町線の先の「少ない側」(城東区4.4・旭区6.4)</text><text x="18" y="574" font-size="9.5" fill="#7A6752">分数は乗換なし・日中の目安。都島区(平均並み)・北区は採点対象外</text></svg></div>
+    <div style="text-align:center"><svg class="zu-wide" viewBox="0 0 380 625" role="img" aria-label="都島と周辺駅の1K/1DK家賃相場の比較図。都島6.1万円、谷町線で東へ関目高殿5.6万円・千林大宮5.3万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>都島は梅田の隣で、暮らしの道具が全部そろう街</title><text x="18" y="26" font-size="11.5" font-weight="bold" fill="#7A6752">1K/1DK相場(SUUMO沿線・2026年7月)と通勤の目安</text><text x="18" y="61" font-size="11.5" font-weight="bold" fill="#C9611A">都島</text><text x="18" y="75" font-size="11.5" fill="#7A6752">東梅田9分・京橋 歩15分</text><rect x="172" y="52" width="100" height="20" rx="7" fill="#D96820"/><text x="278" y="67" font-size="11.5" font-weight="bold" fill="#C9611A">6.1万</text><text x="18" y="103" font-size="11.5" font-weight="normal" fill="#4A392C">梅田(参考)</text><text x="18" y="117" font-size="11.5" fill="#7A6752">—</text><rect x="172" y="94" width="135" height="20" rx="7" fill="#E6D8C8"/><text x="313" y="109" font-size="11.5" font-weight="bold" fill="#C9611A">6.6万</text><text x="18" y="145" font-size="11.5" font-weight="normal" fill="#4A392C">大阪城北詰</text><text x="18" y="159" font-size="11.5" fill="#7A6752">北新地4分</text><rect x="172" y="136" width="157" height="20" rx="7" fill="#F3D9BE"/><text x="335" y="151" font-size="11.5" font-weight="bold" fill="#C9611A">6.9万</text><text x="18" y="187" font-size="11.5" font-weight="normal" fill="#4A392C">中崎町</text><text x="18" y="201" font-size="11.5" fill="#7A6752">東梅田1分</text><rect x="172" y="178" width="129" height="20" rx="7" fill="#F3D9BE"/><text x="307" y="193" font-size="11.5" font-weight="bold" fill="#C9611A">6.5万</text><text x="18" y="229" font-size="11.5" font-weight="normal" fill="#4A392C">京橋</text><text x="18" y="243" font-size="11.5" fill="#7A6752">梅田7分</text><rect x="172" y="220" width="108" height="20" rx="7" fill="#F3D9BE"/><text x="286" y="235" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="271" font-size="11.5" font-weight="normal" fill="#4A392C">桜ノ宮</text><text x="18" y="285" font-size="11.5" fill="#7A6752">大阪5分</text><rect x="172" y="262" width="108" height="20" rx="7" fill="#F3D9BE"/><text x="286" y="277" font-size="11.5" font-weight="bold" fill="#C9611A">6.2万</text><text x="18" y="313" font-size="11.5" font-weight="normal" fill="#4A392C">天六</text><text x="18" y="327" font-size="11.5" fill="#7A6752">東梅田4分</text><rect x="172" y="304" width="100" height="20" rx="7" fill="#F3D9BE"/><text x="278" y="319" font-size="11.5" font-weight="bold" fill="#C9611A">6.1万</text><text x="18" y="355" font-size="11.5" font-weight="normal" fill="#4A392C">野江内代(城東区)</text><text x="18" y="369" font-size="11.5" fill="#7A6752">都島2分</text><rect x="172" y="346" width="100" height="20" rx="7" fill="#F0C9A6"/><text x="278" y="361" font-size="11.5" font-weight="bold" fill="#C9611A">6.1万</text><text x="18" y="397" font-size="11.5" font-weight="normal" fill="#4A392C">関目高殿(城東区)</text><text x="18" y="411" font-size="11.5" fill="#7A6752">都島4分</text><rect x="172" y="388" width="65" height="20" rx="7" fill="#F0C9A6"/><text x="243" y="403" font-size="11.5" font-weight="bold" fill="#C9611A">5.6万</text><text x="18" y="439" font-size="11.5" font-weight="normal" fill="#4A392C">千林大宮(旭区)</text><text x="18" y="453" font-size="11.5" fill="#7A6752">都島6分</text><rect x="172" y="430" width="44" height="20" rx="7" fill="#F0C9A6"/><text x="222" y="445" font-size="11.5" font-weight="bold" fill="#C9611A">5.3万</text><text x="18" y="481" font-size="11.5" font-weight="normal" fill="#4A392C">太子橋今市(旭区)</text><text x="18" y="495" font-size="11.5" fill="#7A6752">都島8分</text><rect x="172" y="472" width="30" height="20" rx="7" fill="#F0C9A6"/><text x="208" y="487" font-size="11.5" font-weight="bold" fill="#C9611A">5.1万</text><line x1="18" y1="514" x2="362" y2="514" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="538" font-size="11.5" font-weight="bold" fill="#4A392C">商店街・公園・病院・区役所が徒歩圏。梅田より5,000円安い</text><text x="18" y="556" font-size="11.5" fill="#4A392C">濃いめの色=谷町線の先の「少ない側」(城東区4.4・旭区6.4)</text><text x="18" y="574" font-size="11.5" fill="#7A6752"><tspan x="18">分数は乗換なし・日中の目安。</tspan><tspan x="18" dy="15">都島区(平均並み)・北区は採点対象外</tspan></text></svg></div>
     <p class="note">図: 都島とまわりの駅の1K/1DK相場(SUUMO沿線・2026年7月)。濃い色が都島。分数は東梅田(梅田)まで乗換なしの目安。</p>
     <p class="pt">都島6.1万は、梅田(6.6万)より5,000円安く、天六・野江内代と横並び。谷町線で東へ1〜3駅の関目高殿5.6万・千林大宮5.3万なら、城東区・旭区の少ない側で5,000〜8,000円下がる。</p>
     <p>都島の相場6.1万円は、谷町線で隣の天神橋筋六丁目(6.1万)・野江内代(6.1万)と同じで、梅田(6.6万)・中崎町(6.5万)より安い。<strong>東梅田まで9分の駅としては、相場が上がっていない</strong>側です。理由は、都島が「住む人の街」で、飲食店街やオフィス街のような相場を押し上げる要素が少ないから。その代わり、<strong>商店街・公園・病院・区役所・図書館・学校が駅から歩ける範囲に全部ある</strong>。一人暮らしで病院が近いこと、自炊の買い物が商店街で済むことの価値は、住んでから分かります。</p>
     <p>都島区の街頭トラブル(府警2025年・6種/1万人)は<strong>11.55件で、24区の平均(11.6)とほぼ同じ</strong>。このレポートでは「少ない側だけ載せる」方針のため、都島区は採点していません。数字で選びたい人は、谷町線で東へ<strong>野江内代6.1万(1駅)・関目高殿5.6万(2駅)=城東区4.4件(大阪市2位)、千林大宮5.3万(3駅)=旭区6.4件(8位)</strong>。都島の便利さをほぼ保ったまま、数字で選べる駅が谷町線の先に並んでいます。</p>
     <div class="table-scroll">
-    <table>
-      <tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>梅田</th><th>都島</th><th>京橋</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
-      <tr style="background:#FDF3EA"><td><strong>都島</strong></td><td style="font-size:.85em">谷町線</td><td><strong>6.1万</strong></td><td>9分</td><td>—</td><td>乗換</td><td style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
-      <tr><td><strong>野江内代</strong></td><td style="font-size:.85em">谷町線</td><td><strong>6.1万</strong></td><td>10分</td><td>2分</td><td>3分</td><td style="font-size:.85em">城東区 4.4</td></tr>
-      <tr><td><strong>関目高殿</strong></td><td style="font-size:.85em">谷町線</td><td><strong>5.6万</strong></td><td>12分</td><td>4分</td><td>5分</td><td style="font-size:.85em">城東区 4.4</td></tr>
-      <tr><td><strong>千林大宮</strong></td><td style="font-size:.85em">谷町線</td><td><strong>5.3万</strong></td><td>14分</td><td>6分</td><td>乗換</td><td style="font-size:.85em">旭区 6.4</td></tr>
-      <tr><td><strong>太子橋今市</strong></td><td style="font-size:.85em">谷町線・今里筋線</td><td><strong>5.1万</strong></td><td>16分</td><td>8分</td><td>乗換</td><td style="font-size:.85em">旭区 6.4</td></tr>
-      <tr><td><strong>天神橋筋六丁目</strong></td><td style="font-size:.85em">谷町線・堺筋線・阪急千里線</td><td><strong>6.1万</strong></td><td>4分</td><td>2分</td><td>乗換</td><td style="font-size:.85em">北区 平均超(対象外)</td></tr>
-      <tr><td><strong>桜ノ宮</strong></td><td style="font-size:.85em">JR環状線</td><td><strong>6.2万</strong></td><td>5分</td><td>乗換</td><td>2分</td><td style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
-      <tr><td><strong>大阪城北詰</strong></td><td style="font-size:.85em">JR東西線</td><td><strong>6.9万</strong></td><td>4分</td><td>乗換</td><td>1分</td><td style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
-      <tr><td><strong>京橋</strong></td><td style="font-size:.85em">JR環状線ほか4路線</td><td><strong>6.2万</strong></td><td>7分</td><td>乗換</td><td>—</td><td style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
+    <table class="t-cards c2">
+      <tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>梅田</th><th>都島</th><th>京橋</th><th>街頭トラブル<br><span style="font-weight:400;font-size:.8em">6種/1万人</span></th></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>都島</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK"><strong>6.1万</strong></td><td data-th="梅田">9分</td><td data-th="都島">—</td><td data-th="京橋">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
+      <tr><td class="ttl"><strong>野江内代</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK"><strong>6.1万</strong></td><td data-th="梅田">10分</td><td data-th="都島">2分</td><td data-th="京橋">3分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">城東区 4.4</td></tr>
+      <tr><td class="ttl"><strong>関目高殿</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK"><strong>5.6万</strong></td><td data-th="梅田">12分</td><td data-th="都島">4分</td><td data-th="京橋">5分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">城東区 4.4</td></tr>
+      <tr><td class="ttl"><strong>千林大宮</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線</td><td data-th="1K/1DK"><strong>5.3万</strong></td><td data-th="梅田">14分</td><td data-th="都島">6分</td><td data-th="京橋">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">旭区 6.4</td></tr>
+      <tr><td class="ttl"><strong>太子橋今市</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・今里筋線</td><td data-th="1K/1DK"><strong>5.1万</strong></td><td data-th="梅田">16分</td><td data-th="都島">8分</td><td data-th="京橋">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">旭区 6.4</td></tr>
+      <tr><td class="ttl"><strong>天神橋筋六丁目</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・堺筋線・阪急千里線</td><td data-th="1K/1DK"><strong>6.1万</strong></td><td data-th="梅田">4分</td><td data-th="都島">2分</td><td data-th="京橋">乗換</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">北区 平均超(対象外)</td></tr>
+      <tr><td class="ttl"><strong>桜ノ宮</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR環状線</td><td data-th="1K/1DK"><strong>6.2万</strong></td><td data-th="梅田">5分</td><td data-th="都島">乗換</td><td data-th="京橋">2分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
+      <tr><td class="ttl"><strong>大阪城北詰</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR東西線</td><td data-th="1K/1DK"><strong>6.9万</strong></td><td data-th="梅田">4分</td><td data-th="都島">乗換</td><td data-th="京橋">1分</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
+      <tr><td class="ttl"><strong>京橋</strong></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR環状線ほか4路線</td><td data-th="1K/1DK"><strong>6.2万</strong></td><td data-th="梅田">7分</td><td data-th="都島">乗換</td><td data-th="京橋">—</td><td data-th="街頭トラブル(6種/1万人)" class="w2 wr" style="font-size:.85em">都島区 平均並み(対象外)</td></tr>
     </table>
     </div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年7月10日更新)。分数は乗換なし・日中の目安。街頭トラブルは大阪府警2025年統計の路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入を人口1万人あたりに換算(大阪市24区の平均11.6)。都島区は平均とほぼ同じ、北区は平均超のため対象外。</p>
@@ -484,14 +532,14 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">商店街・公園・病院、どれを毎日使う? 都島は駅から3方向に暮らしやすさが広がります!</p>
+      <p class="say">商店街・公園・病院、<wbr>どれを<wbr>毎日<wbr>使う? 都島は<wbr>駅から<wbr>3方向に<wbr>暮らしやすさが<wbr>広がります!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="kyobashi-hitorigurashi.html">京橋で一人暮らし</a><span>都島から歩いて15分の拠点。環状線側から見た、同じ一帯の住み方</span></div>
 
-    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の上限で駅を選ぶ)</span></h2>
+    <h2 id="checker"><span class="kp">予算チェッカー</span><span class="kp">(家賃の<wbr>上限で<wbr>駅を<wbr>選ぶ)</span></h2>
     <p>家賃の上限を押すと、その予算で住める都島まわりの駅(谷町線・JR環状線・JR東西線)が、梅田に近い順で出ます。</p>
-    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の上限が、</span><span class="ph">まだ分からない人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
+    <a class="tslim" href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="44" height="44"><span class="x"><span class="q"><span class="ph">家賃の<wbr>上限が、</span><span class="ph">まだ<wbr>分からない<wbr>人へ</span></span><b><span class="ph">手取りから、</span><span class="ph">1分で<wbr>出せます</span></b><span class="d"><span class="ph">生活費シミュレーション</span><span class="ph">(無料)</span></span></span><span class="ar">→</span></a>
     <div class="checker">
       <div class="chips" id="chips"></div>
       <div class="count" id="cnt"></div>
@@ -500,16 +548,16 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </div>
 
     <div class="cta-band tools2">
-      <p class="t">🔎 都島か、谷町線で東へ1〜3駅か。3分診断で</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。都島・城東が候補に出たら、この記事の予算チェッカーで駅を。</p>
+      <p class="t">🔎 都島か、<wbr>谷町線で<wbr>東へ<wbr>1〜3駅か。<wbr>3分診断で</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。<wbr>都島・城東が<wbr>候補に<wbr>出たら、<wbr>この<wbr>記事の<wbr>予算チェッカーで<wbr>駅を。</p>
       <div class="t2">
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
-        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
       </div>
     </div>
 
-    <h2 id="eki"><span class="kp">都島のどこに住む?</span><span class="kp">3つの選び方</span></h2>
-    <h3>① 都島本通沿い(商店街):自炊派の基本形</h3>
+    <h2 id="eki"><span class="kp">都島の<wbr>どこに<wbr>住む?</span><span class="kp">3つの<wbr>選び方</span></h2>
+    <h3>① 都島本通沿い<wbr>(商店街):自炊派の<wbr>基本形</h3>
     <p class="pt">相場6.1万。駅から商店街が続き、スーパー・総菜・病院が徒歩圏。</p>
     <ul class="st-list">
       <li><b>都島本通商店街</b><span class="m">駅から東へ続く商店街。スーパー・総菜・八百屋・病院。夜も店の灯りがある</span></li>
@@ -518,7 +566,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <li><b>向く人</b><span class="m">梅田勤務で自炊派。買い物を歩いて済ませたい人</span></li>
     </ul>
     <p>「梅田に近くて、買い物が全部歩いて済む」が都島の価値。一人暮らしの多数派はここ。</p>
-    <h3>② 大川沿い(毛馬桜之宮公園〜桜ノ宮):公園と桜が庭</h3>
+    <h3>② 大川沿い<wbr>(毛馬桜之宮公園〜桜ノ宮):公園と<wbr>桜が庭</h3>
     <p class="pt">相場6.1〜6.2万。川沿いのジョギングコースと桜並木。JR桜ノ宮も使える。</p>
     <ul class="st-list">
       <li><b>毛馬桜之宮公園</b><span class="m">大川沿いの桜並木とジョギングコース。都島駅から歩いて10分</span></li>
@@ -527,7 +575,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <li><b>向く人</b><span class="m">朝に走りたい人。JRと谷町線を使い分けたい人</span></li>
     </ul>
     <p>春は花見の人で混みますが、ふだんは静かな川沿い。JR桜ノ宮で大阪5分も取れる側です。</p>
-    <h3>③ 谷町線で東へ1〜3駅:野江内代・関目高殿・千林大宮(5.3〜6.1万)</h3>
+    <h3>③ 谷町線で<wbr>東へ<wbr>1〜3駅:野江内代・関目高殿・千林大宮(5.3〜6.1万)</h3>
     <p class="pt">都島まで2〜6分。城東区・旭区の「少ない側」で、相場は最大8,000円下がる。</p>
     <ul class="st-list">
       <li><b>野江内代 6.1万(都島2分)</b><span class="m">静かな住宅地。JR野江で新大阪へ直通。城東区(4.4件・大阪市2位)</span></li>
@@ -537,7 +585,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     </ul>
     <p>「都島の暮らしやすさは欲しいけど、数字も見たい」の答え。関目高殿・千林大宮は商店街の街でもあります。</p>
 
-    <h2 id="josei"><span class="kp">女性の一人暮らしと、</span><span class="kp">都島の治安</span></h2>
+    <h2 id="josei"><span class="kp">女性の<wbr>一人暮らしと、</span><span class="kp">都島の<wbr>治安</span></h2>
     <p class="pt">都島区は平均とほぼ同じ(11.55)なので、数字では採点しない。帰り道で選ぶ。</p>
     <p>大阪府警2025年の統計から、一人暮らしに関わる街頭・住居の6種を人口1万人あたりに直すと、<strong>都島区は11.55件で、大阪市24区の平均(11.6件)とほぼ同じ</strong>。このレポートでは「少ない側だけ載せる」方針により、都島区は採点していません。数字で選びたい人は、谷町線で東へ1〜3駅の<strong>城東区(野江内代・関目高殿)4.4件</strong>、<strong>旭区(千林大宮)6.4件</strong>が、都島まで2〜6分の「少ない側」です。</p>
     <p>都島に住む場合は、帰り道の形で選びます。都島本通の商店街は夜も店の灯りがあり、大川沿いは街灯の整った広い道。一本入った住宅地は静かです。女性の一人暮らしなら、駅から部屋までが商店街か大通り沿いで完結する部屋を選び、公園の中を夜に通る帰り道は避けてください。</p>
@@ -556,17 +604,17 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p>一人暮らしで本当に効くのは、「病院が歩ける」「買い物が歩いて済む」「公園で気分を変えられる」の3つ。都島はこの3つが駅から徒歩圏にそろう、梅田の隣では珍しい街です。</p>
     </details>
 
-    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つのコツ</span></h2>
-    <h3>① 「商店街・公園・病院」のどれを毎日使うかで方向を決める</h3>
+    <h2 id="kotsu"><span class="kp">失敗しない</span><span class="kp">3つの<wbr>コツ</span></h2>
+    <h3>① 「商店街・公園・病院」の<wbr>どれを<wbr>毎日<wbr>使うかで<wbr>方向を<wbr>決める</h3>
     <p>都島は駅から3方向に違う暮らしやすさが広がっています。毎日使うものの近くに住むと、同じ6.1万円の満足度が変わります。</p>
-    <h3>② 6.1万円が手取りの3.5割を超えるなら、谷町線で東へ</h3>
+    <h3>② 6.1万円が<wbr>手取りの<wbr>3.5割を<wbr>超えるなら、<wbr>谷町線で<wbr>東へ</h3>
     <p>6.1万円は手取り17.5万円(月給22万円)の線。それを超えるなら、関目高殿(5.6万)・千林大宮(5.3万)。都島まで4〜6分、東梅田まで12〜14分のままで、城東区・旭区の数字がつきます。</p>
-    <h3>③ 内見は夕方1回。商店街の端まで歩く</h3>
+    <h3>③ 内見は<wbr>夕方1回。<wbr>商店街の<wbr>端まで<wbr>歩く</h3>
     <p>候補が2〜3駅に絞れたら、内見は夕方に1回、駅から部屋まで実際に歩いて。商店街のアーケードを抜けた先の道の明るさを見てください。夜の雰囲気はご自身で一度歩いて確かめてください。</p>
 
     <div class="detour">🐾 <b>寄り道</b><a href="kyobashi-namba-eki.html">京橋・なんばまで10分で家賃が安い駅9選</a><span>野江・関目・森小路。都島の東の各停駅はこちら</span></div>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <div class="faq">
     <details>
       <summary>都島は一人暮らしに向いていますか?</summary>
@@ -584,11 +632,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">通勤先と手取りを送ってくれたら、都島のどの方向か、谷町線の先か、一緒に決めます!</p>
+      <p class="say">通勤先と<wbr>手取りを<wbr>送ってくれたら、<wbr>都島の<wbr>どの<wbr>方向か、<wbr>谷町線の<wbr>先か、<wbr>一緒に<wbr>決めます!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 都島とその隣の空室、LINEで探します</p>
+      <p class="t">💬 都島と<wbr>その<wbr>隣の<wbr>空室、<wbr>LINEで<wbr>探します</p>
       <p class="s">通勤先・入居日・手取り(または月給)の3つを送ってもらえれば、都島・野江内代・関目高殿・千林大宮・桜ノ宮から無理のない家賃の候補と、初期費用の総額をお返事します。特典(お引越し無料 or 家電3点プレゼント/適用条件あり)のご案内も無料です。</p>
       <div class="btns">
         <a class="btn btn-line" href="https://lin.ee/o3OHmib" rel="noopener">LINEで相談する</a>

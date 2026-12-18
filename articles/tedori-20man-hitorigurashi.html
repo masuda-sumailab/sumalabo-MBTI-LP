@@ -355,6 +355,58 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 /* 本文のねこの吹き出し:長い言葉があっても、せまい画面で右にはみ出さない(入りきらないときだけ、言葉の途中で折り返す) */
 .cat-note .say{overflow-wrap:anywhere}
 </style>
+<style>
+/* 本文の表を、スマホではカードにする(2026-12-18 表示チェック。駅の記事・手取りの記事の表)。土台は、福島の記事などと同じ「カードにもなる表」(.t-cards)と、短い項目を2つずつ並べる形(.c2)。広い画面(600px〜)は、もとの表のまま
+   wr = 長い項目(路線・通勤)を、右寄せのまま「・」の所で折り返す / bt = カードの題(1列目)を太字に */
+@media(max-width:599px){
+table.t-cards,table.t-cards tbody,table.t-cards tr,table.t-cards td{display:block}
+table.t-cards tr.hd{display:none}
+table.t-cards tr{padding:11px 14px 10px;border-bottom:1px solid var(--line)}
+table.t-cards tr:last-child{border-bottom:none}
+table.t-cards td{border:0;padding:0}
+table.t-cards td.ttl{font-size:15px;line-height:1.5;padding-bottom:5px}
+table.t-cards td[data-th]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0;font-size:14px;line-height:1.5;text-align:right;white-space:nowrap}
+table.t-cards td[data-th]::before{content:attr(data-th);flex:1 1 auto;min-width:0;text-align:left;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12.5px;color:var(--ink-soft)}
+table.t-cards td.sum{margin-top:5px;padding-top:7px;border-top:1px dashed var(--line)}
+table.t-cards td.sum::before{color:var(--ink);font-weight:700}
+table.t-cards td.ttl[data-pre]::before{content:attr(data-pre);font-weight:700}
+table.t-cards td.long{display:block;text-align:left;white-space:normal;font-size:13px!important;line-height:1.6;padding-top:5px}
+table.t-cards td.long::before{display:block;margin-bottom:1px}
+table.t-cards.c2 td[data-th]{font-size:13.5px!important;gap:10px}
+table.t-cards.c2 td.ttl{padding-bottom:3px}
+table.t-cards td.wr{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+table.t-cards td.wr::before{flex:0 0 auto}
+table.t-cards.bt td.ttl{font-weight:700}
+table.t-cards td.ttl{width:auto}
+table.t-cards thead{display:block}
+}
+@media(min-width:360px) and (max-width:599px){
+table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;grid-auto-flow:row dense}
+table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
+}
+</style>
+<style>
+/* いちばん幅のせまいスマホ(359pxまで)だけの直し(2026-12-18 表示チェック)。枠の中の家計の表: 1列目の「スマホ・ネット」が、隣のマスにはみ出さないように */
+@media(max-width:359px){.fr-t.uc tbody td:first-child{font-size:12px;padding-left:6px}}
+</style>
+<style>
+/* 本文の図を、スマホでは 本文の字の左右とそろう大きさで出す(2026-12-18 表示チェックの直し③)。
+   図は横380の広さで描いてあり、字や棒は 18〜362 の間にある。その両はしが本文の左右のはしに来るように、少し大きく出す
+   (図の中の字も同じだけ大きくなる)。本文の幅×1.10465 = 図の幅、左へ 本文の幅×5.2326% ずらす。
+   大きいスマホでは 画面の幅まで(100%+左右の余白40px)、どんなに大きくても 433px まで(それより広い画面では まん中に置く)。
+   幅473pxより広い画面(タブレット・パソコン)は 今までどおり(390pxまで)。
+   zu-wide は tools/hyoji_fix/fix_zu_ji.py が、左右に空きのある図にだけ付ける */
+@media (max-width:473px){.article-body svg.zu-wide{width:min(110.465%,calc(100% + 40px),433px)!important;max-width:none!important;margin-left:max(-5.2326%,-20px,calc((100% - 433px)/2))}}
+</style>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+h1,h2,h3,.cat-note .say,.cta-band .t,.series,.fr-p,.cta-band.tools2 p.t,.cta-band.tools2 p.s,.t2{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -373,7 +425,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
   <p class="crumb"><a href="../index.html">トップ</a> › <a href="index.html">エリアレポート</a> › 手取り20万円の一人暮らしはきつい?</p>
 
   <div class="article-head fr-head">
-    <h1><span class="kp">手取り20万円の一人暮らしはきつい?</span><span class="fr-sub"><span class="kp">大阪なら家賃7.0万・貯金4.0万で回る。</span><span class="kp">住める駅と、きつくなる3つの条件</span></span></h1>
+    <h1><span class="kp">手取り20万円の<wbr>一人暮らしは<wbr>きつい?</span><span class="fr-sub"><span class="kp">大阪なら<wbr>家賃7.0万・貯金4.0万で<wbr>回る。</span><span class="kp"><wbr>住める<wbr>駅と、<wbr>きつくなる<wbr>3つの<wbr>条件</span></span></h1>
   </div>
 
   <div class="article-body">
@@ -381,53 +433,53 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">内訳</a><a class="fr-tab" href="#fr-3">住める駅</a><a class="fr-tab" href="#fr-4">注意点</a><a class="fr-tab" href="#fr-5">場合別</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
-        <p class="fr-h">この記事の結論</p>
+        <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>大阪なら、きつくない</b><span class="t">生活費9万円を引いても、貯金が月4.0万円残る</span></span></li>
-          <li><span class="n">2</span><span><b>家賃の上限は7.0万円</b><span class="t">手取りの3.5割。背伸びしても7.5万円まで</span></span></li>
-          <li><span class="n">3</span><span><b>外食派でも、貯金は月2.5万円</b><span class="t">自炊派なら5.0万円。食費で変わる</span></span></li>
+          <li><span class="n">1</span><span><b>大阪なら、<wbr>きつくない</b><span class="t">生活費9万円を<wbr>引いても、<wbr>貯金が<wbr>月4.0万円残る</span></span></li>
+          <li><span class="n">2</span><span><b>家賃の<wbr>上限は<wbr>7.0万円</b><span class="t">手取りの<wbr>3.5割。<wbr>背伸びしても<wbr>7.5万円まで</span></span></li>
+          <li><span class="n">3</span><span><b>外食派でも、<wbr>貯金は<wbr>月2.5万円</b><span class="t">自炊派なら<wbr>5.0万円。<wbr>食費で<wbr>変わる</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>通勤先を選ぶと、住める駅を並べます!</p></div>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>通勤先を<wbr>選ぶと、<wbr>住める<wbr>駅を<wbr>並べます!</p></div>
         <div class="fr-chips" role="group" aria-label="通勤先をえらぶ"><button type="button" class="fr-chip" data-dest="d1">梅田</button><button type="button" class="fr-chip" data-dest="d2">なんば</button><button type="button" class="fr-chip" data-dest="d3">天王寺</button><button type="button" class="fr-chip" data-dest="d4">新大阪</button><button type="button" class="fr-chip" data-dest="d5">京橋</button></div>
-        <p class="fr-more"><a href="#uchiwake">内訳を1枚で見る ↓</a></p>
+        <p class="fr-more"><a href="#uchiwake">内訳を<wbr>1枚で<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-2" aria-label="内訳(2枚目/5枚)">
-        <p class="fr-h">手取り20万円の内訳(家賃7.0万円のとき)</p>
+        <p class="fr-h">手取り20万円の<wbr>内訳(家賃7.0万円の<wbr>とき)</p>
         <table class="fr-t uc">
           <thead><tr><th>項目</th><th>自炊派</th><th>半々</th><th>外食派</th></tr></thead>
           <tbody><tr><td>家賃</td><td>7.0万</td><td>7.0万</td><td>7.0万</td></tr><tr><td>食費</td><td>3.0万</td><td>4.0万</td><td>5.5万</td></tr><tr><td>水道・光熱</td><td>1.0万</td><td>1.0万</td><td>1.0万</td></tr><tr><td>スマホ・ネット</td><td>0.8万</td><td>0.8万</td><td>0.8万</td></tr><tr><td>日用品</td><td>0.5万</td><td>0.5万</td><td>0.5万</td></tr><tr><td>交際・娯楽</td><td>2.7万</td><td>2.7万</td><td>2.7万</td></tr><tr class="sum"><td>貯金の余力</td><td>5.0万<span class="ok">◎</span></td><td>4.0万<span class="ok">◎</span></td><td>2.5万<span class="ok">◎</span></td></tr></tbody></table>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>どのパターンでも貯金が残る。それが手取り20万です!</p></div>
-        <p class="fr-more"><a href="#uchiwake">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>どの<wbr>パターンでも<wbr>貯金が<wbr>残る。<wbr>それが<wbr>手取り20万です!</p></div>
+        <p class="fr-more"><a href="#uchiwake">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="住める駅(3枚目/5枚)">
-        <p class="fr-h">家賃7万円で住める駅</p>
+        <p class="fr-h">家賃7万円で<wbr>住める駅</p>
         <div class="fr-chips" role="group" aria-label="通勤先をえらぶ"><button type="button" class="fr-chip" data-dest="d1" aria-pressed="true">梅田</button><button type="button" class="fr-chip" data-dest="d2" aria-pressed="false">なんば</button><button type="button" class="fr-chip" data-dest="d3" aria-pressed="false">天王寺</button><button type="button" class="fr-chip" data-dest="d4" aria-pressed="false">新大阪</button><button type="button" class="fr-chip" data-dest="d5" aria-pressed="false">京橋</button></div>
         <div class="fr-bud"><table class="fr-t bud">
           <thead><tr><th>駅</th><th>家賃</th><th><span data-dest="d1">梅田まで</span><span data-dest="d2" hidden>なんば・本町まで</span><span data-dest="d3" hidden>天王寺まで</span><span data-dest="d4" hidden>新大阪・江坂まで</span><span data-dest="d5" hidden>京橋まで</span></th></tr></thead>
           <tbody data-dest="d1"><tr><td class="nm"><b>1. 福島</b></td><td class="y">6.5万</td><td class="to">2分</td></tr><tr><td class="nm"><b>2. 南森町</b></td><td class="y">6.7万</td><td class="to">2分</td></tr><tr><td class="nm"><b>3. 十三</b></td><td class="y">6.0万</td><td class="to">3分</td></tr><tr><td class="nm lg"><b>4. 野田・野田阪神</b></td><td class="y">6.5万</td><td class="to">3分</td></tr><tr><td class="nm"><b>5. 塚本</b></td><td class="y">5.9万</td><td class="to">4分</td></tr></tbody><tbody data-dest="d2" hidden><tr><td class="nm"><b>1. 阿波座</b></td><td class="y">6.6万</td><td class="to">2分</td></tr><tr><td class="nm"><b>2. 北浜</b></td><td class="y">7.0万</td><td class="to">2分</td></tr><tr><td class="nm"><b>3. 九条</b></td><td class="y">6.1万</td><td class="to">4分</td></tr><tr><td class="nm"><b>4. 弁天町</b></td><td class="y">6.0万</td><td class="to">5分</td></tr><tr><td class="nm"><b>5. 天王寺</b></td><td class="y">6.1万</td><td class="to">5分</td></tr></tbody><tbody data-dest="d3" hidden><tr><td class="nm"><b>1. 天王寺</b></td><td class="y">6.1万</td><td class="to">この駅</td></tr><tr><td class="nm"><b>2. 昭和町</b></td><td class="y">5.8万</td><td class="to">2分</td></tr><tr><td class="nm"><b>3. 桃谷</b></td><td class="y">5.8万</td><td class="to">3分</td></tr><tr><td class="nm"><b>4. 西田辺</b></td><td class="y">5.4万</td><td class="to">4分</td></tr><tr><td class="nm"><b>5. 平野</b></td><td class="y">4.5万</td><td class="to">5分</td></tr></tbody><tbody data-dest="d4" hidden><tr><td class="nm"><b>1. 新大阪</b></td><td class="y">6.4万</td><td class="to">この駅</td></tr><tr><td class="nm"><b>2. 西中島南方</b></td><td class="y">6.2万</td><td class="to">2分</td></tr><tr><td class="nm"><b>3. 東三国</b></td><td class="y">6.4万</td><td class="to">2分</td></tr><tr><td class="nm"><b>4. 江坂</b></td><td class="y">6.8万</td><td class="to">4分</td></tr><tr><td class="nm"><b>5. 緑地公園</b></td><td class="y">6.0万</td><td class="to">6分</td></tr></tbody><tbody data-dest="d5" hidden><tr><td class="nm"><b>1. 京橋</b></td><td class="y">6.2万</td><td class="to">この駅</td></tr><tr><td class="nm"><b>2. 蒲生四丁目</b></td><td class="y">6.0万</td><td class="to">1分</td></tr><tr><td class="nm"><b>3. 鴫野</b></td><td class="y">6.0万</td><td class="to">2分</td></tr><tr><td class="nm"><b>4. 桜ノ宮</b></td><td class="y">6.3万</td><td class="to">2分</td></tr><tr><td class="nm"><b>5. 今福鶴見</b></td><td class="y">5.9万</td><td class="to">3分</td></tr></tbody></table></div>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>通勤先に近い順に、5駅です!</p></div>
-        <p class="fr-more"><a href="#eki">ぜんぶの駅を見る ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>通勤先に<wbr>近い順に、<wbr>5駅です!</p></div>
+        <p class="fr-more"><a href="#eki">ぜんぶの<wbr>駅を<wbr>見る ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="注意点(4枚目/5枚)">
-        <p class="fr-h">きつくなるのは、この3つが重なったとき</p>
+        <p class="fr-h">きつくなるのは、<wbr>この<wbr>3つが<wbr>重なった<wbr>とき</p>
         <ol class="fr-ol">
-          <li><span class="n">1</span><span><b>家賃7.5万円を超える部屋に住む</b><span class="t">本町7.3万・淀屋橋7.7万など。1〜2駅ずらすと貯金が残る</span></span></li>
-          <li><span class="n">2</span><span><b>外食派で、交際費も3万円を超える</b><span class="t">家賃を6.5万円以下にすれば、貯金は3.0万円に戻る</span></span></li>
-          <li><span class="n">3</span><span><b>車がある・奨学金が月2万円以上</b><span class="t">家賃を手取りの3割=6.0万円に下げる</span></span></li>
+          <li><span class="n">1</span><span><b>家賃7.5万円を<wbr>超える<wbr>部屋に<wbr>住む</b><span class="t">本町7.3万・淀屋橋7.7万など。<wbr>1〜2駅ずらすと<wbr>貯金が<wbr>残る</span></span></li>
+          <li><span class="n">2</span><span><b>外食派で、<wbr>交際費も<wbr>3万円を<wbr>超える</b><span class="t">家賃を<wbr>6.5万円以下に<wbr>すれば、<wbr>貯金は<wbr>3.0万円に<wbr>戻る</span></span></li>
+          <li><span class="n">3</span><span><b>車が<wbr>ある・奨学金が<wbr>月2万円以上</b><span class="t">家賃を<wbr>手取りの<wbr>3割=6.0万円に<wbr>下げる</span></span></li>
         </ol>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>先に家賃の天井を決めてから駅を探すと、きつくなりません!</p></div>
-        <p class="fr-more"><a href="#kitsui">くわしく読む ↓</a></p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>先に<wbr>家賃の<wbr>天井を<wbr>決めてから<wbr>駅を<wbr>探すと、<wbr>きつくなりません!</p></div>
+        <p class="fr-more"><a href="#kitsui">くわしく<wbr>読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-5" aria-label="場合別(5枚目/5枚)">
-        <p class="fr-h">女性・車・奨学金がある場合の家賃</p>
+        <p class="fr-h">女性・車・奨学金が<wbr>ある<wbr>場合の<wbr>家賃</p>
         <div class="fr-tiles n3">
           <div class="fr-tile"><span class="k">女性</span><span class="v">6<small>万円台</small></span><span class="d">築浅・2階以上・オートロック</span></div>
-          <div class="fr-tile"><span class="k">車がある</span><span class="v">5.5<small>万円</small></span><span class="d">前後に。維持費が月3〜4.5万円</span></div>
-          <div class="fr-tile"><span class="k">奨学金がある</span><span class="v">6.0<small>万円</small></span><span class="d">手取りの3割に戻す</span></div>
+          <div class="fr-tile"><span class="k">車が<wbr>ある</span><span class="v">5.5<small>万円</small></span><span class="d">前後に。<wbr>維持費が<wbr>月3〜4.5万円</span></div>
+          <div class="fr-tile"><span class="k">奨学金が<wbr>ある</span><span class="v">6.0<small>万円</small></span><span class="d">手取りの<wbr>3割に<wbr>戻す</span></div>
         </div>
-        <p class="fr-foot">家賃の上限7.0万円を、条件に合わせて下げる目安です</p>
-        <div class="fr-neko"><i aria-hidden="true"></i><p>車があるなら、駐車場つきの多い北摂・東大阪・京阪沿線へ!</p></div>
-        <p class="fr-more"><a href="#josei">くわしく読む ↓</a></p>
+        <p class="fr-foot">家賃の<wbr>上限7.0万円を、<wbr>条件に<wbr>合わせて<wbr>下げる<wbr>目安です</p>
+        <div class="fr-neko"><i aria-hidden="true"></i><p>車が<wbr>あるなら、<wbr>駐車場つきの<wbr>多い<wbr>北摂・<wbr>東大阪・<wbr>京阪沿線へ!</p></div>
+        <p class="fr-more"><a href="#josei">くわしく<wbr>読む ↓</a></p>
       </div>
       </div>
       <div class="fr-nav">
@@ -439,11 +491,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
-      <p class="t">🔎 自分の数字で確かめる</p>
-      <p class="s">外食派・奨学金・通勤先・女性の条件を押すだけ。手取り20万円をセット済みで開きます。どちらも無料、登録なしで使えます。</p>
+      <p class="t">🔎 自分の<wbr>数字で<wbr>確かめる</p>
+      <p class="s">外食派・奨学金・通勤先・<wbr>女性の<wbr>条件を<wbr>押すだけ。<wbr>手取り20万円を<wbr>セット済みで<wbr>開きます。<wbr>どちらも<wbr>無料、<wbr>登録なしで<wbr>使えます。</p>
       <div class="t2">
-        <a href="../seikatsuhi.html#t20"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の上限・</span><span class="ph">月の内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
-        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
+        <a href="../seikatsuhi.html#t20"><img loading="lazy" decoding="async" src="../news/img/neko-yachin.png" alt="" width="42" height="42"><span class="q">いくらかかる?</span><b>生活費シミュレーション</b><span class="d"><span class="ph">手取りから、</span><span class="ph">家賃の<wbr>上限・</span><span class="ph">月の<wbr>内訳・</span><span class="ph">住める駅</span></span><span class="tm">1分<i> →</i></span></a>
+        <a href="https://sumalabo-line.vercel.app" rel="noopener"><img loading="lazy" decoding="async" src="../img/inline/cat02.png" alt="" width="42" height="42"><span class="q">どこに住む?</span><b>住まいエリア診断</b><span class="d"><span class="ph">性格(MBTI)×</span><span class="ph">通勤×家賃から、</span><span class="ph">合う<wbr>街TOP3</span></span><span class="tm">3分<i> →</i></span></a>
       </div>
     </div>
 
@@ -454,7 +506,7 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">手取り20万は「きつくない」側。鍵は家賃を7万円で止めること。駅はこの記事に全部出します!</p>
+      <p class="say">手取り20万は<wbr>「きつくない」側。<wbr>鍵は<wbr>家賃を<wbr>7万円で<wbr>止める<wbr>こと。<wbr>駅は<wbr>この<wbr>記事に<wbr>全部<wbr>出します!</p>
     </div>
 
     <p class="note">執筆:住まらぼ 大阪福島店(宅建業者)。生活費の内訳は当店の家計簿モデル(No.005・No.019)、家賃の割合はNo.021、家賃相場はSUUMO沿線1K/1DK(2026年10月10日更新)、治安は大阪府警2025年統計(市区町村別)と兵庫県警(令和7年)。通勤時間は乗換なし・日中の目安。</p>
@@ -467,24 +519,24 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
       <p class="note" style="margin:8px 0 0">奨学金・外食・女性・通勤先を入れると、住める駅まで出ます。手取り20万円をセット済みで開きます。</p>
     </div>
 
-    <h2 id="uchiwake"><span class="kp">手取り20万円の内訳:</span><span class="kp">自炊派・半々・外食派</span></h2>
+    <h2 id="uchiwake"><span class="kp">手取り20万円の<wbr>内訳:</span><span class="kp">自炊派・半々・外食派</span></h2>
     <p class="pt">家賃7.0万円で固定して、食費だけ変えると貯金はこう変わる。</p>
-    <svg viewBox="0 0 380 312" role="img" aria-label="手取り20万円の月の内訳。半々なら家賃7.0・生活費9.0・貯金4.0万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>手取り20万円の内訳(家賃7.0万円・3パターン)</title><text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">手取り20万円・家賃7.0万円のとき、残るお金(万円)</text><text x="18" y="56" font-size="11.5" font-weight="bold" fill="#4A392C">自炊派(食費3.0万)</text><text x="362" y="56" font-size="11.5" font-weight="bold" fill="#2F6B3B" text-anchor="end">貯金 5.0万 ◎</text><rect x="18.0" y="62" width="120.4" height="22" fill="#D96820"/><text x="78.2" y="77" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">家賃 7.0</text><rect x="138.4" y="62" width="51.6" height="22" fill="#F2A65A"/><text x="164.2" y="77" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">食費</text><rect x="190.0" y="62" width="39.6" height="22" fill="#C9A27A"/><text x="209.8" y="77" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">光熱等</text><rect x="229.6" y="62" width="46.4" height="22" fill="#E8B98A"/><text x="252.8" y="77" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">交際</text><rect x="276.0" y="62" width="86.0" height="22" fill="#5B9A6B"/><text x="319.0" y="77" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">貯金 5.0</text><text x="18" y="100" font-size="9.5" fill="#7A6752">生活費 8.0万(食費3.0・光熱1.0・通信0.8・日用0.5・交際2.7)</text><text x="18" y="130" font-size="11.5" font-weight="bold" fill="#4A392C">半々(食費4.0万)</text><text x="362" y="130" font-size="11.5" font-weight="bold" fill="#2F6B3B" text-anchor="end">貯金 4.0万 ◎</text><rect x="18.0" y="136" width="120.4" height="22" fill="#D96820"/><text x="78.2" y="151" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">家賃 7.0</text><rect x="138.4" y="136" width="68.8" height="22" fill="#F2A65A"/><text x="172.8" y="151" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">食費 4.0</text><rect x="207.2" y="136" width="39.6" height="22" fill="#C9A27A"/><text x="227.0" y="151" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">光熱等</text><rect x="246.8" y="136" width="46.4" height="22" fill="#E8B98A"/><text x="270.0" y="151" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">交際</text><rect x="293.2" y="136" width="68.8" height="22" fill="#5B9A6B"/><text x="327.6" y="151" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">貯金 4.0</text><text x="18" y="174" font-size="9.5" fill="#7A6752">生活費 9.0万(食費4.0・光熱1.0・通信0.8・日用0.5・交際2.7)</text><text x="18" y="204" font-size="11.5" font-weight="bold" fill="#4A392C">外食派(食費5.5万)</text><text x="362" y="204" font-size="11.5" font-weight="bold" fill="#2F6B3B" text-anchor="end">貯金 2.5万 ◎</text><rect x="18.0" y="210" width="120.4" height="22" fill="#D96820"/><text x="78.2" y="225" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">家賃 7.0</text><rect x="138.4" y="210" width="94.6" height="22" fill="#F2A65A"/><text x="185.7" y="225" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">食費 5.5</text><rect x="233.0" y="210" width="39.6" height="22" fill="#C9A27A"/><text x="252.8" y="225" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">光熱等</text><rect x="272.6" y="210" width="46.4" height="22" fill="#E8B98A"/><text x="295.8" y="225" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">交際</text><rect x="319.0" y="210" width="43.0" height="22" fill="#5B9A6B"/><text x="340.5" y="225" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold">貯金</text><text x="18" y="248" font-size="9.5" fill="#7A6752">生活費 10.5万(食費5.5・光熱1.0・通信0.8・日用0.5・交際2.7)</text><line x1="18" y1="266" x2="362" y2="266" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="288" font-size="11.5" font-weight="bold" fill="#4A392C">外食派でも貯金2.5万。手取り20万は「きつくない」側</text><text x="18" y="306" font-size="9.5" fill="#7A6752">家賃は手取りの3.5割(No.021)。判定は貯金2万円以上で◎</text></svg>
+    <svg class="zu-wide" viewBox="0 0 380 312" role="img" aria-label="手取り20万円の月の内訳。半々なら家賃7.0・生活費9.0・貯金4.0万円" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>手取り20万円の内訳(家賃7.0万円・3パターン)</title><text x="18" y="26" font-size="11.5" font-weight="bold" fill="#7A6752">手取り20万円・家賃7.0万円のとき、残るお金(万円)</text><text x="18" y="56" font-size="11.5" font-weight="bold" fill="#4A392C">自炊派(食費3.0万)</text><text x="362" y="56" font-size="11.5" font-weight="bold" fill="#2F6B3B" text-anchor="end">貯金 5.0万 ◎</text><rect x="18.0" y="62" width="120.4" height="22" fill="#D96820"/><text x="78.2" y="77" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">家賃 7.0</text><rect x="138.4" y="62" width="51.6" height="22" fill="#F2A65A"/><text x="164.2" y="77" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">食費</text><rect x="190.0" y="62" width="39.6" height="22" fill="#C9A27A"/><text x="209.8" y="77" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">光熱等</text><rect x="229.6" y="62" width="46.4" height="22" fill="#E8B98A"/><text x="252.8" y="77" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">交際</text><rect x="276.0" y="62" width="86.0" height="22" fill="#5B9A6B"/><text x="319.0" y="77" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">貯金 5.0</text><text x="18" y="100" font-size="11.5" fill="#7A6752">生活費 8.0万(食費3.0・光熱1.0・通信0.8・日用0.5・交際2.7)</text><text x="18" y="130" font-size="11.5" font-weight="bold" fill="#4A392C">半々(食費4.0万)</text><text x="362" y="130" font-size="11.5" font-weight="bold" fill="#2F6B3B" text-anchor="end">貯金 4.0万 ◎</text><rect x="18.0" y="136" width="120.4" height="22" fill="#D96820"/><text x="78.2" y="151" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">家賃 7.0</text><rect x="138.4" y="136" width="68.8" height="22" fill="#F2A65A"/><text x="172.8" y="151" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">食費 4.0</text><rect x="207.2" y="136" width="39.6" height="22" fill="#C9A27A"/><text x="227.0" y="151" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">光熱等</text><rect x="246.8" y="136" width="46.4" height="22" fill="#E8B98A"/><text x="270.0" y="151" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">交際</text><rect x="293.2" y="136" width="68.8" height="22" fill="#5B9A6B"/><text x="327.6" y="151" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">貯金 4.0</text><text x="18" y="174" font-size="11.5" fill="#7A6752">生活費 9.0万(食費4.0・光熱1.0・通信0.8・日用0.5・交際2.7)</text><text x="18" y="204" font-size="11.5" font-weight="bold" fill="#4A392C">外食派(食費5.5万)</text><text x="362" y="204" font-size="11.5" font-weight="bold" fill="#2F6B3B" text-anchor="end">貯金 2.5万 ◎</text><rect x="18.0" y="210" width="120.4" height="22" fill="#D96820"/><text x="78.2" y="225" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">家賃 7.0</text><rect x="138.4" y="210" width="94.6" height="22" fill="#F2A65A"/><text x="185.7" y="225" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">食費 5.5</text><rect x="233.0" y="210" width="39.6" height="22" fill="#C9A27A"/><text x="252.8" y="225" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">光熱等</text><rect x="272.6" y="210" width="46.4" height="22" fill="#E8B98A"/><text x="295.8" y="225" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">交際</text><rect x="319.0" y="210" width="43.0" height="22" fill="#5B9A6B"/><text x="340.5" y="225" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="bold">貯金</text><text x="18" y="248" font-size="11.5" fill="#7A6752">生活費 10.5万(食費5.5・光熱1.0・通信0.8・日用0.5・交際2.7)</text><line x1="18" y1="266" x2="362" y2="266" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/><text x="18" y="288" font-size="11.5" font-weight="bold" fill="#4A392C">外食派でも貯金2.5万。手取り20万は「きつくない」側</text><text x="18" y="306" font-size="11.5" fill="#7A6752">家賃は手取りの3.5割(No.021)。判定は貯金2万円以上で◎</text></svg>
     <p class="note">図: 手取り20万円・家賃7.0万円のとき。生活費の内訳は当店の家計簿モデル(食費は自炊派3.0・半々4.0・外食派5.5、光熱1.0・通信0.8・日用品0.5・交際2.7)。</p>
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">まず、この1枚が今日の結論。どのパターンでも貯金が残る。それが手取り20万です!</p>
+      <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>どの<wbr>パターンでも<wbr>貯金が<wbr>残る。<wbr>それが<wbr>手取り20万です!</p>
     </div>
     <div class="table-scroll">
-    <table>
-      <tr><th>項目</th><th>自炊派</th><th>半々</th><th>外食派</th><th>中身</th></tr>
-      <tr><td><strong>家賃</strong></td><td>7.0万</td><td>7.0万</td><td>7.0万</td><td>手取りの3.5割。管理費込みで考える</td></tr>
-      <tr><td>食費</td><td>3.0万</td><td>4.0万</td><td>5.5万</td><td>半々=自炊7割+外食。週1の外食を2回にすると+1万</td></tr>
-      <tr><td>水道・光熱</td><td>1.0万</td><td>1.0万</td><td>1.0万</td><td>電気4,500〜6,000・ガス3,000〜4,000・水道1,500</td></tr>
-      <tr><td>スマホ・ネット</td><td>0.8万</td><td>0.8万</td><td>0.8万</td><td>格安プラン+固定回線。ネット無料物件なら0.5万</td></tr>
-      <tr><td>日用品</td><td>0.5万</td><td>0.5万</td><td>0.5万</td><td>洗剤・紙類・消耗品</td></tr>
-      <tr><td>交際・娯楽</td><td>2.7万</td><td>2.7万</td><td>2.7万</td><td>調整弁。1.7万まで絞る人も</td></tr>
-      <tr style="background:#FDF3EA"><td><strong>貯金の余力</strong></td><td><strong>5.0万 ◎</strong></td><td><strong>4.0万 ◎</strong></td><td><strong>2.5万 ◎</strong></td><td>2万円以上で◎。年にすると30〜60万円</td></tr>
+    <table class="t-cards c2 bt">
+      <tr class="hd"><th>項目</th><th>自炊派</th><th>半々</th><th>外食派</th><th>中身</th></tr>
+      <tr><td class="ttl"><strong>家賃</strong></td><td data-th="自炊派">7.0万</td><td data-th="半々">7.0万</td><td data-th="外食派">7.0万</td><td data-th="中身" class="w2 long">手取りの3.5割。管理費込みで考える</td></tr>
+      <tr><td class="ttl">食費</td><td data-th="自炊派">3.0万</td><td data-th="半々">4.0万</td><td data-th="外食派">5.5万</td><td data-th="中身" class="w2 long">半々=自炊7割+外食。週1の外食を2回にすると+1万</td></tr>
+      <tr><td class="ttl">水道・光熱</td><td data-th="自炊派">1.0万</td><td data-th="半々">1.0万</td><td data-th="外食派">1.0万</td><td data-th="中身" class="w2 long">電気4,500〜6,000・ガス3,000〜4,000・水道1,500</td></tr>
+      <tr><td class="ttl">スマホ・ネット</td><td data-th="自炊派">0.8万</td><td data-th="半々">0.8万</td><td data-th="外食派">0.8万</td><td data-th="中身" class="w2 long">格安プラン+固定回線。ネット無料物件なら0.5万</td></tr>
+      <tr><td class="ttl">日用品</td><td data-th="自炊派">0.5万</td><td data-th="半々">0.5万</td><td data-th="外食派">0.5万</td><td data-th="中身" class="w2 long">洗剤・紙類・消耗品</td></tr>
+      <tr><td class="ttl">交際・娯楽</td><td data-th="自炊派">2.7万</td><td data-th="半々">2.7万</td><td data-th="外食派">2.7万</td><td data-th="中身" class="w2 long">調整弁。1.7万まで絞る人も</td></tr>
+      <tr style="background:#FDF3EA"><td class="ttl"><strong>貯金の余力</strong></td><td data-th="自炊派"><strong>5.0万 ◎</strong></td><td data-th="半々"><strong>4.0万 ◎</strong></td><td data-th="外食派"><strong>2.5万 ◎</strong></td><td data-th="中身" class="w2 long">2万円以上で◎。年にすると30〜60万円</td></tr>
     </table>
     </div>
     <p>手取り20万円の特徴は、<strong>「家賃7万円」と「貯金4万円」が両立する</strong>こと。<a href="tedori-18man-hitorigurashi.html">手取り18万円</a>だと家賃6.3万円で貯金2.7万円、<a href="tedori-16man-hitorigurashi.html">16万円</a>だと5.6万円で1.4万円、<a href="tedori-15man-hitorigurashi.html">15万円</a>だと5.2万円で0.8万円なので、20万円は「選べる手取り」の入口です。<a href="tedori-22man-hitorigurashi.html">22万円</a>になると家賃7.7万円で貯金5.3万円と、本町・淀屋橋など大阪市内のど真ん中まで射程に入ります。大阪市内の主要駅(福島6.5・京橋6.2・天王寺6.1・十三6.0)がほぼ全部、上限7万円の中に入ります。</p>
@@ -492,21 +544,21 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-tedori-nanwari.html">家賃は手取りの何割が目安?</a><span>「3.5割」の根拠と、手取り別の上限早見表はこちら</span></div>
 
-    <h2 id="kitsui"><span class="kp">「きつい」と感じる</span><span class="kp">3つの条件</span></h2>
+    <h2 id="kitsui"><span class="kp">「きつい」と<wbr>感じる</span><span class="kp">3つの<wbr>条件</span></h2>
     <p class="pt">手取り20万円がきつくなるのは、暮らし方ではなく、この3つのどれかが重なったとき。</p>
-    <h3>① 家賃7.5万円を超える市内中心部に住む</h3>
+    <h3>① 家賃7.5万円を<wbr>超える<wbr>市内中心部に<wbr>住む</h3>
     <ul class="st-list">
       <li><b>本町7.3万・淀屋橋7.7万・心斎橋7.0万</b><span class="m">歩いて通える便利さの値段。7.5万円超だと貯金が3.5万円を切り、外食が重なると2万円を切る</span></li>
       <li><b>対策</b><span class="m">市内中心部に通うなら1〜2駅ずらす。本町なら阿波座6.6・九条6.1(No.032・No.036)、梅田なら福島6.5・十三6.0。差額1万円が、そのまま貯金に</span></li>
       <li><b>目安</b><span class="m">手取り20万円で市内中心部の7万円台に住むなら、自炊派であること。半々・外食派は6万円台に</span></li>
     </ul>
-    <h3>② 外食派で、交際費も3万円を超える</h3>
+    <h3>② 外食派で、<wbr>交際費も<wbr>3万円を<wbr>超える</h3>
     <ul class="st-list">
       <li><b>食費5.5万+交際3.5万</b><span class="m">生活費が9万→10.8万に。家賃7.0万だと貯金2.2万円、7.5万なら1.7万円で◎を割る</span></li>
       <li><b>対策</b><span class="m">食費か交際費のどちらかを「平日」で絞る。平日の昼を社食・弁当にすると食費が1万円下がる</span></li>
       <li><b>目安</b><span class="m">外食派なら家賃を6.5万円以下に。それだけで貯金3.0万円に戻る</span></li>
     </ul>
-    <h3>③ 車がある、奨学金が月2万円以上ある</h3>
+    <h3>③ 車が<wbr>ある、<wbr>奨学金が<wbr>月2万円以上<wbr>ある</h3>
     <ul class="st-list">
       <li><b>車</b><span class="m">大阪市内の駐車場1.5〜2.5万+維持費1.5〜2万=月3〜4.5万円。家賃7.0万だと貯金がゼロに</span></li>
       <li><b>奨学金2万円</b><span class="m">貯金4.0万→2.0万に。3万円なら1.0万で、◎を割る</span></li>
@@ -515,89 +567,89 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
     <p><strong>プロの気づき:</strong>この3つに共通するのは、<strong>「家賃を先に決めて、残りで暮らそうとする」順番</strong>です。店頭では逆にします。固定費(車・奨学金)と食費を先に置いて、残りから家賃の上限を出す。手取り20万円で固定費が無ければ7.0万円、奨学金2万円なら6.0万円、車があれば5.5万円——先に家賃の天井を決めてから駅を探すと、きつくなりません。</p>
 
     <div class="cta-band">
-      <p class="t">🔎 自分の条件で、家賃の上限と貯金を出す</p>
+      <p class="t">🔎 自分の<wbr>条件で、<wbr>家賃の<wbr>上限と<wbr>貯金を<wbr>出す</p>
       <p class="s">外食派・奨学金・通勤先・女性の条件を押すだけ。手取り20万円をセット済みで開きます。</p>
       <div class="btns"><a class="btn btn-primary" href="../seikatsuhi.html#t20">生活費シミュレーションで確かめる</a></div>
     </div>
 
-    <h2 id="eki"><span class="kp">家賃7万円で住める駅:</span><span class="kp">通勤先別</span></h2>
+    <h2 id="eki"><span class="kp">家賃7万円で<wbr>住める駅:</span><span class="kp">通勤先別</span></h2>
     <p class="pt">相場7.0万円以下(背伸びは7.5万まで)の駅を、通勤先ごとに近い順で5駅。駅名を押すと、その駅のレポートへ。</p>
-    <h3>梅田に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
-      <tr><td><a href="osaka-fukushima-hitorigurashi.html"><strong>福島</strong></a></td><td style="font-size:.85em">JR環状線・阪神・JR東西線</td><td><strong>6.5万</strong></td><td style="font-size:.85em">梅田2分・京橋8分</td><td style="font-size:.85em">福島区 8.1件/1万人</td></tr>
-      <tr><td><a href="minamimorimachi-hitorigurashi.html"><strong>南森町</strong></a></td><td style="font-size:.85em">谷町線・堺筋線・JR東西線</td><td><strong>6.7万</strong></td><td style="font-size:.85em">梅田2分・なんば・本町5分・京橋6分</td><td style="font-size:.85em">北区 対象外</td></tr>
-      <tr><td><a href="juso-hitorigurashi.html"><strong>十三</strong></a></td><td style="font-size:.85em">阪急3線</td><td><strong>6.0万</strong></td><td style="font-size:.85em">梅田3分</td><td style="font-size:.85em">淀川区 8.1件/1万人</td></tr>
-      <tr><td><a href="nodahanshin-hitorigurashi.html"><strong>野田・野田阪神</strong></a></td><td style="font-size:.85em">JR環状線・阪神・千日前線</td><td><strong>6.5万</strong></td><td style="font-size:.85em">梅田3分・なんば・本町10分・京橋10分</td><td style="font-size:.85em">福島区 8.1件/1万人</td></tr>
-      <tr><td><a href="juso-hitorigurashi.html"><strong>塚本</strong></a></td><td style="font-size:.85em">JR神戸線</td><td><strong>5.9万</strong></td><td style="font-size:.85em">梅田4分</td><td style="font-size:.85em">淀川区 8.1件/1万人</td></tr>
+    <h3>梅田に<wbr>通う</h3>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
+      <tr><td class="ttl"><a href="osaka-fukushima-hitorigurashi.html"><strong>福島</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR環状線・阪神・JR東西線</td><td data-th="1K/1DK" class="w2"><strong>6.5万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田2分・京橋8分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">福島区 8.1件/1万人</td></tr>
+      <tr><td class="ttl"><a href="minamimorimachi-hitorigurashi.html"><strong>南森町</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・堺筋線・JR東西線</td><td data-th="1K/1DK" class="w2"><strong>6.7万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田2分・なんば・本町5分・京橋6分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">北区 対象外</td></tr>
+      <tr><td class="ttl"><a href="juso-hitorigurashi.html"><strong>十三</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">阪急3線</td><td data-th="1K/1DK" class="w2"><strong>6.0万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田3分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">淀川区 8.1件/1万人</td></tr>
+      <tr><td class="ttl"><a href="nodahanshin-hitorigurashi.html"><strong>野田・野田阪神</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR環状線・阪神・千日前線</td><td data-th="1K/1DK" class="w2"><strong>6.5万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田3分・なんば・本町10分・京橋10分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">福島区 8.1件/1万人</td></tr>
+      <tr><td class="ttl"><a href="juso-hitorigurashi.html"><strong>塚本</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR神戸線</td><td data-th="1K/1DK" class="w2"><strong>5.9万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田4分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">淀川区 8.1件/1万人</td></tr>
     </table></div>
-    <h3>なんば・本町に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
-      <tr><td><a href="awaza-hitorigurashi.html"><strong>阿波座</strong></a></td><td style="font-size:.85em">中央線・千日前線</td><td><strong>6.6万</strong></td><td style="font-size:.85em">梅田12分・なんば・本町2分</td><td style="font-size:.85em">西区 10.2件/1万人</td></tr>
-      <tr><td><a href="kitahama-hitorigurashi.html"><strong>北浜</strong></a></td><td style="font-size:.85em">堺筋線・京阪</td><td><strong>7.0万</strong></td><td style="font-size:.85em">なんば・本町2分・京橋4分</td><td style="font-size:.85em">中央区 対象外</td></tr>
-      <tr><td><a href="awaza-hitorigurashi.html"><strong>九条</strong></a></td><td style="font-size:.85em">中央線・阪神なんば線</td><td><strong>6.1万</strong></td><td style="font-size:.85em">梅田10分・なんば・本町4分</td><td style="font-size:.85em">西区 10.2件/1万人</td></tr>
-      <tr><td><a href="honmachi-hitorigurashi.html"><strong>弁天町</strong></a></td><td style="font-size:.85em">中央線・JR環状線</td><td><strong>6.0万</strong></td><td style="font-size:.85em">梅田8分・なんば・本町5分</td><td style="font-size:.85em">港区 8.3件/1万人</td></tr>
-      <tr><td><a href="tennoji-hitorigurashi.html"><strong>天王寺</strong></a></td><td style="font-size:.85em">御堂筋線ほか6路線</td><td><strong>6.1万</strong></td><td style="font-size:.85em">梅田16分・なんば・本町5分・天王寺の駅</td><td style="font-size:.85em">阿倍野区側 7.8件/1万人</td></tr>
+    <h3>なんば・本町に<wbr>通う</h3>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
+      <tr><td class="ttl"><a href="awaza-hitorigurashi.html"><strong>阿波座</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線・千日前線</td><td data-th="1K/1DK" class="w2"><strong>6.6万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田12分・なんば・本町2分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">西区 10.2件/1万人</td></tr>
+      <tr><td class="ttl"><a href="kitahama-hitorigurashi.html"><strong>北浜</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">堺筋線・京阪</td><td data-th="1K/1DK" class="w2"><strong>7.0万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町2分・京橋4分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">中央区 対象外</td></tr>
+      <tr><td class="ttl"><a href="awaza-hitorigurashi.html"><strong>九条</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線・阪神なんば線</td><td data-th="1K/1DK" class="w2"><strong>6.1万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田10分・なんば・本町4分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">西区 10.2件/1万人</td></tr>
+      <tr><td class="ttl"><a href="honmachi-hitorigurashi.html"><strong>弁天町</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">中央線・JR環状線</td><td data-th="1K/1DK" class="w2"><strong>6.0万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田8分・なんば・本町5分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">港区 8.3件/1万人</td></tr>
+      <tr><td class="ttl"><a href="tennoji-hitorigurashi.html"><strong>天王寺</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線ほか6路線</td><td data-th="1K/1DK" class="w2"><strong>6.1万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田16分・なんば・本町5分・天王寺の駅</td><td data-th="安心の数字" class="w2" style="font-size:.85em">阿倍野区側 7.8件/1万人</td></tr>
     </table></div>
-    <h3>天王寺に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
-      <tr><td><a href="tennoji-hitorigurashi.html"><strong>天王寺</strong></a></td><td style="font-size:.85em">御堂筋線ほか6路線</td><td><strong>6.1万</strong></td><td style="font-size:.85em">梅田16分・なんば・本町5分・天王寺の駅</td><td style="font-size:.85em">阿倍野区側 7.8件/1万人</td></tr>
-      <tr><td><a href="tennoji-hitorigurashi.html"><strong>昭和町</strong></a></td><td style="font-size:.85em">御堂筋線</td><td><strong>5.8万</strong></td><td style="font-size:.85em">梅田18分・なんば・本町7分・天王寺2分</td><td style="font-size:.85em">阿倍野区 7.8件/1万人</td></tr>
-      <tr><td><a href="tennoji-hitorigurashi.html"><strong>桃谷</strong></a></td><td style="font-size:.85em">JR環状線</td><td><strong>5.8万</strong></td><td style="font-size:.85em">天王寺3分・京橋12分</td><td style="font-size:.85em">生野区 7.2件/1万人</td></tr>
-      <tr><td><a href="tennoji-hitorigurashi.html"><strong>西田辺</strong></a></td><td style="font-size:.85em">御堂筋線</td><td><strong>5.4万</strong></td><td style="font-size:.85em">梅田20分・なんば・本町9分・天王寺4分</td><td style="font-size:.85em">阿倍野区 7.8件/1万人</td></tr>
-      <tr><td><a href="josei-eki-ranking-tennoji.html"><strong>平野</strong></a></td><td style="font-size:.85em">谷町線・JR大和路線</td><td><strong>4.5万</strong></td><td style="font-size:.85em">天王寺5分</td><td style="font-size:.85em">平野区 4.9件/1万人</td></tr>
+    <h3>天王寺に<wbr>通う</h3>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
+      <tr><td class="ttl"><a href="tennoji-hitorigurashi.html"><strong>天王寺</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線ほか6路線</td><td data-th="1K/1DK" class="w2"><strong>6.1万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田16分・なんば・本町5分・天王寺の駅</td><td data-th="安心の数字" class="w2" style="font-size:.85em">阿倍野区側 7.8件/1万人</td></tr>
+      <tr><td class="ttl"><a href="tennoji-hitorigurashi.html"><strong>昭和町</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線</td><td data-th="1K/1DK" class="w2"><strong>5.8万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田18分・なんば・本町7分・天王寺2分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">阿倍野区 7.8件/1万人</td></tr>
+      <tr><td class="ttl"><a href="tennoji-hitorigurashi.html"><strong>桃谷</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR環状線</td><td data-th="1K/1DK" class="w2"><strong>5.8万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">天王寺3分・京橋12分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">生野区 7.2件/1万人</td></tr>
+      <tr><td class="ttl"><a href="tennoji-hitorigurashi.html"><strong>西田辺</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線</td><td data-th="1K/1DK" class="w2"><strong>5.4万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田20分・なんば・本町9分・天王寺4分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">阿倍野区 7.8件/1万人</td></tr>
+      <tr><td class="ttl"><a href="josei-eki-ranking-tennoji.html"><strong>平野</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">谷町線・JR大和路線</td><td data-th="1K/1DK" class="w2"><strong>4.5万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">天王寺5分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">平野区 4.9件/1万人</td></tr>
     </table></div>
-    <h3>新大阪・江坂に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
-      <tr><td><a href="shin-osaka-hitorigurashi.html"><strong>新大阪</strong></a></td><td style="font-size:.85em">御堂筋線・JR</td><td><strong>6.4万</strong></td><td style="font-size:.85em">梅田6分・なんば・本町14分・新大阪・江坂の駅</td><td style="font-size:.85em">淀川区 8.1件/1万人</td></tr>
-      <tr><td><a href="shin-osaka-hitorigurashi.html"><strong>西中島南方</strong></a></td><td style="font-size:.85em">御堂筋線・阪急京都線</td><td><strong>6.2万</strong></td><td style="font-size:.85em">梅田5分・なんば・本町12分・新大阪・江坂2分</td><td style="font-size:.85em">淀川区 8.1件/1万人</td></tr>
-      <tr><td><a href="shin-osaka-hitorigurashi.html"><strong>東三国</strong></a></td><td style="font-size:.85em">御堂筋線</td><td><strong>6.4万</strong></td><td style="font-size:.85em">梅田9分・新大阪・江坂2分</td><td style="font-size:.85em">淀川区 8.1件/1万人</td></tr>
-      <tr><td><a href="esaka-hitorigurashi.html"><strong>江坂</strong></a></td><td style="font-size:.85em">御堂筋線・北急</td><td><strong>6.8万</strong></td><td style="font-size:.85em">梅田11分・なんば・本町17分・新大阪・江坂4分</td><td style="font-size:.85em">吹田市 2.5件/1万人</td></tr>
-      <tr><td><a href="esaka-hitorigurashi.html"><strong>緑地公園</strong></a></td><td style="font-size:.85em">北大阪急行</td><td><strong>6.0万</strong></td><td style="font-size:.85em">梅田13分・新大阪・江坂6分</td><td style="font-size:.85em">豊中市 4.5件/1万人</td></tr>
+    <h3>新大阪・<wbr>江坂に<wbr>通う</h3>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
+      <tr><td class="ttl"><a href="shin-osaka-hitorigurashi.html"><strong>新大阪</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・JR</td><td data-th="1K/1DK" class="w2"><strong>6.4万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田6分・なんば・本町14分・新大阪・江坂の駅</td><td data-th="安心の数字" class="w2" style="font-size:.85em">淀川区 8.1件/1万人</td></tr>
+      <tr><td class="ttl"><a href="shin-osaka-hitorigurashi.html"><strong>西中島南方</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・阪急京都線</td><td data-th="1K/1DK" class="w2"><strong>6.2万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田5分・なんば・本町12分・新大阪・江坂2分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">淀川区 8.1件/1万人</td></tr>
+      <tr><td class="ttl"><a href="shin-osaka-hitorigurashi.html"><strong>東三国</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線</td><td data-th="1K/1DK" class="w2"><strong>6.4万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田9分・新大阪・江坂2分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">淀川区 8.1件/1万人</td></tr>
+      <tr><td class="ttl"><a href="esaka-hitorigurashi.html"><strong>江坂</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・北急</td><td data-th="1K/1DK" class="w2"><strong>6.8万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田11分・なんば・本町17分・新大阪・江坂4分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="esaka-hitorigurashi.html"><strong>緑地公園</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">北大阪急行</td><td data-th="1K/1DK" class="w2"><strong>6.0万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田13分・新大阪・江坂6分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">豊中市 4.5件/1万人</td></tr>
     </table></div>
-    <h3>京橋に通う</h3>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
-      <tr><td><a href="kyobashi-hitorigurashi.html"><strong>京橋</strong></a></td><td style="font-size:.85em">JR環状線・京阪・長堀鶴見緑地線</td><td><strong>6.2万</strong></td><td style="font-size:.85em">梅田7分・天王寺15分・京橋の駅</td><td style="font-size:.85em">都島区 対象外</td></tr>
-      <tr><td><a href="kyobashi-hitorigurashi.html"><strong>蒲生四丁目</strong></a></td><td style="font-size:.85em">長堀鶴見緑地線・今里筋線</td><td><strong>6.0万</strong></td><td style="font-size:.85em">なんば・本町10分・京橋1分</td><td style="font-size:.85em">城東区 4.4件/1万人</td></tr>
-      <tr><td><a href="kyobashi-hitorigurashi.html"><strong>鴫野</strong></a></td><td style="font-size:.85em">JR学研都市線・今里筋線</td><td><strong>6.0万</strong></td><td style="font-size:.85em">京橋2分</td><td style="font-size:.85em">城東区 4.4件/1万人</td></tr>
-      <tr><td><a href="miyakojima-hitorigurashi.html"><strong>桜ノ宮</strong></a></td><td style="font-size:.85em">JR環状線</td><td><strong>6.3万</strong></td><td style="font-size:.85em">梅田5分・京橋2分</td><td style="font-size:.85em">都島区 対象外</td></tr>
-      <tr><td><a href="kyobashi-hitorigurashi.html"><strong>今福鶴見</strong></a></td><td style="font-size:.85em">長堀鶴見緑地線</td><td><strong>5.9万</strong></td><td style="font-size:.85em">なんば・本町12分・京橋3分</td><td style="font-size:.85em">鶴見区 4.9件/1万人</td></tr>
+    <h3>京橋に<wbr>通う</h3>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>通勤</th><th>安心の数字</th></tr>
+      <tr><td class="ttl"><a href="kyobashi-hitorigurashi.html"><strong>京橋</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR環状線・京阪・長堀鶴見緑地線</td><td data-th="1K/1DK" class="w2"><strong>6.2万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田7分・天王寺15分・京橋の駅</td><td data-th="安心の数字" class="w2" style="font-size:.85em">都島区 対象外</td></tr>
+      <tr><td class="ttl"><a href="kyobashi-hitorigurashi.html"><strong>蒲生四丁目</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">長堀鶴見緑地線・今里筋線</td><td data-th="1K/1DK" class="w2"><strong>6.0万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町10分・京橋1分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">城東区 4.4件/1万人</td></tr>
+      <tr><td class="ttl"><a href="kyobashi-hitorigurashi.html"><strong>鴫野</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR学研都市線・今里筋線</td><td data-th="1K/1DK" class="w2"><strong>6.0万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">京橋2分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">城東区 4.4件/1万人</td></tr>
+      <tr><td class="ttl"><a href="miyakojima-hitorigurashi.html"><strong>桜ノ宮</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR環状線</td><td data-th="1K/1DK" class="w2"><strong>6.3万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">梅田5分・京橋2分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">都島区 対象外</td></tr>
+      <tr><td class="ttl"><a href="kyobashi-hitorigurashi.html"><strong>今福鶴見</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">長堀鶴見緑地線</td><td data-th="1K/1DK" class="w2"><strong>5.9万</strong></td><td data-th="通勤" class="w2 wr" style="font-size:.85em">なんば・本町12分・京橋3分</td><td data-th="安心の数字" class="w2" style="font-size:.85em">鶴見区 4.9件/1万人</td></tr>
     </table></div>
     <p class="note">相場はSUUMO沿線ページの1K/1DK(2026年10月10日更新)。安心の数字は大阪府警2025年統計の街頭6種(路上強盗・暴行・傷害・ひったくり・公然わいせつ・住居侵入)/1万人で、大阪市24区の平均11.6より少ない区だけ載せ、平均超・平均並みは「対象外」。兵庫県の駅は刑法犯/1,000人(県警令和7年)。通勤先の指定を変えて全部の駅を見るなら、<a href="../seikatsuhi.html#t20">生活費シミュレーション</a>へ。</p>
     <p>手取り20万円の家賃7万円は、<strong>大阪市内の主要駅がほぼ全部射程に入る</strong>水準です。だからこそ「どの駅でも住める」ではなく、「どの駅なら貯金が残るか」で選ぶ。6万円台前半(十三6.0・天王寺6.1・京橋6.2・弁天町6.0)にすると、貯金が5万円近くに乗ります。</p>
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">7万円なら主要駅が全部入る。だから「住める駅」より「貯金が残る駅」で選ぶのがコツ!</p>
+      <p class="say">7万円なら<wbr>主要駅が<wbr>全部<wbr>入る。<wbr>だから<wbr>「住める<wbr>駅」より<wbr>「貯金が<wbr>残る<wbr>駅」で<wbr>選ぶのが<wbr>コツ!</p>
     </div>
 
     <div class="detour">🐾 <b>寄り道</b><a href="yachin-neage-kyohi.html">家賃の値上げ通知が来た。断れる?断ったらどうなる?</a><span>2年目に値上げを言われたら? 7.0万→7.3万は受け入れてもOKの線。断り方と満了で動く選択</span></div>
 
-    <h2 id="josei"><span class="kp">女性・車持ち・</span><span class="kp">奨学金ありの場合</span></h2>
-    <h3>女性の一人暮らし:街頭トラブルが少ない区の順に</h3>
+    <h2 id="josei"><span class="kp">女性・車持ち・</span><span class="kp">奨学金ありの<wbr>場合</span></h2>
+    <h3>女性の<wbr>一人暮らし:街頭トラブルが<wbr>少ない<wbr>区の<wbr>順に</h3>
     <p class="pt">家賃7万円以下で、区の街頭トラブルが少ない順。吹田市・高槻市・枚方市・茨木市・豊中市が上位。</p>
-    <div class="table-scroll"><table><tr><th>駅</th><th>路線</th><th>1K/1DK</th><th>安心の数字</th></tr>
-      <tr><td><a href="esaka-hitorigurashi.html"><strong>江坂</strong></a></td><td style="font-size:.85em">御堂筋線・北急</td><td><strong>6.8万</strong></td><td style="font-size:.85em">吹田市 2.5件/1万人</td></tr>
-      <tr><td><a href="takatsuki-hitorigurashi.html"><strong>高槻(JR)</strong></a></td><td style="font-size:.85em">JR京都線(新快速)</td><td><strong>5.3万</strong></td><td style="font-size:.85em">高槻市 3.2件/1万人</td></tr>
-      <tr><td><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td style="font-size:.85em">京阪本線(特急)</td><td><strong>4.9万</strong></td><td style="font-size:.85em">枚方市 3.7件/1万人</td></tr>
-      <tr><td><a href="fuse-hitorigurashi.html"><strong>近鉄八尾</strong></a></td><td style="font-size:.85em">近鉄大阪線(準急)</td><td><strong>5.2万</strong></td><td style="font-size:.85em">八尾市 3.7件/1万人</td></tr>
-      <tr><td><a href="ibaraki-hitorigurashi.html"><strong>茨木(JR)</strong></a></td><td style="font-size:.85em">JR京都線(快速)</td><td><strong>5.7万</strong></td><td style="font-size:.85em">茨木市 3.9件/1万人</td></tr>
-      <tr><td><a href="josei-eki-ranking-umeda.html"><strong>御幣島</strong></a></td><td style="font-size:.85em">JR東西線</td><td><strong>5.9万</strong></td><td style="font-size:.85em">西淀川区 4.2件/1万人</td></tr>
+    <div class="table-scroll"><table class="t-cards c2"><tr class="hd"><th>駅</th><th>路線</th><th>1K/1DK</th><th>安心の数字</th></tr>
+      <tr><td class="ttl"><a href="esaka-hitorigurashi.html"><strong>江坂</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">御堂筋線・北急</td><td data-th="1K/1DK" class="w2"><strong>6.8万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">吹田市 2.5件/1万人</td></tr>
+      <tr><td class="ttl"><a href="takatsuki-hitorigurashi.html"><strong>高槻(JR)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線(新快速)</td><td data-th="1K/1DK" class="w2"><strong>5.3万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">高槻市 3.2件/1万人</td></tr>
+      <tr><td class="ttl"><a href="hirakata-hitorigurashi.html"><strong>枚方市</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">京阪本線(特急)</td><td data-th="1K/1DK" class="w2"><strong>4.9万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">枚方市 3.7件/1万人</td></tr>
+      <tr><td class="ttl"><a href="fuse-hitorigurashi.html"><strong>近鉄八尾</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">近鉄大阪線(準急)</td><td data-th="1K/1DK" class="w2"><strong>5.2万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">八尾市 3.7件/1万人</td></tr>
+      <tr><td class="ttl"><a href="ibaraki-hitorigurashi.html"><strong>茨木(JR)</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR京都線(快速)</td><td data-th="1K/1DK" class="w2"><strong>5.7万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">茨木市 3.9件/1万人</td></tr>
+      <tr><td class="ttl"><a href="josei-eki-ranking-umeda.html"><strong>御幣島</strong></a></td><td data-th="路線" class="w2 wr" style="font-size:.85em">JR東西線</td><td data-th="1K/1DK" class="w2"><strong>5.9万</strong></td><td data-th="安心の数字" class="w2" style="font-size:.85em">西淀川区 4.2件/1万人</td></tr>
     </table></div>
     <p>女性の一人暮らしなら、7万円の上限いっぱいより、6万円台で<strong>築浅・2階以上・オートロック</strong>をそろえるほうが安心に効きます。トラブルが少ない区ほど相場も落ち着いているので、吹田市・高槻市・枚方市なら5万円台で3つがそろいます。梅田勤務の女性向けの駅ランキングは<a href="josei-eki-ranking-umeda.html">No.015</a>、なんば・本町勤務は<a href="josei-eki-ranking-namba.html">No.014</a>へ。</p>
-    <h3>車を持つ場合:家賃は5.5万円前後に</h3>
+    <h3>車を<wbr>持つ<wbr>場合:家賃は<wbr>5.5万円前後に</h3>
     <ul class="st-list">
       <li><b>車の維持費</b><span class="m">駐車場1.5〜2.5万(大阪市内)+ガソリン・保険・税金の月割り1.5〜2万=3〜4.5万円</span></li>
       <li><b>家賃の天井</b><span class="m">手取り20万−生活費9万−車4万=7万。貯金1.5万残すなら家賃5.5万</span></li>
       <li><b>向く駅</b><span class="m">駐車場つき物件が多い北摂・東大阪・京阪沿線。守口5.2(No.047)・枚方市4.9(No.050)・布施5.5(No.048)・塚口5.7(No.046)</span></li>
     </ul>
-    <h3>奨学金・ローンがある場合:家賃は「3割」に戻す</h3>
+    <h3>奨学金・ローンが<wbr>ある<wbr>場合:家賃は<wbr>「3割」に<wbr>戻す</h3>
     <ul class="st-list">
       <li><b>月2万円</b><span class="m">家賃7.0万のままだと貯金2.0万。家賃6.0万(3割)にすれば3.0万に戻る</span></li>
       <li><b>月3万円</b><span class="m">家賃7.0万だと貯金1.0万。家賃6.0万で2.0万、5.5万なら2.5万。固定費3万円以上は、家賃6.0万円以下に</span></li>
       <li><b>向く駅</b><span class="m">6万円以下で梅田10〜15分: 塚本5.9・塚口5.7・吹田5.6・茨木5.7・高槻5.3。なんば側: 布施5.5・弁天町6.0</span></li>
     </ul>
 
-    <h2 id="faq">よくある質問</h2>
+    <h2 id="faq">よく<wbr>ある<wbr>質問</h2>
     <details>
       <summary>手取り20万円で一人暮らしは、きついですか?</summary>
       <div class="a">大阪なら、きつくない水準です。家賃の上限は手取りの3.5割で7.0万円。そこから生活費9万円(食費4.0・水道光熱1.0・通信0.8・日用品0.5・交際2.7)を引いても4.0万円が貯金に残ります。自炊派なら5.0万円、外食派でも2.5万円。きつくなるのは「家賃7.5万円を超える市内中心部に住む」「外食派のうえに交際費が3万円を超える」「車を持つ・奨学金が月2万円以上ある」の3つが重なったときです。家賃を6万円台に抑えると、どのパターンでも貯金3万円以上が残ります。</div>
@@ -613,11 +665,11 @@ table.fr-t{width:100%;border-collapse:collapse;background:transparent;border-rad
 
     <div class="cat-note">
       <img src="data:image/png;base64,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" alt="">
-      <p class="say">手取り20万は、家賃の決め方で「余裕」にも「きつい」にもなる。7万で止めれば大丈夫!</p>
+      <p class="say">手取り20万は、<wbr>家賃の<wbr>決め方で<wbr>「余裕」にも<wbr>「きつい」にも<wbr>なる。<wbr>7万で<wbr>止めれば<wbr>大丈夫!</p>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 手取り20万円で住める部屋、LINEで3件送ります</p>
+      <p class="t">💬 手取り20万円で<wbr>住める<wbr>部屋、<wbr>LINEで<wbr>3件送ります</p>
       <p class="s">「手取り20万円・通勤先・こだわり1つ(駅・築年・設備など)」を送ってもらえれば、SUUMOの最新相場(2026年10月10日更新)の中から、家賃7.0万円以内(背伸びしても7.5万円)で貯金が残る部屋を3件、ますだが選んでお返事します。シミュレーションの結果を貼ってもOK。内見はオンラインでも(無料・しつこい営業なし)。</p>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで3件もらう(手取り20万円)</a></div>
     </div>

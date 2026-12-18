@@ -276,6 +276,15 @@ details.col[open] summary{margin-bottom:6px}
 @media (max-width:420px){.nw-mast .who img{width:76px;height:76px}.nw-mast .say{font-size:13px;padding:10px 12px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "物価・生活費のニュースと、2019年からの動き|賃貸物件ニュース", "url": "https://sumalabo-mbti-lp.vercel.app/news/theme-kurashi.html", "publisher": {"@type": "Organization", "name": "AS-PARTNERS株式会社"}}</script>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+h1,h2,h3,.cat-note .say,.cta-band .t,.series,.nw-mast .tag,.nw-mast .say,.nw-shindan .t,.nw-shindan .s{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -295,13 +304,13 @@ details.col[open] summary{margin-bottom:6px}
 
   <div class="article-head">
     <a class="nw-plate" href="index.html"><img src="img/neko-kurashi.png" alt="" width="46" height="46"><span><b>賃貸物件ニュース</b><span class="m">テーマ別・新しい順</span></span></a>
-    <h1>物価・生活費のニュース</h1>
+    <h1>物価・生活費の<wbr>ニュース</h1>
   </div>
 
   <div class="article-body">
     <p>入る話題は、電気代やガス代・食品の値段・賃上げ・初任給・最低賃金。新しい短信が上に並びます。</p>
 
-    <h2>最新の短信</h2>
+    <h2>最新の<wbr>短信</h2>
     <ul class="nw-list">
       <li data-t="kurashi"><a href="2026-12-09.html">
         <img class="face" src="img/neko-kurashi.png" alt="" width="52" height="52" loading="lazy">
@@ -323,7 +332,7 @@ details.col[open] summary{margin-bottom:6px}
       </a></li>
     </ul>
 
-    <h2>2019年からの動き</h2>
+    <h2>2019年からの<wbr>動き</h2>
     <p class="pt">当時の発表資料をさかのぼって調べ、2026年11月にまとめた記録です。年表は新しい年が上です。いちばん下に、2019年からの傾向をまとめています。</p>
     <div class="nw-chart">
       <p class="ttl">大阪市の物価ぜんたいは、前の年と比べてどれだけ動いたか</p>
@@ -387,7 +396,7 @@ details.col[open] summary{margin-bottom:6px}
 
     <div class="nw-osaka nw-trend">
       <p class="who"><img src="img/shocho-point.png" alt="" width="60" height="60" loading="lazy"><b>所長のまとめ</b></p>
-      <h3>2019年からの傾向</h3>
+      <h3>2019年からの<wbr>傾向</h3>
       <p><strong>ひとことで言うと、「2022年から、物価が毎年2.5%以上上がっている」です。</strong>大阪市の物価ぜんたいは、2019年から2021年までは−0.6%〜+0.5%で、ほとんど動きませんでした。2022年に+2.5%、2023年に+3.4%、2024年に+2.8%、2025年に+3.2%と上がり、2026年10月も1年前の同じ月より2.9%高くなっています(速報)。</p>
       <p><strong>グラフの中で、いちばん上がったのは食料です。</strong>2019年から2025年のあいだに、食料は約25%、ガス代は約16%、電気代は約8%上がりました。電気代は、2022年+13.4%、2023年−18.5%、2024年+10.9%と、年ごとの動きが大きいのが特徴です。</p>
       <p><strong>一人暮らしの家計には:</strong>毎月の家賃は決まった額ですが、食費と光熱費は年ごとに変わります。部屋を決めるときは、家賃だけでなく生活費ぜんたいで見ておくと、あとで困りにくいと当店は見ています。</p>
@@ -400,21 +409,21 @@ details.col[open] summary{margin-bottom:6px}
 
     <div class="nw-shindan">
       <img src="img/shocho-shiraberu.png" alt="" width="56" height="56" loading="lazy">
-      <p class="t">あなたに合う大阪のエリアを、3分で診断</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。</p>
+      <p class="t">あなたに<wbr>合う<wbr>大阪の<wbr>エリアを、<wbr>3分で<wbr>診断</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。</p>
       <div class="btns"><a class="btn btn-primary" href="https://sumalabo-line.vercel.app" rel="noopener">無料エリア診断をする</a></div>
     </div>
 
     <div class="next-read">
       <div class="nr-title">🐾 くわしく読む(特集のレポート)</div>
       <div class="nr-grid">
-      <a href="../articles/osaka-seikatsuhi.html"><span class="nr-cat">レポート No.005</span><b>大阪の一人暮らし、生活費は月いくら?</b><p>特集のレポート</p></a>
-      <a href="../articles/yachin-tedori-nanwari.html"><span class="nr-cat">レポート No.021</span><b>家賃は手取りの何割が目安?</b><p>特集のレポート</p></a>
+      <a href="../articles/osaka-seikatsuhi.html"><span class="nr-cat">レポート No.005</span><b>大阪の一人暮らし、生活費は月いくら?家賃込み16万円の家計簿</b><p>特集のレポート</p></a>
+      <a href="../articles/yachin-tedori-nanwari.html"><span class="nr-cat">レポート No.021</span><b>家賃は手取りの何割が目安?3割は古い、現実は3.5割まで</b><p>特集のレポート</p></a>
       </div>
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 いまの相場で住める部屋、LINEで3件送ります</p>
+      <p class="t">💬 いまの<wbr>相場で<wbr>住める<wbr>部屋、<wbr>LINEで<wbr>3件送ります</p>
       <p class="s">「通勤先・家賃の上限・こだわり1つ(駅・築年・設備など)」を送ってもらえれば、SUUMOの最新相場(2026年10月10日更新)の中から、ますだが3件選んでお返事します。内見はオンラインでも(無料・しつこい営業なし)。</p>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで3件もらう</a></div>
     </div>

@@ -403,8 +403,20 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://sumalabo-mbti-lp.vercel.app/articles/kagu-kaden-tsuki-chintai.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sumalabo-mbti-lp.vercel.app/articles/osaka-dousei-futarigurashi.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://sumalabo-mbti-lp.vercel.app/news/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -487,8 +499,14 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://sumalabo-mbti-lp.vercel.app/news/2026-12-18.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://sumalabo-mbti-lp.vercel.app/news/theme-yachin.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -539,17 +557,5 @@
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://sumalabo-mbti-lp.vercel.app/articles/kagu-kaden-tsuki-chintai.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://sumalabo-mbti-lp.vercel.app/articles/osaka-dousei-futarigurashi.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
   </url>
 </urlset>

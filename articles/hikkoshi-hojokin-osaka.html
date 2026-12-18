@@ -411,6 +411,15 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 }
 </style>
 <style>
+/* 本文の図を、スマホでは 本文の字の左右とそろう大きさで出す(2026-12-18 表示チェックの直し③)。
+   図は横380の広さで描いてあり、字や棒は 18〜362 の間にある。その両はしが本文の左右のはしに来るように、少し大きく出す
+   (図の中の字も同じだけ大きくなる)。本文の幅×1.10465 = 図の幅、左へ 本文の幅×5.2326% ずらす。
+   大きいスマホでは 画面の幅まで(100%+左右の余白40px)、どんなに大きくても 433px まで(それより広い画面では まん中に置く)。
+   幅473pxより広い画面(タブレット・パソコン)は 今までどおり(390pxまで)。
+   zu-wide は tools/hyoji_fix/fix_zu_ji.py が、左右に空きのある図にだけ付ける */
+@media (max-width:473px){.article-body svg.zu-wide{width:min(110.465%,calc(100% + 40px),433px)!important;max-width:none!important;margin-left:max(-5.2326%,-20px,calc((100% - 433px)/2))}}
+</style>
+<style>
 /* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
    上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
    どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
@@ -532,25 +541,25 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAMAAAAOusbgAAAAwFBMVEUeIiKgXg7nlwlXX2GWm5trlaHn4thheIY6VWTi0q1cNAttShTOdQORZ1p7scWxyM/Ft7D4yGubjXcdNkHurVGKOg62hglriHSftcHKvMT+0hy4wrGXfYM9QDj9/fz8ogT3mwKJuMnq6egxR0/W1tRQZnCSw9TIyMhsdndGW2u2trVwho0mO0SsqaiVl5V3prUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvqwfgAAAAMHRSTlP///////////////////////////////////////////////////////////////9Ppz/1AAANQklEQVR42u2biZKjSA5AyYPbxkfXNdWzBhKS05j//7uVMgEDpsrYU7ETG9GKbpftonnoSKUkaOP0L4nxB/wH/Af8/wC2xL8CFpyQ/F8AN4REm+2PgQXfcmvNcVuyCaPo9a+fAm9fyeuWi3uHpew1Am5E+A+BLRLRkJIt//6wyiMRSviNrR8D5wT0CMMN2X5n78pHMysh1s+AOYBDkIh8Y0SuufQAr1/H9WPg40aDw5C+8i/DmSqzuBYFcPMjYLEFMGiilH5dNjf3qLLz4XSiNNr8/SNgi2yAe3K1zouOrjyqnPsC71+ib1ay8VhswVndU0/eEFimVt5wzv/mKE3exxXFazr8HPhVga2eTMl+S15fXwnIBl9evU7hAx7uwgWQHwH/9RppcEeGdUU2NOqugoLjNyqyohdrAFs/AiaQj8DUFpox7CS6yvDZVYe7EIlfrqenwCgvoVpZ0a2g+gdU1IrAGdVPgUMNtuicNlYbbIwxiODmMXDOi+Ybja1D9KX0DjhojR8D5waIvbCcNNilS6xwCo5eXPoYWOQpM8qCGVWaLoLd8CstpyGGl0f2a8ApSs4YM9SfM2NcgIx3xTA6uOGtsrcqdx/WRHValCVjZWIUgIZ3TCK+ALmIHgyrlNIFrnq/dClr1rF9ds4gRgJICVBEo6+N85n3m4RKD+GCtpHakcI5mK5JmUUim91HzsHIoHqp4U1VVXXCRrtTFE7PPai89P068LlQJmUjUapekqIvuTZhtIS9qjyXNVHdgwWGmNBymoL3c/Do07IlvtyermABUbwcCfUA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" alt="">
       <p class="say">まず、<wbr>この<wbr>1枚が<wbr>今日の<wbr>結論。<wbr>出どころで<wbr>分けると、<wbr>自分の<wbr>枠が<wbr>すぐ<wbr>分かります!</p>
     </div>
-    <div style="text-align:center"><svg viewBox="0 0 380 470" role="img" aria-label="引っ越し補助金の3つの出どころ(国・自治体・会社)と、一人暮らしが対象になる枠を示した図" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>引っ越し補助金の3つの出どころ</title>
-<text x="18" y="26" font-size="11" font-weight="bold" fill="#7A6752">出どころ別に見る「一人暮らしが当てはまる枠」</text>
+    <div style="text-align:center"><svg class="zu-wide" viewBox="0 0 380 500" role="img" aria-label="引っ越し補助金の3つの出どころ(国・自治体・会社)と、一人暮らしが対象になる枠を示した図" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:390px;height:auto;font-family:inherit"><title>引っ越し補助金の3つの出どころ</title>
+<text x="18" y="26" font-size="11.5" font-weight="bold" fill="#7A6752">出どころ別に見る「一人暮らしが当てはまる枠」</text>
 <g><rect x="18" y="40" width="344" height="118" rx="14" fill="#FFFFFF" stroke="#D96820" stroke-width="2"/><text x="34" y="66" font-size="13" font-weight="bold" fill="#4A392C">① 国の制度</text>
-<text x="34" y="88" font-size="10.5" fill="#4A392C">・移住支援金 単身60万円 → 東京23区→大阪の<tspan font-weight="bold" fill="#C9611A">町村部</tspan>のみ</text>
-<text x="34" y="106" font-size="10.5" fill="#4A392C">・住居確保給付金 → <tspan font-weight="bold" fill="#C9611A">離職・収入減のとき</tspan>の家賃・転居費用</text>
-<text x="34" y="124" font-size="10.5" fill="#4A392C">・結婚新生活支援 最大60万円 → <tspan font-weight="bold" fill="#C9611A">新婚</tspan>・実施市町村のみ</text>
-<text x="34" y="146" font-size="10" fill="#7A6752">▶ 通常の一人暮らしの引っ越しは、どれにも当てはまらない</text></g>
-<g><rect x="18" y="170" width="344" height="100" rx="14" fill="#FFFFFF" stroke="#D96820" stroke-width="2"/><text x="34" y="196" font-size="13" font-weight="bold" fill="#4A392C">② 自治体の制度(大阪府内)</text>
-<text x="34" y="218" font-size="10.5" fill="#4A392C">・新婚・子育て・住宅取得・空き家・三世代近居が中心</text>
-<text x="34" y="236" font-size="10.5" fill="#4A392C">・大阪市:<tspan font-weight="bold" fill="#C9611A">単身者向けの引っ越し補助は無し</tspan></text>
-<text x="34" y="258" font-size="10" fill="#7A6752">▶ 摂津市(近居転居5万)・高石市(空き家バンク賃貸5万)など例外的</text></g>
-<g><rect x="18" y="282" width="344" height="118" rx="14" fill="#FDF3EA" stroke="#D96820" stroke-width="2.5"/><text x="34" y="308" font-size="13" font-weight="bold" fill="#C9611A">③ 会社の制度 ← 一人暮らしの本命</text>
-<text x="34" y="330" font-size="10.5" fill="#4A392C">・住宅手当:支給企業<tspan font-weight="bold">約47%</tspan>、平均<tspan font-weight="bold">1.87万円/月</tspan></text>
-<text x="34" y="348" font-size="10.5" fill="#4A392C">・転勤・入社時の引越費用負担、借上げ社宅・寮</text>
-<text x="34" y="366" font-size="10.5" fill="#4A392C">・内定後・辞令後すぐに人事へ確認(入社後は遡れない)</text>
-<text x="34" y="388" font-size="10" fill="#7A6752">▶ 年間20万円以上の差になることも</text></g>
-<line x1="18" y1="416" x2="362" y2="416" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/>
-<text x="18" y="440" font-size="11" font-weight="bold" fill="#4A392C">補助が無いときの現実解:初期費用と運ぶ費用を下げる(本文③)</text>
-<text x="18" y="458" font-size="10" fill="#7A6752">出典: 内閣府・厚労省・こども家庭庁・大阪府・各市の公式情報(2026年10月閲覧)</text>
+<text x="34" y="88" font-size="11.5" fill="#4A392C">・移住支援金 単身60万円 → 東京23区→大阪の<tspan font-weight="bold" fill="#C9611A">町村部</tspan>のみ</text>
+<text x="34" y="106" font-size="11.5" fill="#4A392C">・住居確保給付金 → <tspan font-weight="bold" fill="#C9611A">離職・収入減のとき</tspan>の家賃・転居費用</text>
+<text x="34" y="124" font-size="11.5" fill="#4A392C">・結婚新生活支援 最大60万円 → <tspan font-weight="bold" fill="#C9611A">新婚</tspan>・実施市町村のみ</text>
+<text x="34" y="146" font-size="11.5" fill="#7A6752">▶ 通常の一人暮らしの引っ越しは、どれにも当てはまらない</text></g>
+<g><rect x="18" y="170" width="344" height="115" rx="14" fill="#FFFFFF" stroke="#D96820" stroke-width="2"/><text x="34" y="196" font-size="13" font-weight="bold" fill="#4A392C">② 自治体の制度(大阪府内)</text>
+<text x="34" y="218" font-size="11.5" fill="#4A392C">・新婚・子育て・住宅取得・空き家・三世代近居が中心</text>
+<text x="34" y="236" font-size="11.5" fill="#4A392C">・大阪市:<tspan font-weight="bold" fill="#C9611A">単身者向けの引っ越し補助は無し</tspan></text>
+<text x="34" y="258" font-size="11.5" fill="#7A6752"><tspan x="34">▶ 摂津市(近居転居5万)・</tspan><tspan x="34" dy="15">高石市(空き家バンク賃貸5万)など例外的</tspan></text></g>
+<g><rect x="18" y="297" width="344" height="118" rx="14" fill="#FDF3EA" stroke="#D96820" stroke-width="2.5"/><text x="34" y="323" font-size="13" font-weight="bold" fill="#C9611A">③ 会社の制度 ← 一人暮らしの本命</text>
+<text x="34" y="345" font-size="11.5" fill="#4A392C">・住宅手当:支給企業<tspan font-weight="bold">約47%</tspan>、平均<tspan font-weight="bold">1.87万円/月</tspan></text>
+<text x="34" y="363" font-size="11.5" fill="#4A392C">・転勤・入社時の引越費用負担、借上げ社宅・寮</text>
+<text x="34" y="381" font-size="11.5" fill="#4A392C">・内定後・辞令後すぐに人事へ確認(入社後は遡れない)</text>
+<text x="34" y="403" font-size="11.5" fill="#7A6752">▶ 年間20万円以上の差になることも</text></g>
+<line x1="18" y1="431" x2="362" y2="431" stroke="#C9A27A" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="18" y="455" font-size="11.5" font-weight="bold" fill="#4A392C">補助が無いときの現実解:初期費用と運ぶ費用を下げる(本文③)</text>
+<text x="18" y="473" font-size="11.5" fill="#7A6752"><tspan x="18">出典: 内閣府・厚労省・こども家庭庁・大阪府・各市の公式情報</tspan><tspan x="18" dy="15">(2026年10月閲覧)</tspan></text>
 </svg></div>
     <p class="note">図: 国・自治体・会社の3つに分けて、一人暮らしが当てはまる枠だけを色で示しました。</p>
     <p class="pt">国と自治体の補助は「移住・困窮・新婚・子育て」向け。普通の一人暮らしは枠の外。</p>

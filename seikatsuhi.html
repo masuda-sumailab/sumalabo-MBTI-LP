@@ -441,6 +441,15 @@ var S={mode:"tedori",T:18,G:22,life:null,area:null,fix:null,fem:null,wname:""};
 var step=0, more=false, LAST_TXT="";
 var FROM_DIAG=false, SKIP_AREA=false;   // 住まいエリア診断から通勤先を引き継いだとき
 var FROM_AD=/(^| )from-ad( |$)/.test(document.documentElement.className);   // 広告から来た人: 出口をLINE1本にする
+// 数える仕組み(2026-12-20): このサイトにもう入っている集計(Vercel)に、数える場所を教える。
+//  来た人のスマホに目印(Cookieなど)は置かない。名前・答えた内容は送らない。送るのは「どの場所か」の名前だけ。
+//  集計の画面では /count/ad/…(広告から来た人)と /count/site/…(そのほか)というページ名で並ぶ。
+//   1-arrive = 入口に来た(広告から来た人だけ。そのほかの人は、ふつうのページの数で分かる)
+//   2-result = 結果まで進んだ   3-line = LINEのボタンを押した
+//  集計の道具が読み込めていないとき(止めている人など)は、何もしない
+function countAt(spot){try{if(typeof window.va!=="function")return;window.va("pageview",{path:"/count/"+(FROM_AD?"ad":"site")+"/"+spot});}catch(e){}}
+if(FROM_AD)window.addEventListener("load",function(){setTimeout(function(){countAt("1-arrive");},0);});
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="lin.ee/"]'):null;if(a)countAt("3-line");},true);
 var TED_ART={20:"tedori-20man-hitorigurashi",15:"tedori-15man-hitorigurashi",18:"tedori-18man-hitorigurashi",16:"tedori-16man-hitorigurashi",21:"tedori-22man-hitorigurashi",22:"tedori-22man-hitorigurashi",23:"tedori-23man-hitorigurashi",24:"tedori-24man-hitorigurashi"};
 (function(){var m=(location.hash||"").match(/#t(\d+)/);if(m){var v=parseInt(m[1],10);if(v>=8&&v<=60){S.T=v;S.mode="tedori";step=1;}}})();
 var AREAN={"u":"梅田","n":"なんば・本町","t":"天王寺","s":"新大阪・江坂","k":"京橋"};
@@ -547,6 +556,7 @@ function render(){
   }else{ h+=result(); }
   el("screen").innerHTML=h; if(step===5)renderStations(); el("screen").scrollIntoView({block:"nearest"});
   if(FROM_AD)adBar(step===5);
+  if(step===5)countAt("2-result");
 }
 // 広告から来た人: 結果が出たら、下の固定バーも「コピーしてLINEへ」に変える(やり直したら元に戻す)
 function adBar(on){var b=el("fxline");if(!b)return;b.textContent=on?"結果をコピーしてLINEで送る":"LINEで相談";b.onclick=on?copyGo:null;}

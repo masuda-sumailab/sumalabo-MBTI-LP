@@ -301,6 +301,21 @@ table.t-cards.c2 tr:not(.hd){display:grid;grid-template-columns:1fr 1fr;column-g
 table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
 }
 </style>
+<style>
+/* 広告から来た人にだけ、出口をLINE1本にする(2026-12-19)。
+   住所の後ろに ?from=ad(またはGoogle広告が自動で付ける gclid など)があるときだけ効く。
+   検索やサイト内から来た人には、1点も変わらない */
+.from-ad .header nav .btn-primary,.from-ad .fixed-cta .btn-primary,.from-ad .cta-band.to-diag{display:none}
+.adline{border-radius:14px;border:2px solid #06C755;background:#F2FBF5;padding:14px 14px 12px;margin:14px 0 6px;text-align:center}
+.adline .t{margin:0 0 10px;font-weight:900;font-size:1.02em;color:#2E2A26;line-height:1.5}
+.adline .go{display:block;background:#06C755;color:#fff;border-radius:999px;padding:14px 10px;font-weight:900;font-size:1em;text-decoration:none;box-shadow:0 4px 0 #04963F}
+.adline .tiny{margin:10px 0 0;text-align:left}
+.from-ad .acts .re{grid-column:1/-1}
+</style>
+<script>
+/* 広告から来た人の目印。ページが描かれる前に付ける(上の「無料診断」が一瞬見えないように) */
+if(/[?&](from=ad(&|$)|gclid=|gbraid=|wbraid=)/.test(location.search||""))document.documentElement.className+=" from-ad";
+</script>
 </head>
 <body>
 
@@ -362,7 +377,7 @@ table.t-cards.c2 td.ttl,table.t-cards.c2 td.w2{grid-column:1/-1}
     </div>
     <p class="note">駅の相場はSUUMO沿線1K/1DK(2026年10月)。例は「半々・固定費なし・通勤先こだわらない」の場合。</p>
 
-    <div class="cta-band">
+    <div class="cta-band to-diag">
       <p class="t">🔎 家賃の<wbr>上限が<wbr>出たら、<wbr>MBTI×通勤で<wbr>エリアも3分で</p>
       <p class="s">性格と通勤先から、大阪のおすすめエリアをその場で絞り込む診断です。</p>
       <div class="btns"><a class="btn btn-primary" href="https://sumalabo-line.vercel.app" rel="noopener">無料エリア診断をする</a></div>
@@ -425,6 +440,7 @@ var ST=[{"s": "福島", "l": "JR環状線・阪神・JR東西線", "y": 6.5, "m"
 var S={mode:"tedori",T:18,G:22,life:null,area:null,fix:null,fem:null,wname:""};
 var step=0, more=false, LAST_TXT="";
 var FROM_DIAG=false, SKIP_AREA=false;   // 住まいエリア診断から通勤先を引き継いだとき
+var FROM_AD=/(^| )from-ad( |$)/.test(document.documentElement.className);   // 広告から来た人: 出口をLINE1本にする
 var TED_ART={20:"tedori-20man-hitorigurashi",15:"tedori-15man-hitorigurashi",18:"tedori-18man-hitorigurashi",16:"tedori-16man-hitorigurashi",21:"tedori-22man-hitorigurashi",22:"tedori-22man-hitorigurashi",23:"tedori-23man-hitorigurashi",24:"tedori-24man-hitorigurashi"};
 (function(){var m=(location.hash||"").match(/#t(\d+)/);if(m){var v=parseInt(m[1],10);if(v>=8&&v<=60){S.T=v;S.mode="tedori";step=1;}}})();
 var AREAN={"u":"梅田","n":"なんば・本町","t":"天王寺","s":"新大阪・江坂","k":"京橋"};
@@ -473,6 +489,7 @@ function ph(t){return t.split("|").map(function(x){return '<span class="ph">'+x+
 var REP={u:"梅田",s:"新大阪",fuku:"福島",biz:"本町",namba:"なんば",temma:"天満橋",k:"京橋",t:"天王寺",sakai:"堺",bay:"西九条"};
 function xdoor(rent,dest){
   if(FROM_DIAG)return "";   // 診断から来た人には出さない(行ったり来たりにしない)
+  if(FROM_AD)return "";     // 広告から来た人には出さない(出口はLINEだけ)
   var st="",alt="",lab="";
   if(dest.hub){st=dest.label;alt=REP[dest.hub.id]||"";lab=dest.label;}   // 駅名で選んだとき: その駅(診断の一覧に無ければ、近い大きな駅)
   else if(dest.c){st=REP[dest.id]||"";lab=dest.label;}                    // カードで選んだとき。「こだわらない」は家賃だけ渡す
@@ -529,7 +546,12 @@ function render(){
       +'</div><div class="nav"><button class="bk" onclick="back()">← 戻る</button><button class="go" onclick="next()" '+(S.fem!==null?"":"disabled")+'>結果を見る →</button></div></div>';
   }else{ h+=result(); }
   el("screen").innerHTML=h; if(step===5)renderStations(); el("screen").scrollIntoView({block:"nearest"});
+  if(FROM_AD)adBar(step===5);
 }
+// 広告から来た人: 結果が出たら、下の固定バーも「コピーしてLINEへ」に変える(やり直したら元に戻す)
+function adBar(on){var b=el("fxline");if(!b)return;b.textContent=on?"結果をコピーしてLINEで送る":"LINEで相談";b.onclick=on?copyGo:null;}
+// 押したその場で結果をコピーして、そのままLINEを開く(リンクの動きは止めない)
+function copyGo(){var t=LAST_TXT;if(!t)return;try{if(navigator.clipboard)navigator.clipboard.writeText(t).catch(function(){});}catch(e){}fallback(t);var c=el("cpbtn");if(c)c.textContent="コピーしました ✓";}
 function carry(){return (SKIP_AREA&&S.area&&S.area.indexOf("w:")===0)?'<p class="carry">'+ph("✓ 通勤先「"+S.wname+"」を、|住まいエリア診断から|引き継ぎました")+'</p>':"";}
 function bump(d){if(S.mode==="tedori"){S.T=Math.max(8,Math.min(60,S.T+d));}else{S.G=Math.max(10,Math.min(75,S.G+d));} render();}
 function setAmt(v){if(S.mode==="tedori")S.T=v;else S.G=v;render();}
@@ -560,12 +582,13 @@ function result(){
   var xurl="https://x.com/intent/post?text="+encodeURIComponent("手取り"+f1(T)+"万円の一人暮らし、家賃の上限は"+f1(rent)+"万円・貯金の余力"+f1(save)+"万円。住める駅は"+list.slice(0,2).map(function(d){return d.s;}).join("・")+"… #一人暮らし生活費シミュレーション 大阪版")+"&url="+encodeURIComponent("https://sumalabo-mbti-lp.vercel.app/seikatsuhi.html");
   return '<div class="stepno">RESULT</div><div class="scr">'+guide("出ました! 家賃は「暮らしが回る上限」。駅をタップすると、その駅のレポートへ")
    +'<div class="res-hero"><div class="lab">'+basis+'円 の場合、家賃の上限は</div><div class="big"><span id="cnt">0.0</span><small>万円</small></div><div class="sub">手取りの3.5割。背伸びは5,000円まで(〜'+f1(stretch)+'万円)・管理費込みで考える</div><div class="judge '+cls+'">'+jmsg+'</div></div>'
+   +(FROM_AD?'<div class="adline"><p class="t">この条件で、空室を探してもらう</p><a class="go" href="https://lin.ee/o3OHmib" onclick="copyGo()">結果をコピーしてLINEで送る</a><p class="tiny">LINEが開いたら、貼り付けて送るだけ。候補の空室と初期費用の総額をお返事します(無料・しつこい営業なし)。</p></div>':'')
    +(function(){var k=Math.round(T),a=TED_ART[k]||TED_ART[k-1]||TED_ART[k+1];var kk=TED_ART[k]?k:(TED_ART[k-1]?k-1:k+1);return a?'<p class="tiny" style="text-align:center;margin:-4px 0 8px"><a href="articles/'+a+'.html" style="color:#C9611A;font-weight:800">手取り'+kk+'万円の暮らし、くわしくはこちら →</a></p>':'';})()
    +'<div class="sec">月の内訳 <small>手取り'+f1(T)+'万をこう使う</small></div><div class="stack">'+items.map(function(it){return '<i style="width:'+(it[1]/sum*100)+'%;background:'+it[2]+'"></i>';}).join("")+'</div><div class="leg">'+items.map(function(it){return '<span style="--c:'+it[2]+'">'+it[0]+'<b>'+f1(it[1])+'万</b></span>';}).join("")+'</div>'
    +'<div class="sec">この家賃で住める駅 <small>'+list.length+'駅'+(S.fem?"・トラブルが少ない区を先に":"")+'</small></div><div id="stpanel"></div>'
    +xdoor(rent,dest)
    +'<div class="sec">入居のときに要るお金 <small>敷金礼金ゼロ〜礼金1か月</small></div><p style="margin:0;font-weight:900;color:#C9611A;font-size:1.3em">'+f1(sh1)+'〜'+f1(sh2)+'万円 <small style="font-size:.6em;color:#7A6752;font-weight:600">家賃の4.5〜5か月分</small></p><p class="tiny">内訳と抑え方は<a href="articles/osaka-shokihiyou.html" style="color:#C9611A;font-weight:700">No.002</a>、1年目の総額は<a href="articles/osaka-hitorigurashi-hiyou.html" style="color:#C9611A;font-weight:700">No.019</a>へ。</p>'
-   +'<div class="acts"><button class="cp" onclick="copyTxt()" id="cpbtn">結果をコピー</button><a class="line" href="https://lin.ee/o3OHmib">LINEに貼って空室を探す</a><a class="x" href="'+xurl+'" target="_blank" rel="noopener">Xでシェア</a><button class="re" onclick="restart()">もう一度</button></div>'
+   +'<div class="acts"><button class="cp" onclick="copyTxt()" id="cpbtn">結果をコピー</button><a class="line" href="https://lin.ee/o3OHmib">LINEに貼って空室を探す</a>'+(FROM_AD?'':'<a class="x" href="'+xurl+'" target="_blank" rel="noopener">Xでシェア</a>')+'<button class="re" onclick="restart()">もう一度</button></div>'
    +'<div class="copybox" id="copy">'+txt.replace(/</g,"&lt;")+'</div>'
    +'<p class="tiny">コピーした文面をLINEに貼ってもらえれば、その条件で候補の空室と初期費用の総額をお返事します(無料・しつこい営業なし)。数字の出どころは下の「この道具の数字」。</p></div>';
 }
@@ -617,7 +640,7 @@ render();
 
 <div class="fixed-cta">
   <a class="btn btn-primary" href="https://sumalabo-line.vercel.app" rel="noopener">3分無料診断</a>
-  <a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで相談</a>
+  <a class="btn btn-line" id="fxline" href="https://lin.ee/o3OHmib">LINEで相談</a>
 </div>
 
 <script type="application/ld+json">

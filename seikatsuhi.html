@@ -450,7 +450,8 @@ var FROM_AD=/(^| )from-ad( |$)/.test(document.documentElement.className);   // �
 function countAt(spot){try{if(typeof window.va!=="function")return;window.va("pageview",{path:"/count/"+(FROM_AD?"ad":"site")+"/"+spot});}catch(e){}}
 if(FROM_AD)window.addEventListener("load",function(){setTimeout(function(){countAt("1-arrive");},0);});
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="lin.ee/"]'):null;if(a)countAt("3-line");},true);
-var TED_ART={20:"tedori-20man-hitorigurashi",15:"tedori-15man-hitorigurashi",18:"tedori-18man-hitorigurashi",16:"tedori-16man-hitorigurashi",21:"tedori-22man-hitorigurashi",22:"tedori-22man-hitorigurashi",23:"tedori-23man-hitorigurashi",24:"tedori-24man-hitorigurashi"};
+var TED_ART={20:"tedori-20man-hitorigurashi",15:"tedori-15man-hitorigurashi",18:"tedori-18man-hitorigurashi",16:"tedori-16man-hitorigurashi",17:"tedori-17man-hitorigurashi",21:"tedori-22man-hitorigurashi",22:"tedori-22man-hitorigurashi",23:"tedori-23man-hitorigurashi",24:"tedori-24man-hitorigurashi"};
+var TED_HASH={21:"#hikaku"};   // 21万円の話は、22万円の記事の「手取り21万・23万だとどう変わる?」の所にあるので、そこへ直接行く
 (function(){var m=(location.hash||"").match(/#t(\d+)/);if(m){var v=parseInt(m[1],10);if(v>=8&&v<=60){S.T=v;S.mode="tedori";step=1;}}})();
 var AREAN={"u":"梅田","n":"なんば・本町","t":"天王寺","s":"新大阪・江坂","k":"京橋"};
 var L_UME=["JR","御堂筋線","北急","北大阪急行","谷町線","四つ橋線","阪急神戸線","阪急宝塚線","阪急京都線","阪急3線","阪神本線"];
@@ -593,7 +594,7 @@ function result(){
   return '<div class="stepno">RESULT</div><div class="scr">'+guide("出ました! 家賃は「暮らしが回る上限」。駅をタップすると、その駅のレポートへ")
    +'<div class="res-hero"><div class="lab">'+basis+'円 の場合、家賃の上限は</div><div class="big"><span id="cnt">0.0</span><small>万円</small></div><div class="sub">手取りの3.5割。背伸びは5,000円まで(〜'+f1(stretch)+'万円)・管理費込みで考える</div><div class="judge '+cls+'">'+jmsg+'</div></div>'
    +(FROM_AD?'<div class="adline"><p class="t">この条件で、空室を探してもらう</p><a class="go" href="https://lin.ee/o3OHmib" onclick="copyGo()">結果をコピーしてLINEで送る</a><p class="tiny">LINEが開いたら、貼り付けて送るだけ。候補の空室と初期費用の総額をお返事します(無料・しつこい営業なし)。</p></div>':'')
-   +(function(){var k=Math.round(T),a=TED_ART[k]||TED_ART[k-1]||TED_ART[k+1];var kk=TED_ART[k]?k:(TED_ART[k-1]?k-1:k+1);return a?'<p class="tiny" style="text-align:center;margin:-4px 0 8px"><a href="articles/'+a+'.html" style="color:#C9611A;font-weight:800">手取り'+kk+'万円の暮らし、くわしくはこちら →</a></p>':'';})()
+   +(function(){var k=Math.round(T),a=TED_ART[k]||TED_ART[k-1]||TED_ART[k+1];var kk=TED_ART[k]?k:(TED_ART[k-1]?k-1:k+1);return a?'<p class="tiny" style="text-align:center;margin:-4px 0 8px"><a href="articles/'+a+'.html'+(TED_HASH[k]||"")+'" style="color:#C9611A;font-weight:800">手取り'+kk+'万円の暮らし、くわしくはこちら →</a></p>':'';})()
    +'<div class="sec">月の内訳 <small>手取り'+f1(T)+'万をこう使う</small></div><div class="stack">'+items.map(function(it){return '<i style="width:'+(it[1]/sum*100)+'%;background:'+it[2]+'"></i>';}).join("")+'</div><div class="leg">'+items.map(function(it){return '<span style="--c:'+it[2]+'">'+it[0]+'<b>'+f1(it[1])+'万</b></span>';}).join("")+'</div>'
    +'<div class="sec">この家賃で住める駅 <small>'+list.length+'駅'+(S.fem?"・トラブルが少ない区を先に":"")+'</small></div><div id="stpanel"></div>'
    +xdoor(rent,dest)

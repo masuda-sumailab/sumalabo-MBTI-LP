@@ -276,15 +276,6 @@ details.col[open] summary{margin-bottom:6px}
 @media (max-width:420px){.nw-mast .who img{width:76px;height:76px}.nw-mast .say{font-size:13px;padding:10px 12px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "賃貸物件ニュース|家賃動向と、住まい・街・お金のニュースを、大阪で部屋を借りる人の目線で", "url": "https://sumalabo-mbti-lp.vercel.app/news/", "publisher": {"@type": "Organization", "name": "AS-PARTNERS株式会社"}}</script>
-<style>
-/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
-   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
-   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
-@supports not (word-break:auto-phrase){
-h1,h2,h3,.cat-note .say,.cta-band .t,.series,.nw-mast .tag,.nw-mast .say,.nw-shindan .t,.nw-shindan .s{word-break:keep-all;overflow-wrap:anywhere}
-}
-@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
-</style>
 </head>
 <body>
 
@@ -304,10 +295,10 @@ h1,h2,h3,.cat-note .say,.cta-band .t,.series,.nw-mast .tag,.nw-mast .say,.nw-shi
 
   <div class="nw-mast">
     <h1>賃貸物件ニュース</h1>
-    <p class="tag">家賃動向と、<wbr>住まい・街・<wbr>お金の<wbr>ニュースを、<wbr>大阪で<wbr>部屋を<wbr>借りる<wbr>人の<wbr>目線で</p>
+    <p class="tag">家賃動向と、住まい・街・お金のニュースを、大阪で部屋を借りる人の目線で</p>
     <div class="who">
       <img src="img/shocho-shiraberu.png" alt="虫めがねで資料を調べる、住まらぼの所長(ねこ)" width="92" height="92">
-      <p class="say">役所や<wbr>不動産会社の<wbr>発表を、<wbr>所長が<wbr>毎朝<wbr>読んでいます。<wbr>大阪で<wbr>部屋を<wbr>借りる<wbr>人に<wbr>関係する<wbr>ものだけ、<wbr>短く<wbr>お届けしますよ!</p>
+      <p class="say">役所や不動産会社の発表を、所長が毎朝読んでいます。大阪で部屋を借りる人に関係するものだけ、短くお届けしますよ!</p>
     </div>
     <p class="rule"><span>住まらぼ 大阪福島店 発行</span><span>平日の朝に更新</span></p>
   </div>
@@ -315,10 +306,10 @@ h1,h2,h3,.cat-note .say,.cta-band .t,.series,.nw-mast .tag,.nw-mast .say,.nw-shi
   <div class="article-body">
     <p>どの短信にも、<strong>「大阪ではどうなる?」</strong>を所長がひとこと添えています。発表があった日の翌朝に更新し、伝えることのない日はお休みします。</p>
 
-    <h2>テーマごとの<wbr>最新</h2>
+    <h2>テーマごとの最新</h2>
     <p class="pt">新しい短信が出たテーマが上に来ます。押すと、そのテーマだけをまとめて読めます。</p>
     <ul class="nw-tiles">
-      <li><a href="theme-yachin.html"><img src="img/neko-yachin.png" alt="" width="44" height="44" loading="lazy"><span><b>家賃動向</b><span class="m">相場・募集家賃・物価統計の家賃</span><span class="new"><i>12/18</i>全国の借家の家賃、11月は1年前より0.8%高い</span></span></a></li>
+      <li><a href="theme-yachin.html"><img src="img/neko-yachin.png" alt="" width="44" height="44" loading="lazy"><span><b>家賃動向</b><span class="m">相場・募集家賃・物価統計の家賃</span><span class="new"><i>12/22</i>大阪市のマンション、30〜50㎡の募集家賃が14か月ぶりに下がる</span></span></a></li>
       <li><a href="theme-setsubi.html"><img src="img/neko-setsubi.png" alt="" width="44" height="44" loading="lazy"><span><b>設備・住まい方</b><span class="m">人気の設備・ネット無料・宅配ボックス・ペット可・家具家電つき</span><span class="new"><i>12/16</i>部屋探しにAIを使いたい人は58.4%。オンライン契約は34.0%</span></span></a></li>
       <li><a href="theme-machi.html"><img src="img/neko-machi.png" alt="" width="44" height="44" loading="lazy"><span><b>街・再開発・交通</b><span class="m">再開発・新駅や新線・お店の開業・住みたい街ランキング・人口の動き</span><span class="new"><i>12/14</i>JRは3月13日にダイヤ改正。席を予約できる快速が大きく増える</span></span></a></li>
       <li><a href="theme-bousai.html"><img src="img/neko-bousai.png" alt="" width="44" height="44" loading="lazy"><span><b>防犯・防災</b><span class="m">治安の統計・空き巣対策・地震や水害への備え・ハザードマップ</span><span class="new"><i>12/10</i>住之江のポンプ停止で、浸水の想定が10cmほど深くなる所も</span></span></a></li>
@@ -329,9 +320,15 @@ h1,h2,h3,.cat-note .say,.cta-band .t,.series,.nw-mast .tag,.nw-mast .say,.nw-shi
       <li><a href="theme-shijo.html"><img src="img/neko-shijo.png" alt="" width="44" height="44" loading="lazy"><span><b>賃貸市場</b><span class="m">空室・新築の供給・地価・金利・民泊・部屋探しサイトの新しい動き</span><span class="new">2019年からの動き(年表)</span></span></a></li>
     </ul>
 
-    <h2>新しい<wbr>順に<wbr>読む</h2>
+    <h2>新しい順に読む</h2>
     <div class="nw-chips" id="nw-chips"><button type="button" class="chip on" data-t="all" id="nw-chip-all">すべて</button><button type="button" class="chip" data-t="yachin" id="nw-chip-yachin">家賃動向</button><button type="button" class="chip" data-t="neage" id="nw-chip-neage">値上げ・更新</button><button type="button" class="chip" data-t="machi" id="nw-chip-machi">街・再開発・交通</button><button type="button" class="chip" data-t="kurashi" id="nw-chip-kurashi">物価・生活費</button><button type="button" class="chip" data-t="setsubi" id="nw-chip-setsubi">設備・住まい方</button><button type="button" class="chip" data-t="bousai" id="nw-chip-bousai">防犯・防災</button></div>
     <ul class="nw-list" id="nw-list">
+      <li data-t="yachin"><a href="2026-12-22.html">
+        <img class="face" src="img/neko-yachin.png" alt="" width="52" height="52" loading="lazy">
+        <span class="tx"><span class="d">2026年12月22日(火)<span class="th">家賃動向</span></span>
+        <b>大阪市のマンションの募集家賃、30〜50㎡は14か月ぶりに前の月より下がる。一人暮らし向けは最高値が続く(アットホーム・11月分)</b>
+        <span class="p">アットホームは12月18日、11月の募集家賃の動きを発表しました。大阪市のマンションはどの広さも1年前より高いままですが、カップル向き(30〜50㎡)は14か月ぶりに前の月より下がりました。</span></span>
+      </a></li>
       <li data-t="yachin"><a href="2026-12-18.html">
         <img class="face" src="img/neko-yachin.png" alt="" width="52" height="52" loading="lazy">
         <span class="tx"><span class="d">2026年12月18日(金)<span class="th">家賃動向</span></span>
@@ -424,21 +421,21 @@ h1,h2,h3,.cat-note .say,.cta-band .t,.series,.nw-mast .tag,.nw-mast .say,.nw-shi
       </a></li>
     </ul>
 
-    <h2>これから<wbr>出る<wbr>発表</h2>
+    <h2>これから出る発表</h2>
     <div class="cat-note">
       <img src="img/neko-yotei.png" alt="" width="54" height="54" loading="lazy">
-      <p class="say">日付が<wbr>決まっている<wbr>発表は、<wbr>先に<wbr>並べて<wbr>おきます。<wbr>出た<wbr>朝に<wbr>お届けしますよ!</p>
+      <p class="say">日付が決まっている発表は、先に並べておきます。出た朝にお届けしますよ!</p>
     </div>
     <ul class="nw-up">
       <li><span class="w">12月25日(金)</span>国の物価統計(東京都区部・12月分)<span class="n">全国より先に出る速報。2026年の年平均も同じ日に出ます</span></li>
       <li><span class="w">1月22日(金)</span>国の物価統計(全国・12月分と2026年の年平均)<span class="n">全国の借家の家賃が、12月と2026年の1年間でどれだけ上がったかが出ます。総務省が朝8時半に発表</span></li>
       <li><span class="w">11月中旬〜下旬の見込み</span>LIFULL HOME'Sの賃料動向・大阪版(10月分)<span class="n">大阪市と大阪府下の募集家賃。東京版は11月11日に発表済み</span></li>
-      <li><span class="w">12月下旬の見込み</span>アットホームの募集家賃(11月分)<span class="n">大阪市のマンション・アパートの、広さ別の家賃</span></li>
+      <li><span class="w">1月下旬の見込み</span>アットホームの募集家賃(12月分)<span class="n">大阪市のマンション・アパートの、広さ別の家賃</span></li>
       <li><span class="w">1月の見込み</span>SUUMOの沿線相場の更新<span class="n">駅ごとの1K/1DKの相場。当店の相場表(No.004)を作り直します</span></li>
     </ul>
 
     <div class="cta-band">
-      <p class="t">💬 いまの<wbr>相場で<wbr>住める<wbr>部屋、<wbr>LINEで<wbr>3件送ります</p>
+      <p class="t">💬 いまの相場で住める部屋、LINEで3件送ります</p>
       <p class="s">「通勤先・家賃の上限・こだわり1つ(駅・築年・設備など)」を送ってもらえれば、SUUMOの最新相場(2026年10月10日更新)の中から、ますだが3件選んでお返事します。内見はオンラインでも(無料・しつこい営業なし)。</p>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで3件もらう</a></div>
     </div>

@@ -276,6 +276,15 @@ details.col[open] summary{margin-bottom:6px}
 @media (max-width:420px){.nw-mast .who img{width:76px;height:76px}.nw-mast .say{font-size:13px;padding:10px 12px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "賃貸物件ニュース 11月30日(月):東京23区の借家の家賃、11月は1年前より1.9%高い/関西電力の1月分は260円安く、大阪ガスは11円高く", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "住まらぼ 大阪福島店"}, "publisher": {"@type": "Organization", "name": "AS-PARTNERS株式会社"}, "mainEntityOfPage": "https://sumalabo-mbti-lp.vercel.app/news/2026-11-30.html"}</script>
+<style>
+/* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
+   上の決まりで word-break:auto-phrase を指定している場所と、同じ場所に効かせる。文の中の wbr(見えない切れ目のしるし)の所でだけ折り、
+   どうしても入らないときだけ途中で折る。Chrome など(auto-phrase が効くブラウザ)は、この決まりを読まない */
+@supports not (word-break:auto-phrase){
+h1,h2,h3,.cat-note .say,.cta-band .t,.series,.nw-mast .tag,.nw-mast .say,.nw-shindan .t,.nw-shindan .s{word-break:keep-all;overflow-wrap:anywhere}
+}
+@supports (word-break:auto-phrase){wbr{display:none}}   /* Chrome など: しるしは使わない(今までと1点も同じ見た目のまま) */
+</style>
 </head>
 <body>
 
@@ -295,15 +304,15 @@ details.col[open] summary{margin-bottom:6px}
 
   <div class="article-head">
     <a class="nw-plate" href="index.html"><img src="img/shocho-shiraberu.png" alt="" width="46" height="46"><span><b>賃貸物件ニュース</b><span class="m">2026年11月30日(月)・家賃動向・物価・生活費</span></span></a>
-    <h1>賃貸物件ニュース 11月30日(月):東京23区の借家の家賃、11月は1年前より1.9%高い/関西電力の1月分は260円安く、大阪ガスは11円高く</h1>
+    <h1>賃貸物件ニュース 11月30日(月):東京23区の<wbr>借家の<wbr>家賃、<wbr>11月は<wbr>1年前より<wbr>1.9%高い<wbr>/関西<wbr>電力の<wbr>1月分は<wbr>260円安く、<wbr>大阪ガスは<wbr>11円高く</h1>
   </div>
 
   <div class="article-body">
-    <h2>東京23区の借家の家賃、11月は1年前より1.9%高い。電気代は9.5%の上昇(国の物価統計・速報)</h2>
+    <h2>東京23区の<wbr>借家の<wbr>家賃、<wbr>11月は<wbr>1年前より<wbr>1.9%高い。<wbr>電気代は<wbr>9.5%の<wbr>上昇(国の<wbr>物価統計・速報)</h2>
 
     <p>総務省は11月27日、11月の東京23区(東京都区部)の物価統計の速報を発表しました。借家の家賃は、<strong>1年前の同じ月より1.9%高く</strong>なりました。10月は2.0%で、上がり幅はほぼ同じです。物価ぜんたいは、1年前より2.8%上がりました。</p>
 
-    <h3>何があった?</h3>
+    <h3>何が<wbr>あった?</h3>
 
     <ul class="st-list">
       <li><b>借家の家賃(東京23区・11月)</b><span class="m">1年前の同じ月より1.9%高い(10月は2.0%)。前の月(10月)と比べると0.2%高い</span></li>
@@ -319,7 +328,7 @@ details.col[open] summary{margin-bottom:6px}
 
     <p class="nw-src">出どころ: <a href="https://www.stat.go.jp/data/cpi/sokuhou/tsuki/pdf/kubu.pdf" target="_blank" rel="noopener">総務省統計局「2025年基準 消費者物価指数 東京都区部 2026年(令和8年)11月分(中旬速報値)(毎月、新しい月の資料に入れかわるページ。11月30日に確認)」</a>(2026年11月27日・役所の発表) / <a href="https://www.e-stat.go.jp/release-calendar/detail/00200573/202611270830" target="_blank" rel="noopener">政府統計の総合窓口(e-Stat)「消費者物価指数 東京都区部(中旬速報値)2026年11月分の公表(11月27日 8時30分)」</a>(2026年11月27日・役所の発表)。数字は発表資料のとおりです。</p>
 
-    <h3>大阪で部屋を借りる人には</h3>
+    <h3>大阪で<wbr>部屋を<wbr>借りる<wbr>人には</h3>
 
     <div class="nw-osaka">
       <p class="who"><img src="img/shocho-point.png" alt="" width="60" height="60" loading="lazy"><b>所長の解説</b></p>
@@ -329,7 +338,7 @@ details.col[open] summary{margin-bottom:6px}
 
     <div class="cat-note">
       <img src="img/neko-yachin.png" alt="" width="54" height="54" loading="lazy">
-      <p class="say">東京23区は1.9%、大阪市は10月で1.2%。全国の次の数字は、12月18日に出ますよ!</p>
+      <p class="say">東京23区は<wbr>1.9%、<wbr>大阪市は<wbr>10月で<wbr>1.2%。<wbr>全国の<wbr>次の<wbr>数字は、<wbr>12月18日に<wbr>出ますよ!</p>
     </div>
 
     <div class="next-read">
@@ -340,11 +349,11 @@ details.col[open] summary{margin-bottom:6px}
       <a href="../articles/yachin-neage-nanpercent.html"><span class="nr-cat">レポート No.061</span><b>家賃の値上げは何パーセントまで?多いのは3,000〜5,000円</b><p>いまの部屋に値上げの通知が来たら</p></a>
       </div>
     </div>
-    <h2>関西電力の1月分の電気代、計算例の家庭で260円安く。大阪ガスは値引きがあっても11円高い(12月に使った分)</h2>
+    <h2>関西<wbr>電力の<wbr>1月分の<wbr>電気代、<wbr>計算例の<wbr>家庭で<wbr>260円安く。<wbr>大阪ガスは<wbr>値引きが<wbr>あっても<wbr>11円高い<wbr>(12月に<wbr>使った分)</h2>
 
     <p>関西電力と大阪ガスは11月27日、2027年1月分(おもに12月に使った分)の料金を発表しました。関西電力は、計算例の家庭(月260kWh)で<strong>前の月より260円安く</strong>なります。大阪ガスは、国の値引きが入っても、計算例の家庭(月30㎥)で11円高くなります。</p>
 
-    <h3>何があった?</h3>
+    <h3>何が<wbr>あった?</h3>
 
     <ul class="st-list">
       <li><b>関西電力(従量電灯A・月260kWhの例)</b><span class="m">1月分は7,991円、12月分は8,251円。前の月より260円安い</span></li>
@@ -360,7 +369,7 @@ details.col[open] summary{margin-bottom:6px}
 
     <p class="nw-src">出どころ: <a href="https://www.kepco.co.jp/corporate/pr/2026/pdf/20261127_1j.pdf" target="_blank" rel="noopener">関西電力「2027年1月分電気料金の燃料費調整等」</a>(2026年11月27日・会社の発表) / <a href="https://www.osakagas.co.jp/company/press/pr2026/1828419_60967.html" target="_blank" rel="noopener">大阪ガス「2027年1月ガス料金の原料費調整について」</a>(2026年11月27日・会社の発表) / <a href="https://www.osakagas.co.jp/company/press/pr2026/1828307_60967.html" target="_blank" rel="noopener">大阪ガス「令和8年度「電気・ガス料金負担軽減支援事業」への採択に伴うガス基本約款等および電気供給約款等の変更について」</a>(2026年11月26日・会社の発表)。数字は発表資料のとおりです。</p>
 
-    <h3>大阪で部屋を借りる人には</h3>
+    <h3>大阪で<wbr>部屋を<wbr>借りる<wbr>人には</h3>
 
     <div class="nw-osaka">
       <p class="who"><img src="img/shocho-point.png" alt="" width="60" height="60" loading="lazy"><b>所長の解説</b></p>
@@ -370,13 +379,13 @@ details.col[open] summary{margin-bottom:6px}
 
     <div class="cat-note">
       <img src="img/neko-kurashi.png" alt="" width="54" height="54" loading="lazy">
-      <p class="say">電気は少し安く、ガスは少し高く。1月の検針票で、値引きの行を見てみてくださいね!</p>
+      <p class="say">電気は<wbr>少し<wbr>安く、<wbr>ガスは<wbr>少し<wbr>高く。<wbr>1月の<wbr>検針票で、<wbr>値引きの<wbr>行を<wbr>見てみてくださいね!</p>
     </div>
 
     <div class="nw-shindan">
       <img src="img/shocho-shiraberu.png" alt="" width="56" height="56" loading="lazy">
-      <p class="t">あなたに合う大阪のエリアを、3分で診断</p>
-      <p class="s">MBTI×通勤×家賃の3分診断で、予算に合う大阪のエリアをその場で絞り込めます。</p>
+      <p class="t">あなたに<wbr>合う<wbr>大阪の<wbr>エリアを、<wbr>3分で<wbr>診断</p>
+      <p class="s">MBTI×通勤×家賃の3分診断で、<wbr>予算に<wbr>合う<wbr>大阪の<wbr>エリアを<wbr>その<wbr>場で<wbr>絞り込めます。</p>
       <div class="btns"><a class="btn btn-primary" href="https://sumalabo-line.vercel.app" rel="noopener">無料エリア診断をする</a></div>
     </div>
 
@@ -389,7 +398,7 @@ details.col[open] summary{margin-bottom:6px}
     </div>
 
     <div class="cta-band">
-      <p class="t">💬 いまの相場で住める部屋、LINEで3件送ります</p>
+      <p class="t">💬 いまの<wbr>相場で<wbr>住める<wbr>部屋、<wbr>LINEで<wbr>3件送ります</p>
       <p class="s">「通勤先・家賃の上限・こだわり1つ(駅・築年・設備など)」を送ってもらえれば、SUUMOの最新相場(2026年10月10日更新)の中から、ますだが3件選んでお返事します。内見はオンラインでも(無料・しつこい営業なし)。</p>
       <div class="btns"><a class="btn btn-line" href="https://lin.ee/o3OHmib">LINEで3件もらう</a></div>
     </div>

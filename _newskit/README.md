@@ -7,7 +7,7 @@
 - `shell.html` … ページの外枠(見た目)。ふだんは触らない
 - 猫の絵は `news/img/`
 
-サイト: https://sumalabo-mbti-lp.vercel.app/news/ (運営: 住まらぼ 大阪福島店/AS-PARTNERS株式会社、担当: 増田さん)
+サイト: https://sumalabo-osaka.com/news/ (運営: 住まらぼ 大阪福島店/AS-PARTNERS株式会社、担当: 増田さん)
 
 ## 絶対の決まり
 

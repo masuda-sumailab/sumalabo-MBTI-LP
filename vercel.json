@@ -1,0 +1,104 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "sumalabo-mbti-lp\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://sumalabo-osaka.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "sumalabo-mbti-lp\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://sumalabo-osaka.com/about.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "sumalabo-mbti-lp\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://sumalabo-osaka.com/articles/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/houjin.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "sumalabo-mbti-lp\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://sumalabo-osaka.com/houjin.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/img/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "sumalabo-mbti-lp\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://sumalabo-osaka.com/img/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "sumalabo-mbti-lp\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://sumalabo-osaka.com/index.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "sumalabo-mbti-lp\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://sumalabo-osaka.com/news/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/seikatsuhi.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "sumalabo-mbti-lp\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://sumalabo-osaka.com/seikatsuhi.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "sumalabo-mbti-lp\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://sumalabo-osaka.com/sitemap.xml",
+      "statusCode": 301
+    }
+  ]
+}

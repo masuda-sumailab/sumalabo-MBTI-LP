@@ -395,6 +395,20 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 @media(max-width:599px){table.t-cards.tx td[data-th]{display:block;white-space:normal;text-align:left;padding:4px 0}
 table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:1px}}
 .checker .eki .yen b{font-family:var(--font-display);font-weight:900;font-size:1.25rem;color:var(--apricot)}
+/* 早わかりの枠:タブを6つにしたので、小さい画面ではタブの左右の余白をつめる */
+@media(max-width:374px){.fr-tabs .fr-tab{padding-left:2px;padding-right:2px}}
+/* 間取り図の1枚(置き方を切りかえるボタンと図) */
+.fr-picks{display:flex;align-items:center;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.fr:not(.js) .fr-picks{display:none}
+.fr-pick{font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1;color:var(--apricot);background:#fff;border:1.5px solid #F0C9A8;border-radius:99px;padding:0 13px;min-height:36px;cursor:pointer;white-space:nowrap}
+.fr-pick[aria-pressed="true"]{background:var(--apricot);border-color:var(--apricot);color:#fff}
+.fr-fig svg{display:block;margin:0 auto}
+.fr-fig+.fr-fig{margin-top:12px}
+.fr-fig+.fr-cap{margin-top:6px}
+@media(max-width:374px){.fr-pick{padding:0 10px;font-size:12.5px}}
+/* 枠の高さを、見ている1枚に合わせる(間取り図の1枚だけ背が高いため) */
+.fr.fit .fr-track{align-items:start;transition:height .25s ease}
+@media(prefers-reduced-motion:reduce){.fr.fit .fr-track{transition:none}}
 </style>
 <style>
 /* iPhone など(「言葉のまとまりで折る」指定が効かないブラウザ)用。2026-12-18 表示チェック)。
@@ -427,10 +441,10 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
   </div>
 
   <div class="article-body">
-    <section class="fr" id="hayawakari" aria-label="この記事の早わかり(5枚)" data-sync="syncUp">
-      <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">広さ</a><a class="fr-tab" href="#fr-3">早見表</a><a class="fr-tab" href="#fr-4">家賃</a><a class="fr-tab" href="#fr-5">よくある質問</a></nav>
+    <section class="fr" id="hayawakari" aria-label="この記事の早わかり(6枚)" data-sync="syncUp">
+      <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">広さ</a><a class="fr-tab" href="#fr-3">間取り図</a><a class="fr-tab" href="#fr-4">早見表</a><a class="fr-tab" href="#fr-5">家賃</a><a class="fr-tab" href="#fr-6">よくある質問</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
-      <div class="fr-p" id="fr-1" aria-label="結論(1枚目/5枚)">
+      <div class="fr-p" id="fr-1" aria-label="結論(1枚目/6枚)">
         <p class="fr-h">この<wbr>記事の<wbr>結論</p>
         <ol class="fr-ol">
           <li><span class="n">1</span><span><b>決め手は、<span class="ib">置きたい物と<wbr>家賃の上限</span></b><span class="t">畳の<wbr>数字より<wbr>先に、<span class="ib">この<wbr>2つを<wbr>決めます</span></span></span></li>
@@ -441,7 +455,7 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
         <div class="fr-chips" role="group" aria-label="置きたい物をえらぶ"><span class="fr-chips-l">置く物は?</span><button type="button" class="fr-chip" data-dest="3">ベッド+机</button><button type="button" class="fr-chip" data-dest="4">ソファも</button><button type="button" class="fr-chip" data-dest="5">家で仕事</button></div>
         <p class="fr-more"><a href="#ketsuron">くわしく読む ↓</a></p>
       </div>
-      <div class="fr-p" id="fr-2" aria-label="広さ(2枚目/5枚)">
+      <div class="fr-p" id="fr-2" aria-label="広さ(2枚目/6枚)">
         <p class="fr-h">置きたい物から、<wbr>目安の<wbr>広さ</p>
         <div class="fr-chips" role="group" aria-label="置きたい物をえらぶ"><span class="fr-chips-l">置く物は?</span><button type="button" class="fr-chip" data-dest="3" aria-pressed="true">ベッド+机</button><button type="button" class="fr-chip" data-dest="4" aria-pressed="false">ソファも</button><button type="button" class="fr-chip" data-dest="5" aria-pressed="false">家で仕事</button></div>
         <table class="fr-t hi">
@@ -454,7 +468,185 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
         <div class="fr-neko"><i aria-hidden="true"></i><p>2人がけの<wbr>ソファは、<span class="ib">6.8畳くらいからにゃ。</span></p></div>
         <p class="fr-more"><a href="#checker">チェッカーへ ↓</a><a href="#okeru">くわしく読む ↓</a></p>
       </div>
-      <div class="fr-p" id="fr-3" aria-label="早見表(3枚目/5枚)">
+      <div class="fr-p" id="fr-3" aria-label="間取り図(3枚目/6枚)">
+        <p class="fr-h">6.8畳くらいの<wbr>部屋の、<wbr>家具の<wbr>置き方</p>
+        <div class="fr-picks" role="group" aria-label="家具の置き方をえらぶ"><span class="fr-chips-l">置き方</span><button type="button" class="fr-pick" data-fig="1" aria-pressed="true">入口側にソファ</button><button type="button" class="fr-pick" data-fig="2" aria-pressed="false">窓ぎわにソファ</button></div>
+        <div class="fr-fig" data-fig="1"><svg viewBox="0 0 340 672" role="img" aria-label="大阪市内の1Kマンションによくある間取りの一例を、上から見た図。上から順に、玄関、ろうかの左にトイレ・洗面・浴室、右にキッチンと洗濯機置き場と収納、その奥に6.8畳くらい(約11平米)の洋室、いちばん下にバルコニー。洋室には、2人がけのソファ(幅140cm、奥行き80cm)とベッド(195×97cm)を同じ縮尺でかいてある" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>1Kマンションによくある間取りの一例(上から見た図)。洋室6.8畳くらいに、ベッドと2人がけのソファ</title>
+<text x="4" y="18" font-size="12.5" font-weight="bold" fill="#7A6752">1Kの間取りを、上から見た図(一例)</text>
+<rect x="86" y="34" width="166" height="553" fill="#FFFFFF"/>
+<rect x="86" y="34" width="77" height="58" fill="#EEE6DC"/>
+<rect x="86" y="92" width="77" height="224" fill="#EAF3F7"/>
+<rect x="214" y="92" width="38" height="162" fill="#FFF4E3"/>
+<rect x="206" y="262" width="46" height="54" fill="#F6EFE6"/>
+<g stroke="#F0E6DA" stroke-width="0.7"><line x1="118" y1="316" x2="118" y2="587"/><line x1="150" y1="316" x2="150" y2="587"/><line x1="182" y1="316" x2="182" y2="587"/><line x1="214" y1="316" x2="214" y2="587"/><line x1="246" y1="316" x2="246" y2="587"/><line x1="86" y1="348" x2="252" y2="348"/><line x1="86" y1="380" x2="252" y2="380"/><line x1="86" y1="412" x2="252" y2="412"/><line x1="86" y1="444" x2="252" y2="444"/><line x1="86" y1="476" x2="252" y2="476"/><line x1="86" y1="508" x2="252" y2="508"/><line x1="86" y1="540" x2="252" y2="540"/><line x1="86" y1="572" x2="252" y2="572"/></g>
+<rect x="86" y="587" width="166" height="63" fill="#FAF7F2" stroke="#4A392C" stroke-width="1.5"/>
+<text x="169" y="625" font-size="10.5" fill="#7A6752" text-anchor="middle">バルコニー</text>
+<rect x="84" y="32" width="170" height="557" fill="none" stroke="#4A392C" stroke-width="5"/>
+<line x1="86" y1="92" x2="163" y2="92" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="34" x2="163" y2="92" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="92" x2="163" y2="104" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="140" x2="163" y2="162" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="198" x2="163" y2="316" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="150" x2="163" y2="150" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="222" x2="112" y2="222" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="148" y1="222" x2="163" y2="222" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="316" x2="163" y2="316" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="206" y1="316" x2="252" y2="316" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="206" y1="262" x2="252" y2="262" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="206" y1="262" x2="206" y2="316" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="214" y1="254" x2="252" y2="254" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="196" y1="32" x2="240" y2="32" stroke="#FFFFFF" stroke-width="6"/>
+<line x1="240" y1="32" x2="240" y2="76" stroke="#4A392C" stroke-width="1.6"/>
+<path d="M240 76 A44 44 0 0 1 196 32" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<rect x="167" y="40" width="20" height="46" fill="#F6EFE6" stroke="#4A392C" stroke-width="1"/>
+<text x="177" y="66" font-size="8.5" fill="#7A6752" text-anchor="middle">靴</text>
+<text x="214" y="82" font-size="10" fill="#4A392C" text-anchor="middle">玄関</text>
+<line x1="163" y1="104" x2="199" y2="104" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M199 104 A36 36 0 0 1 163 140" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<line x1="163" y1="198" x2="199" y2="198" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M199 198 A36 36 0 0 0 163 162" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<path d="M112 222 L130 232 L148 222" fill="none" stroke="#4A392C" stroke-width="1"/>
+<rect x="94" y="100" width="16" height="10" rx="2" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<ellipse cx="102" cy="122" rx="8" ry="11" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<text x="137" y="128" font-size="10" fill="#4A392C" text-anchor="middle">トイレ</text>
+<rect x="92" y="158" width="26" height="34" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<ellipse cx="105" cy="175" rx="8" ry="11" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text x="140" y="210" font-size="10" fill="#4A392C" text-anchor="middle">洗面</text>
+<rect x="93" y="262" width="63" height="46" rx="7" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<text x="124" y="252" font-size="10" fill="#4A392C" text-anchor="middle">浴室</text>
+<rect x="217" y="98" width="32" height="32" fill="none" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="233" y="118" font-size="8.5" fill="#7A6752" text-anchor="middle">冷</text>
+<rect x="215" y="136" width="35" height="74" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.2"/>
+<rect x="221" y="142" width="24" height="24" rx="3" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<circle cx="233" cy="180" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/><circle cx="233" cy="198" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text font-size="10" fill="#4A392C" text-anchor="middle"><tspan x="203" y="160">キ</tspan><tspan x="203" y="172">ッ</tspan><tspan x="203" y="184">チ</tspan><tspan x="203" y="196">ン</tspan></text>
+<rect x="217" y="216" width="32" height="34" fill="none" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
+<circle cx="233" cy="233" r="10" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text x="233" y="236.5" font-size="8.5" fill="#7A6752" text-anchor="middle">洗</text>
+<line x1="212" y1="276" x2="246" y2="276" stroke="#4A392C" stroke-width="0.9" stroke-dasharray="4 3"/>
+<text x="229" y="299" font-size="10" fill="#4A392C" text-anchor="middle">収納</text>
+<line x1="163" y1="316" x2="163" y2="359" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M163 359 A43 43 0 0 0 206 316" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<line x1="104" y1="589" x2="234" y2="589" stroke="#FFFFFF" stroke-width="6"/>
+<g stroke="#4A392C" stroke-width="1"><line x1="104" y1="587" x2="234" y2="587"/><line x1="104" y1="589" x2="234" y2="589"/><line x1="104" y1="591" x2="234" y2="591"/><line x1="104" y1="586" x2="104" y2="592"/><line x1="234" y1="586" x2="234" y2="592"/></g>
+<text x="262" y="593" font-size="10" fill="#7A6752">窓</text>
+<text x="204" y="378" font-size="12.5" font-weight="bold" fill="#4A392C" text-anchor="middle">洋室</text>
+<text x="204" y="394" font-size="10.5" fill="#4A392C" text-anchor="middle">6.8畳くらい</text>
+<text x="204" y="408" font-size="10" fill="#7A6752" text-anchor="middle">(約11平米)</text>
+<rect x="90" y="334" width="51" height="90" rx="5" fill="#FDEBDD" stroke="#4A392C" stroke-width="1.4"/>
+<rect x="90" y="334" width="13" height="90" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<rect x="103" y="334" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<rect x="103" y="415" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<text font-size="9" font-weight="bold" fill="#4A392C" text-anchor="middle"><tspan x="122" y="376">2人がけ</tspan><tspan x="122" y="388">ソファ</tspan></text>
+<g stroke="#C9611A" stroke-width="0.9"><line x1="149" y1="334" x2="149" y2="424"/><line x1="145" y1="334" x2="153" y2="334"/><line x1="145" y1="424" x2="153" y2="424"/><line x1="90" y1="432" x2="141" y2="432"/><line x1="90" y1="428" x2="90" y2="436"/><line x1="141" y1="428" x2="141" y2="436"/></g>
+<text x="160" y="379" font-size="10" fill="#C9611A" text-anchor="middle" transform="rotate(90 160 379)">140cm</text>
+<text x="115" y="446" font-size="10" fill="#C9611A" text-anchor="middle">80cm</text>
+<rect x="186" y="456" width="62" height="125" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.4"/>
+<rect x="194" y="462" width="46" height="22" rx="4" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<line x1="186" y1="494" x2="248" y2="494" stroke="#4A392C" stroke-width="1"/>
+<text x="217" y="542" font-size="11.5" font-weight="bold" fill="#4A392C" text-anchor="middle">ベッド</text>
+<g stroke="#C9611A" stroke-width="0.9"><line x1="176" y1="456" x2="176" y2="581"/><line x1="172" y1="456" x2="180" y2="456"/><line x1="172" y1="581" x2="180" y2="581"/><line x1="186" y1="447" x2="248" y2="447"/><line x1="186" y1="443" x2="186" y2="451"/><line x1="248" y1="443" x2="248" y2="451"/></g>
+<text x="166" y="518" font-size="10" fill="#C9611A" text-anchor="middle" transform="rotate(90 166 518)">195cm</text>
+<text x="217" y="441" font-size="10" fill="#C9611A" text-anchor="middle">97cm</text>
+<g stroke="#4A392C" stroke-width="1.2"><line x1="264" y1="60" x2="328" y2="60"/><line x1="264" y1="56" x2="264" y2="64"/><line x1="296" y1="57.5" x2="296" y2="62.5"/><line x1="328" y1="56" x2="328" y2="64"/></g>
+<text x="296" y="76" font-size="10" fill="#4A392C" text-anchor="middle">1m</text>
+<text x="296" y="90" font-size="9" fill="#7A6752" text-anchor="middle">洋室の1ます</text><text x="296" y="102" font-size="9" fill="#7A6752" text-anchor="middle">=50cm</text>
+<text x="4" y="668" font-size="10.5" fill="#7A6752">間取りや部屋の形は一例で、物件ごとに違います</text>
+</svg></div>
+        <div class="fr-fig" data-fig="2"><svg viewBox="0 0 340 672" role="img" aria-label="同じ1Kの間取りで、窓ぎわにソファを置いた図。洋室の入口側の左にベッド(195×97cm)、窓ぎわの左に2人がけのソファ(幅140cm、奥行き80cm)、その前に小さいテーブル(幅60cm、奥行き40cm)、向かいの右の壁ぎわにテレビ台(幅100cm)を、同じ縮尺でかいてある" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>同じ1Kの間取りで、窓ぎわにソファ、向かいにテレビ、あいだに小さいテーブルを置いた図</title>
+<text x="4" y="18" font-size="12.5" font-weight="bold" fill="#7A6752">窓ぎわにソファを置く置き方(一例)</text>
+<rect x="86" y="34" width="166" height="553" fill="#FFFFFF"/>
+<rect x="86" y="34" width="77" height="58" fill="#EEE6DC"/>
+<rect x="86" y="92" width="77" height="224" fill="#EAF3F7"/>
+<rect x="214" y="92" width="38" height="162" fill="#FFF4E3"/>
+<rect x="206" y="262" width="46" height="54" fill="#F6EFE6"/>
+<g stroke="#F0E6DA" stroke-width="0.7"><line x1="118" y1="316" x2="118" y2="587"/><line x1="150" y1="316" x2="150" y2="587"/><line x1="182" y1="316" x2="182" y2="587"/><line x1="214" y1="316" x2="214" y2="587"/><line x1="246" y1="316" x2="246" y2="587"/><line x1="86" y1="348" x2="252" y2="348"/><line x1="86" y1="380" x2="252" y2="380"/><line x1="86" y1="412" x2="252" y2="412"/><line x1="86" y1="444" x2="252" y2="444"/><line x1="86" y1="476" x2="252" y2="476"/><line x1="86" y1="508" x2="252" y2="508"/><line x1="86" y1="540" x2="252" y2="540"/><line x1="86" y1="572" x2="252" y2="572"/></g>
+<rect x="86" y="587" width="166" height="63" fill="#FAF7F2" stroke="#4A392C" stroke-width="1.5"/>
+<text x="169" y="625" font-size="10.5" fill="#7A6752" text-anchor="middle">バルコニー</text>
+<rect x="84" y="32" width="170" height="557" fill="none" stroke="#4A392C" stroke-width="5"/>
+<line x1="86" y1="92" x2="163" y2="92" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="34" x2="163" y2="92" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="92" x2="163" y2="104" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="140" x2="163" y2="162" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="198" x2="163" y2="316" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="150" x2="163" y2="150" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="222" x2="112" y2="222" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="148" y1="222" x2="163" y2="222" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="316" x2="163" y2="316" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="206" y1="316" x2="252" y2="316" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="206" y1="262" x2="252" y2="262" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="206" y1="262" x2="206" y2="316" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="214" y1="254" x2="252" y2="254" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="196" y1="32" x2="240" y2="32" stroke="#FFFFFF" stroke-width="6"/>
+<line x1="240" y1="32" x2="240" y2="76" stroke="#4A392C" stroke-width="1.6"/>
+<path d="M240 76 A44 44 0 0 1 196 32" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<rect x="167" y="40" width="20" height="46" fill="#F6EFE6" stroke="#4A392C" stroke-width="1"/>
+<text x="177" y="66" font-size="8.5" fill="#7A6752" text-anchor="middle">靴</text>
+<text x="214" y="82" font-size="10" fill="#4A392C" text-anchor="middle">玄関</text>
+<line x1="163" y1="104" x2="199" y2="104" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M199 104 A36 36 0 0 1 163 140" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<line x1="163" y1="198" x2="199" y2="198" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M199 198 A36 36 0 0 0 163 162" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<path d="M112 222 L130 232 L148 222" fill="none" stroke="#4A392C" stroke-width="1"/>
+<rect x="94" y="100" width="16" height="10" rx="2" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<ellipse cx="102" cy="122" rx="8" ry="11" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<text x="137" y="128" font-size="10" fill="#4A392C" text-anchor="middle">トイレ</text>
+<rect x="92" y="158" width="26" height="34" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<ellipse cx="105" cy="175" rx="8" ry="11" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text x="140" y="210" font-size="10" fill="#4A392C" text-anchor="middle">洗面</text>
+<rect x="93" y="262" width="63" height="46" rx="7" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<text x="124" y="252" font-size="10" fill="#4A392C" text-anchor="middle">浴室</text>
+<rect x="217" y="98" width="32" height="32" fill="none" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="233" y="118" font-size="8.5" fill="#7A6752" text-anchor="middle">冷</text>
+<rect x="215" y="136" width="35" height="74" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.2"/>
+<rect x="221" y="142" width="24" height="24" rx="3" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<circle cx="233" cy="180" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/><circle cx="233" cy="198" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text font-size="10" fill="#4A392C" text-anchor="middle"><tspan x="203" y="160">キ</tspan><tspan x="203" y="172">ッ</tspan><tspan x="203" y="184">チ</tspan><tspan x="203" y="196">ン</tspan></text>
+<rect x="217" y="216" width="32" height="34" fill="none" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
+<circle cx="233" cy="233" r="10" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text x="233" y="236.5" font-size="8.5" fill="#7A6752" text-anchor="middle">洗</text>
+<line x1="212" y1="276" x2="246" y2="276" stroke="#4A392C" stroke-width="0.9" stroke-dasharray="4 3"/>
+<text x="229" y="299" font-size="10" fill="#4A392C" text-anchor="middle">収納</text>
+<line x1="163" y1="316" x2="163" y2="359" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M163 359 A43 43 0 0 0 206 316" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<line x1="104" y1="589" x2="234" y2="589" stroke="#FFFFFF" stroke-width="6"/>
+<g stroke="#4A392C" stroke-width="1"><line x1="104" y1="587" x2="234" y2="587"/><line x1="104" y1="589" x2="234" y2="589"/><line x1="104" y1="591" x2="234" y2="591"/><line x1="104" y1="586" x2="104" y2="592"/><line x1="234" y1="586" x2="234" y2="592"/></g>
+<text x="262" y="593" font-size="10" fill="#7A6752">窓</text>
+<text x="204" y="388" font-size="12.5" font-weight="bold" fill="#4A392C" text-anchor="middle">洋室</text>
+<text x="204" y="404" font-size="10.5" fill="#4A392C" text-anchor="middle">6.8畳くらい</text>
+<text x="204" y="418" font-size="10" fill="#7A6752" text-anchor="middle">(約11平米)</text>
+<rect x="90" y="326" width="62" height="125" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.4"/>
+<rect x="98" y="332" width="46" height="22" rx="4" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<line x1="90" y1="364" x2="152" y2="364" stroke="#4A392C" stroke-width="1"/>
+<text x="121" y="412" font-size="11.5" font-weight="bold" fill="#4A392C" text-anchor="middle">ベッド</text>
+<rect x="90" y="490" width="51" height="90" rx="5" fill="#FDEBDD" stroke="#4A392C" stroke-width="1.4"/>
+<rect x="90" y="490" width="13" height="90" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<rect x="103" y="490" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<rect x="103" y="571" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<text font-size="9" font-weight="bold" fill="#4A392C" text-anchor="middle"><tspan x="122" y="532">2人がけ</tspan><tspan x="122" y="544">ソファ</tspan></text>
+<rect x="160" y="516" width="26" height="38" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.3"/>
+<text font-size="7.5" fill="#7A6752" text-anchor="middle"><tspan x="173" y="525">テ</tspan><tspan x="173" y="533.5">ー</tspan><tspan x="173" y="542">ブ</tspan><tspan x="173" y="550.5">ル</tspan></text>
+<rect x="222" y="503" width="26" height="64" rx="2" fill="#F6EFE6" stroke="#4A392C" stroke-width="1.3"/>
+<rect x="225" y="511" width="4" height="48" fill="#4A392C"/>
+<text font-size="8.5" fill="#4A392C" text-anchor="middle"><tspan x="239" y="524">テ</tspan><tspan x="239" y="535">レ</tspan><tspan x="239" y="546">ビ</tspan></text>
+<text x="260" y="336" font-size="9.5" font-weight="bold" fill="#7A6752">家具の大きさ</text>
+<text x="260" y="352" font-size="9.5" fill="#4A392C">ベッド</text>
+<text x="260" y="364" font-size="9.5" fill="#C9611A">195×97cm</text>
+<text x="260" y="380" font-size="9.5" fill="#4A392C">2人がけソファ</text>
+<text x="260" y="392" font-size="9.5" fill="#C9611A">140×80cm</text>
+<text x="260" y="408" font-size="9.5" fill="#4A392C">テレビ台</text>
+<text x="260" y="420" font-size="9.5" fill="#C9611A">幅100cm</text>
+<text x="260" y="436" font-size="9.5" fill="#4A392C">テーブル</text>
+<text x="260" y="448" font-size="9.5" fill="#C9611A">60×40cm</text>
+<g stroke="#4A392C" stroke-width="1.2"><line x1="264" y1="60" x2="328" y2="60"/><line x1="264" y1="56" x2="264" y2="64"/><line x1="296" y1="57.5" x2="296" y2="62.5"/><line x1="328" y1="56" x2="328" y2="64"/></g>
+<text x="296" y="76" font-size="10" fill="#4A392C" text-anchor="middle">1m</text>
+<text x="296" y="90" font-size="9" fill="#7A6752" text-anchor="middle">洋室の1ます</text><text x="296" y="102" font-size="9" fill="#7A6752" text-anchor="middle">=50cm</text>
+<text x="4" y="668" font-size="10.5" fill="#7A6752">間取りや部屋の形は一例で、物件ごとに違います</text>
+</svg></div>
+        <p class="fr-cap">大阪市内の<wbr>1Kマンションに<wbr>よく<wbr>ある<wbr>間取りの<wbr>一例です。<wbr>家具は、<wbr>同じ<wbr>縮尺でかいています</p>
+        <p class="fr-more"><a href="#sofa">くわしく読む ↓</a></p>
+      </div>
+      <div class="fr-p" id="fr-4" aria-label="早見表(4枚目/6枚)">
         <p class="fr-h">畳と<wbr>平米の<wbr>早見表</p>
         <table class="fr-t hi">
           <thead><tr><th>畳数</th><th>平米に直すと</th></tr></thead>
@@ -464,7 +656,7 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
         <div class="fr-neko"><i aria-hidden="true"></i><p>6畳は、<span class="ib">だいたい<wbr>10平米にゃ。</span></p></div>
         <p class="fr-more"><a href="#hayami">くわしく読む ↓</a></p>
       </div>
-      <div class="fr-p" id="fr-4" aria-label="家賃(4枚目/5枚)">
+      <div class="fr-p" id="fr-5" aria-label="家賃(5枚目/6枚)">
         <p class="fr-h">家賃の上限から、<wbr>広さを<wbr>決める</p>
         <table class="fr-t hi">
           <thead><tr><th>手取り</th><th>家賃の上限</th></tr></thead>
@@ -474,7 +666,7 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
         <div class="fr-neko"><i aria-hidden="true"></i><p>先に<wbr>上限、<span class="ib">あとで<wbr>広さにゃ。</span></p></div>
         <p class="fr-more"><a href="#yachin">くわしく読む ↓</a></p>
       </div>
-      <div class="fr-p" id="fr-5" aria-label="よくある質問(5枚目/5枚)">
+      <div class="fr-p" id="fr-6" aria-label="よくある質問(6枚目/6枚)">
         <p class="fr-h">よく<wbr>ある<wbr>質問</p>
         <dl class="fr-qa">
           <div><dt>6畳は<wbr>何平米ですか?</dt><dd>9.72平米以上です。<wbr>部屋の<wbr>広告では、<wbr>1畳を<wbr>1.62平米以上で<wbr>数える<wbr>決まりに<wbr>なっています</dd></div>
@@ -486,11 +678,11 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
       </div>
       <div class="fr-nav">
         <button type="button" class="fr-btn fr-prev" aria-label="前の1枚へ" disabled>‹</button>
-        <span class="fr-pos"><span class="fr-dots" aria-hidden="true"><i class="fr-dot on"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i></span><span class="fr-cnt">1 / 5</span></span>
+        <span class="fr-pos"><span class="fr-dots" aria-hidden="true"><i class="fr-dot on"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i><i class="fr-dot"></i></span><span class="fr-cnt">1 / 6</span></span>
         <button type="button" class="fr-btn fr-next">次:広さ ›</button>
       </div>
     </section>
-    <p class="fr-hint">5枚・約1分で読めます。名前を押すか、横にめくってください</p>
+    <p class="fr-hint">6枚・約1分で読めます。名前を押すか、横にめくってください</p>
 
     <div class="cta-band tools2" id="fr-tools">
       <p class="t">🔎 自分の<wbr>数字で<wbr>確かめる</p>
@@ -1061,6 +1253,40 @@ hChips();hRender();
     requestAnimationFrame(function(){ var w=track.clientWidth; if(w) track.scrollLeft=cur*w; requestAnimationFrame(function(){ hold=0; }); });
   });
   show(0);
+})();
+</script>
+<script>
+/* 間取り図の1枚:置き方の切りかえと、枠の高さ合わせ。ここが動かなくても、2つの図は上下に並んで見える作り */
+(function(){
+  var fr=document.querySelector('.fr'); if(!fr||!fr.querySelector) return;
+  var track=fr.querySelector('.fr-track'), tabsBox=fr.querySelector('.fr-tabs'),
+      tabs=[].slice.call(fr.querySelectorAll('.fr-tab')), ps=[].slice.call(fr.querySelectorAll('.fr-p')),
+      picks=[].slice.call(fr.querySelectorAll('.fr-pick')), figs=[].slice.call(fr.querySelectorAll('.fr-fig')),
+      calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches, lastH=0;
+  function pick(k){
+    picks.forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-fig')===k?'true':'false'); });
+    figs.forEach(function(f){ f.hidden=(f.getAttribute('data-fig')!==k); });
+  }
+  function fit(){
+    if(!track||!ps.length) return;
+    var i=0; tabs.forEach(function(t,k){ if(t.getAttribute('aria-current')==='true') i=k; });
+    var p=ps[i], h=p?p.offsetHeight:0; if(!h) return;
+    h+=track.offsetHeight-track.clientHeight;
+    if(h===lastH) return;
+    var shrink=(lastH>0&&h<lastH); lastH=h;
+    track.style.height=h+'px';
+    /* 背の高い1枚から低い1枚へ移ったとき、枠が画面の上に出てしまっていたら、枠の頭まで戻す */
+    if(shrink&&fr.getBoundingClientRect().top<0){ try{ fr.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'}); }catch(e){ fr.scrollIntoView(true); } }
+  }
+  picks.forEach(function(b){ b.addEventListener('click',function(){ pick(b.getAttribute('data-fig')); fit(); }); });
+  if(picks.length&&figs.length) pick('1');
+  if(!track||!ps.length) return;
+  fr.classList.add('fit');
+  if(window.MutationObserver&&tabsBox) new MutationObserver(fit).observe(tabsBox,{attributes:true,subtree:true,attributeFilter:['aria-current']});
+  if(window.ResizeObserver){ var ro=new ResizeObserver(function(){ fit(); }); ps.forEach(function(p){ ro.observe(p); }); }
+  fr.addEventListener('click',function(){ setTimeout(fit,0); });
+  window.addEventListener('resize',fit); window.addEventListener('load',fit);
+  fit();
 })();
 </script>
 </body>

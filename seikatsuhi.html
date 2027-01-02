@@ -450,8 +450,8 @@ var FROM_AD=/(^| )from-ad( |$)/.test(document.documentElement.className);   // �
 function countAt(spot){try{if(typeof window.va!=="function")return;window.va("pageview",{path:"/count/"+(FROM_AD?"ad":"site")+"/"+spot});}catch(e){}}
 if(FROM_AD)window.addEventListener("load",function(){setTimeout(function(){countAt("1-arrive");},0);});
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="lin.ee/"]'):null;if(a)countAt("3-line");},true);
-var TED_ART={20:"tedori-20man-hitorigurashi",15:"tedori-15man-hitorigurashi",18:"tedori-18man-hitorigurashi",16:"tedori-16man-hitorigurashi",17:"tedori-17man-hitorigurashi",21:"tedori-22man-hitorigurashi",22:"tedori-22man-hitorigurashi",23:"tedori-23man-hitorigurashi",24:"tedori-24man-hitorigurashi"};
-var TED_HASH={21:"#hikaku"};   // 21万円の話は、22万円の記事の「手取り21万・23万だとどう変わる?」の所にあるので、そこへ直接行く
+var TED_ART={20:"tedori-20man-hitorigurashi",15:"tedori-15man-hitorigurashi",18:"tedori-18man-hitorigurashi",16:"tedori-16man-hitorigurashi",17:"tedori-17man-hitorigurashi",21:"tedori-21man-hitorigurashi",22:"tedori-22man-hitorigurashi",23:"tedori-23man-hitorigurashi",24:"tedori-24man-hitorigurashi"};
+var TED_HASH={};   // 記事の中の決まった場所へ直接行かせたい手取りがあれば、ここに書く(21万円は自分の記事 No.068 ができたので外した)
 (function(){var m=(location.hash||"").match(/#t(\d+)/);if(m){var v=parseInt(m[1],10);if(v>=8&&v<=60){S.T=v;S.mode="tedori";step=1;}}})();
 var AREAN={"u":"梅田","n":"なんば・本町","t":"天王寺","s":"新大阪・江坂","k":"京橋"};
 var L_UME=["JR","御堂筋線","北急","北大阪急行","谷町線","四つ橋線","阪急神戸線","阪急宝塚線","阪急京都線","阪急3線","阪神本線"];

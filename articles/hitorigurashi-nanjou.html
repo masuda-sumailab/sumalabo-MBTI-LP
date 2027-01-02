@@ -399,13 +399,15 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
 @media(max-width:374px){.fr-tabs .fr-tab{padding-left:2px;padding-right:2px}}
 /* 間取り図の1枚(置き方を切りかえるボタンと図) */
 .fr-picks{display:flex;align-items:center;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.fr-picks .fr-chips-l{min-width:3.2em}
 .fr:not(.js) .fr-picks{display:none}
 .fr-pick{font-family:var(--font-display);font-weight:700;font-size:13px;line-height:1;color:var(--apricot);background:#fff;border:1.5px solid #F0C9A8;border-radius:99px;padding:0 13px;min-height:36px;cursor:pointer;white-space:nowrap}
 .fr-pick[aria-pressed="true"]{background:var(--apricot);border-color:var(--apricot);color:#fff}
 .fr-fig svg{display:block;margin:0 auto}
 .fr-fig+.fr-fig{margin-top:12px}
 .fr-fig+.fr-cap{margin-top:6px}
-@media(max-width:374px){.fr-pick{padding:0 10px;font-size:12.5px}}
+@media(max-width:389px){.fr-pick{padding:0 10px;font-size:12.5px}}
+@media(max-width:374px){.fr-pick{padding:0 8px}}
 /* 枠の高さを、見ている1枚に合わせる(間取り図の1枚だけ背が高いため) */
 .fr.fit .fr-track{align-items:start;transition:height .25s ease}
 @media(prefers-reduced-motion:reduce){.fr.fit .fr-track{transition:none}}
@@ -469,10 +471,197 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
         <p class="fr-more"><a href="#checker">チェッカーへ ↓</a><a href="#okeru">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-3" aria-label="間取り図(3枚目/6枚)">
-        <p class="fr-h">6.8畳くらいの<wbr>部屋の、<wbr>家具の<wbr>置き方</p>
-        <div class="fr-picks" role="group" aria-label="家具の置き方をえらぶ"><span class="fr-chips-l">置き方</span><button type="button" class="fr-pick" data-fig="1" aria-pressed="true">入口側にソファ</button><button type="button" class="fr-pick" data-fig="2" aria-pressed="false">窓ぎわにソファ</button></div>
-        <div class="fr-fig" data-fig="1"><svg viewBox="0 0 340 700" role="img" aria-label="大阪市内の1Kマンションによくある間取りの一例を、上から見た図。上から順に、玄関(横にくつ箱と、PS=パイプスペース)、ろうかの左にトイレ・洗面室(洗濯機置き場)・浴室、右にキッチンと冷蔵庫置き場と収納、その奥に6.8畳くらい(約11平米)の洋室、いちばん下にバルコニー。玄関の右すみと窓側の右すみに柱がある。洋室には、入口側の左の壁ぎわに2人がけのソファ(幅140cm、奥行き80cm)、その前に小さいテーブル(幅60cm、奥行き40cm)、向かいの右の壁ぎわにテレビ台(幅100cm)、窓側の左の壁ぎわにベッド(195×97cm)を、同じ縮尺でかいてある。ベッドは窓の半分ほどにかかる" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>1Kマンションによくある間取りの一例(上から見た図)。洋室6.8畳くらいに、ベッド、2人がけのソファ、テレビ、小さいテーブル</title>
-<text x="4" y="13" font-size="12.5" font-weight="bold" fill="#7A6752">1Kの間取りを、上から見た図(一例)</text>
+        <p class="fr-h">間取り図で<wbr>見る、<wbr>家具の<wbr>置き方</p>
+        <div class="fr-picks" role="group" aria-label="6畳の置き方をえらぶ"><span class="fr-chips-l">6畳</span><button type="button" class="fr-pick" data-fig="1" aria-pressed="true">入口側にソファ</button><button type="button" class="fr-pick" data-fig="2" aria-pressed="false">窓ぎわにソファ</button></div>
+        <div class="fr-picks" role="group" aria-label="6.8畳くらいの置き方をえらぶ"><span class="fr-chips-l">6.8畳</span><button type="button" class="fr-pick" data-fig="3" aria-pressed="false">入口側に2人がけ</button><button type="button" class="fr-pick" data-fig="4" aria-pressed="false">窓ぎわに2人がけ</button></div>
+        <div class="fr-fig" data-fig="1"><svg viewBox="0 0 340 668" role="img" aria-label="大阪市内の1Kマンションによくある間取りの一例を、上から見た図。洋室は6畳で、入口側に1人がけのソファを置いた置き方。上から順に、玄関(横にくつ箱と、PS=パイプスペース)、ろうかの左にトイレ・洗面室(洗濯機置き場)・浴室、右にキッチンと冷蔵庫置き場と収納、その奥に6畳(9.72平米)の洋室、いちばん下にバルコニー。玄関の右すみと窓側の右すみに柱がある。洋室には、入口側の左の壁ぎわに1人がけのソファ(幅80cm、奥行き80cm)、その前に小さいテーブル(幅60cm、奥行き40cm)、向かいの右の壁ぎわにテレビ台(幅100cm)、窓側の左の壁ぎわにベッド(195×97cm)を、同じ縮尺でかいてある" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>同じ1Kの間取りで、洋室を6畳にした図。ベッド、1人がけのソファ、テレビ、小さいテーブル</title>
+<text x="4" y="13" font-size="12.5" font-weight="bold" fill="#7A6752">6畳:入口側に1人がけのソファ(一例)</text>
+<rect x="86" y="66" width="166" height="501" fill="#FFFFFF"/>
+<rect x="86" y="66" width="38" height="58" fill="#EEE6DC"/>
+<rect x="86" y="124" width="77" height="230" fill="#EAF3F7"/>
+<rect x="214" y="104" width="38" height="152" fill="#FFF4E3"/>
+<rect x="214" y="258" width="38" height="70" fill="#F6EFE6"/>
+<g stroke="#F0E6DA" stroke-width="0.7"><line x1="118" y1="354" x2="118" y2="567"/><line x1="150" y1="354" x2="150" y2="567"/><line x1="182" y1="258" x2="182" y2="567"/><line x1="214" y1="328" x2="214" y2="567"/><line x1="246" y1="328" x2="246" y2="567"/><line x1="86" y1="386" x2="252" y2="386"/><line x1="86" y1="418" x2="252" y2="418"/><line x1="86" y1="450" x2="252" y2="450"/><line x1="86" y1="482" x2="252" y2="482"/><line x1="86" y1="514" x2="252" y2="514"/><line x1="86" y1="546" x2="252" y2="546"/><line x1="163" y1="354" x2="252" y2="354"/><line x1="163" y1="322" x2="214" y2="322"/><line x1="163" y1="290" x2="214" y2="290"/></g>
+<rect x="86" y="567" width="166" height="63" fill="#FAF7F2" stroke="#4A392C" stroke-width="1.5"/>
+<text x="169" y="605" font-size="10.5" fill="#7A6752" text-anchor="middle">バルコニー</text>
+<rect x="84" y="64" width="170" height="505" fill="none" stroke="#4A392C" stroke-width="5"/>
+<rect x="214" y="64" width="40" height="40" fill="#4A392C"/>
+<rect x="214" y="529" width="40" height="40" fill="#4A392C"/>
+<line x1="86" y1="124" x2="163" y2="124" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="124" y1="66" x2="124" y2="124" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="124" x2="163" y2="136" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="172" x2="163" y2="190" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="226" x2="163" y2="354" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="182" x2="163" y2="182" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="258" x2="112" y2="258" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="148" y1="258" x2="163" y2="258" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="354" x2="163" y2="354" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="214" y1="258" x2="252" y2="258" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="214" y1="328" x2="252" y2="328" stroke="#4A392C" stroke-width="2.5"/>
+<text x="105" y="99" font-size="10.5" font-weight="bold" fill="#4A392C" text-anchor="middle">PS</text>
+<rect x="128" y="72" width="32" height="46" fill="#F6EFE6" stroke="#4A392C" stroke-width="1"/>
+<text x="144" y="99" font-size="8.5" fill="#7A6752" text-anchor="middle">靴</text>
+<text x="188.5" y="104" font-size="10" fill="#4A392C" text-anchor="middle">玄関</text>
+<line x1="167" y1="64" x2="211" y2="64" stroke="#FFFFFF" stroke-width="6"/>
+<line x1="211" y1="64" x2="211" y2="20" stroke="#4A392C" stroke-width="1.6"/>
+<path d="M211 20 A44 44 0 0 0 167 64" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<line x1="163" y1="136" x2="199" y2="136" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M199 136 A36 36 0 0 1 163 172" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<line x1="163" y1="226" x2="199" y2="226" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M199 226 A36 36 0 0 0 163 190" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<path d="M112 258 L130 268 L148 258" fill="none" stroke="#4A392C" stroke-width="1"/>
+<rect x="91" y="143" width="10" height="20" rx="2" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<ellipse cx="113" cy="153" rx="11" ry="8" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<text x="142" y="157" font-size="10" fill="#4A392C" text-anchor="middle">トイレ</text>
+<rect x="91" y="187" width="32" height="32" fill="#FFF4E3" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
+<circle cx="107" cy="203" r="10" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text x="107" y="206.5" font-size="8.5" fill="#7A6752" text-anchor="middle">洗</text>
+<rect x="91" y="225" width="24" height="28" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<ellipse cx="103" cy="239" rx="7" ry="9" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text x="141" y="247" font-size="10" fill="#4A392C" text-anchor="middle">洗面室</text>
+<text x="124" y="288" font-size="10" fill="#4A392C" text-anchor="middle">浴室</text>
+<rect x="93" y="300" width="63" height="46" rx="7" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<rect x="215" y="110" width="35" height="86" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.2"/>
+<circle cx="233" cy="124" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/><circle cx="233" cy="142" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<rect x="221" y="158" width="24" height="30" rx="3" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text font-size="10" fill="#4A392C" text-anchor="middle"><tspan x="205" y="150">キ</tspan><tspan x="205" y="162">ッ</tspan><tspan x="205" y="174">チ</tspan><tspan x="205" y="186">ン</tspan></text>
+<rect x="217" y="204" width="32" height="46" fill="none" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="233" y="230.5" font-size="8.5" fill="#7A6752" text-anchor="middle">冷</text>
+<line x1="214" y1="262" x2="214" y2="324" stroke="#4A392C" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="233" y="297" font-size="10" fill="#4A392C" text-anchor="middle">収納</text>
+<line x1="166" y1="258" x2="166" y2="306" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M166 306 A48 48 0 0 0 214 258" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<line x1="106" y1="569" x2="199" y2="569" stroke="#FFFFFF" stroke-width="6"/>
+<g stroke="#4A392C" stroke-width="1"><line x1="106" y1="567" x2="199" y2="567"/><line x1="106" y1="569" x2="199" y2="569"/><line x1="106" y1="571" x2="199" y2="571"/><line x1="106" y1="566" x2="106" y2="572"/><line x1="199" y1="566" x2="199" y2="572"/></g>
+<text x="262" y="573" font-size="10" fill="#7A6752">窓</text>
+<text x="204" y="470" font-size="12.5" font-weight="bold" fill="#4A392C" text-anchor="middle">洋室</text>
+<text x="204" y="486" font-size="10.5" fill="#4A392C" text-anchor="middle">6畳</text>
+<text x="204" y="500" font-size="10" fill="#7A6752" text-anchor="middle">(9.72平米)</text>
+<rect x="90" y="366" width="51" height="51" rx="5" fill="#FDEBDD" stroke="#4A392C" stroke-width="1.4"/>
+<rect x="90" y="366" width="13" height="51" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<rect x="103" y="366" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<rect x="103" y="408" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<text font-size="8.5" font-weight="bold" fill="#4A392C" text-anchor="middle"><tspan x="122" y="390">1人がけ</tspan><tspan x="122" y="401">ソファ</tspan></text>
+<rect x="160" y="373" width="26" height="38" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.3"/>
+<text font-size="7.5" fill="#7A6752" text-anchor="middle"><tspan x="173" y="382">テ</tspan><tspan x="173" y="390.5">ー</tspan><tspan x="173" y="399">ブ</tspan><tspan x="173" y="407.5">ル</tspan></text>
+<rect x="222" y="360" width="26" height="64" rx="2" fill="#F6EFE6" stroke="#4A392C" stroke-width="1.3"/>
+<rect x="225" y="368" width="4" height="48" fill="#4A392C"/>
+<text font-size="8.5" fill="#4A392C" text-anchor="middle"><tspan x="239" y="381">テ</tspan><tspan x="239" y="392">レ</tspan><tspan x="239" y="403">ビ</tspan></text>
+<rect x="90" y="438" width="62" height="125" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.4"/>
+<rect x="98" y="444" width="46" height="22" rx="4" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<line x1="90" y1="476" x2="152" y2="476" stroke="#4A392C" stroke-width="1"/>
+<text x="121" y="524" font-size="11.5" font-weight="bold" fill="#4A392C" text-anchor="middle">ベッド</text>
+<text x="260" y="372" font-size="9.5" font-weight="bold" fill="#7A6752">家具の大きさ</text>
+<text x="260" y="388" font-size="9.5" fill="#4A392C">ベッド</text>
+<text x="260" y="400" font-size="9.5" fill="#C9611A">195×97cm</text>
+<text x="260" y="416" font-size="9.5" fill="#4A392C">1人がけソファ</text>
+<text x="260" y="428" font-size="9.5" fill="#C9611A">80×80cm</text>
+<text x="260" y="444" font-size="9.5" fill="#4A392C">テレビ台</text>
+<text x="260" y="456" font-size="9.5" fill="#C9611A">幅100cm</text>
+<text x="260" y="472" font-size="9.5" fill="#4A392C">テーブル</text>
+<text x="260" y="484" font-size="9.5" fill="#C9611A">60×40cm</text>
+<g stroke="#4A392C" stroke-width="1.2"><line x1="264" y1="92" x2="328" y2="92"/><line x1="264" y1="88" x2="264" y2="96"/><line x1="296" y1="89.5" x2="296" y2="94.5"/><line x1="328" y1="88" x2="328" y2="96"/></g>
+<text x="296" y="108" font-size="10" fill="#4A392C" text-anchor="middle">1m</text>
+<text x="296" y="122" font-size="9" fill="#7A6752" text-anchor="middle">洋室の1ます</text><text x="296" y="134" font-size="9" fill="#7A6752" text-anchor="middle">=50cm</text>
+<rect x="5" y="640.5" width="9" height="9" fill="#4A392C"/>
+<text x="4" y="649" font-size="10.5" fill="#7A6752"><tspan x="17">=柱　PS=パイプスペース</tspan></text>
+<text x="4" y="663" font-size="10.5" fill="#7A6752">間取りや部屋の形は一例で、物件ごとに違います</text>
+</svg></div>
+        <div class="fr-fig" data-fig="2"><svg viewBox="0 0 340 668" role="img" aria-label="同じ1Kの間取りで、洋室は6畳。窓ぎわに1人がけのソファを置いた図。上から順に、玄関(横にくつ箱と、PS=パイプスペース)、ろうかの左にトイレ・洗面室(洗濯機置き場)・浴室、右にキッチンと冷蔵庫置き場と収納、その奥に6畳(9.72平米)の洋室、いちばん下にバルコニー。玄関の右すみと窓側の右すみに柱がある。洋室の入口側の左にベッド(195×97cm)、窓側の左に1人がけのソファ(幅80cm、奥行き80cm)、その前に小さいテーブル(幅60cm、奥行き40cm)、向かいの右の壁ぎわにテレビ台(幅100cm)を、同じ縮尺でかいてある" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>同じ1Kの間取りで、洋室は6畳。窓ぎわに1人がけのソファ、向かいにテレビ、あいだに小さいテーブルを置いた図</title>
+<text x="4" y="13" font-size="12.5" font-weight="bold" fill="#7A6752">6畳:窓ぎわに1人がけのソファ(一例)</text>
+<rect x="86" y="66" width="166" height="501" fill="#FFFFFF"/>
+<rect x="86" y="66" width="38" height="58" fill="#EEE6DC"/>
+<rect x="86" y="124" width="77" height="230" fill="#EAF3F7"/>
+<rect x="214" y="104" width="38" height="152" fill="#FFF4E3"/>
+<rect x="214" y="258" width="38" height="70" fill="#F6EFE6"/>
+<g stroke="#F0E6DA" stroke-width="0.7"><line x1="118" y1="354" x2="118" y2="567"/><line x1="150" y1="354" x2="150" y2="567"/><line x1="182" y1="258" x2="182" y2="567"/><line x1="214" y1="328" x2="214" y2="567"/><line x1="246" y1="328" x2="246" y2="567"/><line x1="86" y1="386" x2="252" y2="386"/><line x1="86" y1="418" x2="252" y2="418"/><line x1="86" y1="450" x2="252" y2="450"/><line x1="86" y1="482" x2="252" y2="482"/><line x1="86" y1="514" x2="252" y2="514"/><line x1="86" y1="546" x2="252" y2="546"/><line x1="163" y1="354" x2="252" y2="354"/><line x1="163" y1="322" x2="214" y2="322"/><line x1="163" y1="290" x2="214" y2="290"/></g>
+<rect x="86" y="567" width="166" height="63" fill="#FAF7F2" stroke="#4A392C" stroke-width="1.5"/>
+<text x="169" y="605" font-size="10.5" fill="#7A6752" text-anchor="middle">バルコニー</text>
+<rect x="84" y="64" width="170" height="505" fill="none" stroke="#4A392C" stroke-width="5"/>
+<rect x="214" y="64" width="40" height="40" fill="#4A392C"/>
+<rect x="214" y="529" width="40" height="40" fill="#4A392C"/>
+<line x1="86" y1="124" x2="163" y2="124" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="124" y1="66" x2="124" y2="124" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="124" x2="163" y2="136" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="172" x2="163" y2="190" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="226" x2="163" y2="354" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="182" x2="163" y2="182" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="258" x2="112" y2="258" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="148" y1="258" x2="163" y2="258" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="354" x2="163" y2="354" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="214" y1="258" x2="252" y2="258" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="214" y1="328" x2="252" y2="328" stroke="#4A392C" stroke-width="2.5"/>
+<text x="105" y="99" font-size="10.5" font-weight="bold" fill="#4A392C" text-anchor="middle">PS</text>
+<rect x="128" y="72" width="32" height="46" fill="#F6EFE6" stroke="#4A392C" stroke-width="1"/>
+<text x="144" y="99" font-size="8.5" fill="#7A6752" text-anchor="middle">靴</text>
+<text x="188.5" y="104" font-size="10" fill="#4A392C" text-anchor="middle">玄関</text>
+<line x1="167" y1="64" x2="211" y2="64" stroke="#FFFFFF" stroke-width="6"/>
+<line x1="211" y1="64" x2="211" y2="20" stroke="#4A392C" stroke-width="1.6"/>
+<path d="M211 20 A44 44 0 0 0 167 64" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<line x1="163" y1="136" x2="199" y2="136" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M199 136 A36 36 0 0 1 163 172" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<line x1="163" y1="226" x2="199" y2="226" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M199 226 A36 36 0 0 0 163 190" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<path d="M112 258 L130 268 L148 258" fill="none" stroke="#4A392C" stroke-width="1"/>
+<rect x="91" y="143" width="10" height="20" rx="2" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<ellipse cx="113" cy="153" rx="11" ry="8" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<text x="142" y="157" font-size="10" fill="#4A392C" text-anchor="middle">トイレ</text>
+<rect x="91" y="187" width="32" height="32" fill="#FFF4E3" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
+<circle cx="107" cy="203" r="10" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text x="107" y="206.5" font-size="8.5" fill="#7A6752" text-anchor="middle">洗</text>
+<rect x="91" y="225" width="24" height="28" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<ellipse cx="103" cy="239" rx="7" ry="9" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text x="141" y="247" font-size="10" fill="#4A392C" text-anchor="middle">洗面室</text>
+<text x="124" y="288" font-size="10" fill="#4A392C" text-anchor="middle">浴室</text>
+<rect x="93" y="300" width="63" height="46" rx="7" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<rect x="215" y="110" width="35" height="86" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.2"/>
+<circle cx="233" cy="124" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/><circle cx="233" cy="142" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<rect x="221" y="158" width="24" height="30" rx="3" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text font-size="10" fill="#4A392C" text-anchor="middle"><tspan x="205" y="150">キ</tspan><tspan x="205" y="162">ッ</tspan><tspan x="205" y="174">チ</tspan><tspan x="205" y="186">ン</tspan></text>
+<rect x="217" y="204" width="32" height="46" fill="none" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="233" y="230.5" font-size="8.5" fill="#7A6752" text-anchor="middle">冷</text>
+<line x1="214" y1="262" x2="214" y2="324" stroke="#4A392C" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="233" y="297" font-size="10" fill="#4A392C" text-anchor="middle">収納</text>
+<line x1="166" y1="258" x2="166" y2="306" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M166 306 A48 48 0 0 0 214 258" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<line x1="106" y1="569" x2="199" y2="569" stroke="#FFFFFF" stroke-width="6"/>
+<g stroke="#4A392C" stroke-width="1"><line x1="106" y1="567" x2="199" y2="567"/><line x1="106" y1="569" x2="199" y2="569"/><line x1="106" y1="571" x2="199" y2="571"/><line x1="106" y1="566" x2="106" y2="572"/><line x1="199" y1="566" x2="199" y2="572"/></g>
+<text x="262" y="573" font-size="10" fill="#7A6752">窓</text>
+<text x="204" y="392" font-size="12.5" font-weight="bold" fill="#4A392C" text-anchor="middle">洋室</text>
+<text x="204" y="408" font-size="10.5" fill="#4A392C" text-anchor="middle">6畳</text>
+<text x="204" y="422" font-size="10" fill="#7A6752" text-anchor="middle">(9.72平米)</text>
+<rect x="90" y="358" width="62" height="125" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.4"/>
+<rect x="98" y="364" width="46" height="22" rx="4" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<line x1="90" y1="396" x2="152" y2="396" stroke="#4A392C" stroke-width="1"/>
+<text x="121" y="444" font-size="11.5" font-weight="bold" fill="#4A392C" text-anchor="middle">ベッド</text>
+<rect x="90" y="489" width="51" height="51" rx="5" fill="#FDEBDD" stroke="#4A392C" stroke-width="1.4"/>
+<rect x="90" y="489" width="13" height="51" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<rect x="103" y="489" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<rect x="103" y="531" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<text font-size="8.5" font-weight="bold" fill="#4A392C" text-anchor="middle"><tspan x="122" y="513">1人がけ</tspan><tspan x="122" y="524">ソファ</tspan></text>
+<rect x="160" y="496" width="26" height="38" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.3"/>
+<text font-size="7.5" fill="#7A6752" text-anchor="middle"><tspan x="173" y="505">テ</tspan><tspan x="173" y="513.5">ー</tspan><tspan x="173" y="522">ブ</tspan><tspan x="173" y="530.5">ル</tspan></text>
+<rect x="222" y="463" width="26" height="64" rx="2" fill="#F6EFE6" stroke="#4A392C" stroke-width="1.3"/>
+<rect x="225" y="471" width="4" height="48" fill="#4A392C"/>
+<text font-size="8.5" fill="#4A392C" text-anchor="middle"><tspan x="239" y="484">テ</tspan><tspan x="239" y="495">レ</tspan><tspan x="239" y="506">ビ</tspan></text>
+<text x="260" y="372" font-size="9.5" font-weight="bold" fill="#7A6752">家具の大きさ</text>
+<text x="260" y="388" font-size="9.5" fill="#4A392C">ベッド</text>
+<text x="260" y="400" font-size="9.5" fill="#C9611A">195×97cm</text>
+<text x="260" y="416" font-size="9.5" fill="#4A392C">1人がけソファ</text>
+<text x="260" y="428" font-size="9.5" fill="#C9611A">80×80cm</text>
+<text x="260" y="444" font-size="9.5" fill="#4A392C">テレビ台</text>
+<text x="260" y="456" font-size="9.5" fill="#C9611A">幅100cm</text>
+<text x="260" y="472" font-size="9.5" fill="#4A392C">テーブル</text>
+<text x="260" y="484" font-size="9.5" fill="#C9611A">60×40cm</text>
+<g stroke="#4A392C" stroke-width="1.2"><line x1="264" y1="92" x2="328" y2="92"/><line x1="264" y1="88" x2="264" y2="96"/><line x1="296" y1="89.5" x2="296" y2="94.5"/><line x1="328" y1="88" x2="328" y2="96"/></g>
+<text x="296" y="108" font-size="10" fill="#4A392C" text-anchor="middle">1m</text>
+<text x="296" y="122" font-size="9" fill="#7A6752" text-anchor="middle">洋室の1ます</text><text x="296" y="134" font-size="9" fill="#7A6752" text-anchor="middle">=50cm</text>
+<rect x="5" y="640.5" width="9" height="9" fill="#4A392C"/>
+<text x="4" y="649" font-size="10.5" fill="#7A6752"><tspan x="17">=柱　PS=パイプスペース</tspan></text>
+<text x="4" y="663" font-size="10.5" fill="#7A6752">間取りや部屋の形は一例で、物件ごとに違います</text>
+</svg></div>
+        <div class="fr-fig" data-fig="3"><svg viewBox="0 0 340 700" role="img" aria-label="大阪市内の1Kマンションによくある間取りの一例を、上から見た図。上から順に、玄関(横にくつ箱と、PS=パイプスペース)、ろうかの左にトイレ・洗面室(洗濯機置き場)・浴室、右にキッチンと冷蔵庫置き場と収納、その奥に6.8畳くらい(約11平米)の洋室、いちばん下にバルコニー。玄関の右すみと窓側の右すみに柱がある。洋室には、入口側の左の壁ぎわに2人がけのソファ(幅140cm、奥行き80cm)、その前に小さいテーブル(幅60cm、奥行き40cm)、向かいの右の壁ぎわにテレビ台(幅100cm)、窓側の左の壁ぎわにベッド(195×97cm)を、同じ縮尺でかいてある。ベッドは窓の半分ほどにかかる" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>1Kマンションによくある間取りの一例(上から見た図)。洋室6.8畳くらいに、ベッド、2人がけのソファ、テレビ、小さいテーブル</title>
+<text x="4" y="13" font-size="12.5" font-weight="bold" fill="#7A6752">6.8畳くらい:入口側に2人がけのソファ(一例)</text>
 <rect x="86" y="66" width="166" height="533" fill="#FFFFFF"/>
 <rect x="86" y="66" width="38" height="58" fill="#EEE6DC"/>
 <rect x="86" y="124" width="77" height="230" fill="#EAF3F7"/>
@@ -564,8 +753,8 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
 <text x="4" y="681" font-size="10.5" fill="#7A6752"><tspan x="17">=柱　PS=パイプスペース</tspan></text>
 <text x="4" y="695" font-size="10.5" fill="#7A6752">間取りや部屋の形は一例で、物件ごとに違います</text>
 </svg></div>
-        <div class="fr-fig" data-fig="2"><svg viewBox="0 0 340 700" role="img" aria-label="同じ1Kの間取りで、窓ぎわにソファを置いた図。上から順に、玄関(横にくつ箱と、PS=パイプスペース)、ろうかの左にトイレ・洗面室(洗濯機置き場)・浴室、右にキッチンと冷蔵庫置き場と収納、その奥に6.8畳くらい(約11平米)の洋室、いちばん下にバルコニー。玄関の右すみと窓側の右すみに柱がある。洋室の入口側の左にベッド(195×97cm)、窓ぎわの左に2人がけのソファ(幅140cm、奥行き80cm)、その前に小さいテーブル(幅60cm、奥行き40cm)、向かいの右の壁ぎわにテレビ台(幅100cm)を、同じ縮尺でかいてある" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>同じ1Kの間取りで、窓ぎわにソファ、向かいにテレビ、あいだに小さいテーブルを置いた図</title>
-<text x="4" y="13" font-size="12.5" font-weight="bold" fill="#7A6752">窓ぎわにソファを置く置き方(一例)</text>
+        <div class="fr-fig" data-fig="4"><svg viewBox="0 0 340 700" role="img" aria-label="同じ1Kの間取りで、窓ぎわにソファを置いた図。上から順に、玄関(横にくつ箱と、PS=パイプスペース)、ろうかの左にトイレ・洗面室(洗濯機置き場)・浴室、右にキッチンと冷蔵庫置き場と収納、その奥に6.8畳くらい(約11平米)の洋室、いちばん下にバルコニー。玄関の右すみと窓側の右すみに柱がある。洋室の入口側の左にベッド(195×97cm)、窓ぎわの左に2人がけのソファ(幅140cm、奥行き80cm)、その前に小さいテーブル(幅60cm、奥行き40cm)、向かいの右の壁ぎわにテレビ台(幅100cm)を、同じ縮尺でかいてある" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>同じ1Kの間取りで、窓ぎわにソファ、向かいにテレビ、あいだに小さいテーブルを置いた図</title>
+<text x="4" y="13" font-size="12.5" font-weight="bold" fill="#7A6752">6.8畳くらい:窓ぎわに2人がけのソファ(一例)</text>
 <rect x="86" y="66" width="166" height="533" fill="#FFFFFF"/>
 <rect x="86" y="66" width="38" height="58" fill="#EEE6DC"/>
 <rect x="86" y="124" width="77" height="230" fill="#EAF3F7"/>
@@ -657,8 +846,8 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
 <text x="4" y="681" font-size="10.5" fill="#7A6752"><tspan x="17">=柱　PS=パイプスペース</tspan></text>
 <text x="4" y="695" font-size="10.5" fill="#7A6752">間取りや部屋の形は一例で、物件ごとに違います</text>
 </svg></div>
-        <p class="fr-cap">大阪市内の<wbr>1Kマンションに<wbr>よく<wbr>ある<wbr>間取りの<wbr>一例です。<wbr>家具は、<wbr>同じ<wbr>縮尺でかいています</p>
-        <p class="fr-more"><a href="#sofa">くわしく読む ↓</a></p>
+        <p class="fr-cap">大阪市内の<wbr>1Kマンションに<wbr>よく<wbr>ある<wbr>間取りの<wbr>一例です。<wbr>6畳の<wbr>ソファは<wbr>1人がけ、<wbr>6.8畳くらいは<wbr>2人がけ。<wbr>家具は、<wbr>同じ<wbr>縮尺でかいています</p>
+        <p class="fr-more"><a href="#sofa6">くわしく読む ↓</a></p>
       </div>
       <div class="fr-p" id="fr-4" aria-label="早見表(4枚目/6枚)">
         <p class="fr-h">畳と<wbr>平米の<wbr>早見表</p>
@@ -815,10 +1004,207 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
     </table>
     </div>
     <p class="note">8畳以上の部屋は、一人暮らし向けではほとんど見かけないので、表から外しています(住まらぼ大阪福島店の店頭での実感)。</p>
+    <h3 id="sofa6">6畳に<wbr>ソファを<wbr>置く<wbr>コツ</h3>
+    <p>一人暮らし向けの部屋は、6畳の間取りが多いです(住まらぼ大阪福島店の店頭での実感)。6畳でも、<strong>1人がけのソファ</strong>なら置けます。大阪市内の1Kマンションによくある間取りで、図にかいて確かめました。</p>
+    <div style="text-align:center"><svg viewBox="0 0 340 668" role="img" aria-label="大阪市内の1Kマンションによくある間取りの一例を、上から見た図。洋室は6畳で、入口側に1人がけのソファを置いた置き方。上から順に、玄関(横にくつ箱と、PS=パイプスペース)、ろうかの左にトイレ・洗面室(洗濯機置き場)・浴室、右にキッチンと冷蔵庫置き場と収納、その奥に6畳(9.72平米)の洋室、いちばん下にバルコニー。玄関の右すみと窓側の右すみに柱がある。洋室には、入口側の左の壁ぎわに1人がけのソファ(幅80cm、奥行き80cm)、その前に小さいテーブル(幅60cm、奥行き40cm)、向かいの右の壁ぎわにテレビ台(幅100cm)、窓側の左の壁ぎわにベッド(195×97cm)を、同じ縮尺でかいてある" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>同じ1Kの間取りで、洋室を6畳にした図。ベッド、1人がけのソファ、テレビ、小さいテーブル</title>
+<text x="4" y="13" font-size="12.5" font-weight="bold" fill="#7A6752">6畳:入口側に1人がけのソファ(一例)</text>
+<rect x="86" y="66" width="166" height="501" fill="#FFFFFF"/>
+<rect x="86" y="66" width="38" height="58" fill="#EEE6DC"/>
+<rect x="86" y="124" width="77" height="230" fill="#EAF3F7"/>
+<rect x="214" y="104" width="38" height="152" fill="#FFF4E3"/>
+<rect x="214" y="258" width="38" height="70" fill="#F6EFE6"/>
+<g stroke="#F0E6DA" stroke-width="0.7"><line x1="118" y1="354" x2="118" y2="567"/><line x1="150" y1="354" x2="150" y2="567"/><line x1="182" y1="258" x2="182" y2="567"/><line x1="214" y1="328" x2="214" y2="567"/><line x1="246" y1="328" x2="246" y2="567"/><line x1="86" y1="386" x2="252" y2="386"/><line x1="86" y1="418" x2="252" y2="418"/><line x1="86" y1="450" x2="252" y2="450"/><line x1="86" y1="482" x2="252" y2="482"/><line x1="86" y1="514" x2="252" y2="514"/><line x1="86" y1="546" x2="252" y2="546"/><line x1="163" y1="354" x2="252" y2="354"/><line x1="163" y1="322" x2="214" y2="322"/><line x1="163" y1="290" x2="214" y2="290"/></g>
+<rect x="86" y="567" width="166" height="63" fill="#FAF7F2" stroke="#4A392C" stroke-width="1.5"/>
+<text x="169" y="605" font-size="10.5" fill="#7A6752" text-anchor="middle">バルコニー</text>
+<rect x="84" y="64" width="170" height="505" fill="none" stroke="#4A392C" stroke-width="5"/>
+<rect x="214" y="64" width="40" height="40" fill="#4A392C"/>
+<rect x="214" y="529" width="40" height="40" fill="#4A392C"/>
+<line x1="86" y1="124" x2="163" y2="124" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="124" y1="66" x2="124" y2="124" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="124" x2="163" y2="136" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="172" x2="163" y2="190" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="226" x2="163" y2="354" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="182" x2="163" y2="182" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="258" x2="112" y2="258" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="148" y1="258" x2="163" y2="258" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="354" x2="163" y2="354" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="214" y1="258" x2="252" y2="258" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="214" y1="328" x2="252" y2="328" stroke="#4A392C" stroke-width="2.5"/>
+<text x="105" y="99" font-size="10.5" font-weight="bold" fill="#4A392C" text-anchor="middle">PS</text>
+<rect x="128" y="72" width="32" height="46" fill="#F6EFE6" stroke="#4A392C" stroke-width="1"/>
+<text x="144" y="99" font-size="8.5" fill="#7A6752" text-anchor="middle">靴</text>
+<text x="188.5" y="104" font-size="10" fill="#4A392C" text-anchor="middle">玄関</text>
+<line x1="167" y1="64" x2="211" y2="64" stroke="#FFFFFF" stroke-width="6"/>
+<line x1="211" y1="64" x2="211" y2="20" stroke="#4A392C" stroke-width="1.6"/>
+<path d="M211 20 A44 44 0 0 0 167 64" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<line x1="163" y1="136" x2="199" y2="136" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M199 136 A36 36 0 0 1 163 172" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<line x1="163" y1="226" x2="199" y2="226" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M199 226 A36 36 0 0 0 163 190" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<path d="M112 258 L130 268 L148 258" fill="none" stroke="#4A392C" stroke-width="1"/>
+<rect x="91" y="143" width="10" height="20" rx="2" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<ellipse cx="113" cy="153" rx="11" ry="8" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<text x="142" y="157" font-size="10" fill="#4A392C" text-anchor="middle">トイレ</text>
+<rect x="91" y="187" width="32" height="32" fill="#FFF4E3" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
+<circle cx="107" cy="203" r="10" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text x="107" y="206.5" font-size="8.5" fill="#7A6752" text-anchor="middle">洗</text>
+<rect x="91" y="225" width="24" height="28" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<ellipse cx="103" cy="239" rx="7" ry="9" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text x="141" y="247" font-size="10" fill="#4A392C" text-anchor="middle">洗面室</text>
+<text x="124" y="288" font-size="10" fill="#4A392C" text-anchor="middle">浴室</text>
+<rect x="93" y="300" width="63" height="46" rx="7" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<rect x="215" y="110" width="35" height="86" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.2"/>
+<circle cx="233" cy="124" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/><circle cx="233" cy="142" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<rect x="221" y="158" width="24" height="30" rx="3" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text font-size="10" fill="#4A392C" text-anchor="middle"><tspan x="205" y="150">キ</tspan><tspan x="205" y="162">ッ</tspan><tspan x="205" y="174">チ</tspan><tspan x="205" y="186">ン</tspan></text>
+<rect x="217" y="204" width="32" height="46" fill="none" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="233" y="230.5" font-size="8.5" fill="#7A6752" text-anchor="middle">冷</text>
+<line x1="214" y1="262" x2="214" y2="324" stroke="#4A392C" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="233" y="297" font-size="10" fill="#4A392C" text-anchor="middle">収納</text>
+<line x1="166" y1="258" x2="166" y2="306" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M166 306 A48 48 0 0 0 214 258" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<line x1="106" y1="569" x2="199" y2="569" stroke="#FFFFFF" stroke-width="6"/>
+<g stroke="#4A392C" stroke-width="1"><line x1="106" y1="567" x2="199" y2="567"/><line x1="106" y1="569" x2="199" y2="569"/><line x1="106" y1="571" x2="199" y2="571"/><line x1="106" y1="566" x2="106" y2="572"/><line x1="199" y1="566" x2="199" y2="572"/></g>
+<text x="262" y="573" font-size="10" fill="#7A6752">窓</text>
+<text x="204" y="470" font-size="12.5" font-weight="bold" fill="#4A392C" text-anchor="middle">洋室</text>
+<text x="204" y="486" font-size="10.5" fill="#4A392C" text-anchor="middle">6畳</text>
+<text x="204" y="500" font-size="10" fill="#7A6752" text-anchor="middle">(9.72平米)</text>
+<rect x="90" y="366" width="51" height="51" rx="5" fill="#FDEBDD" stroke="#4A392C" stroke-width="1.4"/>
+<rect x="90" y="366" width="13" height="51" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<rect x="103" y="366" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<rect x="103" y="408" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<text font-size="8.5" font-weight="bold" fill="#4A392C" text-anchor="middle"><tspan x="122" y="390">1人がけ</tspan><tspan x="122" y="401">ソファ</tspan></text>
+<rect x="160" y="373" width="26" height="38" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.3"/>
+<text font-size="7.5" fill="#7A6752" text-anchor="middle"><tspan x="173" y="382">テ</tspan><tspan x="173" y="390.5">ー</tspan><tspan x="173" y="399">ブ</tspan><tspan x="173" y="407.5">ル</tspan></text>
+<rect x="222" y="360" width="26" height="64" rx="2" fill="#F6EFE6" stroke="#4A392C" stroke-width="1.3"/>
+<rect x="225" y="368" width="4" height="48" fill="#4A392C"/>
+<text font-size="8.5" fill="#4A392C" text-anchor="middle"><tspan x="239" y="381">テ</tspan><tspan x="239" y="392">レ</tspan><tspan x="239" y="403">ビ</tspan></text>
+<rect x="90" y="438" width="62" height="125" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.4"/>
+<rect x="98" y="444" width="46" height="22" rx="4" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<line x1="90" y1="476" x2="152" y2="476" stroke="#4A392C" stroke-width="1"/>
+<text x="121" y="524" font-size="11.5" font-weight="bold" fill="#4A392C" text-anchor="middle">ベッド</text>
+<text x="260" y="372" font-size="9.5" font-weight="bold" fill="#7A6752">家具の大きさ</text>
+<text x="260" y="388" font-size="9.5" fill="#4A392C">ベッド</text>
+<text x="260" y="400" font-size="9.5" fill="#C9611A">195×97cm</text>
+<text x="260" y="416" font-size="9.5" fill="#4A392C">1人がけソファ</text>
+<text x="260" y="428" font-size="9.5" fill="#C9611A">80×80cm</text>
+<text x="260" y="444" font-size="9.5" fill="#4A392C">テレビ台</text>
+<text x="260" y="456" font-size="9.5" fill="#C9611A">幅100cm</text>
+<text x="260" y="472" font-size="9.5" fill="#4A392C">テーブル</text>
+<text x="260" y="484" font-size="9.5" fill="#C9611A">60×40cm</text>
+<g stroke="#4A392C" stroke-width="1.2"><line x1="264" y1="92" x2="328" y2="92"/><line x1="264" y1="88" x2="264" y2="96"/><line x1="296" y1="89.5" x2="296" y2="94.5"/><line x1="328" y1="88" x2="328" y2="96"/></g>
+<text x="296" y="108" font-size="10" fill="#4A392C" text-anchor="middle">1m</text>
+<text x="296" y="122" font-size="9" fill="#7A6752" text-anchor="middle">洋室の1ます</text><text x="296" y="134" font-size="9" fill="#7A6752" text-anchor="middle">=50cm</text>
+<rect x="5" y="640.5" width="9" height="9" fill="#4A392C"/>
+<text x="4" y="649" font-size="10.5" fill="#7A6752"><tspan x="17">=柱　PS=パイプスペース</tspan></text>
+<text x="4" y="663" font-size="10.5" fill="#7A6752">間取りや部屋の形は一例で、物件ごとに違います</text>
+</svg></div>
+    <p class="note">図: 大阪市内の1Kマンションによくある間取りの一例です。洋室は6畳(9.72平米)。1人がけのソファ(幅80cm×奥行き80cm)を入口側に置き、その前に小さいテーブル(幅60cm×奥行き40cm)、向かいの壁ぎわにテレビ台(幅100cm)、窓側の左の壁ぎわにベッド(195×97cm)を、同じ縮尺でかいています。ベッドは、窓の半分ほどにかかります。この置き方だと、テーブルとテレビ台のあいだは56cmくらい、ソファとベッドのあいだは33cmくらいです。「PS」はパイプスペース(水道などの管が通る場所)、黒くぬった所は柱です。間取り、ドアや窓の位置、家具の大きさは、物件や商品によって変わります。</p>
+    <p>築が浅い物件で、浴室乾燥を使う前提なら、窓ぎわにソファを持ってくる置き方もあります。</p>
+    <div style="text-align:center"><svg viewBox="0 0 340 668" role="img" aria-label="同じ1Kの間取りで、洋室は6畳。窓ぎわに1人がけのソファを置いた図。上から順に、玄関(横にくつ箱と、PS=パイプスペース)、ろうかの左にトイレ・洗面室(洗濯機置き場)・浴室、右にキッチンと冷蔵庫置き場と収納、その奥に6畳(9.72平米)の洋室、いちばん下にバルコニー。玄関の右すみと窓側の右すみに柱がある。洋室の入口側の左にベッド(195×97cm)、窓側の左に1人がけのソファ(幅80cm、奥行き80cm)、その前に小さいテーブル(幅60cm、奥行き40cm)、向かいの右の壁ぎわにテレビ台(幅100cm)を、同じ縮尺でかいてある" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>同じ1Kの間取りで、洋室は6畳。窓ぎわに1人がけのソファ、向かいにテレビ、あいだに小さいテーブルを置いた図</title>
+<text x="4" y="13" font-size="12.5" font-weight="bold" fill="#7A6752">6畳:窓ぎわに1人がけのソファ(一例)</text>
+<rect x="86" y="66" width="166" height="501" fill="#FFFFFF"/>
+<rect x="86" y="66" width="38" height="58" fill="#EEE6DC"/>
+<rect x="86" y="124" width="77" height="230" fill="#EAF3F7"/>
+<rect x="214" y="104" width="38" height="152" fill="#FFF4E3"/>
+<rect x="214" y="258" width="38" height="70" fill="#F6EFE6"/>
+<g stroke="#F0E6DA" stroke-width="0.7"><line x1="118" y1="354" x2="118" y2="567"/><line x1="150" y1="354" x2="150" y2="567"/><line x1="182" y1="258" x2="182" y2="567"/><line x1="214" y1="328" x2="214" y2="567"/><line x1="246" y1="328" x2="246" y2="567"/><line x1="86" y1="386" x2="252" y2="386"/><line x1="86" y1="418" x2="252" y2="418"/><line x1="86" y1="450" x2="252" y2="450"/><line x1="86" y1="482" x2="252" y2="482"/><line x1="86" y1="514" x2="252" y2="514"/><line x1="86" y1="546" x2="252" y2="546"/><line x1="163" y1="354" x2="252" y2="354"/><line x1="163" y1="322" x2="214" y2="322"/><line x1="163" y1="290" x2="214" y2="290"/></g>
+<rect x="86" y="567" width="166" height="63" fill="#FAF7F2" stroke="#4A392C" stroke-width="1.5"/>
+<text x="169" y="605" font-size="10.5" fill="#7A6752" text-anchor="middle">バルコニー</text>
+<rect x="84" y="64" width="170" height="505" fill="none" stroke="#4A392C" stroke-width="5"/>
+<rect x="214" y="64" width="40" height="40" fill="#4A392C"/>
+<rect x="214" y="529" width="40" height="40" fill="#4A392C"/>
+<line x1="86" y1="124" x2="163" y2="124" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="124" y1="66" x2="124" y2="124" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="124" x2="163" y2="136" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="172" x2="163" y2="190" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="163" y1="226" x2="163" y2="354" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="182" x2="163" y2="182" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="258" x2="112" y2="258" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="148" y1="258" x2="163" y2="258" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="86" y1="354" x2="163" y2="354" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="214" y1="258" x2="252" y2="258" stroke="#4A392C" stroke-width="2.5"/>
+<line x1="214" y1="328" x2="252" y2="328" stroke="#4A392C" stroke-width="2.5"/>
+<text x="105" y="99" font-size="10.5" font-weight="bold" fill="#4A392C" text-anchor="middle">PS</text>
+<rect x="128" y="72" width="32" height="46" fill="#F6EFE6" stroke="#4A392C" stroke-width="1"/>
+<text x="144" y="99" font-size="8.5" fill="#7A6752" text-anchor="middle">靴</text>
+<text x="188.5" y="104" font-size="10" fill="#4A392C" text-anchor="middle">玄関</text>
+<line x1="167" y1="64" x2="211" y2="64" stroke="#FFFFFF" stroke-width="6"/>
+<line x1="211" y1="64" x2="211" y2="20" stroke="#4A392C" stroke-width="1.6"/>
+<path d="M211 20 A44 44 0 0 0 167 64" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<line x1="163" y1="136" x2="199" y2="136" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M199 136 A36 36 0 0 1 163 172" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<line x1="163" y1="226" x2="199" y2="226" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M199 226 A36 36 0 0 0 163 190" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<path d="M112 258 L130 268 L148 258" fill="none" stroke="#4A392C" stroke-width="1"/>
+<rect x="91" y="143" width="10" height="20" rx="2" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<ellipse cx="113" cy="153" rx="11" ry="8" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<text x="142" y="157" font-size="10" fill="#4A392C" text-anchor="middle">トイレ</text>
+<rect x="91" y="187" width="32" height="32" fill="#FFF4E3" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
+<circle cx="107" cy="203" r="10" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text x="107" y="206.5" font-size="8.5" fill="#7A6752" text-anchor="middle">洗</text>
+<rect x="91" y="225" width="24" height="28" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<ellipse cx="103" cy="239" rx="7" ry="9" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text x="141" y="247" font-size="10" fill="#4A392C" text-anchor="middle">洗面室</text>
+<text x="124" y="288" font-size="10" fill="#4A392C" text-anchor="middle">浴室</text>
+<rect x="93" y="300" width="63" height="46" rx="7" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<rect x="215" y="110" width="35" height="86" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.2"/>
+<circle cx="233" cy="124" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/><circle cx="233" cy="142" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<rect x="221" y="158" width="24" height="30" rx="3" fill="none" stroke="#4A392C" stroke-width="0.9"/>
+<text font-size="10" fill="#4A392C" text-anchor="middle"><tspan x="205" y="150">キ</tspan><tspan x="205" y="162">ッ</tspan><tspan x="205" y="174">チ</tspan><tspan x="205" y="186">ン</tspan></text>
+<rect x="217" y="204" width="32" height="46" fill="none" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="233" y="230.5" font-size="8.5" fill="#7A6752" text-anchor="middle">冷</text>
+<line x1="214" y1="262" x2="214" y2="324" stroke="#4A392C" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="233" y="297" font-size="10" fill="#4A392C" text-anchor="middle">収納</text>
+<line x1="166" y1="258" x2="166" y2="306" stroke="#4A392C" stroke-width="1.4"/>
+<path d="M166 306 A48 48 0 0 0 214 258" fill="none" stroke="#4A392C" stroke-width="0.8"/>
+<line x1="106" y1="569" x2="199" y2="569" stroke="#FFFFFF" stroke-width="6"/>
+<g stroke="#4A392C" stroke-width="1"><line x1="106" y1="567" x2="199" y2="567"/><line x1="106" y1="569" x2="199" y2="569"/><line x1="106" y1="571" x2="199" y2="571"/><line x1="106" y1="566" x2="106" y2="572"/><line x1="199" y1="566" x2="199" y2="572"/></g>
+<text x="262" y="573" font-size="10" fill="#7A6752">窓</text>
+<text x="204" y="392" font-size="12.5" font-weight="bold" fill="#4A392C" text-anchor="middle">洋室</text>
+<text x="204" y="408" font-size="10.5" fill="#4A392C" text-anchor="middle">6畳</text>
+<text x="204" y="422" font-size="10" fill="#7A6752" text-anchor="middle">(9.72平米)</text>
+<rect x="90" y="358" width="62" height="125" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.4"/>
+<rect x="98" y="364" width="46" height="22" rx="4" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
+<line x1="90" y1="396" x2="152" y2="396" stroke="#4A392C" stroke-width="1"/>
+<text x="121" y="444" font-size="11.5" font-weight="bold" fill="#4A392C" text-anchor="middle">ベッド</text>
+<rect x="90" y="489" width="51" height="51" rx="5" fill="#FDEBDD" stroke="#4A392C" stroke-width="1.4"/>
+<rect x="90" y="489" width="13" height="51" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<rect x="103" y="489" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<rect x="103" y="531" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
+<text font-size="8.5" font-weight="bold" fill="#4A392C" text-anchor="middle"><tspan x="122" y="513">1人がけ</tspan><tspan x="122" y="524">ソファ</tspan></text>
+<rect x="160" y="496" width="26" height="38" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.3"/>
+<text font-size="7.5" fill="#7A6752" text-anchor="middle"><tspan x="173" y="505">テ</tspan><tspan x="173" y="513.5">ー</tspan><tspan x="173" y="522">ブ</tspan><tspan x="173" y="530.5">ル</tspan></text>
+<rect x="222" y="463" width="26" height="64" rx="2" fill="#F6EFE6" stroke="#4A392C" stroke-width="1.3"/>
+<rect x="225" y="471" width="4" height="48" fill="#4A392C"/>
+<text font-size="8.5" fill="#4A392C" text-anchor="middle"><tspan x="239" y="484">テ</tspan><tspan x="239" y="495">レ</tspan><tspan x="239" y="506">ビ</tspan></text>
+<text x="260" y="372" font-size="9.5" font-weight="bold" fill="#7A6752">家具の大きさ</text>
+<text x="260" y="388" font-size="9.5" fill="#4A392C">ベッド</text>
+<text x="260" y="400" font-size="9.5" fill="#C9611A">195×97cm</text>
+<text x="260" y="416" font-size="9.5" fill="#4A392C">1人がけソファ</text>
+<text x="260" y="428" font-size="9.5" fill="#C9611A">80×80cm</text>
+<text x="260" y="444" font-size="9.5" fill="#4A392C">テレビ台</text>
+<text x="260" y="456" font-size="9.5" fill="#C9611A">幅100cm</text>
+<text x="260" y="472" font-size="9.5" fill="#4A392C">テーブル</text>
+<text x="260" y="484" font-size="9.5" fill="#C9611A">60×40cm</text>
+<g stroke="#4A392C" stroke-width="1.2"><line x1="264" y1="92" x2="328" y2="92"/><line x1="264" y1="88" x2="264" y2="96"/><line x1="296" y1="89.5" x2="296" y2="94.5"/><line x1="328" y1="88" x2="328" y2="96"/></g>
+<text x="296" y="108" font-size="10" fill="#4A392C" text-anchor="middle">1m</text>
+<text x="296" y="122" font-size="9" fill="#7A6752" text-anchor="middle">洋室の1ます</text><text x="296" y="134" font-size="9" fill="#7A6752" text-anchor="middle">=50cm</text>
+<rect x="5" y="640.5" width="9" height="9" fill="#4A392C"/>
+<text x="4" y="649" font-size="10.5" fill="#7A6752"><tspan x="17">=柱　PS=パイプスペース</tspan></text>
+<text x="4" y="663" font-size="10.5" fill="#7A6752">間取りや部屋の形は一例で、物件ごとに違います</text>
+</svg></div>
+    <p class="note">図: 上と同じ6畳で、ベッド(195×97cm)を入口側に、1人がけのソファ(幅80cm×奥行き80cm)を窓側に置いた一例です。ソファの前に小さいテーブル、向かいの壁ぎわにテレビ台をかいています。この置き方だと、テーブルとテレビ台のあいだは56cmくらい、ソファと窓のあいだは42cmくらいです。ベッドとソファは、同じ壁ぎわに続けて並びます。</p>
+    <ul class="st-list">
+      <li><b>① 1人がけを選ぶ</b><span class="m">1人がけの幅は、60〜90cmが目安です。2人がけ(110〜160cm)より、壁を使う長さが短くてすみます。</span></li>
+      <li><b>② ベッドと同じ壁ぎわに並べる</b><span class="m">家具を片側に寄せると、通り道がもう片側にまとまります。</span></li>
+      <li><b>③ 奥行きの浅いソファを選ぶ</b><span class="m">奥行きは、浅いタイプで70〜75cmです。浅いぶん、ソファの前が広く使えます。</span></li>
+      <li><b>④ 通り道とテーブルの前をはかる</b><span class="m">通り道は60cm以上、ソファとテーブルのあいだは30cm以上が目安です。足りないときは、テーブルを置かない手もあります。</span></li>
+    </ul>
     <h3 id="sofa">2人がけの<wbr>ソファは、<wbr>6.8畳くらいから</h3>
-    <p>2人がけのソファは、<strong>6.8畳くらいの広さ</strong>があれば置けます(住まらぼ大阪福島店の店頭での実感)。平米に直すと、約11平米です。大阪市内の1Kマンションによくある間取りで、上から見てみましょう。</p>
+    <p>2人がけのソファは、<strong>6.8畳くらいの広さ</strong>があれば置けます(住まらぼ大阪福島店の店頭での実感)。平米に直すと、約11平米です。6.8畳くらいの部屋は、6畳にくらべると数が少なめです(同じく店頭での実感)。同じ間取りで、洋室を6.8畳くらいにした図で見てみましょう。</p>
     <div style="text-align:center"><svg viewBox="0 0 340 700" role="img" aria-label="大阪市内の1Kマンションによくある間取りの一例を、上から見た図。上から順に、玄関(横にくつ箱と、PS=パイプスペース)、ろうかの左にトイレ・洗面室(洗濯機置き場)・浴室、右にキッチンと冷蔵庫置き場と収納、その奥に6.8畳くらい(約11平米)の洋室、いちばん下にバルコニー。玄関の右すみと窓側の右すみに柱がある。洋室には、入口側の左の壁ぎわに2人がけのソファ(幅140cm、奥行き80cm)、その前に小さいテーブル(幅60cm、奥行き40cm)、向かいの右の壁ぎわにテレビ台(幅100cm)、窓側の左の壁ぎわにベッド(195×97cm)を、同じ縮尺でかいてある。ベッドは窓の半分ほどにかかる" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>1Kマンションによくある間取りの一例(上から見た図)。洋室6.8畳くらいに、ベッド、2人がけのソファ、テレビ、小さいテーブル</title>
-<text x="4" y="13" font-size="12.5" font-weight="bold" fill="#7A6752">1Kの間取りを、上から見た図(一例)</text>
+<text x="4" y="13" font-size="12.5" font-weight="bold" fill="#7A6752">6.8畳くらい:入口側に2人がけのソファ(一例)</text>
 <rect x="86" y="66" width="166" height="533" fill="#FFFFFF"/>
 <rect x="86" y="66" width="38" height="58" fill="#EEE6DC"/>
 <rect x="86" y="124" width="77" height="230" fill="#EAF3F7"/>
@@ -910,11 +1296,11 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
 <text x="4" y="681" font-size="10.5" fill="#7A6752"><tspan x="17">=柱　PS=パイプスペース</tspan></text>
 <text x="4" y="695" font-size="10.5" fill="#7A6752">間取りや部屋の形は一例で、物件ごとに違います</text>
 </svg></div>
-    <p class="note">図: 大阪市内の1Kマンションによくある間取りの一例です。洋室(6.8畳くらい、約11平米)に、2人がけのソファ(幅140cm×奥行き80cm)を入口側に置き、その前に小さいテーブル(幅60cm×奥行き40cm)、向かいの壁ぎわにテレビ台(幅100cm)、窓側の左の壁ぎわにベッド(195×97cm)を、同じ縮尺でかいています。ベッドは、窓の半分ほどにかかります。この置き方だと、テーブルとテレビ台のあいだは56cmくらいです。「PS」はパイプスペース(水道などの管が通る場所)、黒くぬった所は柱です。間取り、ドアや窓の位置、家具の大きさは、物件や商品によって変わります。</p>
-    <h3 id="sofa-mado">窓ぎわに<wbr>ソファを<wbr>置く<wbr>置き方</h3>
+    <p class="note">図: 上と同じ間取りで、洋室を6.8畳くらい(約11平米)にした一例です。2人がけのソファ(幅140cm×奥行き80cm)を入口側に置き、その前に小さいテーブル(幅60cm×奥行き40cm)、向かいの壁ぎわにテレビ台(幅100cm)、窓側の左の壁ぎわにベッド(195×97cm)を、同じ縮尺でかいています。ベッドは、窓の半分ほどにかかります。この置き方だと、テーブルとテレビ台のあいだは56cmくらいです。</p>
+    <h3 id="sofa-mado">6.8畳くらいで、<wbr>窓ぎわに<wbr>ソファを<wbr>置く<wbr>置き方</h3>
     <p>築が浅い物件で、浴室乾燥を使う前提なら、窓ぎわにソファを持ってきて、テレビと小さいテーブルを置く置き方もあります。同じ間取りで見てみましょう。</p>
     <div style="text-align:center"><svg viewBox="0 0 340 700" role="img" aria-label="同じ1Kの間取りで、窓ぎわにソファを置いた図。上から順に、玄関(横にくつ箱と、PS=パイプスペース)、ろうかの左にトイレ・洗面室(洗濯機置き場)・浴室、右にキッチンと冷蔵庫置き場と収納、その奥に6.8畳くらい(約11平米)の洋室、いちばん下にバルコニー。玄関の右すみと窓側の右すみに柱がある。洋室の入口側の左にベッド(195×97cm)、窓ぎわの左に2人がけのソファ(幅140cm、奥行き80cm)、その前に小さいテーブル(幅60cm、奥行き40cm)、向かいの右の壁ぎわにテレビ台(幅100cm)を、同じ縮尺でかいてある" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>同じ1Kの間取りで、窓ぎわにソファ、向かいにテレビ、あいだに小さいテーブルを置いた図</title>
-<text x="4" y="13" font-size="12.5" font-weight="bold" fill="#7A6752">窓ぎわにソファを置く置き方(一例)</text>
+<text x="4" y="13" font-size="12.5" font-weight="bold" fill="#7A6752">6.8畳くらい:窓ぎわに2人がけのソファ(一例)</text>
 <rect x="86" y="66" width="166" height="533" fill="#FFFFFF"/>
 <rect x="86" y="66" width="38" height="58" fill="#EEE6DC"/>
 <rect x="86" y="124" width="77" height="230" fill="#EAF3F7"/>
@@ -1007,108 +1393,6 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
 <text x="4" y="695" font-size="10.5" fill="#7A6752">間取りや部屋の形は一例で、物件ごとに違います</text>
 </svg></div>
     <p class="note">図: 上と同じ間取り、同じ縮尺です。ベッド(195×97cm)を入口側に、2人がけのソファ(幅140cm×奥行き80cm)を窓ぎわに置き、その前に小さいテーブル(幅60cm×奥行き40cm)、向かいの壁ぎわにテレビ台(幅100cm)をかいています。この置き方だと、テーブルとテレビ台のあいだは56cmくらいです。ベッドとソファは、20cmくらいあけて、同じ壁ぎわに続けて並びます。家具の大きさは、商品によって変わります。</p>
-    <h3 id="sofa6">6畳に<wbr>ソファを<wbr>置く<wbr>コツ</h3>
-    <p>6畳でも、<strong>1人がけのソファ</strong>なら置けます。上と同じ間取りで、洋室だけを6畳にして、図にかいて確かめました。</p>
-    <div style="text-align:center"><svg viewBox="0 0 340 668" role="img" aria-label="同じ1Kの間取りで、洋室を6畳にして、1人がけのソファを置いた図。上から順に、玄関(横にくつ箱と、PS=パイプスペース)、ろうかの左にトイレ・洗面室(洗濯機置き場)・浴室、右にキッチンと冷蔵庫置き場と収納、その奥に6畳(9.72平米)の洋室、いちばん下にバルコニー。玄関の右すみと窓側の右すみに柱がある。洋室には、入口側の左の壁ぎわに1人がけのソファ(幅80cm、奥行き80cm)、その前に小さいテーブル(幅60cm、奥行き40cm)、向かいの右の壁ぎわにテレビ台(幅100cm)、窓側の左の壁ぎわにベッド(195×97cm)を、同じ縮尺でかいてある" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>同じ1Kの間取りで、洋室を6畳にした図。ベッド、1人がけのソファ、テレビ、小さいテーブル</title>
-<text x="4" y="13" font-size="12.5" font-weight="bold" fill="#7A6752">6畳に、1人がけのソファを置く置き方(一例)</text>
-<rect x="86" y="66" width="166" height="501" fill="#FFFFFF"/>
-<rect x="86" y="66" width="38" height="58" fill="#EEE6DC"/>
-<rect x="86" y="124" width="77" height="230" fill="#EAF3F7"/>
-<rect x="214" y="104" width="38" height="152" fill="#FFF4E3"/>
-<rect x="214" y="258" width="38" height="70" fill="#F6EFE6"/>
-<g stroke="#F0E6DA" stroke-width="0.7"><line x1="118" y1="354" x2="118" y2="567"/><line x1="150" y1="354" x2="150" y2="567"/><line x1="182" y1="258" x2="182" y2="567"/><line x1="214" y1="328" x2="214" y2="567"/><line x1="246" y1="328" x2="246" y2="567"/><line x1="86" y1="386" x2="252" y2="386"/><line x1="86" y1="418" x2="252" y2="418"/><line x1="86" y1="450" x2="252" y2="450"/><line x1="86" y1="482" x2="252" y2="482"/><line x1="86" y1="514" x2="252" y2="514"/><line x1="86" y1="546" x2="252" y2="546"/><line x1="163" y1="354" x2="252" y2="354"/><line x1="163" y1="322" x2="214" y2="322"/><line x1="163" y1="290" x2="214" y2="290"/></g>
-<rect x="86" y="567" width="166" height="63" fill="#FAF7F2" stroke="#4A392C" stroke-width="1.5"/>
-<text x="169" y="605" font-size="10.5" fill="#7A6752" text-anchor="middle">バルコニー</text>
-<rect x="84" y="64" width="170" height="505" fill="none" stroke="#4A392C" stroke-width="5"/>
-<rect x="214" y="64" width="40" height="40" fill="#4A392C"/>
-<rect x="214" y="529" width="40" height="40" fill="#4A392C"/>
-<line x1="86" y1="124" x2="163" y2="124" stroke="#4A392C" stroke-width="2.5"/>
-<line x1="124" y1="66" x2="124" y2="124" stroke="#4A392C" stroke-width="2.5"/>
-<line x1="163" y1="124" x2="163" y2="136" stroke="#4A392C" stroke-width="2.5"/>
-<line x1="163" y1="172" x2="163" y2="190" stroke="#4A392C" stroke-width="2.5"/>
-<line x1="163" y1="226" x2="163" y2="354" stroke="#4A392C" stroke-width="2.5"/>
-<line x1="86" y1="182" x2="163" y2="182" stroke="#4A392C" stroke-width="2.5"/>
-<line x1="86" y1="258" x2="112" y2="258" stroke="#4A392C" stroke-width="2.5"/>
-<line x1="148" y1="258" x2="163" y2="258" stroke="#4A392C" stroke-width="2.5"/>
-<line x1="86" y1="354" x2="163" y2="354" stroke="#4A392C" stroke-width="2.5"/>
-<line x1="214" y1="258" x2="252" y2="258" stroke="#4A392C" stroke-width="2.5"/>
-<line x1="214" y1="328" x2="252" y2="328" stroke="#4A392C" stroke-width="2.5"/>
-<text x="105" y="99" font-size="10.5" font-weight="bold" fill="#4A392C" text-anchor="middle">PS</text>
-<rect x="128" y="72" width="32" height="46" fill="#F6EFE6" stroke="#4A392C" stroke-width="1"/>
-<text x="144" y="99" font-size="8.5" fill="#7A6752" text-anchor="middle">靴</text>
-<text x="188.5" y="104" font-size="10" fill="#4A392C" text-anchor="middle">玄関</text>
-<line x1="167" y1="64" x2="211" y2="64" stroke="#FFFFFF" stroke-width="6"/>
-<line x1="211" y1="64" x2="211" y2="20" stroke="#4A392C" stroke-width="1.6"/>
-<path d="M211 20 A44 44 0 0 0 167 64" fill="none" stroke="#4A392C" stroke-width="0.9"/>
-<line x1="163" y1="136" x2="199" y2="136" stroke="#4A392C" stroke-width="1.4"/>
-<path d="M199 136 A36 36 0 0 1 163 172" fill="none" stroke="#4A392C" stroke-width="0.8"/>
-<line x1="163" y1="226" x2="199" y2="226" stroke="#4A392C" stroke-width="1.4"/>
-<path d="M199 226 A36 36 0 0 0 163 190" fill="none" stroke="#4A392C" stroke-width="0.8"/>
-<path d="M112 258 L130 268 L148 258" fill="none" stroke="#4A392C" stroke-width="1"/>
-<rect x="91" y="143" width="10" height="20" rx="2" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
-<ellipse cx="113" cy="153" rx="11" ry="8" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
-<text x="142" y="157" font-size="10" fill="#4A392C" text-anchor="middle">トイレ</text>
-<rect x="91" y="187" width="32" height="32" fill="#FFF4E3" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
-<circle cx="107" cy="203" r="10" fill="none" stroke="#4A392C" stroke-width="0.9"/>
-<text x="107" y="206.5" font-size="8.5" fill="#7A6752" text-anchor="middle">洗</text>
-<rect x="91" y="225" width="24" height="28" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
-<ellipse cx="103" cy="239" rx="7" ry="9" fill="none" stroke="#4A392C" stroke-width="0.9"/>
-<text x="141" y="247" font-size="10" fill="#4A392C" text-anchor="middle">洗面室</text>
-<text x="124" y="288" font-size="10" fill="#4A392C" text-anchor="middle">浴室</text>
-<rect x="93" y="300" width="63" height="46" rx="7" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
-<rect x="215" y="110" width="35" height="86" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.2"/>
-<circle cx="233" cy="124" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/><circle cx="233" cy="142" r="6.5" fill="none" stroke="#4A392C" stroke-width="0.9"/>
-<rect x="221" y="158" width="24" height="30" rx="3" fill="none" stroke="#4A392C" stroke-width="0.9"/>
-<text font-size="10" fill="#4A392C" text-anchor="middle"><tspan x="205" y="150">キ</tspan><tspan x="205" y="162">ッ</tspan><tspan x="205" y="174">チ</tspan><tspan x="205" y="186">ン</tspan></text>
-<rect x="217" y="204" width="32" height="46" fill="none" stroke="#4A392C" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="233" y="230.5" font-size="8.5" fill="#7A6752" text-anchor="middle">冷</text>
-<line x1="214" y1="262" x2="214" y2="324" stroke="#4A392C" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="233" y="297" font-size="10" fill="#4A392C" text-anchor="middle">収納</text>
-<line x1="166" y1="258" x2="166" y2="306" stroke="#4A392C" stroke-width="1.4"/>
-<path d="M166 306 A48 48 0 0 0 214 258" fill="none" stroke="#4A392C" stroke-width="0.8"/>
-<line x1="106" y1="569" x2="199" y2="569" stroke="#FFFFFF" stroke-width="6"/>
-<g stroke="#4A392C" stroke-width="1"><line x1="106" y1="567" x2="199" y2="567"/><line x1="106" y1="569" x2="199" y2="569"/><line x1="106" y1="571" x2="199" y2="571"/><line x1="106" y1="566" x2="106" y2="572"/><line x1="199" y1="566" x2="199" y2="572"/></g>
-<text x="262" y="573" font-size="10" fill="#7A6752">窓</text>
-<text x="204" y="470" font-size="12.5" font-weight="bold" fill="#4A392C" text-anchor="middle">洋室</text>
-<text x="204" y="486" font-size="10.5" fill="#4A392C" text-anchor="middle">6畳</text>
-<text x="204" y="500" font-size="10" fill="#7A6752" text-anchor="middle">(9.72平米)</text>
-<rect x="90" y="366" width="51" height="51" rx="5" fill="#FDEBDD" stroke="#4A392C" stroke-width="1.4"/>
-<rect x="90" y="366" width="13" height="51" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
-<rect x="103" y="366" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
-<rect x="103" y="408" width="38" height="9" rx="3" fill="#F6D3B8" stroke="#4A392C" stroke-width="1"/>
-<text font-size="8.5" font-weight="bold" fill="#4A392C" text-anchor="middle"><tspan x="122" y="390">1人がけ</tspan><tspan x="122" y="401">ソファ</tspan></text>
-<rect x="160" y="373" width="26" height="38" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.3"/>
-<text font-size="7.5" fill="#7A6752" text-anchor="middle"><tspan x="173" y="382">テ</tspan><tspan x="173" y="390.5">ー</tspan><tspan x="173" y="399">ブ</tspan><tspan x="173" y="407.5">ル</tspan></text>
-<rect x="222" y="360" width="26" height="64" rx="2" fill="#F6EFE6" stroke="#4A392C" stroke-width="1.3"/>
-<rect x="225" y="368" width="4" height="48" fill="#4A392C"/>
-<text font-size="8.5" fill="#4A392C" text-anchor="middle"><tspan x="239" y="381">テ</tspan><tspan x="239" y="392">レ</tspan><tspan x="239" y="403">ビ</tspan></text>
-<rect x="90" y="438" width="62" height="125" rx="3" fill="#FFFFFF" stroke="#4A392C" stroke-width="1.4"/>
-<rect x="98" y="444" width="46" height="22" rx="4" fill="#FFFFFF" stroke="#4A392C" stroke-width="1"/>
-<line x1="90" y1="476" x2="152" y2="476" stroke="#4A392C" stroke-width="1"/>
-<text x="121" y="524" font-size="11.5" font-weight="bold" fill="#4A392C" text-anchor="middle">ベッド</text>
-<text x="260" y="372" font-size="9.5" font-weight="bold" fill="#7A6752">家具の大きさ</text>
-<text x="260" y="388" font-size="9.5" fill="#4A392C">ベッド</text>
-<text x="260" y="400" font-size="9.5" fill="#C9611A">195×97cm</text>
-<text x="260" y="416" font-size="9.5" fill="#4A392C">1人がけソファ</text>
-<text x="260" y="428" font-size="9.5" fill="#C9611A">80×80cm</text>
-<text x="260" y="444" font-size="9.5" fill="#4A392C">テレビ台</text>
-<text x="260" y="456" font-size="9.5" fill="#C9611A">幅100cm</text>
-<text x="260" y="472" font-size="9.5" fill="#4A392C">テーブル</text>
-<text x="260" y="484" font-size="9.5" fill="#C9611A">60×40cm</text>
-<g stroke="#4A392C" stroke-width="1.2"><line x1="264" y1="92" x2="328" y2="92"/><line x1="264" y1="88" x2="264" y2="96"/><line x1="296" y1="89.5" x2="296" y2="94.5"/><line x1="328" y1="88" x2="328" y2="96"/></g>
-<text x="296" y="108" font-size="10" fill="#4A392C" text-anchor="middle">1m</text>
-<text x="296" y="122" font-size="9" fill="#7A6752" text-anchor="middle">洋室の1ます</text><text x="296" y="134" font-size="9" fill="#7A6752" text-anchor="middle">=50cm</text>
-<rect x="5" y="640.5" width="9" height="9" fill="#4A392C"/>
-<text x="4" y="649" font-size="10.5" fill="#7A6752"><tspan x="17">=柱　PS=パイプスペース</tspan></text>
-<text x="4" y="663" font-size="10.5" fill="#7A6752">間取りや部屋の形は一例で、物件ごとに違います</text>
-</svg></div>
-    <p class="note">図: 上と同じ間取りで、洋室だけを6畳(9.72平米)にした一例です。1人がけのソファ(幅80cm×奥行き80cm)を入口側に置き、その前に小さいテーブル(幅60cm×奥行き40cm)、向かいの壁ぎわにテレビ台(幅100cm)、窓側の左の壁ぎわにベッド(195×97cm)を、同じ縮尺でかいています。この置き方だと、テーブルとテレビ台のあいだは56cmくらい、ソファとベッドのあいだは33cmくらいです。家具の大きさは、商品によって変わります。</p>
-    <ul class="st-list">
-      <li><b>① 1人がけを選ぶ</b><span class="m">1人がけの幅は、60〜90cmが目安です。2人がけ(110〜160cm)より、壁を使う長さが短くてすみます。</span></li>
-      <li><b>② ベッドと同じ壁ぎわに並べる</b><span class="m">家具を片側に寄せると、通り道がもう片側にまとまります。</span></li>
-      <li><b>③ 奥行きの浅いソファを選ぶ</b><span class="m">奥行きは、浅いタイプで70〜75cmです。浅いぶん、ソファの前が広く使えます。</span></li>
-      <li><b>④ 通り道とテーブルの前をはかる</b><span class="m">通り道は60cm以上、ソファとテーブルのあいだは30cm以上が目安です。足りないときは、テーブルを置かない手もあります。</span></li>
-    </ul>
     <h3>6畳は<wbr>狭い?</h3>
     <p>ベッドと机を置いて、ふつうに暮らせる広さです。狭く感じやすいのは、ソファ・大きな机・たくさんの服を、ぜんぶ置きたいときです。</p>
     <p>同じ畳数でも、収納が部屋の外にあるかどうかで、使える広さは変わります。服や季節の物をしまえる収納があれば、6畳でも床を広く使えます。</p>
@@ -1243,7 +1527,7 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
       </div>
     </div>
 
-    <p class="note">【この記事の根拠】1畳を1.62平米以上で数える決まりは「不動産の表示に関する公正競争規約」にもとづきます。平米の数字は、畳数に1.62をかけたものです。25平米は、国土交通省「住生活基本計画(全国計画)」(2026年3月27日)の記述によります。シングルベッドの大きさは、売り場でよく見るマットレスの表示(幅97cm×長さ195cm)です。2人がけのソファが置ける広さ(6.8畳くらいから)は、住まらぼ大阪福島店の店頭での実感です。6.8畳を平米に直すと約11平米です(6.8×1.62)。そのほかの置ける物の目安は、家具のよくある大きさをもとにしたもので、部屋の形や収納で変わります。部屋を上から見た図は、大阪市内の1Kマンションによくある間取りをもとに当店がかいた一例で、特定の物件をそのまま写した図ではありません。洋室・ベッド・2人がけのソファは同じ縮尺です。ソファの大きさ(幅140cm×奥行き80cm)は、家具メーカーの解説にある2人がけの一般的な大きさ(幅110〜160cm、奥行き80〜85cm)の中から選びました。小さいテーブルの大きさ(幅60cm×奥行き40cm)は、家具メーカーの解説にある一人用の目安です。テレビ台の幅(100cm)は、テレビ台の選び方の解説にある、32型のテレビに合う幅の目安(80〜100cm前後)から選びました。テレビ台の奥行きは、40cmの例でかいています。1人がけのソファの大きさ(幅80cm×奥行き80cm)は、同じ解説にある1人がけの幅(60〜90cm)と、平均的な奥行き(80〜85cm)の中から選びました。6畳に1人がけのソファが置けることは、洋室を6畳(9.72平米)にした図にかいて確かめた一例です。通り道(60cm以上)、ソファとテーブルのあいだ(30cm以上)、浅いタイプの奥行き(70〜75cm)の目安も、同じ解説によります。8畳の部屋をほとんど見かけないことは、住まらぼ大阪福島店の店頭での実感です。家賃の上限(手取りの3.5割)はレポートNo.021と手取り別のレポート、相場と家賃が下がる条件はレポートNo.004(2026年10月版)と同じ数字です。金額はいずれも目安で、物件ごとに変わります。</p>
+    <p class="note">【この記事の根拠】1畳を1.62平米以上で数える決まりは「不動産の表示に関する公正競争規約」にもとづきます。平米の数字は、畳数に1.62をかけたものです。25平米は、国土交通省「住生活基本計画(全国計画)」(2026年3月27日)の記述によります。シングルベッドの大きさは、売り場でよく見るマットレスの表示(幅97cm×長さ195cm)です。2人がけのソファが置ける広さ(6.8畳くらいから)は、住まらぼ大阪福島店の店頭での実感です。6.8畳を平米に直すと約11平米です(6.8×1.62)。そのほかの置ける物の目安は、家具のよくある大きさをもとにしたもので、部屋の形や収納で変わります。部屋を上から見た図は、大阪市内の1Kマンションによくある間取りをもとに当店がかいた一例で、特定の物件をそのまま写した図ではありません。洋室・ベッド・2人がけのソファは同じ縮尺です。ソファの大きさ(幅140cm×奥行き80cm)は、家具メーカーの解説にある2人がけの一般的な大きさ(幅110〜160cm、奥行き80〜85cm)の中から選びました。小さいテーブルの大きさ(幅60cm×奥行き40cm)は、家具メーカーの解説にある一人用の目安です。テレビ台の幅(100cm)は、テレビ台の選び方の解説にある、32型のテレビに合う幅の目安(80〜100cm前後)から選びました。テレビ台の奥行きは、40cmの例でかいています。1人がけのソファの大きさ(幅80cm×奥行き80cm)は、同じ解説にある1人がけの幅(60〜90cm)と、平均的な奥行き(80〜85cm)の中から選びました。6畳に1人がけのソファが置けることは、洋室を6畳(9.72平米)にした図にかいて確かめた一例です。通り道(60cm以上)、ソファとテーブルのあいだ(30cm以上)、浅いタイプの奥行き(70〜75cm)の目安も、同じ解説によります。8畳の部屋をほとんど見かけないこと、6畳の間取りが多いこと、6.8畳くらいの部屋が6畳より少なめなことは、住まらぼ大阪福島店の店頭での実感です。家賃の上限(手取りの3.5割)はレポートNo.021と手取り別のレポート、相場と家賃が下がる条件はレポートNo.004(2026年10月版)と同じ数字です。金額はいずれも目安で、物件ごとに変わります。</p>
 
     <div class="next-read">
       <div class="nr-title">🐾 次に読むレポート</div>

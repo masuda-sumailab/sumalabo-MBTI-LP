@@ -396,8 +396,8 @@ table.t-fit.ka1 td:nth-child(1){word-break:keep-all}      /* 1列目は「・」
 table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:1px}}
 .checker .eki .yen b{font-family:var(--font-display);font-weight:900;font-size:1.25rem;color:var(--apricot)}
 /* 早わかりの枠:タブを6つにしたので、小さい画面ではタブの左右の余白をつめる */
-@media(max-width:374px){.fr-tabs .fr-tab{padding-left:2px;padding-right:2px}}
-/* 間取り図の1枚(置き方を切りかえるボタンと図) */
+@media(max-width:409px){.fr-tabs .fr-tab{padding-left:2px;padding-right:2px}}
+/* 家具配置図の1枚(置き方を切りかえるボタンと図) */
 .fr-picks{display:flex;align-items:center;gap:6px;margin:0 0 8px;flex-wrap:wrap}
 .fr-picks .fr-chips-l{min-width:3.2em}
 .fr:not(.js) .fr-picks{display:none}
@@ -408,7 +408,7 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
 .fr-fig+.fr-cap{margin-top:6px}
 @media(max-width:389px){.fr-pick{padding:0 10px;font-size:12.5px}}
 @media(max-width:374px){.fr-pick{padding:0 8px}}
-/* 枠の高さを、見ている1枚に合わせる(間取り図の1枚だけ背が高いため) */
+/* 枠の高さを、見ている1枚に合わせる(家具配置図の1枚だけ背が高いため) */
 .fr.fit .fr-track{align-items:start;transition:height .25s ease}
 @media(prefers-reduced-motion:reduce){.fr.fit .fr-track{transition:none}}
 </style>
@@ -444,7 +444,7 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
 
   <div class="article-body">
     <section class="fr" id="hayawakari" aria-label="この記事の早わかり(6枚)" data-sync="syncUp">
-      <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">広さ</a><a class="fr-tab" href="#fr-3">間取り図</a><a class="fr-tab" href="#fr-4">早見表</a><a class="fr-tab" href="#fr-5">家賃</a><a class="fr-tab" href="#fr-6">よくある質問</a></nav>
+      <nav class="fr-tabs" aria-label="早わかりの切りかえ"><a class="fr-tab" href="#fr-1" aria-current="true">結論</a><a class="fr-tab" href="#fr-2">広さ</a><a class="fr-tab" href="#fr-3">家具配置図</a><a class="fr-tab" href="#fr-4">早見表</a><a class="fr-tab" href="#fr-5">家賃</a><a class="fr-tab" href="#fr-6">よくある質問</a></nav>
       <div class="fr-track" tabindex="0" role="group" aria-label="早わかりの中身(横にめくれます)">
       <div class="fr-p" id="fr-1" aria-label="結論(1枚目/6枚)">
         <p class="fr-h">この<wbr>記事の<wbr>結論</p>
@@ -471,8 +471,8 @@ table.t-cards.tx td[data-th]::before{display:block;font-size:12px;margin-bottom:
         <div class="fr-neko"><i aria-hidden="true"></i><p>2人がけの<wbr>ソファは、<span class="ib">6.8畳くらいからにゃ。</span></p></div>
         <p class="fr-more"><a href="#checker">チェッカーへ ↓</a><a href="#okeru">くわしく読む ↓</a></p>
       </div>
-      <div class="fr-p" id="fr-3" aria-label="間取り図(3枚目/6枚)">
-        <p class="fr-h">間取り図で<wbr>見る、<wbr>家具の<wbr>置き方</p>
+      <div class="fr-p" id="fr-3" aria-label="家具配置図(3枚目/6枚)">
+        <p class="fr-h">6畳と<wbr>6.8畳の<wbr>家具配置図</p>
         <div class="fr-picks" role="group" aria-label="6畳の置き方をえらぶ"><span class="fr-chips-l">6畳</span><button type="button" class="fr-pick" data-fig="1" aria-pressed="true">入口側にソファ</button><button type="button" class="fr-pick" data-fig="2" aria-pressed="false">窓ぎわにソファ</button></div>
         <div class="fr-picks" role="group" aria-label="6.8畳くらいの置き方をえらぶ"><span class="fr-chips-l">6.8畳</span><button type="button" class="fr-pick" data-fig="3" aria-pressed="false">入口側に2人がけ</button><button type="button" class="fr-pick" data-fig="4" aria-pressed="false">窓ぎわに2人がけ</button></div>
         <div class="fr-fig" data-fig="1"><svg viewBox="0 0 340 668" role="img" aria-label="大阪市内の1Kマンションによくある間取りの一例を、上から見た図。洋室は6畳で、入口側に1人がけのソファを置いた置き方。上から順に、玄関(横にくつ箱と、PS=パイプスペース)、ろうかの左にトイレ・洗面室(洗濯機置き場)・浴室、右にキッチンと冷蔵庫置き場と収納、その奥に6畳(9.72平米)の洋室、いちばん下にバルコニー。玄関の右すみと窓側の右すみに柱がある。洋室には、入口側の左の壁ぎわに1人がけのソファ(幅80cm、奥行き80cm)、その前に小さいテーブル(幅60cm、奥行き40cm)、向かいの右の壁ぎわにテレビ台(幅100cm)、窓側の左の壁ぎわにベッド(195×97cm)を、同じ縮尺でかいてある" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px;height:auto;font-family:inherit"><title>同じ1Kの間取りで、洋室を6畳にした図。ベッド、1人がけのソファ、テレビ、小さいテーブル</title>
@@ -1670,7 +1670,7 @@ hChips();hRender();
 })();
 </script>
 <script>
-/* 間取り図の1枚:置き方の切りかえと、枠の高さ合わせ。ここが動かなくても、2つの図は上下に並んで見える作り */
+/* 家具配置図の1枚:置き方の切りかえと、枠の高さ合わせ。ここが動かなくても、2つの図は上下に並んで見える作り */
 (function(){
   var fr=document.querySelector('.fr'); if(!fr||!fr.querySelector) return;
   var track=fr.querySelector('.fr-track'), tabsBox=fr.querySelector('.fr-tabs'),
